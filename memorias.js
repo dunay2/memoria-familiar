@@ -455,11 +455,11 @@ persona('luisaSosa','Luisa','Sosa Suárez','f',7,'Abuela de Isa','',
  'Luisa Sosa Suárez y José León del Pino son los padres de Javier León Sosa. Por él, Luisa es abuela de Cristina, Isabel León y Silvia. Entre sus bisnietos están Pedro y Julia, hijos de Cris, y Silvia de Castro León y Dani, hijos de Isa. En la foto del reencuentro de 2024, su hijo Javier aparece segundo por la derecha. La familia ha conservado el nombre completo de Luisa. Su fecha y lugar de nacimiento siguen por documentar.',
  'plaza pueblo','padresJavier','Madre de Javier · abuela paterna de Isa');
 persona('javier','Javier','León Sosa','m',7,'Padre de Cris, Isa y Silvia','',
- 'Javier León Sosa es hijo de José León del Pino y Luisa Sosa Suárez. Javier y Chari Ponte son los padres de Cristina, Isabel León y Silvia. Pedro y Julia son sus nietos por parte de Cris. Silvia de Castro León y Dani lo son por parte de Isa. Fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
+ 'Javier León Sosa es hijo de José León del Pino y Luisa Sosa Suárez. Javier está casado con Chari Ponte. Tienen tres hijas, Cristina, Isabel y Silvia. Pedro y Julia son sus nietos por parte de Cris. Silvia de Castro León y Dani lo son por parte de Isa. Fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
  'laaldea pueblo','ramaIsabel padresJavier','Padre de Isa · Sagrado Corazón de Jesús');
-archivo.fuentes.madreIsa=['Chari Ponte y sus tres hijas','Testimonio de Diego','Diego confirma que Chari Ponte y Javier León Sosa son los padres de Isabel, Cristina y Silvia.'];
+archivo.fuentes.madreIsa=['El matrimonio de Javier y Chari','Testimonio de Diego Javier Ríos Sánchez','Diego confirma que Chari Ponte y Javier León Sosa están casados y son los padres de Cristina, Isabel y Silvia.'];
 persona('chari','Chari','Ponte','f',7,'Madre de Isa, Cris y Silvia','',
- 'Chari Ponte y Javier León Sosa son los padres de Cristina, Isabel León y Silvia. Sus nietos Pedro y Julia son hijos de Cris. Silvia de Castro León y Dani son hijos de Isa.',
+ 'Chari Ponte está casada con Javier León Sosa. Tienen tres hijas, Cristina, Isabel y Silvia. Sus nietos Pedro y Julia son hijos de Cris. Silvia de Castro León y Dani son hijos de Isa.',
  'laaldea pueblo','madreIsa ramaIsabel','Madre de Isa · madre de Cris');
 persona('isabel','Isabel','León','f',7,'Hija de Javier y Chari','',
  'En casa la llaman Isa. Sus padres son Javier León Sosa y Chari Ponte. Sus abuelos paternos son José León del Pino y Luisa Sosa Suárez. Sus hermanas son Cristina y Silvia. Isa tiene dos hijos, Silvia de Castro León y Dani. Sus sobrinos Pedro y Julia son hijos de Cris.',
@@ -574,11 +574,11 @@ sugerirApellidos(hijosEstela,'Ramos Ríos','Se han tomado los primeros apellidos
 for(const id of ['raquel','anaHija','juliaHija','cristinaIsa','silviaIsa',...hijosIsa,...hijosCris]){
   archivo.personas[id].contexto='Imágenes de contexto familiar.';
 }
-for(const hija of ['cristinaIsa','isabel','silviaIsa']){
+archivo.familias.yarena={titulo:'Javier y Chari',padres:['javier','chari'],hijos:['cristinaIsa','isabel','silviaIsa'],fuente:'madreIsa'};
+archivo.personas.javier.fuentes.push('madreIsa');
+for(const hija of archivo.familias.yarena.hijos){
   archivo.filiaciones.push(['javier',hija,'ramaIsabel'],['chari',hija,'madreIsa']);
 }
-archivo.hermandad.push(
-  ['isabel','cristinaIsa','ramaIsabel'],['isabel','silviaIsa','ramaIsabel'],['cristinaIsa','silviaIsa','ramaIsabel']);
 for(const [madre,hijos,otraTia] of [['isabel',hijosIsa,'cristinaIsa'],['cristinaIsa',hijosCris,'isabel']]){
   archivo.hermandad.push([...hijos,'ramaIsabel']);
   for(const hijo of hijos){

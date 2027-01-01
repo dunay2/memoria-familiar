@@ -119,7 +119,9 @@ assert.equal(parientes('javier','padre'),'joseLeonP,luisaSosa');
 for(const id of ['javier','chari']){
   assert.equal(parientes(id,'hijo'),'cristinaIsa,isabel,silviaIsa');
   assert.equal(parientes(id,'nieto'),'pedroCris,juliaCris,silviaHija,daniIsa');
-  assert.equal(parientes(id,'pareja'),'');
+  assert.equal(parientes(id,'pareja'),id==='javier'?'chari':'javier');
+  assert.ok(a.personas[id].fuentes.includes('madreIsa'));
+  assert.equal(g.relaciones(id).find(r=>r.tipo==='pareja').fuente,'madreIsa');
 }
 for(const id of ['cristinaIsa','isabel','silviaIsa']){
   assert.equal(parientes(id,'padre'),'javier,chari');
@@ -373,6 +375,12 @@ for(const branch of ['general','familiaAna','familiaJose','hijasDiego','musicosL
     assert.equal(node('javier').x,(node('joseLeonP').x+node('luisaSosa').x)/2);
     assert.equal(node('javier').x,(node('cristinaIsa').x+node('isabel').x)/2);
     assert.equal(node('chari').y,node('javier').y);
+    const union=(node('javier').x+node('chari').x)/2;
+    assert.equal(layout.uniones.length,1);
+    assert.equal(layout.uniones[0].x,union);
+    assert.ok(layout.lineas.some(l=>l.tipo==='pareja'&&l.ids.join(',')==='javier,chari'));
+    assert.ok(layout.lineas.some(l=>l.tipo==='hijo'&&l.puntos[0][0]===union&&l.puntos[0][1]===node('javier').y));
+    assert.ok(ancestros('isabel',g).lineas.some(l=>l.tipo==='pareja'&&l.ids.join(',')==='javier,chari'));
     for(const id of ['cristinaIsa','isabel','silviaIsa']){
       assert.ok(layout.lineas.some(l=>l.tipo==='hijo'&&l.ids.includes('chari')&&l.ids.includes('javier')&&l.puntos.some(([x,y])=>x===node(id).x&&y===node(id).y)));
     }

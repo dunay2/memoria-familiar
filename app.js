@@ -388,7 +388,7 @@ function leyendaArbol(){
 function legend(){
   if(state.raiz)return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span></div>';
   if(state.r==='felix')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span><span><i class="line cousin"></i>Tío y sobrina</span></div>';
-  if(state.r==='yarena')return '<div class="legend"><span><i class="line"></i>Filiación</span><span>* Apellido por confirmar</span></div>';
+  if(state.r==='yarena')return `<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">${icon('heart',14)}</i>Matrimonio</span><span>* Apellido por confirmar</span></div>`;
   if(state.r==='musicosLeon')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="line siblings"></i>Hermanos</span><span><i class="line cousin"></i>Primos</span></div>';
   if(state.r==='primos')return '<div class="legend"><span><i class="line siblings"></i>Hermanos</span><span><i class="line cousin"></i>Primos</span></div>';
   return `<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">${icon('heart',14)}</i>Pareja</span><span><i class="line siblings"></i>Hermanos</span>${state.r!=='general'&&g.miembros(state.r).some(id=>P[id].propuesta)?'<span>* Por confirmar</span>':''}</div>`;

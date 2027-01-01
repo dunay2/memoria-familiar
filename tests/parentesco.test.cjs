@@ -64,8 +64,8 @@ comprobar('isabel','luisaSosa','Abuela paterna','isabel/javier/luisaSosa');
 comprobar('joseLeonP','silviaHija','Bisnieta','joseLeonP/javier/isabel/silviaHija');
 comprobar('pedroCris','luisaSosa','Bisabuela','pedroCris/cristinaIsa/javier/luisaSosa');
 comprobar('joseLeonP','luisaSosa','Tienen un hijo en común','joseLeonP/javier/luisaSosa');
-assert.equal(comparar('javier','chari').resumen,'Tienen 3 hijas en común');
-assert.equal(comparar('chari','javier').caminos.length,3);
+comprobar('javier','chari','Esposa','javier/chari');
+comprobar('chari','javier','Esposo','chari/javier');
 for(const id of ['cristinaIsa','isabel','silviaIsa']){
   comprobar('javier',id,'Hija','javier/'+id);
   comprobar(id,'chari','Madre',id+'/chari');

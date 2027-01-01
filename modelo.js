@@ -315,16 +315,13 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
       trazo('hijo',[[x,-fila],[x,-fila/2],[centro,-fila/2]],[id,'javier']);
     }
     trazo('hijo',[[centro,-fila/2],[centro,0]],[...nivelesIsa[0],'javier']);
-    const madre=2*paso;
-    nodo('javier',centro,0);
-    nodo('chari',madre,0);
+    const union=centro+paso/2;
+    pareja(...familias.yarena.padres,union,0);
     const hijas=[['cristinaIsa',0],['isabel',2*paso],['silviaIsa',3*paso]];
-    for(const [id,x] of [['javier',centro],['chari',madre]]){
-      trazo('hijo',[[x,0],[x,fila/2]],[id,...nivelesIsa[2]]);
-    }
+    trazo('hijo',[[union,0],[union,fila/2]],[...nivelesIsa[1],...nivelesIsa[2]]);
     for(const [id,x] of hijas){
       nodo(id,x,fila);
-      trazo('hijo',[[(centro+madre)/2,fila/2],[x,fila/2],[x,fila]],[...nivelesIsa[1],id]);
+      trazo('hijo',[[union,fila/2],[x,fila/2],[x,fila]],[...nivelesIsa[1],id]);
     }
     filaHijos(0,fila,['pedroCris','juliaCris']);
     filaHijos(2*paso,fila,['silviaHija','daniIsa']);
