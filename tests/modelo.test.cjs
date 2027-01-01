@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const read = f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('cuaderno.js'),read('aldea.js'),read('sanchez.js'),read('memorias.js'),read('archivo-historico.js'),read('modelo.js'),
+const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('cuaderno.js'),read('aldea.js'),read('sanchez.js'),read('memorias.js'),read('archivo-historico.js'),read('relatos.js'),read('modelo.js'),
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
 const ancestros=vm.runInNewContext(read('modelo.js')+'\ndibujarAncestros');
@@ -22,14 +22,14 @@ for (const raiz of ids) {
   }
 }
 assert.equal(ancestros('anaHija',g).niveles,5);
-assert.equal(ancestros('anaHija',g).nodos.length,14);
-assert.deepEqual(Array.from(ancestros('anaHija',g,false,false,2).nodos,n=>n.id),['anaHija','diego','hermanoE','anaMari']);
+assert.equal(ancestros('anaHija',g).nodos.length,15);
+assert.deepEqual(Array.from(ancestros('anaHija',g,false,false,2).nodos,n=>n.id),['anaHija','diego','hermanoE','anaMari','raquel']);
 assert.deepEqual(Array.from(ancestros('pedroCris',g).nodos,n=>n.id),['pedroCris','cristinaIsa','javier','joseLeonP','luisaSosa']);
-assert.equal(ids.length,90);
+assert.equal(ids.length,91);
 assert.equal(a.historias.length,59);
 assert.equal(a.hitos.length,86);
 assert.equal(Object.keys(a.fotos).length,83);
-assert.equal(Object.keys(a.fuentes).length,267);
+assert.equal(Object.keys(a.fuentes).length,268);
 assert.equal(a.documentos.length,162);
 assert.equal(a.recortes.length,14);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){

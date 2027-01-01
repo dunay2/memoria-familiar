@@ -29,6 +29,14 @@ for(const id of ['albertoH','pacoH','estelita','piedad']) {
   assert.equal(comparar(id,'diego').resumen,'Primo hermano y segundo');
 }
 comprobar('diego','daniel','Hermano','diego/daniel');
+comprobar('diego','raquel','Esposa','diego/raquel');
+comprobar('raquel','diego','Esposo','raquel/diego');
+assert.equal(g.ramaDe('raquel'),'hijasDiego');
+for(const id of ['anaHija','juliaHija']){
+  comprobar(id,'raquel','Madre',id+'/raquel');
+  comprobar('raquel',id,'Hija','raquel/'+id);
+  assert.equal(g.relaciones(id).filter(r=>r.tipo==='padre').map(r=>r.id).join(','),'raquel,diego');
+}
 comprobar('diego','anaMari','Madre','diego/anaMari');
 comprobar('diego','piedadM','Abuela paterna','diego/hermanoE/piedadM');
 comprobar('anaMari','diego','Hijo','anaMari/diego');

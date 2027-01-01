@@ -11,11 +11,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const miembros = rama => {
     if (rama === 'general') return [...todas].sort(ordenar);
     if (rama === 'yarena') return nivelesIsa.flat();
-    if (rama === 'hijasDiego') return ['anaMari','hermanoE','diego','daniel','anaHija','juliaHija'];
+    if (rama === 'hijasDiego') return [...familias.rios.padres,...familias.hijasDiego.padres,'daniel',...familias.hijasDiego.hijos];
     if (rama === 'musicosLeon') return ['faustina','padreLeon','juanLeonM','luciaLeon','nestor','carmenLeon','rayko','hermanaRayko'];
     if (rama === 'doble') return [...familias.leon.padres,'faustina',...familias.riosMartin.padres,'paco','anaMari','hermanoE','estela','alberto',...familias.rios.hijos,...familias.estela.hijos];
     if (rama === 'rios') return [...familias.sanchez.padres,...familias.riosMartin.padres,...familias.rios.padres,...familias.rios.hijos];
-    if (rama === 'familiaAna') return [...familias.sanchez.padres,...familias.sanchez.hijos,'hermanoE','diego','daniel','anaHija','juliaHija'];
+    if (rama === 'familiaAna') return [...familias.sanchez.padres,...familias.sanchez.hijos,'hermanoE',...familias.hijasDiego.padres,'daniel',...familias.hijasDiego.hijos];
     if (rama === 'familiaJose') return [...familias.riosMartin.padres,...familias.riosMartin.hijos,'anaMari','alberto',...familias.rios.hijos,...familias.estela.hijos];
     if (rama === 'abuelos') return [...familias.ojeda.padres,...familias.leon.padres,...familias.sanchez.padres,...familias.sanchez.hijos];
     if (rama === 'carmela') return [...familias.ojeda.padres,'padreC','marcos','carmela',...familias.carmela.hijos];
@@ -30,7 +30,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     return [...familias[rama].padres,...familias[rama].hijos];
   };
   const ramaDe = id => miembros('musicosLeon').includes(id)&&id!=='faustina'?'musicosLeon':
-    miembros('yarena').includes(id)?'yarena':['anaHija','juliaHija'].includes(id)?'hijasDiego':
+    miembros('yarena').includes(id)?'yarena':
     id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
@@ -94,7 +94,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     marcos:['Pepito Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
     juan:['cura León'],magdalena:['María Magdalena'],carmen:['Titi Carmen'],
     hector:['Héctor Cubaldo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
-    piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],daniel:['Daniel'],
+    piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],raquel:['Raquel'],daniel:['Daniel'],
     padreLeon:['Miguelito León','Miguelito'],nestor:['Néstor León','Néstor'],rayko:['Rayko','Raico'],
     hermanaRayko:['Ithaysa'],isabel:['Isa'],cristinaIsa:['Cris','Cristina'],daniIsa:['Dani'],
     carmela:['Carmela'],lidia:['Lidia'],pedrin:['Pedrín'],loli:['Loli'],lali:['Lali'],
@@ -133,9 +133,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(ids.some(id=>miembros('yarena').includes(id))){
       destinos.set('Pedro','pedroCris').set('Julia','juliaCris').set('Silvia','silviaIsa');
     }
-    if(ids.some(id=>['diego','anaHija','juliaHija'].includes(id))){
+    const familiaDiego=[...familias.hijasDiego.padres,...familias.hijasDiego.hijos];
+    if(ids.some(id=>familiaDiego.includes(id))){
       destinos.set('Julia','juliaHija');
-      if(['diego','anaHija','juliaHija'].includes(propia))destinos.set('Ana','anaHija');
+      if(familiaDiego.includes(propia))destinos.set('Ana','anaHija');
     }
     if(ids.some(id=>familias.sanchez.hijos.includes(id))&&!ids.includes('ana')){
       destinos.set('Ana María','anaMari').set('Teresita','teresaS').set('Teresa','teresaS').set('Gloria','gloriaS');
@@ -304,11 +305,9 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
   } else if(rama==='hijasDiego'){
     pareja(...familias.rios.padres,paso/2,0);
     hijos(paso/2,0,[['diego',0],['daniel',paso]]);
-    nodo('diego',0,fila);
+    pareja(...familias.hijasDiego.padres,-paso/2,fila);
     nodo('daniel',paso,fila);
-    hijos(0,fila,[['anaHija',-paso/2],['juliaHija',paso/2]]);
-    nodo('anaHija',-paso/2,2*fila);
-    nodo('juliaHija',paso/2,2*fila);
+    filaHijos(-paso/2,fila,familias.hijasDiego.hijos);
   } else if(rama==='familiaAna'){
     // Los hermanos conservan su orden. La pareja de Ana María ocupa
     // el espacio entre ella y Gloria, sin mover a nadie de generación.
@@ -318,8 +317,10 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
     hijos(x,0,posiciones);
     for(const [id,cx] of posiciones)if(id!=='anaMari')nodo(id,cx,fila);
     pareja('anaMari','hermanoE',3.5*paso,fila);
-    filaHijos(3.5*paso,fila,familias.rios.hijos);
-    filaHijos(3*paso,2*fila,['anaHija','juliaHija']);
+    hijos(3.5*paso,fila,[['diego',3*paso],['daniel',4*paso]]);
+    pareja(...familias.hijasDiego.padres,2.5*paso,2*fila);
+    nodo('daniel',4*paso,2*fila);
+    filaHijos(2.5*paso,2*fila,familias.hijasDiego.hijos);
   } else if(rama==='familiaJose'){
     pareja(...familias.riosMartin.padres,2*paso,0);
     hijos(2*paso,0,[['hermanoE',paso],['estela',3*paso]]);

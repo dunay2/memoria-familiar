@@ -5,10 +5,13 @@
 function crearExplorador(){
   const relacion=crearParentesco(archivo,g);
   const clave='memoria-familiar.persona';
-  let yo='', seleccion=null;
+  const claveVista=clave+'.vista';
+  let yo='', seleccion=null, origen='';
   try{
     const previo=sessionStorage.getItem(clave);
     if(allIds.includes(previo))yo=previo;
+    const vista=sessionStorage.getItem(claveVista)||'';
+    if(yo&&/^#(?:arbol|ancestros)\//.test(vista))origen=vista;
   }catch{}
 
   function entorno(id){
@@ -26,10 +29,22 @@ function crearExplorador(){
     return {v:'arbol',id,r,mode:'arbol'};
   }
   function elegir(id){
+    if(id&&!yo)origen=hashFor(state);
     yo=id; seleccion=null;
-    try{if(id)sessionStorage.setItem(clave,id);else sessionStorage.removeItem(clave)}catch{}
+    try{
+      if(id){
+        sessionStorage.setItem(clave,id);
+        if(origen)sessionStorage.setItem(claveVista,origen);
+      }else{
+        sessionStorage.removeItem(clave);sessionStorage.removeItem(claveVista);
+      }
+    }catch{}
     if($dialog.open)$dialog.close();
     expanded=false;
+    if(!id&&origen){
+      if(location.hash!==origen)history.pushState(null,'',origen);
+      origen='';restore();window.scrollTo(0,0);return;
+    }
     const vista=id?entorno(id):{v:'arbol',r:'general',id:overviewIds.includes(state.id)?state.id:'faustina',mode:'arbol'};
     state={...state,...vista,raiz:'',limite:0};
     tab='historia';pic=0;
@@ -47,7 +62,7 @@ function crearExplorador(){
   }
   function referencia(){
     if(!yo)return '';
-    return `<button class="yo-actual" data-identidad title="Cambiar mi ficha">${icon('target',14)}Soy ${g.nombreVisible(yo)} ${icon('down',13)}</button>`;
+    return `<span class="identidad-activa"><button class="yo-actual" data-identidad title="Cambiar mi ficha">${icon('target',14)}Soy ${g.nombreVisible(yo)} ${icon('down',13)}</button><button data-quitar-yo aria-label="Quitar mi selección y volver a explorar" title="Quitar mi selección y volver a explorar">${icon('x',14)}</button></span>`;
   }
   function ficha(id){
     const conmigo=yo&&yo!==id;
@@ -121,7 +136,8 @@ function crearExplorador(){
     $('.comparativa .close').focus({preventScroll:true});
   }
   function buscarPersona(){
-    search('¿Quién eres?',elegir,'Elige tu ficha para centrar el árbol en tu familia. La elección se guarda solo en esta pestaña.');
+    const accion=yo?`<button data-quitar-yo>${icon('back',16)}Quitar mi selección y volver</button>`:`<button data-close>${icon('back',16)}Volver sin seleccionar</button>`;
+    search('¿Quién eres?',elegir,`<span class="volver-busqueda">${accion}${yo?`<button data-close>Cancelar</button>`:''}</span>`);
   }
   function buscarPar(){
     search(seleccion.length?'Elige la segunda persona':'Elige la primera persona',agregar,'Puedes elegir a alguien de cualquier rama.',seleccion[0]);
@@ -129,7 +145,7 @@ function crearExplorador(){
   function manejar(d){
     if('miFamilia' in d)yo?elegir(yo):buscarPersona();
     else if('identidad' in d)buscarPersona();
-    else if('explorar' in d)elegir('');
+    else if('quitarYo' in d||'explorar' in d)elegir('');
     else if(d.soy)elegir(d.soy);
     else if('comparar' in d)seleccion?cancelar():iniciar();
     else if('nuevoPar' in d){$dialog.close();iniciar()}

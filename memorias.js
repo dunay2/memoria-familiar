@@ -527,13 +527,18 @@ archivo.personas.diego.fuentes.push('diegoPerfil','diegoCodigo','diegoLabyrinth'
 archivo.personas.diego.biografia+=' En octubre de 2017 participó en la programación de Labyrinth, un juego cooperativo de la Game Jam Talentum. En Altia trabaja con datos. Su perfil recoge estudios en la Universitat Oberta de Catalunya y formación en gestión de proyectos, experiencia de usuario, Snowflake y redes neuronales. En 2024 publicó artículos sobre el uso de Apache Spark para extraer datos de tráfico de dispositivos conectados y sobre las extensiones de Visual Studio Code.';
 archivo.personas.diego.enlaces=[['diegoPerfil','Perfil profesional · LinkedIn']];
 archivo.fuentes.hijosRios[2]+=' Diego identifica a sus hijas, Ana y Julia.';
-archivo.personas.diego.biografia+=' Es padre de Ana y Julia.';
-persona('anaHija','Ana','','f',6,'Hija de Diego','',
- 'Ana es hija de Diego Javier Ríos Sánchez y hermana de Julia. Sus abuelos paternos son José Ríos Martín y Ana María Sánchez Ramos.',
- 'pueblo barrio','hijosRios','Ana · hija de Diego');
-persona('juliaHija','Julia','','f',6,'Hija de Diego','',
- 'Julia es hija de Diego Javier Ríos Sánchez y hermana de Ana. Su tío paterno es Daniel Ríos Sánchez.',
- 'pueblo barrio','hijosRios','Julia · hija de Diego');
+archivo.fuentes.familiaDiego=['Diego y Raquel','Testimonio de Diego','Diego Javier Ríos Sánchez identifica a Raquel Quiñones Pereira como su esposa y madre de sus hijas, Ana y Julia.'];
+persona('raquel','Raquel','Quiñones Pereira','f',5,'Madre de Ana y Julia','',
+ 'Raquel Quiñones Pereira está casada con Diego Javier Ríos Sánchez. Son los padres de Ana y Julia.','pueblo barrio','familiaDiego');
+archivo.familias.hijasDiego={titulo:'Raquel y Diego',padres:['raquel','diego'],hijos:['anaHija','juliaHija'],fuente:'familiaDiego'};
+archivo.personas.diego.fuentes.push('familiaDiego');
+archivo.personas.diego.biografia+=' Está casado con Raquel Quiñones Pereira. Son los padres de Ana y Julia.';
+persona('anaHija','Ana','','f',6,'Hija de Diego y Raquel','',
+ 'Ana es hija de Diego Javier Ríos Sánchez y Raquel Quiñones Pereira. Su hermana es Julia. Sus abuelos paternos son José Ríos Martín y Ana María Sánchez Ramos.',
+ 'pueblo barrio','hijosRios familiaDiego','Ana · hija de Diego y Raquel');
+persona('juliaHija','Julia','','f',6,'Hija de Diego y Raquel','',
+ 'Julia es hija de Diego Javier Ríos Sánchez y Raquel Quiñones Pereira. Su hermana es Ana. Su tío paterno es Daniel Ríos Sánchez.',
+ 'pueblo barrio','hijosRios familiaDiego','Julia · hija de Diego y Raquel');
 persona('cristinaIsa','Cristina','','f',7,'Cris · hija de Javier','',
  'A Cristina la llaman Cris. Es hija de Javier León Sosa y hermana de Isabel León y Silvia. Sus hijos son Pedro y Julia. Por parte de su padre, sus abuelos son José León del Pino y Luisa Sosa Suárez. Los hijos de Isa, Silvia de Castro León y Dani, son sus sobrinos.',
  'laaldea pueblo','ramaIsabel padresJavier','Cris · hermana de Isabel · hija de Javier');
@@ -562,11 +567,10 @@ sugerirApellidos(['silviaIsa'],'León','Se propone León por su hermana Isabel L
 sugerirApellidos(hijosCris,'… León','León sería el apellido materno por Cris y su padre, Javier León Sosa. Los puntos indican que falta el primer apellido.');
 sugerirApellidos(['daniIsa'],'de Castro León','Se proponen los apellidos de su hermana Silvia de Castro León. Falta confirmar que Dani usa los mismos.');
 sugerirApellidos(hijosEstela,'Ramos Ríos','Se han tomado los primeros apellidos de Alberto Ramos Barrionuevo y Estela Ríos Martín. Falta confirmar el nombre completo.');
-for(const id of ['anaHija','juliaHija','cristinaIsa','silviaIsa',...hijosIsa,...hijosCris]){
+for(const id of ['raquel','anaHija','juliaHija','cristinaIsa','silviaIsa',...hijosIsa,...hijosCris]){
   archivo.personas[id].contexto='Imágenes de contexto familiar.';
 }
-archivo.filiaciones.push(['diego','anaHija','hijosRios'],['diego','juliaHija','hijosRios']);
-archivo.hermandad.push(['anaHija','juliaHija','hijosRios'],
+archivo.hermandad.push(
   ['isabel','cristinaIsa','ramaIsabel'],['isabel','silviaIsa','ramaIsabel'],['cristinaIsa','silviaIsa','ramaIsabel']);
 for(const [madre,hijos,otraTia] of [['isabel',hijosIsa,'cristinaIsa'],['cristinaIsa',hijosCris,'isabel']]){
   archivo.hermandad.push([...hijos,'ramaIsabel']);
@@ -576,7 +580,7 @@ for(const [madre,hijos,otraTia] of [['isabel',hijosIsa,'cristinaIsa'],['cristina
   }
 }
 for(const a of hijosIsa)for(const b of hijosCris)archivo.primos.push([a,b,'ramaIsabel']);
-for(const hija of ['anaHija','juliaHija'])archivo.tios.push(['daniel',hija,'hijosRios']);
+for(const hija of archivo.familias.hijasDiego.hijos)archivo.tios.push(['daniel',hija,'hijosRios']);
 archivo.fuentes.horchateria=['Los helados de Miguelito y sus hijos','La Aldea de Juan Antonio · enero de 2009','El vecino recuerda la horchatería de Miguelito, la formación de Néstor y sus hijos Rayko e Ithaysa.','https://premioseideas.blogspot.com/2009/01/'];
 archivo.fuentes.familiaMusical=['Miguel, Néstor y Rayko','BienMeSabe · abril de 2010','La reseña de Eternamente identifica a Néstor José León y Rayko León como hijo y nieto de Miguel León Martín.','https://www.bienmesabe.org/noticia/2010/abril/eternamente-nuevo-trabajo-discografico-del-cantante-ivan-montesdeoca-en-colaboracion-con-el-pianista-rayko-leon'];
 archivo.fuentes.entrevistaRayko=['Rayko recuerda a su abuelo','Enrique Mateu · Canarias Cultura · febrero de 2013','Rayko habla del compositor Miguel León Martín y de la etapa de su padre como pianista en Barcelona.','https://canariascultura.com/2013/02/08/rayko-leon-falta-equilibrio-a-la-hora-de-destinar-las-ayudas/'];

@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 90 fichas, 59 relatos ilustrados, 86 acontecimientos, 83 fotografías e ilustraciones y 267 referencias. La sección de documentos permite filtrar 162 piezas con enlaces al original. Los 14 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 91 fichas, 59 relatos ilustrados, 86 acontecimientos, 83 fotografías e ilustraciones y 268 referencias. La sección de documentos permite filtrar 162 piezas con enlaces al original. Los 14 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -42,6 +42,8 @@ El oficio de María Magdalena y los apodos de las dos hermanas proceden de testi
 [Cuando el mar cruzaba el arenal](https://dunay2.github.io/memoria-familiar/#historias/istmo) reúne el recuerdo de Papá Juan, las fotografías de Luis Ojeda Pérez y la [carta náutica de 1879](https://commons.wikimedia.org/wiki/File:Isleta_Confital_Puerto_de_la_Luz_Las_Palmas_Gran_Canaria_1879.jpg) de la Dirección de Hidrografía, BNE, detalle de Pepelopex en dominio público. El episodio de 1922 procede de la memoria de otro vecino. La [historia de Miguelito](https://dunay2.github.io/memoria-familiar/#historias/pianos) enlaza los retratos de los dos compositores de Playa de La Aldea en la guía municipal de La Marciega.
 
 **Ancestros** permite remontar las filiaciones registradas desde cualquier persona, con un selector de generaciones. En [la ascendencia de Ana](https://dunay2.github.io/memoria-familiar/#ancestros/anaHija) se puede abrir una ficha manteniendo el árbol, centrarlo en esa persona o volver a la rama anterior. En las ramas incompletas solo se dibujan las filiaciones conocidas.
+
+[Diego y Raquel](https://dunay2.github.io/memoria-familiar/#arbol/raquel/hijasDiego) aparecen junto a sus dos hijas por confirmación de Diego. El botón de cierre junto a la identidad recupera la vista anterior a la selección. Los relatos reúnen las notas documentales en su apartado de fuentes.
 
 ## Método y publicación
 
@@ -90,6 +92,7 @@ Web estática sin compilación. Se puede abrir index.html o servir la carpeta co
 - `sanchez.js` vincula al núcleo de don Juan y Faustina con las nuevas generaciones, el negocio del tomate y los testimonios de La Isleta. El trayecto de Londres se consulta al margen de la escala temporal porque se desconoce la fecha de la estancia.
 - `memorias.js` reúne las fuentes de la Casa de las Columnas y del molino, las dos líneas de parentesco y las nuevas memorias de los hermanos.
 - `archivo-historico.js` relaciona las investigaciones de prensa y registros con sus fichas y relatos. Asocia cada imagen de `documentos/` con las páginas originales de la Gaceta de Madrid o del BOE y ordena la cronología antes de cargar el modelo.
+- `relatos.js` revisa los textos de las historias conservando sus fuentes y notas.
 - `modelo.js` calcula los parentescos, la búsqueda y la distribución de los nodos. La vista general se ha compuesto para esta familia. Las ramas se dibujan a partir de sus integrantes.
 - `explorar.js` y `parentesco.js` gestionan la perspectiva familiar y la comparación entre personas. `fototeca.js` agrupa las fotos locales y las publicadas en otras fuentes.
 - `node tests/parentesco.test.cjs` comprueba las rutas de parentesco de todas las parejas de fichas.
