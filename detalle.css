@@ -1,21 +1,167 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  --papel: #f5f2ea;
+  --tinta: #102f3e;
+  --ink: var(--tinta);
+  --blue: #236b65;
+  --sea: var(--blue);
+  --accent: var(--blue);
+  --dorado: #b38a4d;
+  --muted: #526268;
+  --line: #dedbd1;
+  --soft: #edf3ee;
+  --lighter: 0 1px 2px #102f3e08;
+  --titular: Manrope, system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
+}
+body {
+  font-family: var(--titular);
+  color: #35454b;
+}
+.top {
+  background: var(--tinta);
+  border-color: #284653;
+}
+.top .brand {
+  color: #fff;
+  gap: 10px;
+  line-height: 1.15;
+}
+.top .brand small {
+  display: block;
+  margin-top: 4px;
+  color: #e6d4ad;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .025em;
+}
+.top nav button { color: #d7e4e6; }
+.top nav [aria-current] { color: #fff; }
+.top nav [aria-current] svg { color: #a4e0d4; }
+.top nav [aria-current]::after { background: #e3c18d; }
+.top .search, .top kbd { border-color: #506c78; }
+.top kbd { background: var(--tinta); }
+
+/* La tipografía de lectura queda reservada a los títulos. */
+#page-title,
+.historias .lead h2,
+#recientes h2,
+.arbol #sheet .identity h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -.026em;
+  color: var(--tinta);
+}
+.titlebar:has(.portada) #page-title {
+  font-size: clamp(29px, 2.8vw, 46px);
+  line-height: 1.06;
+}
+#meta { color: #35454b; }
+#meta svg { color: var(--blue); }
+.titlebar :is(.toggle, .picker),
+.arbol .stage .float {
+  background: #fffefa;
+  border-color: #d7d9d3;
+  box-shadow: none;
+}
+.titlebar .toggle button { color: #46595f; }
+.titlebar .toggle button[aria-pressed=true],
+.titlebar .iniciar-comparacion:is(:hover, [aria-pressed=true]) {
+  color: #fff;
+  background: var(--blue);
+}
+.titlebar .iniciar-comparacion,
+.arbol .stage .canvas-top .ver-ancestros {
+  background: #e3efea;
+  border-color: #c1d9d1;
+  color: #195951;
+}
+.titlebar .picker:hover,
+.arbol .stage .float:hover {
+  border-color: #83a69f;
+  color: var(--blue);
+}
+
+/* La fotografía se prolonga bajo el título. El área interactiva sigue
+   limitada a la columna central y la imagen nunca intercepta los clics. */
+.portada-fotos { pointer-events: none; }
+.portada-opciones { --fondo: #102f3ef2; }
+.portada-enlace, .portada-opciones button {
+  box-shadow: none;
+  border-color: #ffffff5c;
+}
+.portada-enlace:hover, .portada-opciones button:hover {
+  background: var(--blue);
+}
+@media (min-width: 1051px) {
+  .titlebar:has(.portada) { padding-block: 18px; }
+  .titlebar:has(.portada) > div:first-child {
+    min-width: 0;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .titlebar:has(.portada) .portada {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 100px;
+  }
+  .titlebar:has(.portada) #actions { grid-column: 3; grid-row: 1; }
+  .portada-fotos {
+    inset: -18px -18px -18px -58%;
+    mask-image:
+      linear-gradient(90deg, transparent, #0002 20%, #000b 40%, #000 56%, #000 83%, transparent),
+      linear-gradient(180deg, transparent, #000 20%, #000 78%, transparent);
+    mask-composite: intersect;
+  }
+  .portada-opciones { margin-bottom: 4px; }
+}
+@media (max-width: 1050px) {
+  .titlebar:has(.portada) .portada { min-height: clamp(105px, 16vw, 140px); }
+  .portada-fotos {
+    inset: -10px 0 0;
+    border-radius: 0;
+    mask-image: linear-gradient(180deg, transparent, #000 24%, #000 82%, transparent);
+  }
+  .portada-opciones { margin-bottom: 10px; }
+  .portada-enlace, .portada-opciones button { min-height: 36px; }
+  .portada-opciones button { width: 36px; }
+}
+@media (max-width: 810px) {
+  .titlebar:has(.portada) #page-title { font-size: clamp(27px, 5vw, 35px); }
+  .titlebar:has(.portada) .portada { min-height: clamp(106px, 28vw, 142px); }
+  .portada-enlace { gap: 4px; }
+  .top .brand small { font-size: 10px; letter-spacing: 0; }
+}
+@media (max-width: 365px) {
+  .top .brand small { font-size: 9px; }
+  .portada-opciones .portada-enlace svg { display: none; }
+}
+
 /* Árbol y ficha comparten la paleta. El trazado y las medidas son los del árbol. */
 .arbol .stage,
 .arbol #sheet,
 .arbol .list {
-  --petroleo: #12394b;
-  --mar: #006c63;
-  --espuma: #e4f4ef;
-  --ambar: #a45b0c;
-  --borde: #d7e3df;
-  --azul-gris: #506975;
+  --petroleo: var(--tinta);
+  --mar: #236b65;
+  --espuma: #e5f0ec;
+  --ambar: #875c28;
+  --borde: #dedbd1;
+  --azul-gris: #506268;
   border-color: var(--borde);
-  box-shadow: 0 6px 22px #12394b08, 0 1px 3px #12394b0a;
+  box-shadow: 0 1px 3px #102f3e08;
 }
 
 .arbol .stage {
   background:
-    radial-gradient(circle, #78959650 .8px, transparent 1.1px) center / 24px 24px,
-    linear-gradient(145deg, #fdfbf5, #f3f7f4 52%, #e8f3f0);
+    radial-gradient(circle, #78959630 .8px, transparent 1.1px) center / 24px 24px,
+    linear-gradient(145deg, #fcfbf7, #f8f6f0 54%, #f0f3ee);
 }
 
 /* La leyenda y el dibujo usan el mismo código cromático. */
@@ -54,11 +200,12 @@
   outline-offset: -1px;
 }
 
-.arbol .stage .node {
+.arbol .stage .node,
+.arbol .stage .node:not(.on):not(.fold):not(.mi-nodo):not(.primera-ficha) {
   color: var(--petroleo);
   background: #fffefa;
   border-color: #c4d6d3;
-  box-shadow: 0 3px 8px #18394a10, 0 1px 2px #18394a0d;
+  box-shadow: 0 1px 3px #102f3e0a;
 }
 .arbol .stage .node small { color: var(--azul-gris); }
 .arbol .stage .node.fold {
@@ -77,9 +224,9 @@
 }
 .arbol .stage .node.on {
   color: #fff;
-  background: linear-gradient(125deg, #10394c, #115766);
-  border-color: #12394b;
-  box-shadow: 0 0 0 3px #89d3c3, 0 6px 15px #12394b26;
+  background: var(--petroleo);
+  border-color: var(--petroleo);
+  box-shadow: 0 0 0 3px #97c5b9;
 }
 .arbol .stage .node.on small { color: #def4ef; }
 .arbol .stage .node.on .avatar {
@@ -122,11 +269,24 @@
   scrollbar-color: #bad1cc transparent;
 }
 .arbol #sheet .cover { background: var(--petroleo); }
+.arbol #sheet .cover:not(.portrait-cover):not(:has(img[src$="magisterio-aldea.jpg"])) {
+  height: clamp(176px, 23dvh, 256px);
+}
+.arbol #sheet .portrait-cover img {
+  height: clamp(244px, 32dvh, 334px);
+  object-position: center;
+  object-fit: contain;
+}
 .arbol #sheet .caption {
-  background: linear-gradient(transparent, #092b3c91 46%, #092b3cf5);
-  text-shadow: 0 1px 4px #041e2a;
+  background: linear-gradient(transparent, #102f3e9c 48%, #102f3ef5);
+  text-shadow: 0 1px 3px #0d2330;
+}
+.arbol #sheet .portrait-cover .caption {
+  background: var(--petroleo);
+  text-shadow: none;
 }
 .arbol #sheet .caption span { color: #e3f6f1; }
+.arbol #sheet .portrait-cover .caption span { color: #ead9ba; }
 .arbol #sheet .corner { background: #12394bbd; }
 .arbol #sheet .cover:focus-visible {
   outline-color: #fff;
@@ -169,7 +329,7 @@
   background: var(--espuma);
   border-color: #80baac;
 }
-.arbol #sheet .bio { color: #314955; }
+.arbol #sheet .bio { color: #35454b; }
 .arbol #sheet .mencion {
   color: var(--mar);
   text-decoration-color: #78b9ad;
@@ -181,7 +341,7 @@
 .arbol #sheet .note {
   background: #faf4e9;
   color: #6a4c26;
-  box-shadow: inset 3px 0 0 #d9a14b;
+  box-shadow: inset 3px 0 0 var(--dorado);
 }
 .arbol #sheet .source > small { color: #456b69; }
 .arbol #sheet .storylink img { box-shadow: 0 1px 3px #12394b24; }
@@ -196,6 +356,12 @@
   .arbol .stage .node,
   .arbol #sheet .cover img { transition: none; }
   .arbol #sheet .cover:hover img { transform: none; }
+}
+@media (max-width: 740px) {
+  .arbol #sheet .cover:not(.portrait-cover):not(:has(img[src$="magisterio-aldea.jpg"])) {
+    height: clamp(170px, 53vw, 290px);
+  }
+  .arbol #sheet .portrait-cover img { height: clamp(230px, 78vw, 346px); }
 }
 
 #page-title{overflow-wrap:anywhere;text-wrap:balance}
@@ -220,3 +386,15 @@
   .fototeca .jinete{grid-row:span 1;grid-column:1/-1}
   .fototeca .jinete button,.fototeca .jinete:only-child button{min-height:clamp(335px,98vw,435px)}
 }
+
+.contraste{clear:both;border-block:1px solid var(--line);margin:28px 0;padding:24px 0}
+.contraste h3{font:600 clamp(23px,2.1vw,30px)/1.16 var(--serif)}
+.contraste details{padding:10px 0;border-top:1px solid var(--line)}
+.contraste summary{cursor:pointer;font-weight:700;font-size:16px;line-height:1.75}
+.contraste summary span,.revisar-dato{color:#785320;background:#f8efd9;font-size:13px;font-weight:700;padding:3px 8px;border-radius:4px;margin-right:8px;display:inline-block}
+.contraste .probable summary span{color:#4d567a;background:#edeffa}
+.contraste .documentado summary span,.contraste .familiar summary span,.revisar-dato.verificado{color:#145752;background:#e4f2ee}
+.contraste .source p{font-size:15px;line-height:1.5}
+.revisar-dato{padding:9px 13px;margin:0 0 12px;text-align:left}
+.revisar-dato:hover{text-decoration:underline}
+.fototeca .tile img[src$="carnaval-marcos.jpg"]{object-position:center 25%}

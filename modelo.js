@@ -11,6 +11,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const miembros = rama => {
     if (rama === 'general') return [...todas].sort(ordenar);
     if (rama === 'yarena') return nivelesIsa.flat();
+    if (rama === 'ojeda')return [...familias.ojeda.padres,'antonioS',...familias.ojeda.hijos];
     if (rama === 'hijasDiego') return [...familias.rios.padres,...familias.hijasDiego.padres,'daniel',...familias.hijasDiego.hijos];
     if (rama === 'musicosLeon') return ['faustina','padreLeon','juanLeonM','luciaLeon','nestor','carmenLeon','rayko','hermanaRayko'];
     if (rama === 'doble') return [...familias.leon.padres,'faustina',...familias.riosMartin.padres,'paco','anaMari','hermanoE','estela','alberto',...familias.rios.hijos,...familias.estela.hijos];
@@ -31,7 +32,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   const ramaDe = id => miembros('musicosLeon').includes(id)&&id!=='faustina'?'musicosLeon':
     miembros('yarena').includes(id)?'yarena':
-    id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
+    id==='antonioS'?'ojeda':id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
   const apellidosVisibles = id => {
@@ -174,8 +175,17 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(propia==='pedrin')destinos.set('Marcos','marcos');
     // Las coincidencias de nombre aún en estudio no enlazan a una identidad.
     if(/excursión|sustituto/.test(texto))destinos.set('Néstor León',null).set('Néstor',null);
-    if(/dos maestros llamados/.test(texto))destinos.set('Juan Ríos Martín',null);
-    destinos.set('Faustina Suárez',null);
+    if(/dos maestros llamados|[Ee]l número 986|[Mm]aestro de San Mateo llamado|[Ll]ista de maestros volantes/.test(texto))destinos.set('Juan Ríos Martín',null);
+    destinos.set('Faustina Suárez',null).set('Marilola Suárez',null).set('doña Carmen',null)
+      .set('Juan García',null).set('José García',null).set('Gustavo León Sosa',null)
+      .set('Francisco Suárez Moreno',null).set('Pedro Segura Almeida',null).set('Pedro Sánchez Rodríguez',null);
+    if(ids.includes('juanRios')&&ids.includes('estela')){
+      destinos.set('Piedad','piedadM').set('Estela','estela').set('José','hermanoE').set('Ana María','anaMari');
+      destinos.set('Piedad Desire','piedad').set('Estela Marina','estelita');
+    }
+    if(ids.includes('antonioS')||propia==='antonioS'||propia==='bibiano')destinos.set('Antonio Sánchez','antonioS');
+    if(ids.includes('lidia')||propia==='lidia')destinos.set('Marcos Sánchez','marcos');
+    if(ids.includes('padreLeon')&&ids.includes('juanLeonM'))destinos.set('Su hermano Juan','juanLeonM');
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){
       for(const forma of textosFuentes[ref]||[])documentos.set(forma,ref);
@@ -263,7 +273,7 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
   const nodos=[], lineas=[], uniones=[];
   const movil=compacto&&rama==='general';
   const w=compacto?112:mediano?151:212, h=movil?70:compacto?81:mediano?89:84;
-  const paso=movil?134:compacto?140:mediano?187:265, fila=movil?128:compacto?121:mediano?136:145;
+  const paso=movil?134:compacto?140:mediano?187:265, fila=movil?132:compacto?127:mediano?143:154;
   const grupo=(id,x,y,titulo,sub,ancho=w,alto=h-18)=>nodos.push({id,x,y,w:ancho,h:alto,titulo,sub});
   const nodo=(id,x,y)=>nodos.push({id,x,y,w,h});
   const trazo=(tipo,puntos,ids=[])=>lineas.push({tipo,puntos,ids});
@@ -472,6 +482,11 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
       trazo('hermano',[[x+paso/2,0],[dest,0]],['magdalena','juan']);
     }
     filaHijos(x,0,lista);
+    if(rama==='ojeda'){
+      // La crónica identifica al hermano de Bibiano, sin asignarle progenitores.
+      nodo('antonioS',-paso,fila);
+      trazo('hermano',[[-paso,fila],[0,fila]],['antonioS','bibiano']);
+    }
   }
   if(['abuelos','rios','yarena'].includes(rama)){
     for(const n of [...nodos,...uniones])n.y+=fila;

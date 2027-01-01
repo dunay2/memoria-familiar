@@ -1,0 +1,87 @@
+/* La lista conserva sus secciones al cambiar el ancho de la columna. */
+.arbol #list {
+  container-type: inline-size;
+  background: #fffefa;
+  padding: clamp(14px, 2vw, 26px);
+  scrollbar-color: #b7cec8 transparent;
+}
+
+.rama-lista + .rama-lista {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borde);
+}
+.rama-lista header h2 {
+  color: var(--tinta);
+  font-family: var(--serif);
+  font-size: clamp(23px, 3.8cqi, 30px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+.rama-lista header p {
+  color: #526268;
+  font-size: 14px;
+  margin-top: 5px;
+}
+.rama-lista header + .generacion-lista,
+.generacion-lista + .generacion-lista {
+  margin-top: 22px;
+}
+#list .generacion-lista h3 {
+  color: var(--mar);
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0 0 10px;
+}
+.personas-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+#list .personrow {
+  min-width: 0;
+  border: 1px solid #dfe5df;
+  border-radius: 12px;
+  padding: 12px;
+  background: #fff;
+  color: var(--tinta);
+  gap: 10px;
+}
+#list .personrow .rowtext {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#list .personrow .rowtext b {
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -.018em;
+}
+#list .personrow small {
+  color: #526268;
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+#list .personrow > svg { color: #587571; }
+#list .personrow:hover {
+  border-color: #83a69f;
+  background: #f3f8f6;
+}
+#list .personrow.on {
+  border-color: var(--mar);
+  background: #e5f0ec;
+  color: #154e48;
+}
+#list .personrow.on > svg { color: var(--mar); }
+#list .personrow:focus-visible {
+  outline: 2px solid var(--mar);
+  outline-offset: 3px;
+}
+#list .personrow .avatar { font-size: 15px; }
+#list .elegir-dos { margin-bottom: 16px; }
+
+@container (max-width: 365px) {
+  #list .personrow { padding: 10px; }
+  #list .personrow .avatar { width: 36px; height: 36px; }
+}

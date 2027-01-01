@@ -57,7 +57,7 @@ const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
 const disponerPortada=crearPortada();
-const allPhotos=[...new Set(['jinete-anden-1922','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
+const allPhotos=[...new Set(['jinete-anden-1922','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','carnaval-marcos','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
@@ -206,7 +206,7 @@ function render() {
   titulo.removeAttribute('title');
   if(v!=='arbol')titulo.textContent={historias:'Historias de familia',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
   $('#meta').innerHTML={
-    arbol:`${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='primos'?'1 generación':r==='yarena'?nivelesIsa.length+' generaciones':new Set(ids.map(i=>P[i].generacion).filter(n=>n!==7)).size+' generaciones'} <em></em> ${icon('pin',16)} ${['doble','estela','navas','rios','riosMartin','musicosLeon','hijasDiego','familiaAna','familiaJose','yarena'].includes(r)?'Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':'Gran Canaria y Cuba'}`,
+    arbol:`${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='general'?'6 generaciones · León Ponte, 4 niveles propios':r==='primos'?'1 generación':agruparLista(ids)[0].grupos.length+' generaciones'} <em></em> ${icon('pin',16)} ${['doble','estela','navas','rios','riosMartin','musicosLeon','hijasDiego','familiaAna','familiaJose','yarena'].includes(r)?'Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':'Gran Canaria y Cuba'}`,
     tiempo:`${icon('time',16)} ${events.length} acontecimientos <em></em> ${desde} – ${hasta}`,
     atlas:'Los lugares y las fechas que aparecen en las fuentes familiares.',
     historias:`${icon('book',16)} ${stories.length} relatos <em></em> Canarias, Cuba y Londres`,
@@ -494,13 +494,55 @@ function setExpanded(value) {
   $('body').classList.toggle('expanded',value);
   if($('#graph')) renderGraph();
 }
+function agruparLista(ids){
+  const presentes=new Set(ids);
+  const ramaIsa=new Set(nivelesIsa.flat());
+  const generaciones=new Map();
+  for(const id of presentes){
+    if(ramaIsa.has(id))continue;
+    const nivel=P[id].generacion;
+    if(!generaciones.has(nivel))generaciones.set(nivel,[]);
+    generaciones.get(nivel).push(id);
+  }
+  const principal=[...generaciones].sort(([a],[b])=>a-b)
+    .map(([nivel,ids])=>({titulo:nivel+'.ª generación',ids}));
+  const nombres=['José y Luisa','Javier y Chari','Las tres hermanas','Hijos de Cris e Isa'];
+  const leonPonte=nivelesIsa.map((nivel,i)=>({
+    titulo:(i+1)+'.ª generación · '+nombres[i],
+    ids:nivel.filter(id=>presentes.has(id))
+  })).filter(grupo=>grupo.ids.length);
+  return [
+    {titulo:'Línea principal',subtitulo:'',grupos:principal},
+    {titulo:'Rama León Ponte',subtitulo:'El parentesco con la línea principal sigue por documentar.',grupos:leonPonte}
+  ].filter(seccion=>seccion.grupos.length);
+}
 function renderList(){
-  const ids=g.miembros(state.r);
-  const grupos=[...new Set(ids.map(id=>P[id].generacion))].sort().flatMap(gen=>
-    gen===7?nivelesIsa.map((grupo,i)=>[['José y Luisa, padres de Javier','Javier León Sosa','Las tres hermanas','Hijos de Cris e Isa'][i],grupo]):
-      [[gen+'.ª generación',ids.filter(i=>P[i].generacion===gen)]]);
-  $('#left').innerHTML=`<section class="card list" id="list">${grupos.map(([titulo,entries])=>
-    `<h3>${titulo}</h3>${entries.map(i=>row(i,P[i].fecha+(P[i].alias?' · '+P[i].alias:''))).join('')}`
+  const secciones=agruparLista(g.miembros(state.r));
+  function fila(id){
+    const {fecha,alias}=P[id];
+    const normalizar=texto=>texto.toLocaleLowerCase('es').replace(/\*/g,'').trim();
+    const nombre=normalizar(g.nombreVisible(id));
+    const datos=new Map();
+    // Los alias también contienen términos de búsqueda. Mostrar solo los
+    // que aportan información distinta de la fecha o del nombre visible.
+    const opciones=[fecha,alias].filter(Boolean).join(' · ').split(' · ');
+    for(const parte of opciones){
+      const clave=normalizar(parte);
+      if(!clave||clave==='sin fecha'||nombre.includes(clave)||datos.has(clave))continue;
+      if([...datos.keys()].some(dato=>dato.startsWith(clave+',')||dato.startsWith(clave+' y ')))continue;
+      datos.set(clave,parte);
+      if(datos.size===2)break;
+    }
+    return row(id,[...datos.values()].join(' · '));
+  }
+  $('#left').innerHTML=`<section class="card list" id="list">${secciones.map(({titulo,subtitulo,grupos})=>
+    `<section class="rama-lista">
+      ${subtitulo||secciones.length>1?`<header><h2>${titulo}</h2>${subtitulo?`<p>${subtitulo}</p>`:''}</header>`:''}
+      ${grupos.map(grupo=>`<section class="generacion-lista">
+        <h3>${grupo.titulo}</h3>
+        <div class="personas-lista">${grupo.ids.map(fila).join('')}</div>
+      </section>`).join('')}
+    </section>`
   ).join('')}</section>`;
   syncTree();
 }
@@ -552,13 +594,13 @@ function renderSheet(){
     [['faustina','carmen','ramos','magdalena'],'leon','Ver a los hermanos Ramos León'],
     [['marina','ventura','faustina'],'ventura','Ver a Marinita y a Paco Ventura'],
     [[...g.miembros('ojedaR'),'anaMari','felix','juanFelix'],'ojedaR','Titi Carmen, Pepe y sus hijos'],
-    [[...g.miembros('ojeda'),...F.sanchez.hijos,'carmela'],'ojeda','Los cuatro Sánchez Ojeda']
+    [[...g.miembros('ojeda'),...F.sanchez.hijos,'carmela'],'ojeda','Bibiano y sus hermanos']
   ];
   const otherBranch=otrasRamas.filter(([ids,k])=>ids.includes(id)&&k!==state.r)
     .map(([,k,t])=>`<button class="inline" data-branch="${k}">${icon('tree')}${t}</button>`).join('');
   const archivoFotos=archivo.documentos.filter(d=>d.tipo==='foto'&&d.personas.includes(id)&&refs[d.ref][3]!==portrait?.[1]&&!p.enlaces?.some(([ref])=>ref===d.ref));
-  const fotosExtra=archivoFotos.length?`<details class="extra-photos" open><summary>Fotos en documentos (${archivoFotos.length})</summary>${archivoFotos.map(d=>`<p>${externo(refs[d.ref][3],refs[d.ref][0])}<small>${d.lugar}</small></p>`).join('')}</details>`:'';
-  const itinerarioFotos={padreLeon:'pianos',rayko:'pianos',pedroO:'almacen',juanRios:'jose',ramos:'maestros',bibiano:'maestros',faustina:'cuarentena',joseLeonP:'cuentas',luisaSosa:'cuentas',chari:'javier',javier:'javier',anaR:'despedida',antonioR:'despedida',alberto:'oliver',estela:'oliver',lidia:'vivos',josePedro:'vivos',marcos:'vivos',carmela:'vivos',felix:'felix',juanFelix:'felix',lolaLeon:'felix',marina:'academia',lali:'felix'}[id];
+  const fotosExtra=archivoFotos.length?`<details class="extra-photos" open><summary>Fotos en documentos (${archivoFotos.length})</summary>${archivoFotos.map(d=>`${imagenesDeFuente(d.ref)}<p>${externo(refs[d.ref][3],refs[d.ref][0])}<small>${d.lugar}</small></p>`).join('')}</details>`:'';
+  const itinerarioFotos={padreLeon:'pianos',rayko:'pianos',pedroO:'almacen',juanRios:'juanRios',piedadM:'juanRios',ramos:'maestros',bibiano:'maestros',faustina:'cuarentena',joseLeonP:'cuentas',luisaSosa:'cuentas',chari:'javier',javier:'javier',anaR:'despedida',antonioR:'despedida',alberto:'oliver',estela:'oliver',lidia:'vivos',josePedro:'vivos',marcos:'carnaval',carmela:'vivos',felix:'felix',juanFelix:'felix',lolaLeon:'felix',marina:'academia',lali:'felix'}[id];
   const leerFotos=itinerarioFotos?`<button class="go-album" data-story="${itinerarioFotos}">${icon('photo',18)}<span>${stories.find(rel=>rel.id===itinerarioFotos).titulo}</span>${icon('right',18)}</button>`:'';
   const companeros={carmenLeon:'gloriaS',gloriaS:'carmenLeon',daniel:'hermanaRayko',hermanaRayko:'daniel'};
   const companero=companeros[id];
@@ -575,7 +617,7 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const bio=`${familiares}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
+  const bio=`${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
    <button class="inline" data-tab="familia">Ver familia ${icon('right',15)}</button>`;
@@ -595,7 +637,7 @@ function renderSheet(){
     <button class="cover ${ph.tipo==='Retrato'?'portrait-cover':''}" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
       <img src="${ph.src}" alt="${ph.titulo}" fetchpriority="high">
       <span class="corner">${icon('expand',17)}</span>
-      <span class="caption"><span>${icon('camera',15)} ${ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
+      <span class="caption"><span>${icon('camera',15)} ${ph.tipo==='Retrato'?'Retrato':ph.id==='magisterio-aldea'||['carnaval-marcos','javier-colegio-2024','javier-colegio-1959','museo-musica-2008'].includes(ph.id)?'Foto documentada':'Contexto · '+ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
     </button>
     <div class="thumbs"><div class="thumbstrip">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}</div>
     <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
@@ -606,7 +648,7 @@ function renderSheet(){
     <div class="facts">${/^\d|^†/.test(p.fecha)?icon('calendar',15):''} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
     ${state.v==='arbol'?explorador.ficha(id):''}
     ${notaNombre}
-    ${tabs([['historia','Historia'],['familia','Familia'],['fuentes','Fuentes']],tab,'tab')}
+    ${tabs([['historia','Historia'],['familia','Familia'],['fuentes','Fuentes · '+claves.length]],tab,'tab')}
     <div class="tabcontent">${tab==='historia'?bio:tab==='familia'?otherBranch+related:more}</div>
    </div>`;
   if(pic){
@@ -987,7 +1029,7 @@ document.addEventListener('click',e=>{
   if(d.branch)return branch(d.branch);
   if(d.person){
     const fromGraph=!!b.closest('#graph');
-    if(expanded&&fromGraph)setExpanded(false);
+    if(expanded&&fromGraph)return pick(d.person,false,true);
     return pick(d.person,true,fromGraph);
   }
   if(d.tab){
@@ -1064,6 +1106,13 @@ function storyButton(r) {
     <img alt="" src="${photos[r.fotos[0]].src}">
     <span><b>${r.titulo}</b><small>${r.fecha}</small></span>${icon('right',16)}</button>`;
 }
+function contrasteDocumental(){
+  const rotulos={documentado:'Coincidencia documental',probable:'Relación probable',pendiente:'Por verificar',familiar:'Testimonio familiar'};
+  return `<section class="contraste"><h3>Qué sabemos de cada maestro</h3>
+    <p>Las listas permiten seguir expedientes. Para identificar al abuelo de Diego falta unir uno de ellos con su familia.</p>
+    ${archivo.cotejos.map(c=>`<details class="${c.estado}"><summary><span>${rotulos[c.estado]}</span>${c.titulo}</summary>
+      <p>${c.texto}</p>${c.fuentes.map(k=>citation(k)).join('')}</details>`).join('')}</section>`;
+}
 function renderStories(){
   const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
   const [a,b]=r.fotos.map(k=>photos[k]);
@@ -1097,6 +1146,7 @@ function renderStories(){
       <p>${narrar(r.parrafos[1])}</p>
       <div class="sidephoto">${figure(b)}</div>
       ${r.parrafos.slice(2).map(p=>`<p>${narrar(p)}</p>`).join('')}
+      ${r.id==='juanRios'?contrasteDocumental():''}
       ${muestras.map(recorte).join('')}
       ${r.id==='oliver'?`<aside class="catalogue"><small>Biblioteca de Catalunya · Registro de catálogo</small><h3>Oliver Pub</h3><p>Las Palmas de Gran Canaria · Siglo XX, sin año preciso</p><p>Donación de Pilar Estrada · Àlbum Fol 48/16</p>${externo(refs.oliverBC[3],'Consultar la entrada en la página 12')}</aside>`:''}
       ${r.fotos.length>2?`<div class="mini-collection">${r.fotos.slice(2).map(k=>figure(photos[k])).join('')}</div>`:''}
@@ -1111,7 +1161,7 @@ function renderStories(){
       ${r.id==='felix'?`<button class="inline" data-branch="felix">${icon('tree',17)}Félix, Lali y los hijos de Juan</button>`:''}
       ${['vivos','felix','oliver','academia','mary','alberto'].includes(r.id)?`<button class="inline" data-veralbum>${icon('camera',17)}Abrir el álbum familiar</button>`:''}
       ${['anden','cartero'].includes(r.id)?`<button class="inline" data-veranden>${icon('camera',18)}Fotos del Andén Verde y del camino</button><button class="inline" data-story="${r.id==='anden'?'cartero':'anden'}">${icon('book',16)}${r.id==='anden'?'Papá Juan y el camino del cartero':'Cómo cambió la carretera'}</button>`:''}
-      ${documentos.length>1?`<div class="story-links">${documentos.slice(1).map(d=>`<p>${externo(refs[d.ref][3],refs[d.ref][0])}</p>`).join('')}</div>`:''}
+      ${r.id!=='juanRios'&&documentos.length>1?`<div class="story-links">${documentos.slice(1).map(d=>`<p>${externo(refs[d.ref][3],refs[d.ref][0])}</p>`).join('')}</div>`:''}
       <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.nombre(i)}${icon('right',13)}</button>`).join('')}</div></section>
       <details class="evidence"><summary>Fuentes de esta historia (${r.fuentes.length})</summary>${r.nota?`<p class="nota-documental">${narrar(r.nota)}</p>`:''}${r.fuentes.map(citation).join('')}</details>
       <div class="nextstory"><small>Siguiente historia</small>${storyButton(next)}</div>

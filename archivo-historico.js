@@ -352,7 +352,160 @@
   P.padreLeon.fotos.unshift(P.padreLeon.retrato);
   historiaDe('pianos').fotos.unshift(P.padreLeon.retrato);
 
+  imagenPublicada('juan-leon-llarena.jpg','retratoBanda','Aires de La Aldea · pág. 15','fiestas',
+    'Juan León Llarena, el cura León','Retrato sin fecha','Fotógrafo sin identificar · Aires de La Aldea, 2021',
+    'El libro de Francisco Suárez Moreno presenta al párroco Juan León Llarena, hermano de María Magdalena, en la parte superior de la página. Debajo aparece José Quintana Bautista, el primer director de la banda.','Retrato');
+  P.juan.retrato='juan-leon-llarena';
+  P.juan.fotos.unshift(P.juan.retrato);
+  historiaDe('fiestas').fotos.unshift(P.juan.retrato);
+
+  // La edición completa de BienMeSabe conserva la cubierta. Pág. 42 del libro y del PDF.
+  archivo.fuentes.bandaFoto[3]='https://www.bienmesabe.org/uploads/publicaciones/libro_banda_musica/libro.pdf#page=42';
+  imagenPublicada('museo-musica-2008.jpg','bandaFoto','Aires de La Aldea · pág. 42','pianos',
+    'Néstor dirige la banda en la calle','29 de noviembre de 2008','Fotógrafo sin identificar · Aires de La Aldea, 2021',
+    'La fotografía está tomada desde las filas de la banda. Frente a los músicos, con los vecinos alrededor, Néstor José León dirige el concierto de inauguración del Museo de la Música del Proyecto Comunitario.');
+  P.nestor.fotos.unshift('museo-musica-2008');
+  historiaDe('pianos').fotos.splice(1,0,'museo-musica-2008');
+  historiaDe('pianos').parrafos.shift();
+  historiaDe('pianos').parrafos.splice(1,0,'A principios de los sesenta, Néstor se fue a vivir fuera de La Aldea. El 29 de noviembre de 2008, la calle se llenó de atriles. Se inauguraba el Museo de la Música y le tocó a él dirigir a la banda Aires de La Aldea. En la foto se ve lo que veían los músicos desde sus sillas.');
+  historiaDe('pianos').nota='El alumno de Los Espinos recordaba a un sustituto llamado Néstor León en 1958. El libro de la banda sitúa el nacimiento de Néstor José León Ojeda en 1946. La coincidencia del nombre no basta para atribuirle aquella excursión.';
+  hito(2008,0,'La banda toca en la calle','El 29 de noviembre, Néstor dirigió a los músicos de Aires de La Aldea en la inauguración del Museo de la Música del Proyecto Comunitario.','nestor','aldea','bandaFoto','museo-musica-2008','Fotografía fechada');
+  archivo.hitos.at(-1).historia='pianos';
+
+  relato('helados','Dos pesetas detrás de la iglesia','La Aldea · años cincuenta','iglesia miguel-leon-martin plaza museo-musica-2008','padreLeon nestor juanLeonM luciaLeon carmenLeon','leonFamilia plazaHelados galasLeon retratoMiguel bandaFoto',[
+    'Era Viernes Santo y en La Aldea todavía se empaquetaban tomates por la mañana. Por la tarde, la madre del pequeño Francisco Suárez Moreno vistió al niño para ir a la iglesia. A Fefo Casas y a Pepe Luis Moreno, que se lo llevaban al sermón de las Siete Palabras, les dio dos pesetas por el encargo.',
+    'Con aquel dinero podían comprar caramelos en la Alameda o dar la vuelta a la iglesia. Allí estaba la horchatería de Miguelito León. En casa preparaban mantecados de vainilla y de coco, y polos de limón y de fresa. Medio siglo después, cuando Francisco escribió el recuerdo, aún se acordaba de los cuatro sabores.',
+    'Diego situaba la heladora de aquel primo de Faustina cerca del almacén de los Ramos, a la salida del casco. El niño que iba a la iglesia nos da la otra referencia para encontrarla. Era justo detrás del templo.',
+    'Al llegar las fiestas del Charco, los León se repartían el trabajo de otra manera. Miguelito dirigía la rondalla y hasta le puso el nombre, Alas del Nublo. Su hermano Juan preparaba los bailes. Entre las canciones canarias que arreglaba Miguelito se abrían paso obras de Beethoven, Mozart y Verdi.',
+    'Néstor José León, hijo de Miguelito, recordaba que él y Buenaventura Araujo tocaban la Marcha turca a dos acordeones con doña Carmen, la profesora de piano. Néstor también cantaba a dúo con Marilola Suárez y en un cuarteto con Carlos Ojeda, Juanito Ramírez y Expedito Suárez. Una noche el público le pidió a Expedito que repitiera Popotitos. Acabó cantándola tres veces.'
+  ],'El título de la crónica de Francisco Suárez Moreno sitúa la Semana Santa en 1953. En el cuerpo del relato el autor duda entre fechas y menciona 1954. Néstor evoca varias galas sin fechar las actuaciones.');
+  documento('semanaSanta','helados','padreLeon nestor luciaLeon carmenLeon','voz','La Plaza · años cincuenta','La Semana Santa del cincuenta y tres','Francisco Suárez Moreno · Artevirgo · 31 de marzo de 2007','El autor recuerda los puestos de golosinas, la ubicación de la horchatería de Miguelito detrás de la iglesia y los sabores que preparaba la familia.','https://artevirgo.blogia.com/2007/033101-paisajes-en-el-recuerdo-la-semana-santa-del-cincuenta-y-tres.php');
+  historiaDe('pianos').fuentes.push('semanaSanta');
+  P.padreLeon.biografia+=' Francisco Suárez Moreno recuerda que la familia vendía detrás de la iglesia mantecados de vainilla y coco y polos de fresa y limón.';
+  P.nestor.biografia+=' En las primeras galas del Charco, él y Buenaventura Araujo tocaron a dos acordeones la Marcha turca de Mozart con doña Carmen, la profesora de piano.';
+  P.padreLeon.enlaces.unshift(['semanaSanta','Dos pesetas para los helados']);
+
+  const carnaval='https://revistaelpajar.com/wp-content/uploads/2025/05/Revista_El_Pajar_30-comp.pdf';
+  relato('carnaval','El día que los niños salían de cabras','Cuermeja y Los Espinos · 1993','carnaval-cencerras carnaval-marcos carnaval-tortillas carnaval-baile','marcos lidia josePedro','inicioVivos hijosMarcos pepitoFoto',[
+    'En 1993, los alumnos de Lidia Sánchez González y José Pedro Suárez Espino salieron a hacer una pregunta a los mayores. ¿Cómo se corría el carnaval en La Aldea? Entre las voces que recogió el aula de etnografía del colegio de Cuermeja estaba la de Marcos Sánchez, de Los Espinos. Diego ha reconocido en la fotografía de la revista a Pepito Sánchez Ojeda, el padre de Lidia.',
+    'Marcos había sido una de las cabras. A los niños les tiznaban la cara y les echaban por los hombros una piel de cabra o de cordero. Después venían los cuernos y las cencerras. Así bajaban al pueblo, veinte o treinta juntos. Cerraba la marcha Cho Caetano, con un garrote y un perro.',
+    'Otras veces, Marcos y los demás recorrían las casas con una cesta. Pedían huevos para hacer tortillas. El artículo que Lidia y José Pedro publicaron en El Pajar conserva una foto de las mujeres junto a la sartén y otra del baile de piñata.',
+    'En Los Espinos también había hecho de pastor José García. Para averiguar cómo lo hacía, los investigadores buscaron a su hijo. Los niños que un día habían corrido detrás de las cencerras eran ahora quienes explicaban a los escolares cómo se preparaba la fiesta.',
+    'En 1996 más de trescientos vecinos llevaron los oficios y las costumbres de La Aldea al Teatro Guiniguada. En El ciclo del año, los pastores, las sembradoras y las loceras representaban en el escenario el trabajo que conocían de primera mano. El proyecto de Lidia y José Pedro llegó también a Las Tunas, en Cuba, donde recibió la Insignia de Oro del Cucalambé.'
+  ],'El Pajar identifica al entrevistado como Marcos Sánchez, de Los Espinos. La identificación de la fotografía como la de Marcos Sánchez Ojeda, Pepito, procede de Diego Javier Ríos Sánchez.');
+  const autores='Lidia Sánchez González y José Pedro Suárez Espino · El Pajar, n.º 30, tomo I · agosto de 2014';
+  documento('cuermeja93','carnaval','lidia josePedro','voz','Cuermeja · 1993','Carnaval tradicional de La Aldea de San Nicolás',autores+' · págs. 109–113','En la página 109 los autores describen el trabajo del aula. En la 112 habla Marcos y en la 113 se identifica a las personas grabadas.',carnaval+'#page=109');
+  documento('cencerras','carnaval','marcos lidia josePedro','foto','Los Espinos · pág. 111','Un entrevistado y una escena de carnaval',autores+' · pág. 111','La ilustración 8 lleva el nombre de Marcos Sánchez. La 9 es una escena del museo. Las fotos se acreditan al archivo de los autores.',carnaval+'#page=111');
+  documento('tortillas','carnaval','lidia josePedro','foto','La Aldea · pág. 113','Las tortillas y el baile de piñata',autores+' · pág. 113','Al final del artículo aparecen las dos escenas y la lista de testimonios conservados en audio.',carnaval+'#page=113');
+  documento('guiniguada96','carnaval','lidia josePedro','registro','Gran Canaria y Las Tunas','Un pueblo en el escenario del Guiniguada','José Pedro Suárez Espino y Lidia Sánchez González · X Jornadas Nacionales de Ludotecas · págs. 87–88','Los dos maestros narran la representación de 1996 y la distinción que recibió el proyecto en Cuba.','https://dialnet.unirioja.es/descarga/libro/708331.pdf#page=88');
+  const creditoCarnaval='Archivo de los autores · Lidia Sánchez González y José Pedro Suárez Espino';
+  for(const [id,ref,pagina,titulo,detalle] of [
+    ['carnaval-cencerras','cencerras',111,'El rebaño del carnaval','En la calle, los participantes vuelven a representar la salida de las cabras. La revista identifica esta escena con el museo.'],
+    ['carnaval-marcos','cencerras',111,'Pepito Sánchez, el padre de Lidia','En la ilustración 8, Marcos Sánchez se acerca a un participante vestido de cabra. Su recuerdo de la infancia aparece en la página siguiente. La revista lo identifica como Marcos Sánchez. Diego reconoce a Pepito Sánchez Ojeda.'],
+    ['carnaval-tortillas','tortillas',113,'Las tortillas de carnaval','Delante de las mujeres, la bandeja se llena de tortillas. Los vecinos recuerdan que se recorrían las casas para reunir los huevos.'],
+    ['carnaval-baile','tortillas',113,'El baile de piñata','Las parejas se reúnen para bailar. Esta escena cierra el reportaje sobre el carnaval de La Aldea.']
+  ]){
+    imagenPublicada(id+'.jpg',ref,'El Pajar · pág. '+pagina,'carnaval',titulo,'Publicada en 2014',creditoCarnaval,detalle);
+    for(const persona of [P.lidia,P.josePedro])persona.fotos.push(id);
+  }
+  archivo.fuentes.pepitoFoto=['Pepito en la fotografía de El Pajar','Identificación de Diego Javier Ríos Sánchez','Diego reconoce a Marcos Sánchez Ojeda, Pepito, padre de Lidia, en la ilustración 8 de la página 111. El testimonio se distingue del pie impreso, que recoge un solo apellido.'];
+  for(const persona of [P.marcos,P.lidia])persona.fuentes.push('pepitoFoto');
+  P.marcos.fotos.unshift('carnaval-marcos');
+  P.marcos.biografia+=' Cuando era niño, Pepito salía en carnaval vestido de cabra. Recordó las cencerras, el perro de Cho Caetano y los huevos que pedían por las casas. Su hija Lidia y José Pedro publicaron su testimonio en El Pajar.';
+  historiaDe('pepito').fotos.push('carnaval-marcos');
+  historiaDe('pepito').fuentes.push('cencerras','pepitoFoto');
+  historiaDe('pepito').parrafos.push('Antes de ir a Londres, Pepito había recorrido las calles de La Aldea vestido de cabra en carnaval. Su hija Lidia y José Pedro recogieron aquel recuerdo de infancia. En una fotografía de su artículo se ve a Pepito junto a uno de los participantes con la piel y los cuernos puestos.');
+  P.lidia.biografia+=' En 1993 sus alumnos de Cuermeja entrevistaron a los mayores sobre el carnaval. Lidia y José Pedro publicaron los recuerdos y las fotografías en El Pajar.';
+  P.josePedro.biografia+=' Con Lidia publicó los recuerdos del carnaval que recogieron sus alumnos. Los dos contaron también cómo más de trescientos vecinos se subieron al escenario del Guiniguada en 1996.';
+  hito(1993,0,'Los escolares preguntan por el carnaval','El aula de etnografía de Cuermeja recoge las voces de los mayores. Marcos Sánchez, de Los Espinos, recuerda sus carnavales de niño.','lidia josePedro','aldea','cuermeja93','carnaval-cencerras','Testimonios publicados');
+  Object.assign(archivo.hitos.at(-1),{historia:'carnaval',otras:['cencerras','tortillas']});
+  hito(1996,0,'Más de trescientos vecinos en el Guiniguada','En El ciclo del año cada intérprete representaba un trabajo o una función que había desempeñado en la vida cotidiana.','lidia josePedro','palmas','guiniguada96','vivos','Testimonio de los maestros');
+  archivo.hitos.at(-1).historia='carnaval';
+
+  persona('antonioS','Antonio','Sánchez','m',3,'† 10 ago 1920 · 5 años','aldea',
+    'El cronista Francisco Suárez Moreno identifica a Antonio Sánchez como hermano del maestro Bibiano Sánchez Ojeda, don Juan. Tenía cinco años cuando murió en El Charco. Había ido con otros niños a recoger hierba en la orilla.',
+    'charca manchas','alumno','Hermano de Papá Juan');
+  archivo.hermandad.push(['bibiano','antonioS','alumno']);
+  P.bibiano.biografia+=' Francisco Suárez Moreno cuenta que un hermano pequeño de don Juan, Antonio Sánchez, murió en El Charco en agosto de 1920.';
+  archivo.fuentes.hermanosS[0]='Los hermanos que recuerda la familia Sánchez Ojeda';
+  archivo.fuentes.alumno[2]='Suárez Moreno identifica a don Juan como Bibiano Sánchez Ojeda. Al explicar la prohibición de bañarse, cuenta la muerte de Antonio Sánchez, de cinco años, hermano del maestro titular, el 10 de agosto de 1920.';
+  const excursion=historiaDe('excursion');
+  excursion.personas.push('antonioS');
+  excursion.parrafos.splice(4,0,'Para jugar podían meterse entre los tarahales. Para bañarse en El Charco, el maestro había dicho que no. Al contar aquella excursión de 1958, Francisco recordó lo que le había pasado allí a un hermano pequeño de don Juan.',
+    'El 10 de agosto de 1920, poco después del mediodía, un grupo de niños llegó a la orilla con una burra para recoger hierba. Uno de ellos entró en el agua a refrescarse y se ahogó. Se llamaba Antonio Sánchez. Tenía cinco años.');
+  excursion.nota+=' El cronista identifica al hermano de Bibiano por el nombre y un solo apellido. Cita a las familias de Pedro Segura Almeida y Pedro Sánchez Rodríguez sin precisar la filiación de Antonio.';
+  hito(1920,0,'Antonio Sánchez en El Charco','El 10 de agosto murió en El Charco Antonio, de cinco años. En su crónica sobre la excursión de 1958, Francisco Suárez Moreno lo identifica como hermano de don Juan.','antonioS bibiano','aldea','alumno','charca','Crónica de 2006');
+  archivo.hitos.at(-1).historia='excursion';
+  documento('alumnoCronista','excursion','bibiano','voz','Los Espinos · años cincuenta','El alumno que escribió la historia de su colegio','Juan Antonio Quintana · Artevirgo · 11 de diciembre de 2010','La biografía identifica al maestro de Francisco Suárez Moreno por los dos nombres que recuerda la familia, don Juan y Bibiano. A los diez años, el futuro cronista pasó al colegio Sagrado Corazón de Jesús.','https://artevirgo.blogia.com/2010/121101-francisco-suarez-moreno-historiador-y-maestro-aldea-de-san-nicolas-.php');
+  excursion.parrafos.push('A los diez años, aquel niño que había llevado el bocadillo a Las Manchas pasó al colegio Sagrado Corazón de Jesús. Javier León acababa de terminar allí el Bachillerato en 1959. En 2004 el antiguo alumno de don Juan publicó la historia del colegio. En sus páginas dejó la foto de la promoción de Javier.');
+  excursion.personas.push('javier');
+  excursion.fuentes.push('javierPromocion','javierColegio');
+  excursion.fotos.push('javier-colegio-1959');
+
+  documento('vamosSGAE','doce','estrella','registro','Archivo de la SGAE · BOL/13344','Vamos, de Estrella Ramos Barrionuevo','SGAE · Archivo Histórico de Pequeño Derecho','El catálogo identifica a Estrella como autora de la letra y la música del bailable. Se conserva un manuscrito para voz y piano.','https://archivo.sgae.es/heritageobject/vamos/');
+  documento('rosasSGAE','doce','juanB','registro','Archivo de la SGAE · AS-4795','Rosas, de Juan Ramos Barrionuevo y Gustavo León Sosa','SGAE · registro AS-4795','El catálogo registra una partitura impresa para sintetizador y da los nombres de los dos compositores.','https://archivo.sgae.es/heritageobject/rosas-751d/');
+  P.estrella.biografia+=' En el archivo de la SGAE se conserva un manuscrito de Vamos, un bailable para el que Estrella escribió la letra y la música.';
+  P.juanB.biografia+=' Con Gustavo León Sosa compuso Rosas, una obra para sintetizador.';
+  historiaDe('doce').parrafos.push('Entre los papeles de la SGAE aparecen dos maneras de escribir música en la familia. En un manuscrito para voz y piano, Estrella figura como autora de la letra y la música del bailable Vamos. En una partitura impresa para sintetizador, su hermano Juan comparte con Gustavo León Sosa la autoría de Rosas.');
+  documento('occidente19','reina','paco','registro','La Habana · 23 de octubre de 1919','Otra dirección para el director del colegio','Diario de la Marina · n.º 296 · pág. 18','El anuncio del Gran Colegio Occidente, en Calzada de la Víbora, 652, nombra al doctor Francisco Ramos León. Indica que vivía junto al colegio con su esposa y familia.','https://prensahistorica.mcu.es/es/catalogo_imagenes/grupo.do?path=2001093972#page=18');
+  documento('occidente24','reina','paco','registro','La Habana · 24 de octubre de 1919','El anuncio de Occidente vuelve a aparecer','Diario de la Marina · n.º 297 · pág. 18','Repetición del anuncio del día anterior. No identifica al resto de la familia.','https://prensahistorica.mcu.es/latinoamerica/eu/catalogo_imagenes/grupo.do?path=2001093974#page=18');
+  documento('donativos19','reina','paco','registro','La Habana · 28 de marzo de 1919','Los donativos para el submarino Habana','Diario de la Marina · n.º 87 · pág. 16','Aviso de Francisco Ramos León, director del Colegio Santo Tomás, sobre la devolución del dinero que habían aportado otros colegios.','https://prensahistorica.mcu.es/latinoamerica/eu/catalogo_imagenes/grupo.do?path=2001093597#page=16');
+  historiaDe('reina').parrafos.splice(2,0,'El 28 de marzo de 1919, Paco pidió al periódico que diera una noticia a otros colegios. Había devuelto íntegros los donativos que le habían enviado para la compra del submarino Habana. Firmaba como director del Santo Tomás.');
+  historiaDe('reina').parrafos.splice(4,0,'Siete semanas después, el 23 de octubre, el nombre de Francisco Ramos León aparece en un anuncio de otro centro, el Gran Colegio Occidente. Esta vez la dirección es Calzada de la Víbora, 652. A los padres que pensaban dejar allí a sus hijos internos se les decía que el director vivía al lado con su mujer y su familia.');
+  historiaDe('reina').nota='El anuncio de Occidente se repite el 24 de octubre. Los textos no explican el vínculo entre los dos colegios ni nombran a los familiares que vivían junto al de la Víbora.';
+  viaje.fuentes.push('occidente19','occidente24');
+  viaje.parrafos.splice(-1,0,'En octubre de 1919 un anuncio del Gran Colegio Occidente de La Habana decía que su director, Francisco Ramos León, vivía con su esposa y familia junto al colegio. Ni aquel anuncio ni su repetición al día siguiente dan los nombres de quienes vivían con él.');
+
+  archivo.fuentes.tasarteMemoria=['¿Tasarte o Tasartico?','Recuerdo de Diego Javier Ríos Sánchez','Diego recuerda que su abuelo paterno, el maestro Juan Ríos Martín, pudo dar clase en Tasarte o en Tasartico. La localidad y los años siguen abiertos.'];
+  P.juanRios.fuentes.push('tasarteMemoria');
+  P.juanRios.biografia='Juan Ríos Martín fue maestro de escuela. Con Piedad Martín Sosa tuvo a José y Estela. A través de José es abuelo de Diego y Daniel. Por Estela es abuelo de Alberto, Paco, Estela Marina y Piedad Desire. Su hijo José también fue maestro. Diego recuerda que su abuelo pudo enseñar en Tasarte o en Tasartico, en La Aldea de San Nicolás.';
+  relato('juanRios','Juan, Piedad y el oficio de maestro','Familia Ríos Martín · Las Palmas','bahia canteras vega-san-mateo','juanRios piedadM hermanoE estela diego daniel alberto','padresRios hijosRios familiaRios tasarteMemoria boeJose joseConfirmado juanMayo46 juan1946 juan55 juanVolante juanAscenso juanEscalafon59 juanGarachico juan1964 juanSanMateo',[
+    'En casa de Diego, los dos abuelos respondían a Juan. Al padre de Ana María lo llamaban Papá Juan, aunque se llamaba Bibiano. El padre de José sí se llamaba Juan. Era Juan Ríos Martín, maestro de escuela, y formó con Piedad Martín Sosa la familia de la que vienen José y Estela.',
+    'Los nietos de Piedad se encontraban por dos caminos. José y Ana María tuvieron a Diego y Daniel. Estela y el músico Alberto Ramos Barrionuevo tuvieron a Alberto, Paco, Estela Marina y Piedad Desire. Una de las nietas lleva el nombre de su abuela. Y Alberto, el marido de Estela, era a su vez primo de Ana María.',
+    'Cuando Diego intenta recordar la escuela de su abuelo paterno, le vienen a la memoria dos nombres, Tasarte y Tasartico. Son dos pueblos distintos de La Aldea de San Nicolás. En abril de 1950, en Tasarte, una orden creó una escuela para los niños y reservó para las niñas la que hasta entonces era mixta.',
+    'José siguió el oficio de su padre. El 9 de enero de 1975, su nombre salió publicado en el BOE entre los profesores de EGB de Las Palmas. Al buscar a Juan en los boletines anteriores aparece una dificultad. Dos maestros de Las Palmas compartían el nombre y los dos apellidos.',
+    'Para seguir a uno de ellos hay que fijarse en el número 986. En junio de 1946, aquel Juan Ríos Martín llevaba más de seis años como interino. En septiembre le adjudicaron provisionalmente una escuela en Pelúgano, en el concejo asturiano de Aller. Once días después, el 1 de octubre, volvió a salir la lista.',
+    'El nombre, la procedencia y el número seguían en la misma fila. Había cambiado la escuela. En la columna de destinos, la lista definitiva decía Sobrefoz, en el concejo de Ponga. Allí la escuela y la casa del maestro compartían edificio. La orden daba hasta el 7 de octubre para tomar posesión y permitía, en ciertas condiciones, seguir en la escuela que ya se atendía. La pregunta de si aquel maestro llegó a viajar a Asturias sigue abierta.',
+    'El otro Juan nació en 1934. Cuando el primero llevaba seis años de servicio, este aún era un niño. En marzo de 1958 su nombre aparece junto a los de otros tres maestros que figuraban en una lista de Las Palmas de 1955. En junio vuelve a aparecer, esta vez con su fecha de nacimiento.',
+    'Queda otra pista en Gran Canaria. En julio de 1965, un maestro de San Mateo llamado Juan Ríos Martín consiguió plaza en una escuela aneja de Las Palmas. La convocatoria pedía una hoja de servicios. En ella podrían leerse, uno detrás de otro, los pueblos donde había enseñado.'
+  ],'El parentesco y el oficio de Juan proceden de su familia. La adjudicación de una escuela no demuestra la toma de posesión. Ningún boletín consultado identifica a Piedad, José o Estela como familiares del maestro citado. Las fotos son vistas de contexto.');
+  documento('juanSep46','juanRios','juanRios','registro','20 de septiembre de 1946','La escuela provisional de Pelúgano','BOE n.º 263 · pág. 7091 · fila 986','Juan Ríos Martín, Las Palmas, número 986, oposición de 1944. La escuela de San Martín del Rey Aurelio pertenece a la fila anterior, la 985.','https://www.boe.es/gazeta/dias/1946/09/20/pdfs/BOE-1946-263.pdf#page=15');
+  documento('juanOct46','juanRios','juanRios','registro','1 de octubre de 1946','La adjudicación definitiva de Sobrefoz','BOE n.º 274 · pág. 7387 · fila 986','La lista definitiva mantiene nombre, procedencia y número. Ahora figura la escuela unitaria de Sobrefoz, en Ponga, entonces provincia de Oviedo.','https://www.boe.es/gazeta/dias/1946/10/01/pdfs/BOE-1946-274.pdf#page=19');
+  documento('escuelaPonga','juanRios','juanRios','registro','Ponga · Asturias','La escuela y la casa del maestro','El Fielato · 16 de diciembre de 2022','La noticia describe el antiguo edificio de Sobrefoz y sus dos usos. Es una fuente sobre el lugar.','https://www.elfielato.es/comarca-picos-europa/ponga/sentencia-parroquia-sobrefoz-escuela/20221216114223044891.html');
+  documento('orden55','juanRios','juanRios','registro','10 de octubre de 1955','Las convocatorias de los maestros volantes','BOE n.º 283 · pág. 6127','Las órdenes de noviembre de 1954 y enero de 1955 que se citan aquí vuelven a aparecer en los listados de 1958.','https://www.boe.es/gazeta/dias/1955/10/10/pdfs/BOE-1955-283.pdf#page=7');
+  documento('juanMar58','juanRios','juanRios','registro','8 de marzo de 1958','Cuatro nombres en la promoción de Las Palmas','BOE n.º 58 · págs. 2157–2158','La orden de 17 de febrero relaciona a los maestros volantes de la promoción de 1954. Los mismos cuatro aspirantes aparecen en el grupo de hijos o huérfanos del Magisterio en 1955. Es un indicio para distinguir expedientes.','https://www.boe.es/gazeta/dias/1958/03/08/pdfs/BOE-1958-58.pdf#page=22');
+  documento('hoja64','juanRios','juanRios','registro','6 de enero de 1964','La hoja de servicios del aspirante','BOE · pág. 234 · apartado tercero','La convocatoria de las escuelas anejas exigía presentar la hoja de servicios certificada en la delegación provincial. Se conserva aquí la convocatoria, no la hoja personal.','https://www.boe.es/boe/dias/1964/01/06/pdfs/A00234-00235.pdf#page=1');
+  documento('actasNormal','juanRios','juanRios','registro','Archivo de la ULPGC','Actas de toma de posesión y cese','Escuela Normal de Maestros de Las Palmas · EN-2-2.2','Inventario de la serie de actas de 1880 a 1989. Es una vía de consulta para investigar la escuela aneja, sin identificación individual en el catálogo.','https://archivo.ulpgc.es/index.php/en-2-2');
+
+  documento('posesion46','juanRios','juanRios','registro','1 de octubre de 1946','¿Había que mudarse a Asturias?','BOE n.º 274 · pág. 7378 · apartados 7.º y 8.º','La orden fija el plazo de posesión y contempla que, bajo ciertas condiciones, un maestro siga en la escuela que ya atendía provisionalmente.','https://www.boe.es/gazeta/dias/1946/10/01/pdfs/BOE-1946-274.pdf#page=10');
+  documento('tasarte35','juanRios','juanRios','registro','San Nicolás · 1935','Dos vacantes distintas en San Nicolás','Gaceta de Madrid · 11 de mayo de 1935 · pág. 1268','En las listas de escuelas mixtas, Tasarte aparece en el número 34 para maestros. En el 65 para maestras, la Gaceta imprime Tasartica.','https://www.boe.es/gazeta/dias/1935/05/11/pdfs/GMD-1935-131.pdf#page=28');
+  documento('tasarte50','juanRios','juanRios','registro','Tasarte y Tasartico · 1950','Dos escuelas en la misma página','BOE de 9 de abril de 1950 · pág. 1534','En la columna izquierda se propone desdoblar la escuela de Tasarte. En la derecha se propone suprimir la mixta de Tasartico. La orden abre un plazo de treinta días para reclamar.','https://www.boe.es/gazeta/dias/1950/04/09/pdfs/BOE-1950-99.pdf#page=10');
+  documento('tasartico55','juanRios','juanRios','registro','Tasartico · 1955','La escuela mixta reaparece','BOE de 12 de marzo de 1955 · PDF, pág. 32','El nombre que corresponde a la fila de la mixta de Tasartico es Carmen Macías Martín.','https://www.boe.es/gazeta/dias/1955/03/12/pdfs/BOE-1955-71.pdf#page=32');
+  documento('tasarte57','juanRios','juanRios','registro','Tasarte · 1957','La escuela de niños de Tasarte','BOE de 26 de abril de 1957 · pág. 715','La plaza de la unitaria masculina figura junto al nombre de Fernando Poch Galcerán.','https://www.boe.es/gazeta/dias/1957/04/26/pdfs/BOE-1957-113.pdf#page=7');
+  documento('tasarte78','juanRios','juanRios','registro','San Nicolás · 1978','Tasarte, Playa de Tasarte y Tasartico','BOE de 11 de enero de 1978 · pág. 614','El boletín distingue tres centros. En Tasarte figura una escuela graduada de dos unidades. Playa de Tasarte y Tasartico tienen sendas unitarias mixtas.','https://www.boe.es/boe/dias/1978/01/11/pdfs/A00613-00615.pdf#page=2');
+  documento('guguyEscuela','juanRios','juanRios','registro','Tasartico','De la escuela al centro de interpretación de Guguy','Ayuntamiento de La Aldea de San Nicolás','El Ayuntamiento identifica el edificio de la antigua escuela unitaria de Tasartico al contar su transformación.','https://laaldeasanicolas.es/abre-las-puertas-el-centro-de-interpretacion-de-guguy-en-tasartico/');
+  const rios=historiaDe('juanRios');
+  rios.parrafos[2]=rios.parrafos[2].replace('una orden creó','una orden provisional propuso crear').replace('y reservó','y reservar');
+  rios.parrafos.splice(3,0,'Al otro lado de la misma página estaba Tasartico. Para su escuela mixta se proponía la supresión. Pero el papel dejaba treinta días para reclamar y, cinco años después, la escuela volvía a figurar en el boletín, junto al nombre de Carmen Macías Martín. En 1957 aparece Fernando Poch Galcerán en la de niños de Tasarte.',
+    'En 1978 el boletín distingue hasta tres escuelas, la de Tasarte, la de Playa de Tasarte y la de Tasartico. A la última todavía se puede volver. La antigua unitaria de Tasartico se convirtió en el centro de interpretación de Guguy.');
+  historiaDe('jose').parrafos.splice(5,2,'Diego recuerda dos posibles destinos de su abuelo Juan, Tasarte y Tasartico. Los boletines permiten seguir la historia de ambas escuelas. Para distinguir a los maestros del mismo nombre hay otra pista, el número de la oposición.');
+  archivo.cotejos=[
+    {estado:'familiar',titulo:'La familia de Juan y Piedad',texto:'Diego identifica a sus dos abuelos paternos y recuerda el oficio de Juan. El nombramiento de José se cotejó con la familia.',fuentes:['padresRios','hijosRios','joseConfirmado','boeJose']},
+    {estado:'pendiente',titulo:'Tasarte o Tasartico',texto:'Las dos escuelas están documentadas. El recuerdo aún no permite elegir una ni fechar el destino de Juan.',fuentes:['tasarteMemoria','tasarte35','tasarte50','tasartico55','tasarte57','tasarte78','guguyEscuela']},
+    {estado:'documentado',titulo:'El maestro n.º 986',texto:'La procedencia y el número unen las listas de junio, septiembre y octubre de 1946. Sobrefoz sustituyó a Pelúgano. El expediente no nombra a Piedad.',fuentes:['juanMayo46','juan1946','juanSep46','juanOct46','posesion46','escuelaPonga']},
+    {estado:'probable',titulo:'El grupo de maestros volantes',texto:'Cuatro nombres y las convocatorias enlazan las listas de 1955 y 1958. El año de nacimiento descarta que sea el maestro n.º 986. No conocemos el nombre de sus padres.',fuentes:['orden55','juan55','juanMar58','juanVolante','juanAscenso','juanEscalafon59']},
+    {estado:'pendiente',titulo:'Garachico y San Mateo',texto:'La coincidencia del nombre no basta para reunir estos destinos. La hoja de servicios y el acta de posesión permitirían cotejarlos.',fuentes:['juanGarachico','hoja64','juan1964','juanSanMateo','actasNormal']}
+  ];
+  hito(1950,0,'Las escuelas de Tasarte y Tasartico','La misma orden propone desdoblar la escuela de Tasarte y suprimir la de Tasartico. Diego recuerda uno de los dos lugares como posible destino de su abuelo paterno.','juanRios','aldea','tasarte50','pueblo','Historia local · destino sin confirmar');
+  Object.assign(archivo.hitos.at(-1),{historia:'juanRios',otras:['tasarte35','tasarte78']});
+  archivo.hitos.find(h=>h.fuente==='juan55').historia='juanRios';
+
   archivo.recortes=[
+    {fichero:'juan-sep46',ref:'juanSep46',personas:['juanRios'],pendiente:true,pie:'20 de septiembre de 1946. En la fila 986, destino provisional en Pelúgano, Aller.'},
+    {fichero:'juan-oct46',ref:'juanOct46',personas:['juanRios'],pendiente:true,pie:'1 de octubre de 1946. En la misma fila 986, destino definitivo en Sobrefoz, Ponga.'},
+    {fichero:'tasarte-1950',ref:'tasarte50',personas:['juanRios'],pie:'Tasarte. Se propone crear una escuela para niños y transformar la mixta en escuela de niñas.'},
+    {fichero:'tasartico-1950',ref:'tasarte50',personas:['juanRios'],pie:'Tasartico, bajo el epígrafe de supresiones de la misma orden provisional.'},
+    {fichero:'juan-mar58',ref:'juanMar58',personas:['juanRios'],pendiente:true,pie:'Marzo de 1958. El maestro volante n.º 4 del grupo de Las Palmas.'},
     {fichero:'ramos-1905',ref:'aspirantes05',personas:['ramos'],pie:'Los dos León Llarena y Francisco Ramos Díaz en una lista de nueve aspirantes a maestro.'},
     {fichero:'pedro-1938',ref:'pedro38',personas:['pedroO'],pie:'El asiento 466 identifica a Pedro Sánchez Ojeda en La Aldea y la mercancía que exportaba.'},
     {fichero:'juan-1955',ref:'juan55',personas:['juanRios'],pendiente:true,pie:'Juan Ríos Martín cierra este grupo en la provincia de Las Palmas. El listado no distingue a los homónimos.'},
@@ -393,7 +546,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2025,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['cartero','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
