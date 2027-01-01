@@ -9,11 +9,17 @@
 
 [Primos de La Aldea](https://dunay2.github.io/memoria-familiar/#arbol/alcalde) · [El grupo de Santiago y José](https://dunay2.github.io/memoria-familiar/#historias/flintstones) · [Ibiza en 1971](https://dunay2.github.io/memoria-familiar/#atlas/santiago/legado/arbol/1971) · [Documentos](https://dunay2.github.io/memoria-familiar/#documentos)
 
+[Tres generaciones de los Ríos](https://dunay2.github.io/memoria-familiar/#arbol/daniel/rios) · [El doble parentesco](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble) · [Lali y Juan Antonio](https://dunay2.github.io/memoria-familiar/#arbol/lali/ojedaR) · [Los doce Ramos Barrionuevo](https://dunay2.github.io/memoria-familiar/#historias/doce)
+
 [Los seis Sánchez Ramos](https://dunay2.github.io/memoria-familiar/#arbol/anaMari/sanchez) · [Sus cuatro abuelos](https://dunay2.github.io/memoria-familiar/#arbol/anaMari/abuelos) · [Los Sánchez Ojeda](https://dunay2.github.io/memoria-familiar/#arbol/bibiano/ojeda) · [Primos por los dos lados](https://dunay2.github.io/memoria-familiar/#arbol/estela/doble)
 
 [La Casa de las Columnas](https://dunay2.github.io/memoria-familiar/#historias/columnas) · [El molino](https://dunay2.github.io/memoria-familiar/#historias/molino) · [Las sábanas olían a romero](https://dunay2.github.io/memoria-familiar/#historias/romero) · [La Isleta y Carmela](https://dunay2.github.io/memoria-familiar/#historias/carmela) · [En el mercado de Londres](https://dunay2.github.io/memoria-familiar/#londres)
 
-El archivo reúne 52 fichas en cinco generaciones, 41 relatos ilustrados, 63 acontecimientos, 68 imágenes y 130 referencias. La sección de documentos permite filtrar 61 piezas con enlaces al original. La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. Al abrir el primer grupo se puede seleccionar a cada hermano y recorrer ambas líneas de abuelos. La vista del doble parentesco muestra la relación por los hermanos Ríos y por los primos Ramos. El orden de los hijos de Alberto y Estela y las posiciones intermedias de Pedro y Vicente en la rama Sánchez Ojeda son convenciones gráficas. El botón de enlace copia la selección para compartirla.
+[Álbum familiar](https://dunay2.github.io/memoria-familiar/#album) · [El Oliver](https://dunay2.github.io/memoria-familiar/#historias/oliver) · [Félix y Lali](https://dunay2.github.io/memoria-familiar/#arbol/felix/felix) · [Marinita y la academia](https://dunay2.github.io/memoria-familiar/#historias/academia) · [Los hijos de Pepito y Carmela](https://dunay2.github.io/memoria-familiar/#arbol/lidia/carmela) · [Los museos vivos](https://dunay2.github.io/memoria-familiar/#historias/vivos)
+
+El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
+
+El archivo reúne 71 fichas en cinco generaciones, 50 relatos ilustrados, 69 acontecimientos, 76 imágenes y 167 referencias. La sección de documentos permite filtrar 82 piezas con enlaces al original. La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. Al abrir el primer grupo se puede seleccionar a cada hermano y recorrer ambas líneas de abuelos. La vista del doble parentesco muestra la relación por los hermanos Ríos y por los primos Ramos. El orden de los hijos de Alberto y Estela y las posiciones intermedias de Pedro y Vicente en la rama Sánchez Ojeda son convenciones gráficas. El botón de enlace copia la selección para compartirla.
 
 [María Magdalena y Francisco](https://dunay2.github.io/memoria-familiar/#historias/oficios) · [Faustina y don Juan](https://dunay2.github.io/memoria-familiar/#arbol/bibiano) · [Paco Ventura y Marinita](https://dunay2.github.io/memoria-familiar/#arbol/marina/ventura) · [Álbum del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden)
 
@@ -21,7 +27,7 @@ El oficio de María Magdalena y los apodos de las dos hermanas proceden de testi
 
 ## Método y publicación
 
-El archivo es una investigación en curso. Las fichas citan sus fuentes, incluidas las discrepancias. Las fechas provisionales llevan un signo de interrogación. El relato de un nieto menciona doce hijos. Ocho de ellos tienen ficha pública. En la generación siguiente, un acta del pleno de Gáldar documenta la relación entre Lorenza y Carlos. José Antonio aparece con la firma que usó para publicar su testimonio sobre su padre. La referencia al padre de Ana María se limita al apellido y al relato. Los datos privados y los contactos quedan fuera del repositorio.
+El archivo es una investigación en curso. Las fichas citan sus fuentes, incluidas las discrepancias. Las fechas provisionales llevan un signo de interrogación. El relato de un nieto menciona doce hijos. Los doce tienen ficha pública. Se respeta el orden del relato sin interpretarlo como un orden de nacimiento. En la generación siguiente, un acta del pleno de Gáldar documenta la relación entre Lorenza y Carlos. José Antonio aparece con la firma que usó para publicar su testimonio sobre su padre. La referencia al padre de Ana María se limita al apellido y al relato. Los datos privados y los contactos quedan fuera del repositorio.
 
 El hermano de Santiago que tocaba el órgano y el autor del comentario de 2012 se han unificado por confirmación oral familiar. Se conservan las fuentes por separado. El parentesco entre el alcalde José León Martín y el cura León procede del estudio de Ángel García García. El edicto de enero de 1910 confirma el cargo municipal. La línea de puntos representa el primazgo descrito en el estudio y deja pendiente la ascendencia común.
 
@@ -35,12 +41,14 @@ Siete imágenes de contexto proceden de [Francisco Suárez Moreno, «Breve histo
 
 Otras cinco vistas de los puertos y del transporte se publicaron junto al [relato de Francisco Suárez Moreno sobre el mercado de Londres](https://www.bienmesabe.org/noticia/2006/junio/los-ingleses-en-canarias-otra-historia-mas). Llevan crédito y enlace al artículo y se acogen a las mismas condiciones de uso no comercial de BienMeSabe. Las fotos de la Casa de las Columnas, la Orquesta Araújo y Las Cuevas se abren en sus fuentes originales.
 
-Las 55 imágenes restantes proceden de Wikimedia Commons. Las dos de Covent Garden de 1940 pertenecen al fondo del Imperial War Museums (D 571 y D 573). Las vistas de La Isleta son de Toni Teror (CC BY 3.0) y Simo Räsänen (CC BY-SA 4.0). El visor enlaza la página de cada original, la autoría y su licencia. Las copias locales son vistas reducidas.
+Cinco fotografías del proyecto comunitario proceden de BienMeSabe, con licencia [CC BY-NC 4.0](https://www.bienmesabe.org/aviso-legal). Las fuentes son [el pregón de los maestros](https://www.bienmesabe.org/noticia/2005/septiembre/los-directores-del-proyecto-de-desarrollo-comunitario-de-la-aldea-leyeron-anoche-el-pregon-de-las-fiestas), [las jornadas de 2005](https://www.bienmesabe.org/noticia/2005/noviembre/xiv-jornadas-educativas-de-cultura-popular-la-aldea-de-san-nicolas), [la entrevista a José Pedro](https://www.bienmesabe.org/noticia/2021/Febrero/entrevista-a-jose-pedro-suarez) y [dos fotografías de La Gañanía](https://www.bienmesabe.org/noticia/2026/08/la-ganania-se-queda-en-la-aldea). Para una explotación comercial se precisan otros permisos o imágenes de sustitución.
 
-- [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) para los riscos del Andén Verde de Canarina.
+Las 58 imágenes restantes proceden de Wikimedia Commons. Las dos de Covent Garden de 1940 pertenecen al fondo del Imperial War Museums (D 571 y D 573). Las vistas de La Isleta son de Toni Teror (CC BY 3.0) y Simo Räsänen (CC BY-SA 4.0). El visor enlaza la página de cada original, la autoría y su licencia. Las copias locales son vistas reducidas.
+
+- [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) para los riscos del Andén Verde de Canarina y las dos vistas del paseo de Las Canteras de Pepelopex (2004 y 2007).
 - [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) para El Charco, de Victor R. Ruiz.
 - [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) para la GC-200 de Anka D.
-- [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) para las dos vistas del mirador del Balcón de Enric y la playa de kallerna.
+- [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) para las dos vistas del mirador del Balcón de Enric, la playa de kallerna y el paseo de Las Canteras de Matthias Bethke.
 - [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) para la presa de Jan Helebrant y la Cola de Dragón de El Coleccionista de Instantes Fotografía & Video.
 
 - [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) para Jarek Prokop, hh oldman, Felix König, paciana, Mr R Robinson y Dennis Hobbs.

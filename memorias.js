@@ -25,7 +25,13 @@ Object.assign(archivo.fuentes,{
   acequiaRosa:['Cómo llegaba el agua a La Rosa','Memoria de información urbanística de La Aldea · acequias','La memoria del Plan General menciona la derivación hacia la acequia de Jerez que llegaba a La Rosa y Mederos. Describe el recorrido del agua, sin identificar fincas familiares.',pgoAldea+'#page=74'],
   arbolSanchez:['El árbol de los Sánchez en Los Espinos','Francisco Suárez Moreno · Artevirgo · 12 ene 2011','El cronista sitúa una alcantarilla entre el árbol de los Sánchez y la casa de Carmita Díaz. Un comentario recuerda la crecida de 1953 en Los Manantiales. Son referencias al paisaje de la época.','https://artevirgo.blogia.com/2011/011201-paisajes-en-el-recuerdo-las-alcantarillas-olvidadas.php'],
   pozo4419:['El pozo, el estanque y la cantonera','Cabildo de Gran Canaria · inventario 4419','El conjunto de los Sánchez en El Barranco es una entrada distinta de la 4405. No se ha comprobado que ambos lugares pertenecieran a la misma familia.',archivo.fuentes.patrimonio4405[3]],
-  familiaRios:['Dos caminos entre los primos','Testimonio familiar','Alberto Ramos Barrionuevo, primo hermano de Ana María Sánchez Ramos, se casó con Estela Ríos Martín. Estela es hermana del padre de la rama Ríos Sánchez. Los cuatro hijos de Estela y Alberto se conocen en la familia como Alberto, Paco, Estelita y Piedad. El orden de nacimiento está pendiente.'],
+  hijosRios:['José y Estela Ríos Martín','Memoria familiar','José y Estela son hermanos. José Ríos Martín y Ana María Sánchez Ramos son los padres de Diego y Daniel. Los parentescos se recogen por testimonio directo.'],
+  dobleRios:['Primos hermanos y primos segundos','Parentesco deducido','La relación se obtiene siguiendo dos recorridos. José y Estela son hermanos. Ana María y Alberto son primos hermanos porque sus padres Faustina y Paco eran hermanos. Los hijos de ambas parejas están emparentados por las dos vías.'],
+  cuidados:['Una habitación para María Dolores','Testimonio familiar','Cuando se trasladó a María Dolores a Las Palmas, una de las habitaciones quedó para ella. Su nuera Faustina se ocupaba de cuidarla. Los tres hermanos mayores se alojaban en el piso de arriba para estudiar.'],
+  consejos:['Lo que don Juan le propuso a Pepito','Memoria familiar','La familia recuerda el apoyo del hermano mayor tras las pérdidas en el negocio. Don Juan propuso a Pepito que montara una gasolinera. Pepito se quedó en casa de su madre en La Aldea y Vicente vivía en Las Palmas.'],
+  tertulia:['Al abrigo del alisio, en la Disa','Francisco Suárez Moreno · Artevirgo · 13 mar 2006','El cronista recuerda dónde conversaba con Marcos y la ocupación que tuvo en Londres. Es una versión anterior del mismo relato que publicó en junio en BienMeSabe. No indica quién gestionaba la estación.','https://artevirgo.blogia.com/2006/031303-los-ingleses-en-canarias-otra-historia-mas.php'],
+  repostaje:['Repostar junto a Los Machitos','Francisco Suárez Moreno · El maestro de obras Simeón Rodríguez · fig. 15','La camioneta de Pancho Rosales junto al molino de Los Machitos a comienzos de los años treinta. El pie atribuye el punto de repostaje a Juan María Sánchez. Su relación con los Sánchez Ojeda sigue sin determinar.',libroSimeon+'#page=83'],
+  familiaRios:['Dos caminos entre los primos','Testimonio familiar','Alberto Ramos Barrionuevo, primo hermano de Ana María Sánchez Ramos, se casó con Estela Ríos Martín. Estela y José Ríos Martín son hermanos. Los cuatro hijos de Estela y Alberto se conocen en la familia como Alberto, Paco, Estelita y Piedad. El orden de nacimiento está pendiente.'],
   oliverVoz:['Alberto y el Oliver','Recuerdo familiar','La familia recuerda que Alberto Ramos Barrionuevo tenía un local llamado Oliver en Las Palmas de Gran Canaria. Quedan por precisar los años de actividad y el nombre comercial que aparecía en la licencia.'],
   cuevasFoto:['El cartel de Las Cuevas en 1965','Mi playa de Las Canteras · 8 mar 2025','El archivo identifica en primer plano el cartel de Las Cuevas en una fotografía de invierno del paseo. La escena no identifica a Vicente.','https://miplayadelascanteras.com/2025/03/08/el-paseo-de-las-canteras-en-una-tarde-de-1965/'],
   terraza52:['El expediente de la terraza de Las Cuevas','Archivo Histórico Provincial de Las Palmas · 1952, expediente 254','El inventario municipal recoge cuatro folios y un plano de una terraza temporal ante el bar Las Cuevas. El enlace abre el inventario. El expediente completo aún no se ha consultado.','https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/ayto_Varios.pdf#page=29'],
@@ -48,17 +54,24 @@ enriquecer('vicente','pueblo canteras','cuevasVoz cuevasFoto terraza52 salaCueva
  'Vicente era hermano de don Juan, de Pedro y de Pepito. La familia recuerda que en los años sesenta iba a Las Cuevas. Los testimonios publicados sobre la vida nocturna de Las Palmas sitúan una sala de ese nombre en el paseo de Las Canteras. Aún se desconoce su oficio y si era mayor o menor que Pedro.');
 archivo.personas.vicente.alias='Las Cuevas · Vicente Sánchez';
 enriquecer('alberto','vapor pueblo guanarteme','familiaRios oliverVoz araujo solfeo');
-archivo.personas.alberto.biografia+=' Se casó con Estela Ríos Martín, hermana del padre de los primos de la rama Ríos Sánchez. En la familia recuerdan el Oliver, el local que tenía en Las Palmas. A su hijo Alberto lo distinguimos aquí por el nombre de sus padres.';
+archivo.personas.alberto.biografia+=' Se casó con Estela Ríos Martín, hermana de José. En la familia recuerdan el Oliver, el local que tenía en Las Palmas. A su hijo Alberto lo distinguimos aquí por el nombre de sus padres.';
 archivo.personas.alberto.alias+=' · Oliver';
 enriquecer('ana','habana epoca11','solfeo araujo');
 archivo.personas.ana.biografia+=' En La Aldea fue la primera maestra de solfeo de Venturita Araújo. El cronista sitúa sus primeras clases de solfeo hacia 1928.';
 enriquecer('juan',archivo.personas.juan.fotos[0],'solfeo');
 persona('estela','Estela','Ríos Martín','f',4,'Rama Ríos','',
-  'Estela se casó con el saxofonista Alberto Ramos Barrionuevo. Tuvieron cuatro hijos. Estela y su hermano unen por la rama paterna a dos familias que también están emparentadas a través de Faustina y de Paco Ramos León.',
+  'Estela se casó con el saxofonista Alberto Ramos Barrionuevo. Tuvieron cuatro hijos. Su hermano José es el padre de Diego y Daniel. Los hijos de ambos son primos por las dos ramas.',
   'guanarteme pueblo','familiaRios oliverVoz','Estela Ríos');
-persona('hermanoE','Hermano','de Estela','m',4,'Rama Ríos','',
-  'El hermano de Estela y Ana María Sánchez Ramos son los padres de la otra rama de primos. Su parentesco con Estela explica por qué sus hijos y los de ella son primos hermanos.',
-  'guanarteme barrio','familiaRios');
+persona('hermanoE','José','Ríos Martín','m',4,'Hermano de Estela','',
+  'José y su hermana Estela son el punto de unión de los primos por la rama Ríos. José y Ana María Sánchez Ramos son los padres de Diego y Daniel. Su hermana se casó con Alberto Ramos Barrionuevo, primo hermano de Ana María.',
+  'paseo barrio','hijosRios familiaRios dobleRios','José Ríos · hermano de Estela');
+persona('diego','Diego','','m',5,'Rama Ríos','',
+  'Hijo de José Ríos Martín y Ana María Sánchez Ramos. Diego, hermano de Daniel, recoge los recuerdos de su madre. Por ella es nieto de Faustina y don Juan. La hermana de su padre, Estela, es la madre de los cuatro primos que aparecen en las dos ramas.',
+  'pueblo barrio','hijosRios dobleRios casaAldea','Diego · rama Ríos Sánchez');
+persona('daniel','Daniel','','m',5,'Rama Ríos','',
+  'Daniel y su hermano Diego son hijos de José Ríos Martín y de Ana María Sánchez Ramos. Su tía paterna es Estela. Por parte de Ana María, sus abuelos eran don Juan y Faustina. Su bisabuela María Dolores era la abuela de la casa que olía a romero.',
+  'pueblo paseo','hijosRios dobleRios casaAldea','Daniel · rama Ríos Sánchez');
+
 const hijosEstela=['albertoH','pacoH','estelita','piedad'];
 for(const [id,nombre,sexo,nota] of [
   ['albertoH','Alberto','m','Comparte nombre con su padre, el músico Alberto Ramos Barrionuevo. Sus hermanos son Paco, Estelita y Piedad.'],
@@ -69,9 +82,18 @@ for(const [id,nombre,sexo,nota] of [
   persona(id,nombre,'',sexo,5,sexo==='m'?'Hijo de Estela':'Hija de Estela','',nota+' Por parte de Estela y por parte de Alberto está emparentad'+(sexo==='m'?'o':'a')+' con la rama Ríos Sánchez.','pueblo guanarteme','familiaRios testimonio',nombre+' · rama Ramos Ríos');
 }
 archivo.familias.estela={titulo:'Alberto y Estela',padres:['alberto','estela'],hijos:hijosEstela,fuente:'familiaRios'};
-archivo.familias.rios={titulo:'Ríos Sánchez',padres:['anaMari','hermanoE'],hijos:[],fuente:'familiaRios'};
-archivo.hermandad.push(['hermanoE','estela','familiaRios']);
+archivo.familias.rios={titulo:'Ríos Sánchez',padres:['anaMari','hermanoE'],hijos:['diego','daniel'],fuente:'hijosRios'};
+archivo.hermandad.push(['hermanoE','estela','hijosRios']);
 // El mismo par de abuelos enlaza a todos los primos maternos.
+for(const [id,nombre,sexo,bio] of [
+  ['estrella','Estrella','f','Su sobrino José Antonio menciona a Estrella al empezar la relación de los nueve hermanos nacidos en La Aldea. Los tres mayores de la familia habían nacido en Cuba. El orden de la lista aún no se ha cotejado con las partidas.'],
+  ['anita','Anita','f','Así la nombra su sobrino en el relato familiar de 2012. Anita es una de las hijas de Paco y Ana María nacidas en La Aldea. Se conserva el nombre familiar hasta poder documentar cómo se inscribió.'],
+  ['angelica','Angélica','f','Hermana de Anita y de Lorenza. Su sobrino la incluye entre los nueve nacidos en La Aldea. Su madre, Ana María Barrionuevo Roig, enseñaba música en el pueblo. Todavía no hay datos que permitan atribuirle a Angélica un instrumento concreto.'],
+  ['miguelB','Miguel Ángel','m','El relato que publicó su sobrino José Antonio en 2012 termina con Miguel Ángel al enumerar a los doce hermanos. Nació en La Aldea después del regreso familiar de La Habana. El lugar que ocupa en la enumeración no basta para asegurar que fuera el menor.']
+])persona(id,nombre,'Ramos Barrionuevo',sexo,4,'Tras 1928','aldea',bio,'epoca11 valle pueblo','testimonio solfeo');
+archivo.familias.barrionuevo.hijos.splice(3,0,'estrella');
+archivo.familias.barrionuevo.hijos.push('anita','angelica','miguelB');
+for(const a of archivo.familias.rios.hijos)for(const b of hijosEstela)archivo.primos.push([a,b,'dobleRios']);
 for(const a of archivo.familias.sanchez.hijos)for(const b of archivo.familias.barrionuevo.hijos){
   archivo.primos.push([a,b,'primosRamos']);
 }
@@ -92,6 +114,21 @@ for(const id of ['juanS','pedroS']){
 enriquecer('doloresO','epoca11','estudios');
 enriquecer('bibiano','epoca11','ventaCasa etapas');
 enriquecer('faustina','epoca11','ventaCasa');
+originales.paseo='https://commons.wikimedia.org/wiki/File:20150209_Strandleben_am_Paseo_des_Las_Canteras.jpg';
+foto('paseo','El paseo de Las Canteras','9 feb 2015','Matthias Bethke · Wikimedia Commons','La calle junto a la playa en 2015. Para ver el cartel de Las Cuevas en los años de Vicente, se puede abrir la foto de 1965 desde su ficha.','CC BY-SA 4.0','Del lugar');
+enriquecer('vicente','paseo canteras','consejos estudios');
+archivo.personas.vicente.biografia+=' En la etapa que recuerda la familia, Vicente vivía en Las Palmas y Pepito se quedó en La Aldea.';
+enriquecer('marcos','mercado ingles8 pueblo','consejos tertulia repostaje');
+archivo.personas.marcos.biografia+=' Cuando la empresa pasó por dificultades, don Juan le propuso abrir una gasolinera. Pepito se quedó en La Aldea, en casa de su madre.';
+enriquecer('anaMari','barrio epoca11','hijosRios dobleRios');
+archivo.personas.anaMari.biografia+=' Ana María y José Ríos Martín son los padres de Diego y Daniel.';
+enriquecer('estela','guanarteme paseo','hijosRios dobleRios');
+enriquecer('faustina','epoca11 barrio','cuidados');
+archivo.personas.faustina.biografia+=' En Las Palmas, Faustina se ocupó de cuidar a su suegra María Dolores.';
+enriquecer('doloresO','epoca11 barrio','cuidados consejos');
+archivo.personas.doloresO.biografia+=' En Las Palmas contaba con una habitación para ella y con los cuidados de su nuera Faustina.';
+enriquecer('bibiano','epoca11 ingles8','consejos tertulia');
+historiaDe('regreso').personas.push('estrella','anita','angelica','miguelB');
 const nuevasMemorias=archivo.historias.length;
 relato('columnas','Las camisas de don Juan y la Casa de las Columnas','Barranquillo Hondo · una casa de 1929','epoca11 pueblo','faustina bibiano marilola anaMari doloresO','columnasVoz ventaCasa casaFoto casaDetalle rutaColumnas casaAldea',[
   'Don Juan tenía su manera de planchar las camisas. Las dejaba en el baño y esperaba que el vapor hiciera su trabajo. Así recuerda la familia la austeridad con la que vivían en casa.',
@@ -106,13 +143,13 @@ relato('molino','Faustina en el molino de viento','El Cruce · La Aldea · 1905'
   'La memoria familiar dice que los Sánchez dejaron el molino al Ayuntamiento. Las actas de unas jornadas sobre patrimonio industrial confirman que el Ayuntamiento recuperó Los Majanos y otros dos molinos. Falta el documento que precise cómo y cuándo se hizo la entrega.',
   'Hay un segundo molino que podía llevar a confusión. Una foto de Francisco Rojas muestra el de Pedro Sánchez Rodríguez, en La Ladera. Sus hijos lo explotaron hasta mediados de los cincuenta y el molino se derribó en los setenta. No se ha identificado a ese Pedro como el padre de don Juan.'
 ], 'Los Majanos es la hipótesis mejor apoyada. El nombre del constructor y el lugar coinciden con el relato. Queda por documentar la filiación de Francisco y la transmisión del inmueble. Las vistas del pueblo y los cultivos son de contexto.');
-relato('doble','Primos por los dos lados','Ramos, Sánchez y Ríos · cuatro generaciones','pueblo guanarteme','anaMari alberto estela hermanoE albertoH pacoH estelita piedad faustina paco ramos magdalena','familiaRios familiaS seis testimonio registro',[
-  'Alberto, Paco, Estelita y Piedad son los cuatro hijos de Estela Ríos Martín y Alberto Ramos Barrionuevo. Hay dos caminos para llegar desde ellos a los hijos de Ana María Sánchez Ramos.',
-  'El primero es el más corto. Estela y el padre de los Ríos Sánchez son hermanos. Por ese lado, los hijos de uno y otro son primos hermanos.',
+relato('doble','Primos por los dos lados','Ramos, Sánchez y Ríos · cuatro generaciones','pueblo guanarteme','anaMari alberto estela hermanoE diego daniel albertoH pacoH estelita piedad faustina paco ramos magdalena','hijosRios dobleRios familiaRios familiaS seis testimonio registro',[
+  'Alberto, Paco, Estelita y Piedad son los cuatro hijos de Estela Ríos Martín y Alberto Ramos Barrionuevo. Hay dos caminos para llegar desde ellos a Diego y Daniel, los hijos de Ana María Sánchez Ramos y José Ríos Martín.',
+  'El primero es el más corto. Estela y José Ríos Martín son hermanos. Por ese lado, los hijos de uno y otro son primos hermanos.',
   'El segundo camino pasa por La Aldea. Faustina y Paco Ramos León eran hermanos. Sus hijos Ana María Sánchez Ramos y Alberto Ramos Barrionuevo son primos hermanos. Una generación más abajo, los hijos de ambos son primos segundos.',
   'Por eso los mismos cuatro nombres aparecen en las dos historias. La rama paterna comparte abuelos y la materna comparte bisabuelos, Francisco Ramos Díaz y María Magdalena León Llarena.'
 ], 'Los cuatro hijos se presentan por sus nombres familiares. El orden de las fichas no indica edad.');
-relato('cuevas','Vicente y las noches de Las Cuevas','Las Palmas · años sesenta','canteras guanarteme','vicente bibiano marcos pedroO','cuevasVoz cuevasFoto terraza52 salaCuevas baile50 hermanosS',[
+relato('cuevas','Vicente y las noches de Las Cuevas','Las Palmas · años sesenta','paseo canteras','vicente bibiano marcos pedroO','cuevasVoz cuevasFoto terraza52 salaCuevas baile50 hermanosS',[
   'A Vicente, uno de los hermanos de papá Juan, la familia lo recuerda yendo a una sala de fiestas en los años sesenta. El nombre que ha quedado en casa es Las Cuevas.',
   'Una recopilación de los locales de entonces sitúa una sala llamada Las Cuevas en el paseo de Las Canteras, en la esquina con Pedro del Castillo Westerling. El recuerdo de otro autor la sitúa entre los lugares de baile de finales de los cincuenta.',
   'En 1952 ya se había tramitado un expediente para instalar una terraza temporal ante el bar Las Cuevas. Años después, una fotografía del paseo en el invierno de 1965 deja ver el rótulo del local en primer plano.',
@@ -130,16 +167,30 @@ relato('rosa','La Rosa y el agua de Jerez','La Aldea · tierras y riego','epoca9
   'En los inventarios aparecen por separado un estanque y almacén de los Sánchez en Los Manantiales y un pozo con estanque y cantonera en El Barranco. La cantonera servía para repartir el agua.',
   'En un relato sobre las lluvias, el cronista usa también el árbol de los Sánchez como referencia para orientarse en Los Espinos. Las coincidencias de apellido ayudan a buscar, pero no permiten atribuir estos lugares a una familia concreta.'
 ], 'La finca de La Rosa, el almacén, el pozo y el árbol son cuatro referencias distintas. No se han asignado linderos ni se ha deducido la titularidad actual de ninguna propiedad.');
-relato('piso','El piso de arriba','Las Palmas · memoria de los hermanos','barrio isleta','marilola juanS pedroS doloresO anaMari vicente navas','estudios dosAnos seis mariNavas',[
+relato('piso','El piso de arriba','Las Palmas · memoria de los hermanos','barrio isleta','faustina doloresO marilola juanS pedroS anaMari vicente marcos navas','cuidados estudios dosAnos seis mariNavas consejos',[
   'En la memoria de la familia, el piso de arriba era el de los estudiantes. Allí se quedaban los tres hijos mayores de don Juan y Faustina, Mari Lola, Juan y Pedro.',
-  'Por aquellos años llevaron a la abuela María Dolores a Las Palmas. Su nieta Ana María recuerda los dos años que compartió con ella en La Isleta.',
+  'Cuando llevaron a María Dolores a Las Palmas, una de las habitaciones quedó para ella. La cuidaba su nuera Faustina Ramos León, la madre de los tres estudiantes. Ana María, la cuarta de los hermanos, recuerda los dos años que compartió con su abuela en La Isleta.',
+  'Los hermanos de don Juan vivían por entonces en lugares distintos. Vicente estaba en Las Palmas. Pepito se quedó en La Aldea, en casa de su madre.',
   'Los recuerdos de los estudios y los de la vida de casada de Mari Lola sirven para separar distintas etapas. Su marido se apellidaba Navas. Falta fechar el matrimonio y ordenar las estancias de cada uno de los hermanos.'
 ], 'Las fotos sitúan La Isleta, uno de los barrios de este relato. No representan la casa ni el piso de los estudiantes.');
+relato('disa','El consejo de don Juan a Pepito','La Aldea · los hermanos Sánchez Ojeda','pueblo ingles8','bibiano marcos vicente doloresO','consejos tertulia pepito etapas repostaje titulo42',[
+  'El mayor de los hermanos era maestro. La familia recuerda que, por haber podido estudiar una carrera, don Juan se sentía especialmente responsable de los demás. Cuando el negocio sufrió pérdidas, le propuso a Pepito, el menor, que fuera a La Aldea y montara una gasolinera.',
+  'En casa distinguen los destinos de los hermanos. Vicente vivía en Las Palmas. Pepito se quedó en La Aldea, en casa de María Dolores.',
+  'En marzo de 2006 Francisco Suárez Moreno contó en Artevirgo que las tertulias con Pepito tenían lugar en la Disa. En junio publicó aquel relato en BienMeSabe. El lugar de las conversaciones encaja con la memoria familiar. Aún falta una licencia o un contrato que permita saber si Pepito regentó la estación.',
+  'También existe una foto de un punto de repostaje en Los Espinos, junto a Los Machitos, a principios de los años treinta. Su pie menciona a Juan María Sánchez. Es una referencia anterior y no se ha probado relación entre los dos negocios.'
+], 'El cronista escribió las dos versiones de la tertulia. Constituyen un único testimonio. La iniciativa de la gasolinera se conoce por la familia.');
+relato('doce','Los tres de La Habana y los nueve de La Aldea','Cuba y Gran Canaria · testimonio de 2012','luz epoca11','ana paco cronista '+archivo.familias.barrionuevo.hijos.join(' '),'testimonio solfeo',[
+  'José Antonio Ramos dejó una lista que permite reunir en una misma rama a los doce hijos de Paco Ramos León y Ana María Barrionuevo Roig. La publicó en 2012 al contar la historia de su padre, Héctor Cubaldo.',
+  'Bebito, José Antonio y Maruca nacieron en Cuba. En 1928 llegaron a La Aldea con sus padres. Allí nacieron Estrella, Alberto, Juan, Nicolás, Elena, Lorenza, Anita, Angélica y Miguel Ángel.',
+  'Los seis hijos de Faustina, la hermana de Paco, son primos hermanos de esos doce hermanos. Por uno de ellos, Alberto, la familia volvió a emparentar con los Ríos.'
+], 'El orden sigue la relación escrita por José Antonio. Los apodos y las fechas quedan sujetos a contraste con las actas de nacimiento.');
 historiaDe('almacen').fuentes.push('etapas');
 historiaDe('almacen').parrafos.push('La familia recuerda que, en la etapa en que algunos de los hermanos vivían ya en Las Palmas, tuvieron que empezar a vender el negocio. No se conoce aún la fecha de esas operaciones ni qué parte de la empresa comprendían.');
 archivo.historias.unshift(...archivo.historias.splice(nuevasMemorias));
 archivo.documentos.unshift(...[
  ['casaFoto','foto','Figuras 6 y 7 · Casa de las Columnas','Arriba se ve al maestro de obras en 1929. Debajo, la fachada años después. El libro llama al edificio casa de Antonio Rosas.','faustina bibiano anaMari marilola','columnas'],
+ ['tertulia','voz','13 mar 2006 · Artevirgo','El cronista identifica a Marcos y recuerda las tertulias en la Disa. No especifica quién gestionaba la estación.','bibiano marcos','disa'],
+ ['repostaje','foto','Fig. 15 · Los Espinos','Camioneta de Pancho Rosales junto a Los Machitos. Era otro punto de suministro.','marcos','disa'],
  ['majanos','registro','Pág. 45 · nota 59','El último párrafo recoge el nombre de Francisco Ramos Díaz y la construcción de Los Majanos en 1905.','ramos faustina','molino'],
  ['araujo','foto','Años cuarenta · La Sociedad','Busca al número siete, Alberto Ramos, junto al otro saxofonista. Aún no se ha cotejado el segundo apellido.','alberto ana','alberto'],
  ['cuevasFoto','foto','Invierno de 1965 · Las Canteras','El artículo identifica el rótulo de Las Cuevas en el paseo. La imagen ilustra la época que recuerda la familia.','vicente','cuevas'],
@@ -157,6 +208,244 @@ archivo.documentos.unshift(...[
 ].map(([ref,tipo,lugar,nota,ids,historia])=>({ref,tipo,lugar,nota,personas:ids.split(' '),historia})));
 hito(1905,0,'El molino de Los Majanos','La bibliografía atribuye su construcción a un Francisco Ramos Díaz. El parentesco con Faustina procede del relato familiar y queda por corroborar en los documentos del molino.','ramos','aldea','majanos','epoca9','Identidad por cotejar');
 archivo.hitos.at(-1).otras=['molinoVoz','obraMolinos'];
+
+Object.assign(archivo.fuentes,{
+  padresRios:['Juan Ríos y Piedad Martín','Memoria familiar','Diego identifica a sus abuelos paternos y a dos de sus hijos, José y Estela Ríos Martín. Aún se desconocen los segundos apellidos de Juan y Piedad.'],
+  hermanosOjeda:['Lali y Juan Antonio','Memoria familiar','La familia confirma que Eulalia, conocida como Lali, y su hermano menor Juan Antonio son hijos de María del Carmen Ramos León y Pepe Ojeda. Recuerda el interés de Juan Antonio por los inventos.'],
+  casasFrancisco:['Del molino a la plaza','Testimonio familiar','La familia describe a Francisco Ramos Díaz como un aventurero. Vivió en el molino, al igual que su hija Faustina, hizo una casa en la carretera y después otra cerca de la plaza. El relato atribuye a esta última un uso para mayores y luego oficinas del Ayuntamiento. Su localización exacta sigue en estudio.']
+});
+persona('juanRios','Juan','Ríos','m',3,'Rama paterna','',
+  'Padre de José y Estela Ríos Martín. Por José es abuelo de Diego y Daniel. Por Estela es abuelo de Alberto, Paco, Estelita y Piedad. Su nombre procede de la familia. Falta documentar su segundo apellido, su lugar de nacimiento y su oficio.',
+  'bahia canteras','padresRios hijosRios familiaRios','Abuelo Juan Ríos');
+persona('piedadM','Piedad','Martín','f',3,'Rama paterna','',
+  'Madre de Estela y José Ríos Martín. Dos personas de la familia llevan el mismo nombre. Piedad Martín es la abuela y Piedad, hija de Estela y Alberto, es su nieta. Las partidas de José o de Estela permitirían completar los apellidos de sus padres.',
+  'canteras bahia','padresRios hijosRios familiaRios','Abuela Piedad');
+archivo.familias.riosMartin={titulo:'Ríos Martín',padres:['juanRios','piedadM'],hijos:['hermanoE','estela'],fuente:'padresRios'};
+archivo.hermandad=archivo.hermandad.filter(([a,b])=>!(a==='hermanoE'&&b==='estela'));
+for(const id of ['diego','daniel','hermanoE','estela',...hijosEstela]){
+  archivo.personas[id].fuentes.push('padresRios');
+}
+archivo.personas.hermanoE.biografia='Hijo de Juan Ríos y Piedad Martín. '+archivo.personas.hermanoE.biografia;
+archivo.personas.estela.biografia='Hija de Juan Ríos y Piedad Martín. '+archivo.personas.estela.biografia;
+archivo.personas.piedad.biografia+=' Comparte nombre con su abuela materna, Piedad Martín.';
+const dobleHistoria=historiaDe('doble');
+dobleHistoria.personas.push('juanRios','piedadM');
+dobleHistoria.fuentes.push('padresRios');
+dobleHistoria.parrafos[1]='El primer camino pasa por los hermanos José y Estela Ríos Martín. Sus hijos comparten dos abuelos, Juan Ríos y Piedad Martín. Por esa rama son primos hermanos.';
+persona('lali','Eulalia','','f',4,'Lali','',
+ 'Hija de Titi Carmen y Pepe Ojeda. En la familia la llaman Lali. Es la hermana mayor de Juan Antonio. Su madre y Faustina eran hermanas, de modo que Lali es prima hermana de los seis Sánchez Ramos.',
+ 'pueblo epoca11','hermanosOjeda familiaS seis','Lali · rama Ojeda Ramos');
+persona('juanA','Juan Antonio','','m',4,'Hermano de Lali','',
+ 'Hijo de Titi Carmen y Pepe Ojeda. Es el hermano menor de Lali. En la familia recuerdan su interés por los inventos. Todavía no se ha identificado un objeto, un plano o una fotografía que permita contar en qué trabajaba.',
+ 'pueblo esperanza','hermanosOjeda familiaS seis','inventos · rama Ojeda Ramos');
+archivo.familias.ojedaR.hijos=['lali','juanA'];
+archivo.familias.ojedaR.fuente='hermanosOjeda';
+for(const id of ['carmen','pepeO']){
+  archivo.personas[id].fuentes.push('hermanosOjeda');
+  archivo.personas[id].biografia+=' Sus hijos son Eulalia, a quien llaman Lali, y Juan Antonio, el menor.';
+}
+archivo.fuentes.primosOjeda=['Primos por Titi Carmen','Parentesco deducido','La madre de Lali y Juan Antonio era hermana de Faustina y de Paco. Los hijos de los tres hermanos son primos hermanos.'];
+for(const a of archivo.familias.ojedaR.hijos)for(const b of [...archivo.familias.sanchez.hijos,...archivo.familias.barrionuevo.hijos])archivo.primos.push([a,b,'primosOjeda']);
+const molinoR=historiaDe('molino');
+molinoR.fuentes.push('casasFrancisco');
+molinoR.parrafos.splice(1,0,'A Francisco lo recuerdan como un aventurero. También él vivió en el molino. En la memoria de sus descendientes hay después dos casas distintas. Una se la hizo en la carretera. La otra estaba cerca de la plaza del pueblo.');
+molinoR.parrafos.push('La familia recuerda que el Ayuntamiento compró la casa cercana a la plaza y que primero se destinó a las personas mayores y más tarde a oficinas municipales. La identificación del edificio y las fechas siguen pendientes. La Casa de las Columnas corresponde a otra historia, la de Faustina y don Juan.');
+archivo.personas.ramos.fuentes.push('casasFrancisco');
+archivo.personas.ramos.biografia+=' Sus descendientes lo describen como un aventurero y recuerdan las dos casas que se hizo, en la carretera y cerca de la plaza.';
+archivo.personas.faustina.fuentes.push('casasFrancisco');
+const otrasMemorias=archivo.historias.length;
+relato('rios','Las dos Piedad de la familia','Ríos Martín · tres generaciones','paseo canteras','piedadM juanRios piedad hermanoE estela anaMari alberto diego daniel albertoH pacoH estelita','padresRios hijosRios familiaRios dobleRios',[
+  'Piedad Martín es la abuela de la rama Ríos. En la generación de sus nietos vuelve a aparecer su nombre. Piedad es una de las hijas de Estela y de Alberto Ramos Barrionuevo.',
+  'Juan Ríos y Piedad Martín son los padres de José y de Estela. De José y Ana María Sánchez Ramos descienden Diego y Daniel. Por Estela llegan los otros cuatro nietos identificados hasta ahora, Alberto, Paco, Estelita y Piedad.',
+  'Al abrir el dibujo del doble parentesco se puede seguir la rama de los Ríos por el centro. A ambos lados aparecen Faustina y Paco Ramos León, los dos hermanos de los que descienden los primos por la otra rama.'
+], 'El testimonio familiar permite enlazar estas tres generaciones. Los lugares de origen y los segundos apellidos de los abuelos siguen sin documentar. Las imágenes de Las Canteras son de contexto.');
+relato('lali','Titi Carmen, Lali y Juan Antonio','Rama Ojeda Ramos · recuerdos de familia','pueblo epoca11','carmen pepeO lali juanA faustina anaMari','hermanosOjeda familiaS primosOjeda seis',[
+  'A la hermana de mamá Faustina la llamaban Titi Carmen. Se llamaba María del Carmen Ramos León. Ella y Pepe Ojeda fueron los padres de Eulalia y Juan Antonio.',
+  'Eulalia es Lali. A Juan Antonio, el menor, le interesaban los inventos. Ese recuerdo viene de la familia y por ahora no se ha atribuido a Juan Antonio ningún invento concreto.',
+  'En la generación de Ana María, Lali y Juan Antonio son primos hermanos de los seis Sánchez Ramos. Para comprobar el parentesco en el árbol se puede subir una generación y pasar de Carmen a su hermana Faustina.'
+]);
+archivo.historias.unshift(...archivo.historias.splice(otrasMemorias));
+
+Object.assign(archivo.fuentes,{
+  boeJose:['José Ríos Martín en el BOE','BOE n.º 8 · 9 ene 1975 · pág. 456','En Las Palmas, primer tribunal, apartado de profesores, el número 10 corresponde a José Ríos Martín. La familia confirma que es el padre de Diego y Daniel. La orden de nombramiento empieza en la página 438.','https://www.boe.es/boe/dias/1975/01/09/pdfs/A00438-00464.pdf#page=19'],
+  ordenJose:['La orden de ingreso en el cuerpo de EGB','Ministerio de Educación y Ciencia · BOE-A-1975-371','La orden de 23 de diciembre de 1974 aprueba el concurso-oposición convocado el 5 de marzo y nombra profesores a quienes aparecen en la relación adjunta.','https://www.boe.es/buscar/doc.php?id=BOE-A-1975-371'],
+  joseConfirmado:['El maestro de la rama Ríos','Testimonio familiar','Su hijo confirma que el José Ríos Martín de las oposiciones de EGB de 1974 es su padre. La filiación con Juan Ríos y Piedad Martín procede del mismo testimonio.'],
+  plazaMapa:['El centro de La Aldea a través del tiempo','Ayuntamiento de La Aldea · Memoria histórica comercial I','Plano de las calles alrededor de la plaza. Distingue el caserío antiguo, las ampliaciones de comienzos del siglo XX y el crecimiento posterior. Permite buscar referencias a la vivienda de Francisco sin asignarle una dirección.','https://laaldeasanicolas.es/wp-content/uploads/la-plaza.pdf#page=1'],
+  plazaAntes:['La Plaza, El Barrio y La Palmilla','Ayuntamiento de La Aldea · Memoria histórica comercial II','El recorrido por la calle Real recoge fotografías de la época y recuerda los comercios del pueblo. Incluye la plazoleta en 1959.','https://laaldeasanicolas.es/wp-content/uploads/la-plaza2.pdf#page=1']
+});
+enriquecer('ramos','epoca11 plaza','plazaMapa plazaAntes');
+enriquecer('faustina','epoca11 plaza','plazaMapa plazaAntes');
+enriquecer('hermanoE','paseo barrio','boeJose ordenJose joseConfirmado');
+archivo.personas.hermanoE.fecha='Maestro · EGB';
+archivo.personas.hermanoE.alias+=' · maestro · EGB';
+archivo.personas.hermanoE.biografia='Hijo de Juan Ríos y Piedad Martín y hermano de Estela. José fue maestro. Tras las oposiciones de 1974, su nombramiento como profesor de EGB apareció en el BOE de enero de 1975. Su hijo ha confirmado que el número 10 del primer tribunal de Las Palmas corresponde a su padre. Con Ana María Sánchez Ramos tuvo dos hijos, Diego y Daniel.';
+historiaDe('molino').fuentes.push('plazaMapa','plazaAntes');
+historiaDe('rios').fuentes.push('boeJose','joseConfirmado');
+const relatosDocumentales=archivo.historias.length;
+relato('jose','José Ríos Martín, maestro de EGB','Las Palmas · 1974 y 1975','paseo epoca11','hermanoE anaMari juanRios piedadM diego daniel bibiano','boeJose ordenJose joseConfirmado padresRios hijosRios titulo42 espinos',[
+  'Para encontrar a José Ríos Martín en el boletín hay que abrir la página 456, localizar Las Palmas, bajar al primer tribunal y leer el número 10 de la lista de profesores. La familia ha confirmado que es el padre de Diego y Daniel.',
+  'La oposición se convocó el 5 de marzo de 1974. El 23 de diciembre se firmó la orden que aprobaba el expediente y nombraba profesores de Educación General Básica a los aspirantes incluidos en la relación. El boletín la publicó el 9 de enero de 1975.',
+  'Por la rama de Ana María, el abuelo de Diego y Daniel también había sido maestro. Don Juan obtuvo su título el 3 de diciembre de 1930 y años después se hizo cargo de los niños de Los Espinos. Las dos ramas familiares se encuentran así en las páginas dedicadas al magisterio.'
+], 'El documento da el tribunal y el nombramiento. Para identificar la primera escuela de José hace falta su destino. El número 10 indica la posición en esta relación.');
+archivo.historias.unshift(...archivo.historias.splice(relatosDocumentales));
+archivo.documentos.unshift(...[
+ ['boeJose','registro','9 ene 1975 · pág. 456','Busca Las Palmas, primer tribunal, profesores, número 10. La familia reconoce al maestro de la rama Ríos.','hermanoE','jose'],
+ ['ordenJose','registro','Orden de 23 dic 1974','La orden de ingreso de los profesores de EGB comienza en la página 438.','hermanoE','jose'],
+ ['plazaMapa','registro','Plano · casco antiguo','El mapa permite comparar la plaza, las calles y los edificios por época, sin atribuirles propietarios.','ramos faustina','molino'],
+ ['plazaAntes','foto','Calle Real y La Plaza','Plano y fotografías de comercios y espacios públicos. La casa familiar está pendiente de localizar.','ramos faustina','molino']
+].map(([ref,tipo,lugar,nota,ids,historia])=>({ref,tipo,lugar,nota,personas:ids.split(' '),historia})));
+hito(1975,0,'El nombramiento de José Ríos Martín','El 9 de enero el BOE publicó la orden del 23 de diciembre anterior. José figura en la relación del primer tribunal de Las Palmas. Se desconoce el destino docente.','hermanoE','','boeJose','paseo','Boletín oficial');
+archivo.hitos.at(-1).otras=['ordenJose','joseConfirmado'];
+
+
+// El proyecto comunitario, las casas de la plaza y los locales de la familia.
+const primerasHistorias=archivo.historias.length;
+Object.assign(archivo.fuentes,{
+  hijosMarcos:['Lidia, Pedrín y Loli','Testimonio familiar','Diego confirma que son hijos de Marcos Sánchez Ojeda, Pepito, y Carmela. Identifica a José Pedro como marido de Lidia y recuerda cómo ella recogía los saberes de los mayores de La Aldea.'],
+  primosPepito:['Dos grupos de primos hermanos','Parentesco familiar','Marcos y Bibiano eran hermanos. Los tres hijos de Pepito y Carmela son primos hermanos de los seis hijos de don Juan y Faustina.'],
+  fedacVivos:['Las casas y los oficios de los museos vivos','FEDAC · Cabildo de Gran Canaria','La ficha de la Fundación identifica a los dos directores y al voluntariado. Incluye fotografías y describe las actividades de los museos.','https://fedac.org/museosetnograficos/museos-vivos-proyecto-comunitario-de-la-aldea/'],
+  relatoVivos:['El proyecto contado por sus maestros','Lidia Sánchez González y José Pedro Suárez Espino · págs. 86 y siguientes','Explican cómo los mayores enseñaban sus oficios. La comunicación da el nombre de Lidia Esther Sánchez González al mencionar el reconocimiento que recibió en 2011.','https://dialnet.unirioja.es/descarga/libro/708331.pdf#page=86'],
+  entrevistaLidia:['La música de Lidia y los bailes de José Pedro','Moisés Aday Rodríguez Gutiérrez · BienMeSabe, 9 feb 2021','José Pedro nombra a su esposa, explica qué hacía cada uno y recuerda sus comienzos con escolares y familias de barrios alejados.','https://www.bienmesabe.org/noticia/2021/Febrero/entrevista-a-jose-pedro-suarez'],
+  inicioVivos:['Desde 1980 en La Aldea','Gobierno de Canarias · Educación','La Consejería fecha el comienzo del proyecto en 1980 y da acceso a materiales sobre juguetes, canciones y tradiciones del municipio.','https://www.gobiernodecanarias.org/educacion/web/programas-redes-educativas/programas-educativos/ensenas/proyectos-y-programas/proyecto-cultural-de-desarrollo-comunitario-de-la-aldea/index.html'],
+  premioVivos:['Premio Canarias de Cultura Popular','BOC n.º 73 · 15 abr 2003, anuncio 630','El galardón se concedió al Proyecto Cultural de Desarrollo Comunitario de La Aldea de San Nicolás.','https://www.gobiernodecanarias.org/boc/2003/073/pda/007.html'],
+  pregonVivos:['Los dos maestros en el pregón','Redacción BienMeSabe y J. Araujo, Infonorte Digital · 4 sep 2005','En la plaza nueva se escucharon las voces de los vecinos y se proyectaron antiguas imágenes de las fiestas de El Charco. La crónica incluye una foto de los pregoneros.','https://www.bienmesabe.org/noticia/2005/septiembre/los-directores-del-proyecto-de-desarrollo-comunitario-de-la-aldea-leyeron-anoche-el-pregon-de-las-fiestas'],
+  jornadasVivos:['La zapatería y el almacén de Los Velázquez','BienMeSabe · 22 nov 2005','La convocatoria de las XIV Jornadas anuncia la apertura de la zapatería Naso y del almacén de empaquetado Los Velázquez como espacios del proyecto.','https://www.bienmesabe.org/noticia/2005/noviembre/xiv-jornadas-educativas-de-cultura-popular-la-aldea-de-san-nicolas'],
+  fotosGanania:['Los mayores y los niños en La Gañanía','BienMeSabe · 20 ago 2026','Dos imágenes del museo. La segunda identifica, de izquierda a derecha, a Carmelo, José Pedro y Antonio.','https://www.bienmesabe.org/noticia/2026/08/la-ganania-se-queda-en-la-aldea']
+});
+const fotosProyecto=[
+ ['pregon2','José Pedro y Lidia, pregoneros','2005','Redacción BienMeSabe · J. Araujo, Infonorte Digital','Fotografía de los dos maestros publicada al día siguiente del pregón de las fiestas de La Aldea.','pregonVivos','https://www.bienmesabe.org/revista_uploads/Image/Imagenes%20Varias/directores%20proyecto%20comunitario.jpg','Retrato'],
+ ['oficios','Una clase en La Gañanía','Publicada en 2026','Redacción BienMeSabe','Los niños se sientan en el patio con los mayores. El museo es una de las casas del proyecto que impulsaron Lidia y José Pedro.','fotosGanania','https://www.bienmesabe.org/revista_uploads/museo-ganania-aldea-mayores-ninos-6a86e41c26eb3.jpg','Del lugar'],
+ ['vivos','José Pedro toma la palabra','Publicada en 2021','BienMeSabe · entrevista de Moisés Aday Rodríguez Gutiérrez','La entrevista presenta a José Pedro Suárez y recoge su testimonio sobre las primeras clases en la residencia escolar.','entrevistaLidia','https://www.bienmesabe.org/revista_uploads/af1728d23b4167c855ca1c319a41f15441920e5e.jpg','Retrato'],
+ ['ganania','Carmelo, José Pedro y Antonio','Publicada en 2026','Redacción BienMeSabe','De izquierda a derecha, los tres protagonistas identificados en el pie de la fotografía de La Gañanía.','fotosGanania','https://www.bienmesabe.org/revista_uploads/ganania-aldea-carmelo-jose-pedro-antonio-rubio-6a86e48f7258b.jpg','Retrato'],
+ ['jor6','Un homenaje en las jornadas de cultura popular','Publicada en 2005','Redacción BienMeSabe','Imagen de la convocatoria de las jornadas educativas de La Aldea. No se asignan identidades a los participantes.','jornadasVivos','https://www.bienmesabe.org/revista_uploads/Image/Imagenes%20Varias/homenajeisidroaldea.jpg','De época']
+];
+for(const [id,titulo,fecha,autor,desc,ref,url,tipo] of fotosProyecto){
+  originales[id]=url;
+  foto(id,titulo,fecha,autor,desc,'CC BY-NC 4.0',tipo);
+  Object.assign(archivo.fotos[id],{src:'photos/'+id+(['oficios','ganania'].includes(id)?'.jpg':'.png'),publicacion:archivo.fuentes[ref][3]});
+}
+const docVivos='hijosMarcos entrevistaLidia pregonVivos fedacVivos relatoVivos inicioVivos premioVivos fotosGanania jornadasVivos';
+persona('lidia','Lidia','Sánchez González','f',4,'Maestra de música','aldea',
+ 'Hija de Pepito y Carmela, hermana de Pedrín y Loli y prima hermana de Ana María. En la residencia escolar, Lidia abrió las clases a las canciones que sabían las familias. Con su marido, José Pedro Suárez Espino, llevó ese trabajo a los museos vivos de La Aldea. Él recuerda que Lidia se ocupaba de la música y él de los bailes.',
+ 'pregon2 oficios ganania jor6 vivos epoca10',docVivos+' primosPepito','Lidia Esther Sánchez González · museos vivos · música');
+persona('josePedro','José Pedro','Suárez Espino','m',4,'Maestro de baile tradicional','aldea',
+ 'Maestro en la residencia escolar de La Aldea y marido de Lidia Sánchez González. Enseñaba los bailes que aprendía de quienes los habían vivido. Con Lidia dirigió el proyecto comunitario y en 2005 los dos dieron el pregón de las fiestas del pueblo.',
+ 'vivos pregon2 ganania oficios jor6',docVivos,'José Pedro Suárez · museos vivos · bailes');
+persona('pedrin','Pedrín','','m',4,'Hijo de Pepito y Carmela','',
+ 'En casa lo llaman Pedrín. Es hermano de Lidia y Loli. Su padre Marcos era el menor de los hermanos Sánchez Ojeda. Por esa rama, Pedrín es primo hermano de los seis Sánchez Ramos.',
+ 'epoca11 pueblo','hijosMarcos primosPepito','Pedrín Sánchez');
+persona('loli','Loli','','f',4,'Hija de Pepito y Carmela','',
+ 'Loli es hermana de Lidia y Pedrín. Su madre, Carmela, era de La Isleta y su padre, Pepito, se quedó en La Aldea. En la otra rama, la de su tío don Juan, están sus primos Sánchez Ramos.',
+ 'pueblo isleta','hijosMarcos primosPepito vozCarmela consejos','Loli Sánchez');
+archivo.personas.josePedro.retrato='vivos';
+const hermanosLidia=['lidia','pedrin','loli'];
+Object.assign(archivo.familias.carmela,{hijos:hermanosLidia,porHijo:Object.fromEntries(hermanosLidia.map(id=>[id,'hijosMarcos']))});
+archivo.familias.vivos={titulo:'Lidia y José Pedro',padres:['lidia','josePedro'],hijos:[],fuente:'entrevistaLidia'};
+for(const a of hermanosLidia)for(const b of archivo.familias.sanchez.hijos)archivo.primos.push([a,b,'primosPepito']);
+for(const a of ['marcos','carmela']){
+  enriquecer(a,archivo.personas[a].fotos[0]+' pregon2','hijosMarcos pregonVivos');
+  archivo.personas[a].biografia+=' Sus hijos son Lidia, Pedrín y Loli.';
+}
+enriquecer('anaMari',archivo.personas.anaMari.fotos[0],'primosPepito');
+relato('vivos','Los mayores tomaron la palabra','La Aldea · desde 1980','pregon2 oficios vivos ganania jor6','lidia josePedro marcos carmela pedrin loli anaMari',docVivos+' primosPepito',[
+ 'El 3 de septiembre de 2005, Lidia Sánchez González y José Pedro Suárez Espino dieron el pregón de La Aldea. En el anfiteatro se oyeron también las voces de vecinos que ya habían muerto. En la pantalla aparecieron imágenes de las fiestas de El Charco.',
+ 'La historia había empezado en la residencia escolar. A las clases llegaban niños de Tasarte, Tasartico y otros lugares alejados del casco. Los dos maestros quisieron que sus familias entraran también en la escuela. Lidia se ocupaba de la música. José Pedro, su marido, de los bailes.',
+ 'En los museos vivos, el capataz jubilado volvía al almacén de tomates para enseñar cómo se trabajaba. La maestra jubilada recibía a los niños en una escuela de otra época. En otras casas se podía amasar, hacer queso o aprender en qué consistía el trabajo de un zapatero.',
+ 'En 2003 el proyecto recibió el Premio Canarias de Cultura Popular. Dos años después, las jornadas educativas anunciaron la incorporación de la zapatería Naso y el almacén de Los Velázquez.',
+ 'Para los Sánchez Ramos, la maestra que dirigía la música era su prima Lidia, hija de Pepito y Carmela. Su padre y don Juan eran hermanos.'
+],'El almacén del museo y los almacenes que recuerda la familia tienen historias distintas. La documentación consultada no permite identificarlos como un mismo edificio.');
+hito(1980,0,'Las familias entran en la escuela','El proyecto comunitario comienza en La Aldea. Lidia y José Pedro trabajan con las familias del alumnado para recuperar canciones, bailes y oficios.','lidia josePedro','aldea','inicioVivos','oficios','Educación · Canarias');
+archivo.hitos.at(-1).otras=['entrevistaLidia','fedacVivos'];
+hito(2003,0,'El Premio Canarias de Cultura Popular','El proyecto comunitario de La Aldea recibe el galardón por la labor educativa y etnográfica de sus participantes.','lidia josePedro','aldea','premioVivos','jor6','Boletín oficial');
+hito(2005,0,'Las voces del pregón','El 3 de septiembre, Lidia y José Pedro dan el pregón acompañados por las voces grabadas de los vecinos.','lidia josePedro','aldea','pregonVivos','pregon2','Crónica local');
+
+
+Object.assign(archivo.fuentes,{
+  oliverCosta:['Por la playa de Las Canteras','Memoria familiar','Diego sitúa el Oliver de Alberto Ramos Barrionuevo en la zona de la playa de Las Canteras. Falta precisar la calle, el número y la época.'],
+  oliverBC:['Oliver Pub · el posavasos de Las Palmas','Biblioteca de Catalunya · SEPIC-Reserva, Àlbum Fol 48/16 · pág. 12','En el inventario de posavasos y servilletas, la entrada Oliver Pub menciona la ciudad, un dibujo y datos de contacto. Pilar Estrada donó la pieza. El inventario no la reproduce ni transcribe la dirección. El año figura como [19--?].','https://www.bnc.cat/eng/content/download/133210/1964885/file/Posagots%20i%20tovallons%20d%E2%80%99establiments%20d%E2%80%99hoteleria.pdf#page=12'],
+  licenciasOliver:['Dónde buscar la licencia de apertura','Archivo Histórico Provincial de Las Palmas · Ayuntamiento, inventario 93','La guía indica una serie de licencias entre 1965 y 1967 y libros de decretos y resoluciones entre 1952 y 1999. No contiene la licencia del Oliver. Las fechas son las de la serie documental.','https://sedeelectronica.laspalmasgc.es/textos/2/doc/Inventario_Admon_Local_AHPLP.pdf#page=1'],
+  fotoPuntilla:['La Puntilla y los quioscos de Ferreras, 1973','Mi Playa de Las Canteras · 26 sep 2023','Las casetas, los quioscos y los bajos del Real Club Victoria en una foto de Josip Ciganovio.','https://miplayadelascanteras.com/2023/09/26/la-puntilla-en-1973/'],
+  fotoPelayo:['La esquina del paseo con Pelayo','Mi Playa de Las Canteras · 24 ago 2023','A principios de los setenta la residencia y restaurante Veramar ocupaba una de las esquinas de esta calle.','https://miplayadelascanteras.com/2023/08/24/paseo-de-las-canteras-con-la-calle-pelayo-a-principios-de-la-decada-de-los-anos-setenta/'],
+  fotoReina:['El paseo junto al Reina Isabel, 1976','Mi Playa de Las Canteras · 17 ago 2024','La imagen permite reconocer las antiguas jardineras, la ropa y el ambiente del paseo.','https://miplayadelascanteras.com/2024/08/17/1976-en-el-paseo-de-las-canteras/'],
+  memoriaPlaza:['La casa, el almacén y la academia','Memoria familiar','La familia reconoce a Marinita Ramos León, la mujer de Paco Ventura, en la historia de la academia. Recuerda una casa cerca de la plaza y un gran almacén de los Ramos junto a la iglesia. Falta identificar los inmuebles en el plano.'],
+  guiaAcademia:['La academia y el cafetín en el plano de La Plaza','Francisco Suárez Moreno · Ayuntamiento de La Aldea, lámina 1','La guía menciona a Marinita León en la academia de costura y mecanografía. En Alfonso XIII, 8, sitúa desde 1945 el cafetín de Félix Ojeda. El local de Eduvigis figura en otra entrada.','https://laaldeasanicolas.es/wp-content/uploads/la-plaza.pdf#page=1'],
+  guiaMarinita:['Marinita Ramos y las casas de costura','Francisco Suárez Moreno · La Plaza, lámina 2','En el texto de la calle Juan del Río Ayala se lee Marinita Ramos y el año 1925. La lámina incluye la plaza en 1928, una escena de fiesta de 1962 y la calle Real en 1971.','https://laaldeasanicolas.es/wp-content/uploads/la-plaza.pdf#page=2'],
+  tioFelix:['El tío Félix, de los Ojeda','Testimonio familiar','Diego identifica al dueño del bar como tío de Lali y lo sitúa en la rama Ojeda de su abuelo don Juan. Quedan por precisar los enlaces con Pepe Ojeda y los Sánchez Ojeda.'],
+  guiaFelix:['El Bar Churrería Félix','Ayuntamiento de La Aldea · Establecimientos de restauración','El directorio municipal vuelve a situar el bar en Alfonso XIII, 8.','https://laaldeasanicolas.es/wp-content/uploads/Restauracion.pdf#page=1'],
+  juanFelix:['Juanito el de Félix en el campo de fútbol','Infonorte Digital · 23 jul 2022','Las fotografías identifican a Juan Ojeda Valencia en los años cincuenta y en el equipo de 1966. La semblanza nombra a su padre, a su mujer y a sus dos hijos y cuenta cómo ayudó en el bar al volver de la Península.','https://infonortedigital.com/archive/158890/juan-ojeda-valencia-in-memoriam']
+});
+originales.playa04='https://commons.wikimedia.org/wiki/File:Playa_las_canteras_paseo_palmas_de_gran_canaria.jpg';
+originales.playa07='https://commons.wikimedia.org/wiki/File:Las_Canteras_Beach_Avenue-Las_Palmas_Gran_Canaria.jpg';
+foto('playa04','Los bajos del paseo de Las Canteras','20 abr 2004','Pepelopex · Wikimedia Commons','Vista de las fachadas y del paseo. La familia sitúa el Oliver por Las Canteras. Queda por localizar la puerta del local.','CC BY-SA 3.0','Del lugar');
+foto('playa07','Un paseo por Las Canteras','10 jun 2007','Pepelopex · Wikimedia Commons','El paseo y los edificios en 2007. Las fotos de los setenta están en la historia del Oliver.','CC BY-SA 3.0','Del lugar');
+const docsOliver='oliverVoz oliverCosta oliverBC licenciasOliver fotoPuntilla fotoPelayo fotoReina';
+enriquecer('alberto','playa04 playa07 paseo canteras',docsOliver);
+archivo.personas.alberto.alias+=' · Oliver Pub · Las Canteras';
+archivo.personas.alberto.biografia+=' La familia sitúa el local por Las Canteras. Un inventario de la Biblioteca de Catalunya recoge un posavasos de un Oliver Pub en esta ciudad.';
+enriquecer('estela','playa07','oliverCosta');
+relato('oliver','La pista del Oliver','Las Canteras · Archivo de Alberto','playa04 playa07 paseo','alberto estela',docsOliver,[
+ 'La familia recuerda el Oliver, el local que tenía Alberto Ramos Barrionuevo por la playa de Las Canteras. La pista más concreta de su nombre ha aparecido lejos del paseo, en un álbum de la Biblioteca de Catalunya.',
+ 'Pilar Estrada donó un posavasos de un establecimiento de Las Palmas de Gran Canaria. Está catalogado como Oliver Pub, en el álbum Fol 48/16. La ficha dice que incluye un dibujo y datos de contacto. Para encontrarla, busca «Oliver Pub» en la página 12 del inventario.',
+ 'El catálogo no muestra el posavasos. Ver su anverso y su reverso permitiría comprobar si figura una dirección o un teléfono comercial con el que buscar el anuncio del local en una guía de época.',
+ 'Abajo hay tres fotos históricas para recorrer la playa de norte a sur. Empieza en los quioscos de La Puntilla, pasa por el Reina Isabel y termina en la esquina de Pelayo. ¿Alguno de esos tramos les resulta familiar?'
+],'El nombre y la ciudad coinciden. El vínculo con Alberto y la zona de la playa proceden del relato familiar. En las fotos del paseo todavía no se ha identificado la fachada del Oliver.');
+for(const a of ['ramos','faustina','marina','magdalena'])enriquecer(a,a==='marina'?'epoca11 plaza iglesia':archivo.personas[a].fotos[0],'memoriaPlaza guiaAcademia guiaMarinita');
+archivo.personas.marina.biografia+=' La familia la identifica con la profesora de costura y mecanografía a la que el cronista llama Marinita Ramos en una lámina y Marinita León en otra.';
+archivo.personas.marina.alias+=' · academia · mecanografía';
+relato('academia','Las dos formas de nombrar a Marinita','La plaza de La Aldea · desde 1925','epoca11 iglesia plaza','marina ventura magdalena ramos faustina','memoriaPlaza guiaAcademia guiaMarinita marinita casasFrancisco oficios',[
+ 'El cronista Francisco Suárez Moreno dejó dos pistas en una misma guía de La Aldea. En el plano de los comercios anotó una academia de costura y mecanografía a nombre de Marinita León. Al describir las casas de costura la llamó Marinita Ramos.',
+ 'La familia reconoce en ambos nombres a Marina Ramos León, Titi Marina, la mujer de Paco Ventura. La guía sitúa el inicio de la academia en 1925 y expresa dudas sobre el año de cierre. Su madre, María Magdalena, también trabajaba con la aguja. Era sastre.',
+ 'Cerca de la plaza, la familia recuerda la casa de Francisco Ramos Díaz. Junto a la iglesia había además un almacén grande de los Ramos. Queda por averiguar en qué edificios estaban la vivienda, la academia y el almacén.'
+],'La tienda de juegos de Eduvigis aparece por separado en el plano. El parecido del nombre no basta para atribuirla a Marinita.');
+persona('felix','Félix','Ojeda','m',3,'El cafetín de Félix','aldea',
+ 'La familia lo recuerda como tío de Lali, por la rama Ojeda. En la calle Alfonso XIII abrió sus puertas el cafetín que llevó su nombre. Su hijo Juan volvió a La Aldea para ayudar en el negocio. Falta precisar el parentesco exacto de Félix con don Juan Sánchez Ojeda.',
+ 'epoca11 iglesia plaza','tioFelix guiaAcademia guiaMarinita guiaFelix juanFelix','Bar de Félix · cafetín · churrería');
+persona('juanFelix','Juan','Ojeda Valencia','m',4,'Falleció en 2022','aldea',
+ 'A Juanito el de Félix también lo llamaban Juan el de la Caja. Jugó en el Imperio y en la Unión Deportiva San Nicolás. Al volver de la Península hacia 1964 ayudó a su padre en el bar. Dirigió la sucursal de la Caja Insular de Ahorros. Estaba casado con la maestra Mari Lola León.',
+ 'plaza epoca11 pueblo','juanFelix guiaAcademia guiaFelix','Juanito el de Félix · Juan el de la Caja · fútbol');
+persona('lolaLeon','Mari Lola','León','f',4,'Maestra de El Hoyo','aldea',
+ 'Dio clase durante años en El Hoyo y participó en el Colectivo de Escuelas Unitarias de La Aldea. Con Juan Ojeda Valencia tuvo a Roberto y María Eugenia.',
+ 'pueblo plaza','juanFelix','Maestra de El Hoyo');
+persona('robertoO','Roberto','','m',5,'Nieto de Félix','',
+ 'Hijo de Juan Ojeda Valencia y Mari Lola León. Hermano de María Eugenia y nieto de Félix por parte de padre.','plaza epoca11','juanFelix');
+persona('eugeniaO','María Eugenia','','f',5,'Nieta de Félix','',
+ 'Hija de Mari Lola León y Juan Ojeda Valencia. Hermana de Roberto. Su abuelo paterno daba nombre al cafetín de la calle Alfonso XIII.','epoca11 plaza','juanFelix');
+archivo.familias.felix={titulo:'El cafetín de Félix',padres:['juanFelix','lolaLeon'],hijos:['robertoO','eugeniaO'],fuente:'juanFelix'};
+archivo.filiaciones.push(['felix','juanFelix','juanFelix']);
+archivo.tios=[['felix','lali','tioFelix']];
+enriquecer('lali',archivo.personas.lali.fotos[0]+' iglesia','tioFelix');
+archivo.personas.lali.biografia+=' Uno de sus tíos era Félix Ojeda, el del cafetín.';
+enriquecer('bibiano',archivo.personas.bibiano.fotos[0],'tioFelix');
+relato('felix','Juanito el de Félix','El cafetín de la calle Alfonso XIII','epoca11 plaza iglesia','felix juanFelix lolaLeon robertoO eugeniaO lali','guiaAcademia guiaMarinita guiaFelix juanFelix tioFelix',[
+ 'En el número 8 de Alfonso XIII hubo una tienda de tejidos y después un cafetín. La memoria comercial de La Aldea sitúa allí a Félix Ojeda desde 1945. A su lado, en el 6, estuvo la imprenta Valpon.',
+ 'A su hijo Juan Ojeda Valencia lo conocían en el pueblo por dos nombres. Para unos era Juanito el de Félix, por el bar de su padre. Para otros, Juan el de la Caja, por la sucursal que dirigió en La Aldea.',
+ 'En las fotos que publicó Infonorte se puede seguir otra parte de su vida. En una posa junto a un portero en los años cincuenta. En la de la Unión Deportiva San Nicolás, hacia 1966, aparece agachado en el centro con el balón. Había regresado de la Península para ayudar en el bar y jugar en el equipo del pueblo.',
+ 'Su mujer, Mari Lola León, era maestra de El Hoyo. Sus hijos son Roberto y María Eugenia. En la familia también se recuerda a Félix como tío de Lali.'
+],'La línea de puntos une al tío con su sobrina. Falta saber por qué familiar se establece exactamente ese parentesco.');
+hito(1945,0,'El cafetín de Félix Ojeda','El inventario comercial sitúa desde este año el cafetín en el número 8 de Alfonso XIII.','felix','aldea','guiaAcademia','epoca11','Inventario municipal');
+hito(1966,0,'Juanito el de Félix con el balón','Hacia 1966 se hizo una foto de la Unión Deportiva San Nicolás. El pie identifica a Juan Ojeda Valencia en el centro de los jugadores agachados.','juanFelix','aldea','juanFelix','plaza','Fecha aproximada');
+
+
+archivo.documentos.unshift(...[
+ ['oliverBC','registro','Biblioteca de Catalunya · pág. 12','Busca «Oliver Pub» en el álbum Fol 48/16. El catálogo describe el posavasos sin mostrarlo.','alberto','oliver'],
+ ['pregonVivos','foto','La Aldea · septiembre de 2005','Los dos pregoneros y las voces de los vecinos en las fiestas.','lidia josePedro','vivos'],
+ ['juanFelix','foto','Campo de fútbol · años 50 y 60','Juan con el portero y en el centro del equipo, con el balón.','felix juanFelix lolaLeon','felix'],
+ ['guiaMarinita','foto','La Plaza · 1928, 1962 y 1971','La casa de costura aparece en la primera columna. A la derecha, dos vistas antiguas de la plaza.','marina ramos faustina','academia'],
+ ['guiaAcademia','registro','La Plaza · plano comercial','La academia, el cafetín de Félix y los locales cercanos a la iglesia.','marina felix juanFelix','academia'],
+ ['guiaFelix','registro','Alfonso XIII, 8','La dirección comercial del Bar Churrería Félix.','felix juanFelix','felix'],
+ ['fotoPuntilla','foto','Las Canteras · 1973','Quioscos y locales de La Puntilla.','alberto','oliver'],
+ ['fotoReina','foto','Las Canteras · 1976','Las antiguas jardineras frente al hotel Reina Isabel.','alberto','oliver'],
+ ['fotoPelayo','foto','Las Canteras · años 70','La desembocadura de la calle Pelayo vista desde el paseo.','alberto','oliver'],
+ ['licenciasOliver','registro','Archivo Histórico Provincial · inventario 93','Series documentales donde rastrear la licencia.','alberto','oliver'],
+ ['fotosGanania','foto','La Gañanía · 2026','Dos escenas en el museo, una de ellas con José Pedro.','lidia josePedro','vivos'],
+ ['entrevistaLidia','voz','Entrevista · 2021','José Pedro cuenta cómo se repartían el trabajo.','lidia josePedro','vivos'],
+ ['relatoVivos','voz','La Aldea · comunicación','Los maestros describen los oficios que recuperaron los vecinos.','lidia josePedro','vivos'],
+ ['fedacVivos','foto','FEDAC · museos vivos','Las casas del proyecto y sus voluntarios.','lidia josePedro','vivos'],
+ ['premioVivos','registro','BOC · 15 de abril de 2003','Premio Canarias de Cultura Popular al proyecto comunitario.','lidia josePedro','vivos']
+].map(([ref,tipo,lugar,nota,ids,historia])=>({ref,tipo,lugar,nota,personas:ids.split(' '),historia})));
+archivo.historias.unshift(...archivo.historias.splice(primerasHistorias));
+archivo.historias.unshift(archivo.historias.splice(1,1)[0]);
+
 
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
