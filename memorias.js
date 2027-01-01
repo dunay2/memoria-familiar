@@ -524,6 +524,60 @@ archivo.personas.diego.descendencia='Hijas de Diego';
 archivo.personas.isabel.descendencia='Hijos de Isabel';
 archivo.fuentes.hijosRios[2]+=' Diego menciona a sus hijas.';
 archivo.fuentes.ramaIsabel[2]+=' Diego menciona también a los hijos de Isa.';
+archivo.fuentes.horchateria=['Los helados de Miguelito y sus hijos','La Aldea de Juan Antonio · enero de 2009','El vecino recuerda la horchatería de Miguelito, la formación de Néstor y sus hijos Rayko e Ithaysa.','https://premioseideas.blogspot.com/2009/01/'];
+archivo.fuentes.familiaMusical=['Miguel, Néstor y Rayko','BienMeSabe · abril de 2010','La reseña de Eternamente identifica a Néstor José León y Rayko León como hijo y nieto de Miguel León Martín.','https://www.bienmesabe.org/noticia/2010/abril/eternamente-nuevo-trabajo-discografico-del-cantante-ivan-montesdeoca-en-colaboracion-con-el-pianista-rayko-leon'];
+archivo.fuentes.entrevistaRayko=['Rayko recuerda a su abuelo','Enrique Mateu · Canarias Cultura · febrero de 2013','Rayko habla del compositor Miguel León Martín y de la etapa de su padre como pianista en Barcelona.','https://canariascultura.com/2013/02/08/rayko-leon-falta-equilibrio-a-la-hora-de-destinar-las-ayudas/'];
+archivo.fuentes.leonFamilia=['Los hermanos León y la heladería','Testimonio de Diego','Néstor, Lucía y Carmen eran hermanos. Su padre, Miguelito León, era primo de Faustina. La familia recuerda la heladora junto a la iglesia y al almacén de los Ramos, una posible mudanza a Schamann, las actuaciones nocturnas de Néstor en el sur y el trabajo de Carmen con Gloria en el colegio León.'];
+archivo.fuentes.leonHijos=['Los hijos de Néstor','Testimonio de Diego','La familia recuerda a Rayko, al que llama Raico, y a su hermana, que estudió con Daniel.'];
+archivo.fuentes.pianoNestor=['Néstor León al piano','Infonortedigital · La Aldea','La crónica de La Trastienda recoge la intervención de Néstor al piano y el homenaje a su trayectoria musical.','https://infonortedigital.com/archive/97459/exito-rotundo-de-la-trastienda-en-la-aldea'];
+archivo.fuentes.raykoBio=['Rayko León y su padre Néstor','Solar Latin Club · Salseros de La Aldea','La biografía identifica a Néstor como padre de Rayko y sitúa la creación de Canaribe en 1998.','https://www.solarlatinclub.com/rayko-leon-salseros-de-la-aldea/'];
+archivo.fuentes.raykoBanda=['Trayectoria y discografía de Rayko León','Perinké Big Band','El perfil del pianista incluye su trabajo en La Golosina, Gran Canaria Big Band y Canaribe, además del disco Canciones de La Aldea de Néstor José León y Óscar Valencia.','https://www.perinkebigband.com/prnkbb/rayko-leon/'];
+archivo.fuentes.colegioLeon=['El colegio León de El Lasso','Canarias Ahora · Las Palmas de Gran Canaria','La crónica sitúa el centro en el barrio de El Lasso. Falta cotejar la etapa en que trabajaron juntas Gloria y Carmen.','https://www.eldiario.es/canariasahora/politica/vox-miente-alimentar-discurso-xenofobo-colegio-leon-no-cerro-alojar-migrantes_1_7339335.html'];
+persona('padreLeon','Miguel','León Martín','m',3,'Compositor','aldea',
+ 'Miguelito era primo de Faustina Ramos León y padre de Néstor, Lucía y Carmen. Componía música canaria. Su nieto Rayko recuerda que le enseñó a apreciar distintos géneros musicales. Tenía una horchatería donde hacía helados artesanales. La familia sitúa la heladora cerca de la iglesia y del almacén de los Ramos, a la salida del casco de La Aldea. Al parecer, la familia se mudó después a Schamann, en Las Palmas.',
+ 'iglesia plaza pueblo','leonFamilia horchateria familiaMusical entrevistaRayko','Miguelito León · heladora · horchatería');
+persona('nestor','Néstor','León','m',4,'Maestro y pianista','aldea',
+ 'Hermano de Lucía y Carmen. En 1958 sustituyó a Bibiano Sánchez Ojeda en la escuela de La Ladera. Francisco Suárez Moreno recuerda que Néstor organizó la excursión a Las Manchas del Charco. En casa recuerdan que por la noche tocaba en el sur de Gran Canaria. Rayko cuenta que en los años setenta su padre tocó en Barcelona con un conjunto que acompañaba a Celia Cruz. Fue padre de Rayko y de una hija que estudió con Daniel.',
+ 'charca manchas pueblo','leonFamilia alumno pianoNestor raykoBio leonHijos horchateria familiaMusical entrevistaRayko','Don Néstor · maestro sustituto');
+persona('luciaLeon','Lucía','León','f',4,'Hermana de Néstor','',
+ 'Hermana de Néstor y Carmen. Su padre era primo de Faustina Ramos León. La familia recuerda que tenían una heladería.',
+ 'pueblo plaza','leonFamilia');
+persona('carmenLeon','Carmen','León','f',4,'Colegio León','palmas',
+ 'Hermana de Néstor y Lucía. Diego recuerda que trabajó con su tía Gloria Sánchez Ramos en el colegio León de Las Palmas de Gran Canaria. La prensa sitúa el colegio de ese nombre en El Lasso.',
+ 'barrio paseo','leonFamilia colegioLeon','Carmen · compañera de Gloria');
+persona('rayko','Rayko','León','m',5,'Pianista y arreglista','palmas',
+ 'Hijo de Néstor León y nieto de Miguel León Martín. Nació en Las Palmas de Gran Canaria y se formó en el Conservatorio Superior de Música de Canarias. En 1998 fundó Canaribe, donde reunió jazz, ritmos afrocubanos y música canaria. También trabajó con la orquesta de salsa La Golosina y como pianista y arreglista de la Gran Canaria Big Band.',
+ 'paseo catalina','leonHijos raykoBio raykoBanda familiaMusical entrevistaRayko','Raico · Canaribe · La Golosina');
+persona('hermanaRayko','Ithaysa','León','f',5,'Hija de Néstor','',
+ 'Hija de Néstor León y hermana de Rayko. Estudió con Daniel Ríos Sánchez, hermano de Diego. Juan Antonio, vecino de la familia, la recuerda como docente en el Conservatorio de Las Palmas.',
+ 'barrio paseo','leonHijos horchateria','Compañera de Daniel');
+archivo.primos.push(['faustina','padreLeon','leonFamilia']);
+for(const id of ['nestor','luciaLeon','carmenLeon'])archivo.filiaciones.push(['padreLeon',id,id==='nestor'?'familiaMusical':'leonFamilia']);
+archivo.hermandad.push(['nestor','luciaLeon','leonFamilia'],['nestor','carmenLeon','leonFamilia'],['luciaLeon','carmenLeon','leonFamilia'],['rayko','hermanaRayko','leonHijos']);
+archivo.filiaciones.push(['nestor','rayko','raykoBio'],['nestor','hermanaRayko','leonHijos']);
+archivo.personas.faustina.fuentes.push('leonFamilia');
+archivo.personas.gloriaS.biografia+=' Trabajó con Carmen León en el colegio León de Las Palmas, según recuerda la familia.';
+archivo.personas.gloriaS.fuentes.push('leonFamilia','colegioLeon');
+archivo.personas.daniel.biografia+=' Su compañera de estudios Ithaysa era hija de Néstor León y hermana del pianista Rayko.';
+archivo.personas.daniel.fuentes.push('leonHijos');
+archivo.historias.find(h=>h.id==='excursion').personas.push('nestor');
+archivo.documentos.find(d=>d.ref==='alumno').personas.push('nestor');
+relato('pianos','Tres generaciones de músicos y una horchatería','La Aldea y Las Palmas · tres generaciones','charca iglesia','nestor rayko bibiano faustina padreLeon luciaLeon carmenLeon gloriaS hermanaRayko daniel','leonFamilia leonHijos alumno pianoNestor raykoBio raykoBanda colegioLeon horchateria familiaMusical entrevistaRayko',[
+  'En 1958, cuando los niños de la escuela de La Ladera se fueron de excursión al Charco, el maestro que los llevó fue Néstor León. Sustituía a Papá Juan. Años después, Francisco Suárez Moreno recordó el día en que Néstor les pidió una peseta y media para la guagua.',
+  'En casa recuerdan a Néstor como maestro de día y músico de noche en el sur. Una crónica de La Trastienda lo sitúa al piano en La Aldea. Sus hermanos eran Lucía y Carmen. El padre de los tres era Miguel León Martín, Miguelito, primo de Mamá Faustina. Juan Antonio recuerda los helados que hacía en su horchatería. Diego sitúa la heladora cerca de la iglesia y del almacén de los Ramos, a la salida del casco de La Aldea.',
+  'Carmen trabajó con Gloria Sánchez Ramos en el colegio León de Las Palmas. En la generación siguiente, Ithaysa, hija de Néstor, estudió con Daniel. Su hermano Rayko, al que en casa llaman Raico, también se dedicó al piano.',
+  'Rayko fundó Canaribe en 1998. Su discografía recoge la participación en Canciones de La Aldea, de Néstor José León y Óscar Valencia, en 2009. También tocó en La Golosina y en la Gran Canaria Big Band.'
+], 'La familia recuerda una posible mudanza a Schamann. Las fotos muestran El Charco y la iglesia de La Aldea. Queda por precisar el local de la horchatería.');
+archivo.documentos.push(
+  {ref:'horchateria',tipo:'voz',lugar:'La Aldea · enero de 2009',nota:'El recuerdo de un cliente de la horchatería y vecino de Néstor.',personas:['padreLeon','nestor','hermanaRayko'],historia:'pianos'},
+  {ref:'familiaMusical',tipo:'voz',lugar:'Eternamente · 2010',nota:'Tres generaciones de compositores.',personas:['padreLeon','nestor','rayko'],historia:'pianos'},
+  {ref:'entrevistaRayko',tipo:'voz',lugar:'Entrevista · 2013',nota:'El pianista recuerda a su padre y a su abuelo.',personas:['padreLeon','rayko'],historia:'pianos'},
+  {ref:'pianoNestor',tipo:'voz',lugar:'La Aldea · La Trastienda',nota:'La crónica del concierto recuerda a Néstor al piano.',personas:['nestor'],historia:'pianos'},
+  {ref:'raykoBio',tipo:'voz',lugar:'Salseros de La Aldea',nota:'La biografía del pianista identifica a su padre.',personas:['rayko','nestor'],historia:'pianos'},
+  {ref:'raykoBanda',tipo:'voz',lugar:'Perinké Big Band',nota:'Biografía y discografía del pianista.',personas:['rayko'],historia:'pianos'},
+  {ref:'colegioLeon',tipo:'registro',lugar:'Las Palmas · El Lasso',nota:'Localización del centro. La relación laboral procede del testimonio familiar.',personas:['carmenLeon','gloriaS'],historia:'pianos'}
+);
+hito(1998,0,'Rayko funda Canaribe','El pianista crea un grupo que une el jazz con la música afrocubana y canaria.','rayko','','raykoBio','paseo','Trayectoria musical');
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
 
