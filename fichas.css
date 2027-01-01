@@ -295,3 +295,15 @@
 .pan-tree.prev { left: 10px; }
 .pan-tree.next { right: 10px; }
 .pan-tree:hover { background: #e2eeff; }
+.apellido-propuesto {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  background: #fff7e6;
+  border-left: 3px solid #d5a246;
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #694816;
+}
+.arbol .legend { flex-wrap: wrap; row-gap: 3px; justify-content: center; }
+.arbol .small .node[data-person="daniIsa"] b { font-size: 13px; }

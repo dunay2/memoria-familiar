@@ -446,15 +446,22 @@ archivo.historias.unshift(...archivo.historias.splice(primerasHistorias));
 archivo.historias.unshift(archivo.historias.splice(1,1)[0]);
 
 
-archivo.fuentes.ramaIsabel=['Javier León Sosa, Isa y sus hermanas','Testimonio de Diego Javier Ríos Sánchez','Diego confirma que Javier León Sosa es el padre de Isabel León, a quien llaman Isa. Sus hermanas son Cristina (Cris) y Silvia. Isa es madre de Silvia de Castro León y Dani. Cris es madre de Pedro y Julia.'];
-persona('javier','Javier','León Sosa','m',7,'Padre de Isabel','',
- 'Javier León Sosa, padre de Isabel León, fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
- 'laaldea pueblo','ramaIsabel','Padre de Isa · Sagrado Corazón de Jesús');
+archivo.fuentes.ramaIsabel=['Las hijas de Javier y sus cuatro nietos','Testimonio de Diego Javier Ríos Sánchez','Diego identifica a Cristina (Cris) e Isabel León (Isa) como hijas de Javier León Sosa. Silvia es hermana de ambas. Cris tiene dos hijos, Pedro y Julia. Los de Isa son Silvia de Castro León y Dani.'];
+archivo.fuentes.padresJavier=['José León del Pino y Luisa Sosa Suárez','Testimonio de Diego Javier Ríos Sánchez','Diego identifica a José y Luisa como padres de Javier León Sosa. Sus hijas Cris e Isa son nietas de José y Luisa por parte de padre. Confirma los dos oficios de José, profesor de Contabilidad y corresponsal del Banco de Bilbao para La Aldea y Mogán.'];
+persona('joseLeonP','José','León del Pino','m',7,'Contabilidad','aldea',
+ 'José León del Pino y Luisa Sosa Suárez son los padres de Javier León Sosa y los abuelos paternos de Cristina e Isabel León, a quienes la familia llama Cris e Isa. En los años cuarenta, José daba clases de Contabilidad en el casco de La Aldea. Muchos de sus alumnos pasaron a llevar las cuentas de los negocios del pueblo. El cronista que habla de sus clases recuerda en el mismo párrafo las de costura de Marinita. En 1958, José figura como corresponsal del Banco de Bilbao para La Aldea y Mogán.',
+ 'epoca11 plaza','padresJavier','Profesor de Contabilidad · corresponsal del Banco de Bilbao · Mogán · abuelo paterno de Isa');
+persona('luisaSosa','Luisa','Sosa Suárez','f',7,'Abuela de Isa','',
+ 'Luisa Sosa Suárez y José León del Pino son los padres de Javier León Sosa. Por él, Luisa es abuela de Cristina e Isabel León. Entre sus bisnietos están Pedro y Julia, hijos de Cris, y Silvia de Castro León y Dani, hijos de Isa. En la foto del reencuentro de 2024, su hijo Javier aparece segundo por la derecha. La familia ha conservado el nombre completo de Luisa. Su fecha y lugar de nacimiento siguen por documentar.',
+ 'plaza pueblo','padresJavier','Madre de Javier · abuela paterna de Isa');
+persona('javier','Javier','León Sosa','m',7,'Padre de Cris e Isa','',
+ 'Javier León Sosa es hijo de José León del Pino y Luisa Sosa Suárez y padre de Cristina e Isabel León. Pedro y Julia son sus nietos por parte de Cris. Silvia de Castro León y Dani lo son por parte de Isa. Fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
+ 'laaldea pueblo','ramaIsabel padresJavier','Padre de Isa · Sagrado Corazón de Jesús');
 persona('isabel','Isabel','León','f',7,'Hija de Javier','',
- 'En casa la llaman Isa. Su padre es Javier León Sosa y sus hermanas son Cristina y Silvia. Isa tiene dos hijos, Silvia de Castro León y Dani. Sus sobrinos Pedro y Julia son hijos de Cris.',
- 'laaldea pueblo','ramaIsabel','Isa · Yarena');
-archivo.filiaciones.push(['javier','isabel','ramaIsabel']);
-for(const id of ['javier','isabel']){
+ 'En casa la llaman Isa. Su padre es Javier León Sosa. Sus abuelos paternos son José León del Pino y Luisa Sosa Suárez. Sus hermanas son Cristina y Silvia. Isa tiene dos hijos, Silvia de Castro León y Dani. Sus sobrinos Pedro y Julia son hijos de Cris.',
+ 'laaldea pueblo','ramaIsabel padresJavier','Isa · Yarena');
+archivo.filiaciones.push(['joseLeonP','javier','padresJavier'],['luisaSosa','javier','padresJavier'],['javier','cristinaIsa','ramaIsabel'],['javier','isabel','ramaIsabel']);
+for(const id of ['joseLeonP','luisaSosa','javier','isabel']){
   archivo.personas[id].contexto='Vistas de La Aldea como contexto de la investigación. Se desconoce el lugar de nacimiento.';
 }
 
@@ -527,14 +534,14 @@ persona('anaHija','Ana','','f',6,'Hija de Diego','',
 persona('juliaHija','Julia','','f',6,'Hija de Diego','',
  'Julia es hija de Diego Javier Ríos Sánchez y hermana de Ana. Su tío paterno es Daniel Ríos Sánchez.',
  'pueblo barrio','hijosRios','Julia · hija de Diego');
-persona('cristinaIsa','Cristina','','f',7,'Cris · hermana de Isa','',
- 'A Cristina la llaman Cris. Es madre de Pedro y Julia y hermana de Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus sobrinos.',
- 'laaldea pueblo','ramaIsabel','Cris · hermana de Isabel');
+persona('cristinaIsa','Cristina','','f',7,'Cris · hija de Javier','',
+ 'A Cristina la llaman Cris. Es hija de Javier León Sosa y hermana de Isabel León y Silvia. Sus hijos son Pedro y Julia. Por parte de su padre, sus abuelos son José León del Pino y Luisa Sosa Suárez. Los hijos de Isa, Silvia de Castro León y Dani, son sus sobrinos.',
+ 'laaldea pueblo','ramaIsabel padresJavier','Cris · hermana de Isabel · hija de Javier');
 persona('pedroCris','Pedro','','m',7,'Hijo de Cris','',
- 'Pedro y su hermana Julia son hijos de Cristina, a quien llaman Cris. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
+ 'Pedro y su hermana Julia son hijos de Cristina, a quien llaman Cris. Su abuelo materno es Javier León Sosa. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
  'laaldea pueblo','ramaIsabel','Hijo de Cris · Cristina');
 persona('juliaCris','Julia','','f',7,'Hija de Cris','',
- 'Julia y su hermano Pedro son hijos de Cristina, a quien llaman Cris. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
+ 'Julia y su hermano Pedro son hijos de Cristina, a quien llaman Cris. Su abuelo materno es Javier León Sosa. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
  'laaldea pueblo','ramaIsabel','Hija de Cris · Cristina');
 persona('silviaIsa','Silvia','','f',7,'Hermana de Isa','',
  'Silvia es hermana de Isabel León y Cristina. Su sobrina Silvia de Castro León lleva su mismo nombre. También es tía de Dani, Pedro y Julia.',
@@ -546,6 +553,15 @@ persona('daniIsa','Dani','','m',7,'Hijo de Isa','',
  'Dani es hijo de Isabel León y hermano de Silvia de Castro León. Su abuelo materno es Javier León Sosa. Su tía Cristina es madre de sus primos Pedro y Julia.',
  'laaldea pueblo','ramaIsabel','Dani · hijo de Isabel');
 const hijosCris=['pedroCris','juliaCris'], hijosIsa=['silviaHija','daniIsa'];
+// Los apellidos deducidos no forman parte del nombre acreditado.
+function sugerirApellidos(ids,forma,motivo){
+  for(const id of ids)archivo.personas[id].propuesta={forma,motivo};
+}
+sugerirApellidos(['cristinaIsa'],'León','León se deduce del primer apellido de su padre, Javier León Sosa. Falta confirmar los dos apellidos de Cris.');
+sugerirApellidos(['silviaIsa'],'León','Se propone León por su hermana Isabel León. Aún no se han confirmado los apellidos de Silvia.');
+sugerirApellidos(hijosCris,'… León','León sería el apellido materno por Cris y su padre, Javier León Sosa. Los puntos indican que falta el primer apellido.');
+sugerirApellidos(['daniIsa'],'de Castro León','Se proponen los apellidos de su hermana Silvia de Castro León. Falta confirmar que Dani usa los mismos.');
+sugerirApellidos(hijosEstela,'Ramos Ríos','Se han tomado los primeros apellidos de Alberto Ramos Barrionuevo y Estela Ríos Martín. Falta confirmar el nombre completo.');
 for(const id of ['anaHija','juliaHija','cristinaIsa','silviaIsa',...hijosIsa,...hijosCris]){
   archivo.personas[id].contexto='Imágenes de contexto familiar.';
 }
@@ -757,6 +773,8 @@ archivo.fuentes.juan1964=['Candidatos a las escuelas anejas','BOE · 21 de abril
 archivo.personas.juanRios.fuentes.push('juan1964');
 historiaDe('jose').fuentes.push('juan1964');
 archivo.documentos.push({ref:'juan1964',tipo:'registro',lugar:'Las Palmas · 1964',nota:'Lista de aspirantes a las escuelas anejas. Identificación pendiente.',personas:['juanRios'],historia:'jose'});
+archivo.personas.luisaSosa.fuentes.push('javierColegio');
+archivo.personas.luisaSosa.enlaces=[['javierColegio','Su hijo Javier en 1959 y 2024']];
 archivo.personas.javier.enlaces=[['javierColegio','Ver a Javier en las fotos de 1959 y 2024']];
 archivo.fuentes.bandaNestor=['Néstor José León Ojeda, director de la banda','Banda de Música Aires de La Aldea · 2001–2021 · pág. 37','La historia de la banda sitúa su nacimiento en La Aldea en 1946 y su etapa como director entre 2005 y 2008.','https://mdc.ulpgc.es/files/original/323f1b9c3781df69f6c1536c915ddedd3d88d72c.pdf#page=36'];
 archivo.fuentes.nestorDocente=['Néstor José León Ojeda','Udemy · perfil de docente','El profesor describe su formación en Magisterio, Música y Didáctica, así como su docencia en la Universidad de Las Palmas de Gran Canaria.','https://www.udemy.com/user/nestor13/'];
@@ -816,11 +834,11 @@ despedida.personas.push('anaMari','marilola');
 archivo.personas.faustina.fotos.push('ramos-leon-1936');
 archivo.personas.faustina.fuentes.push('hermanos36');
 archivo.personas.faustina.biografia+=' Sus hermanos Ana y Antonio fallecieron el 12 de enero de 1936. La banda de La Aldea acompañó su entierro al día siguiente.';
-relato('javier','Javier León Sosa y la primera promoción de La Aldea','Colegio Sagrado Corazón de Jesús · 1954–2024','pueblo plaza','javier isabel cristinaIsa silviaIsa pedroCris juliaCris silviaHija daniIsa','javierColegio javierPromocion javierMagisterio ramaIsabel',[
+relato('javier','Javier León Sosa y la primera promoción de La Aldea','Colegio Sagrado Corazón de Jesús · 1954–2024','pueblo plaza','javier isabel joseLeonP luisaSosa cristinaIsa silviaIsa pedroCris juliaCris silviaHija daniIsa','javierColegio javierPromocion javierMagisterio ramaIsabel padresJavier',[
   'El 22 de noviembre de 2024, Javier León Sosa posó con sus antiguos compañeros ante el Ayuntamiento de La Aldea. En la fachada, una placa recuerda que allí abrió en julio de 1954 el colegio Sagrado Corazón de Jesús. Habían pasado setenta años.',
   'En la foto del reencuentro, Javier es el segundo por la derecha. Hay otra imagen de la misma promoción, tomada el 15 de agosto de 1959. Acababan de terminar el Bachillerato. En esa foto, Javier está de pie, segundo por la izquierda, entre Ricardo León y Román Segura.',
   'Cuando el colegio se trasladó a La Palmilla hizo falta ampliar el profesorado. El cronista Francisco Suárez Moreno menciona a un Javier León entre los estudiantes de Magisterio que dieron algunas clases. Falta el segundo apellido para atribuirle esa experiencia con seguridad.',
-  'Diego confirma que Javier León Sosa es el padre de Isabel León, Isa. Las tres hermanas son Isa, Cristina y Silvia. A Cristina la llaman Cris. Sus hijos, Pedro y Julia, son primos de Silvia de Castro León y Dani, los hijos de Isa.'
+  'Javier León Sosa es hijo de José León del Pino y Luisa Sosa Suárez. Sus hijas Cristina e Isabel León son las que en casa llaman Cris e Isa. Pedro y Julia son hijos de Cris y primos de Silvia de Castro León y Dani, los hijos de Isa. Silvia, hermana de Cris e Isa, es tía de los cuatro.'
 ], 'La crónica de Infonortedigital reproduce las dos fotografías. Si el PDF de la biblioteca no se abre, la foto de 1959 también está en la página impresa 66 del libro El Colegio Libre Adoptado de San Nicolás de Tolentino, de Francisco Suárez Moreno (2004). Las vistas de La Aldea ilustran el lugar.');
 archivo.documentos.push(
   {ref:'javierColegio',tipo:'foto',lugar:'La Aldea · 1959 y 2024',nota:'Javier aparece segundo por la izquierda en la fila de atrás de 1959 y segundo por la derecha en el reencuentro de 2024.',personas:['javier'],historia:'javier'},

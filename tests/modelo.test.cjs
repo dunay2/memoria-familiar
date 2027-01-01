@@ -6,13 +6,13 @@ const read = f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('cuaderno.js'),read('aldea.js'),read('sanchez.js'),read('memorias.js'),read('archivo-historico.js'),read('modelo.js'),
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
-assert.equal(ids.length,88);
-assert.equal(a.historias.length,55);
-assert.equal(a.hitos.length,77);
+assert.equal(ids.length,90);
+assert.equal(a.historias.length,56);
+assert.equal(a.hitos.length,78);
 assert.equal(Object.keys(a.fotos).length,77);
-assert.equal(Object.keys(a.fuentes).length,231);
-assert.equal(a.documentos.length,130);
-assert.equal(a.recortes.length,10);
+assert.equal(Object.keys(a.fuentes).length,239);
+assert.equal(a.documentos.length,137);
+assert.equal(a.recortes.length,11);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -57,11 +57,32 @@ assert.equal(g.relaciones('isabel').filter(r=>r.tipo==='hijo').map(r=>r.id).join
 assert.equal(g.relaciones('isabel').filter(r=>r.tipo==='hermano').map(r=>r.id).join(','),'cristinaIsa,silviaIsa');
 assert.equal(g.relaciones('diego').filter(r=>r.tipo==='hijo').map(r=>r.id).join(','),'anaHija,juliaHija');
 assert.equal(g.relaciones('silviaHija').find(r=>r.id==='silviaIsa').rol,'Tía');
-assert.equal(g.relaciones('javier').map(r=>r.id).join(','),'isabel');
+const parientes=(id,tipo)=>g.relaciones(id).filter(r=>r.tipo===tipo).map(r=>r.id).join(',');
+assert.equal(parientes('javier','padre'),'joseLeonP,luisaSosa');
+assert.equal(parientes('javier','hijo'),'cristinaIsa,isabel');
+assert.equal(parientes('javier','nieto'),'pedroCris,juliaCris,silviaHija,daniIsa');
+for(const id of ['cristinaIsa','isabel']){
+  assert.equal(parientes(id,'padre'),'javier');
+  assert.equal(parientes(id,'abuelo'),'joseLeonP,luisaSosa');
+}
+for(const id of ['pedroCris','juliaCris','silviaHija','daniIsa']){
+  assert.equal(g.relaciones(id).find(r=>r.id==='javier').rol,'Abuelo materno');
+}
+for(const id of ['joseLeonP','luisaSosa']){
+  assert.equal(parientes(id,'nieto'),'cristinaIsa,isabel');
+  assert.equal(parientes(id,'pareja'),'');
+  assert.equal(g.ramaDe(id),'yarena');
+}
+assert.equal(g.buscar('Jose Leon del Pino').join(','),'joseLeonP');
+assert.equal(g.buscar('Luisa Sosa Suarez').join(','),'luisaSosa');
+assert.deepEqual([...g.itinerario('joseLeonP')].map(h=>h.inicio),[1958]);
+assert.equal(enlaces('joseLeonP').find(m=>m.id==='marina').texto,'Marinita');
+assert.equal(enlaces('marina').find(m=>m.id==='joseLeonP').texto,'José León del Pino');
+for(const ref of ['bancoBilbao','contabilidad'])assert.ok(enlaces('joseLeonP').some(m=>m.ref===ref));
 assert.equal(g.nombre('javier'),'Javier León Sosa');
 assert.equal(g.buscar('Javier Leon Sosa').join(','),'javier');
 assert.ok(g.buscar('Cris').includes('cristinaIsa'));
-assert.equal(g.miembros('yarena').length,8);
+assert.equal(g.miembros('yarena').length,10);
 assert.equal(g.relaciones('cristinaIsa').filter(r=>r.tipo==='hijo').map(r=>r.id).join(','),'pedroCris,juliaCris');
 for(const id of ['pedroCris','juliaCris']){
   const entorno=g.relaciones(id);
@@ -72,6 +93,13 @@ for(const id of ['pedroCris','juliaCris']){
 }
 assert.notEqual(g.etiqueta('juliaCris'),g.etiqueta('juliaHija'));
 assert.equal(g.buscar('Julia Cris').join(','),'juliaCris');
+for(const id of ['cristinaIsa','silviaIsa','pedroCris','juliaCris','daniIsa',...a.familias.estela.hijos]){
+  assert.equal(a.personas[id].apellidos,'');
+  assert.ok(a.personas[id].propuesta.motivo&&g.nombreVisible(id).endsWith('*'));
+  assert.ok(g.buscar(g.nombreVisible(id).replace(/[.*…]/g,'')).includes(id));
+}
+assert.equal(g.nombreVisible('silviaHija'),'Silvia de Castro León');
+assert.equal(g.nombreVisible('isabel'),'Isabel León');
 function enlaces(id){
   const p=a.personas[id];
   return g.menciones(p.biografia,[id],p.fuentes,id);
@@ -189,7 +217,7 @@ for (const id of ids) {
   for (const {id:other,tipo,fuente} of g.relaciones(id)) {
     assert.ok(other!==id && a.fuentes[fuente]);
     const back=g.relaciones(other).find(r=>r.id===id);
-    assert.equal(back.tipo,({padre:'hijo',hijo:'padre',tio:'sobrino',sobrino:'tio'}[tipo]||tipo));
+    assert.equal(back.tipo,({padre:'hijo',hijo:'padre',abuelo:'nieto',nieto:'abuelo',tio:'sobrino',sobrino:'tio'}[tipo]||tipo));
   }
 }
 assert.equal(g.relaciones('magdalena').find(p=>p.id==='faustina').rol,'Hija');
@@ -218,7 +246,14 @@ for(const branch of ['general','familiaAna','familiaJose','hijasDiego','musicosL
   const items=layout.nodos;
   if(branch==='yarena'){
     const node=id=>items.find(n=>n.id===id);
-    assert.equal(new Set(items.map(n=>n.y)).size,3);
+    assert.equal(new Set(items.map(n=>n.y)).size,4);
+    assert.equal(node('joseLeonP').y,node('luisaSosa').y);
+    assert.ok(node('joseLeonP').y<node('javier').y&&node('javier').y<node('cristinaIsa').y);
+    assert.equal(node('javier').x,(node('joseLeonP').x+node('luisaSosa').x)/2);
+    assert.equal(node('javier').x,(node('cristinaIsa').x+node('isabel').x)/2);
+    for(const id of ['cristinaIsa','isabel']){
+      assert.ok(layout.lineas.some(l=>l.tipo==='hijo'&&l.puntos.some(([x,y])=>x===node(id).x&&y===node(id).y)));
+    }
     for(const [madre,hijo,hija] of [['cristinaIsa','pedroCris','juliaCris'],['isabel','daniIsa','silviaHija']]){
       assert.equal(node(madre).x,(node(hijo).x+node(hija).x)/2);
       assert.equal(node(madre).y,node('silviaIsa').y);

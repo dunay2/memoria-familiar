@@ -1,6 +1,6 @@
 'use strict';
 // Su posición respecto a los Sánchez Ramos sigue por documentar.
-const nivelesIsa=[['javier'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
+const nivelesIsa=[['joseLeonP','luisaSosa'],['javier'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
 function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[]}) {
@@ -34,16 +34,23 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
+  const apellidosVisibles = id => personas[id].apellidos || (personas[id].propuesta ? personas[id].propuesta.forma+'*' : '');
+  const nombreVisible = id => (personas[id].nombre+' '+apellidosVisibles(id)).trim();
   const repeticiones = new Set(todas.map(nombre).filter((n,i,ns)=>ns.indexOf(n)!==i));
-  const etiqueta = id => repeticiones.has(nombre(id)) ? nombre(id)+' · '+personas[id].fecha : nombre(id);
+  const etiqueta = id => nombreVisible(id)+(repeticiones.has(nombre(id))?' · '+personas[id].fecha:'');
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   const buscar = s => {
     const palabras=normalizar(s).split(/\s+/);
     return miembros('general').filter(id => {
-      const texto=normalizar(nombre(id)+' '+personas[id].alias);
+      const texto=normalizar(nombreVisible(id)+' '+personas[id].alias);
       return palabras.every(p=>texto.includes(p));
     });
   };
+  // Dos filiaciones documentadas permiten subir hasta los abuelos, sin
+  // suponer que los hermanos comparten ambos progenitores.
+  const abuelos=filiaciones.flatMap(([abuelo,intermedio,fuente])=>
+    filiaciones.filter(([progenitor])=>progenitor===intermedio).map(([,nieto,origen])=>
+      ({abuelo,nieto,paterno:personas[intermedio].genero==='m',fuente,origen})));
   function relaciones(id) {
     const out=new Map();
     function add(otro, masculino, femenino, fuente, tipo) {
@@ -68,11 +75,15 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       if(padre===id)add(hijo,'Hijo','Hija',fuente,'hijo');
       if(hijo===id)add(padre,'Padre','Madre',fuente,'padre');
     }
+    for(const {abuelo,nieto,paterno,fuente,origen} of abuelos){
+      if(nieto===id)add(abuelo,paterno?'Abuelo paterno':'Abuelo materno',paterno?'Abuela paterna':'Abuela materna',fuente,'abuelo');
+      if(abuelo===id)add(nieto,'Nieto','Nieta',origen,'nieto');
+    }
     for(const [tio,sobrino,fuente] of tios) {
       if(tio===id)add(sobrino,'Sobrino','Sobrina',fuente,'sobrino');
       if(sobrino===id)add(tio,'Tío','Tía',fuente,'tio');
     }
-    const orden=['padre','pareja','hermano','hijo','tio','sobrino','primo'];
+    const orden=['padre','pareja','hermano','hijo','abuelo','nieto','tio','sobrino','primo'];
     return [...out.values()].sort((a,b)=>orden.indexOf(a.tipo)-orden.indexOf(b.tipo));
   }
   // Solo las formas inequívocas se reconocen en todas las ramas. Las formas
@@ -97,6 +108,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     leonEgb:['BOE de 1991'],leonInfantil:['segundo ciclo de Educación Infantil'],
     leonLasso:['colegio León de El Lasso','colegio León de Las Palmas'],
     boeAnaPedro:['BOE de 1979'],javierColegio:['foto del reencuentro'],
+    contabilidad:['clases de Contabilidad','clases particulares de Contabilidad'],bancoBilbao:['Banco de Bilbao'],
+    aperturaPalmilla:['19 de noviembre de 1959'],adopcionColegio:['Orden de 7 de julio de 1961'],
+    viajeExamen:['viajes para examinarse'],guiaColegio:['plano de La Aldea'],cinePalmilla:['carrillos de dulces'],plazaAntes:['Ferretería León Sosa'],
     javierPromocion:['15 de agosto de 1959'],javierMagisterio:['estudiantes de Magisterio'],
     diario1918:['27 de agosto de 1918'],diario1919:['1 de septiembre de 1919'],
     libro10:['Una tragedia familiar en La Plaza'],retratoBanda:['libro de la banda'],
@@ -172,7 +186,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     return puntos;
   }
-  return {miembros, ramaDe, nombre, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
+  return {miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
 function dibujarFamilia(rama, familias, compacto, mediano=false) {
@@ -214,11 +228,18 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
     nodo('rayko',paso/2,2*fila);
     nodo('hermanaRayko',1.5*paso,2*fila);
   } else if(rama==='yarena'){
-    nodo('javier',2*paso,0);
+    const centro=paso;
+    for(const [i,id] of nivelesIsa[0].entries()){
+      const x=centro+(i-.5)*paso;
+      nodo(id,x,-fila);
+      trazo('hijo',[[x,-fila],[x,-fila/2],[centro,-fila/2]],[id,'javier']);
+    }
+    trazo('hijo',[[centro,-fila/2],[centro,0]],[...nivelesIsa[0],'javier']);
+    nodo('javier',centro,0);
     nodo('cristinaIsa',0,fila);
     nodo('isabel',2*paso,fila);
     nodo('silviaIsa',3*paso,fila);
-    trazo('hijo',[[2*paso,0],[2*paso,fila]],['javier','isabel']);
+    hijos(centro,0,[['cristinaIsa',0],['isabel',2*paso]]);
     trazo('hermano',[[0,fila],[2*paso,fila]],['cristinaIsa','isabel']);
     trazo('hermano',[[2*paso,fila],[3*paso,fila]],['isabel','silviaIsa']);
     filaHijos(0,fila,['pedroCris','juliaCris']);
@@ -378,7 +399,7 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
     }
     filaHijos(x,0,lista);
   }
-  if(rama==='abuelos'||rama==='rios'){
+  if(['abuelos','rios','yarena'].includes(rama)){
     for(const n of [...nodos,...uniones])n.y+=fila;
     for(const l of lineas)for(const p of l.puntos)p[1]+=fila;
   }
