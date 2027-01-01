@@ -55,12 +55,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,68);
-assert.equal(a.hitos.length,110);
+assert.equal(a.historias.length,70);
+assert.equal(a.hitos.length,112);
 assert.equal(Object.keys(a.fotos).length,152);
-assert.equal(Object.keys(a.fuentes).length,371);
-assert.equal(a.documentos.length,265);
-assert.equal(a.recortes.length,39);
+assert.equal(Object.keys(a.fuentes).length,383);
+assert.equal(a.documentos.length,277);
+assert.equal(a.recortes.length,51);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -76,11 +76,18 @@ for(const c of a.recortes){
     assert.equal(p.src,'documentos/'+c.fichero+'.png');
     assert.equal(p.ref,c.ref);
     assert.ok(['prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
+  }else if(/^(notasPaco10|interinoPaco11|tituloPaco13|secretarioPaco14|culturaAgosto20|escuelasCuba20|culturaOctubre20|marti20|sociedadCanarias24|pilarSaavedra24|libroCanario24)$/.test(c.ref)){
+    assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   }else if(c.ref==='cursillos31')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0000293028&view=hemeroteca#page=1');
   else assert.ok(a.fuentes[c.ref][3].startsWith('https://www.boe.es/'));
   assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.fichero+'.png')).size>1000);
 }
 assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
+assert.equal(new Set(a.recortes.map(c=>c.fichero)).size,a.recortes.length);
+for(const c of a.recortes){
+  if(c.historia)assert.ok(a.historias.find(h=>h.id===c.historia)?.fuentes.includes(c.ref),c.ref);
+}
+for(const ref of ['notasPaco10','interinoPaco11','tituloPaco13','secretarioPaco14'])assert.ok(a.recortes.find(c=>c.ref===ref)?.pendiente);
 const trayectoria=a.historias.find(h=>h.id==='servicios');
 for(const [fecha,titulo,relato,refs] of trayectoria.carrera){
   assert.ok(fecha&&titulo&&relato);
@@ -393,7 +400,7 @@ for(const h of a.hitos) {
 assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['aldea','habana','moya','tenerife']);
 assert.equal(g.gruposMapa(1930).size,0);
 assert.equal(g.porAnio(1928).length,4);
-assert.equal(g.gruposMapa(1924).get('habana').length,4);
+assert.equal(g.gruposMapa(1924).get('habana').length,5);
 assert.deepEqual([...g.gruposMapa(1959).keys()].sort(),['aldea','barcelona','palmas']);
 assert.equal(g.gruposMapa(1966).has('habana'),false);
 for(const branch of ['general','familiaAna','familiaJose','hijasDiego','musicosLeon','yarena','rios','riosMartin','estela','navas','doble','abuelos','carmela','vivos','felix','sanchez','ojeda','ojedaR','ventura','diaz','leon','llarena','primos','barrionuevo','legado'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){

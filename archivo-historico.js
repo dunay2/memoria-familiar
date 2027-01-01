@@ -801,7 +801,7 @@
     'En 1928, Simeón regresó a La Aldea. Pepe se quedó en Cuba. Aquel mismo año volvieron Paco y Ana María Barrionuevo con tres hijos. En la tienda de don Basilio y en la fonda de las Narcisas, Paco, Simeón y Abel Hernández empezaron a hablar de crear una sociedad donde reunirse, leer y bailar.',
     'A Gran Canaria llegó también una máquina que Simeón había empleado en Las Villas. Prensaba a mano el cemento en moldes. Al sacar cada bloque, una de sus caras ya tenía relieve. En la foto de la casa terminada se aprecian las hileras de bloques a los lados del pórtico.',
     'Simeón murió el 15 de marzo de 1929, diez meses después de volver. Su hijo Francisco, a quien llamaban Pancho Rosales, siguió con el oficio en La Aldea. En Cuba lo continuó Pepe.',
-    'Años después la casa entró en la memoria de otra generación. Ana María Sánchez Ramos recuerda cómo su padre, don Juan, decidió comprarla. De la casa que levantó el padre de un alumno de Paco acabarían hablando los hijos de Faustina, la hermana del maestro.'
+    'La casa de Antonio Rosas pasó después a la familia de Faustina. Su hija Ana María Sánchez Ramos todavía cuenta cómo su padre, don Juan, decidió comprarla. Y su hermana Mari Lola quiso quedársela cuando llegó el momento de vender.'
   ],'Las figuras 6 y 7 del libro muestran la obra y la fachada terminada. La segunda fotografía carece de fecha. El detalle en color figura en la última lámina, página 130 del archivo digital. La familia conserva la historia de la compra y de la venta.');
   documento('ultimaObra','casaColumnas','faustina bibiano paco','registro','La Aldea · 1928–1929','Los diez meses que siguieron al regreso de Simeón',libroCasa+' · págs. 59–60','Suárez Moreno sitúa en el Barranquillo Hondo la casa que construyó para Antonio Rosas. La nota 15 recoge el testimonio de su hija Primitiva.','https://mdc.ulpgc.es/files/original/8d92963298f39335719d0d15826b9426de29b23c.pdf#page=60');
   documento('simeonRetrato','casaColumnas','paco faustina','foto','Cuba · 1910–1917','Simeón Rodríguez Navarro en Cuba',libroCasa+' · pág. 52 · fig. 3','Retrato del maestro de obras que construyó la Casa de las Columnas. Su hijo Pepe fue alumno de Francisco Ramos León.','https://mdc.ulpgc.es/files/original/8d92963298f39335719d0d15826b9426de29b23c.pdf#page=52');
@@ -821,7 +821,7 @@
     p.fotos.splice(['anaMari','marilola'].includes(id)?0:1,0,...fotografiasCasa);
     p.fuentes=[...new Set([...p.fuentes,'casaFoto','casaDetalle','maquinaColumnas','simeonRetrato'])];
   }
-  historiaDe('columnas').fotos=fotografiasCasa.slice(0,3);
+  historiaDe('columnas').fotos=['casa-columnas-fachada','casa-columnas-1929','casa-columnas-detalle'];
   historiaDe('casaColumnas').acceso='ultimaObra';
   hito(1929,0,'La Casa de las Columnas en obras','Simeón Rodríguez aparece en el andamio de la vivienda de Antonio Rosas. Mucho después, Ana María recordaría la compra de aquella casa por su padre.','faustina bibiano anaMari','aldea','casaFoto','casa-columnas-1929','Fotografía de obra');
   Object.assign(archivo.hitos.at(-1),{historia:'casaColumnas',otras:['ultimaObra','columnasVoz']});
@@ -832,11 +832,13 @@
   archivo.fotos[anuncio].src='documentos/'+anuncio+'.png';
   for(const id of ['paco','faustina','cronista'])P[id].fotos.splice(id==='paco'?0:2,0,anuncio);
   const matricula=historiaDe('reina');
+  matricula.fecha='La Habana · 1918–1926';
   matricula.acceso='diario1919';
   matricula.fotos.unshift(anuncio);
   matricula.parrafos[3]='El 1 de septiembre de 1919, el día que empezaban las clases, el colegio anunciaba sus veinticinco años de vida. En el anuncio se ofrecían desde primeras letras hasta preparación para el comercio. Los alumnos podían aprender taquigrafía en dos sistemas y practicar en máquinas de escribir. Abajo, junto al teléfono A-6568, aparece el nombre del director, Francisco Ramos León.';
-  matricula.parrafos[5]='Entre los alumnos del colegio estuvo Pepe, el hijo mayor de Simeón Rodríguez Navarro. Su madre lo mandó desde La Aldea a Cuba al cuidado del albañil Pancho Evarista. Al llegar, Simeón lo matriculó en el centro de Paco. De vuelta en La Aldea, Simeón construyó la Casa de las Columnas, la que más tarde compraría la familia de Faustina.';
+  matricula.parrafos[5]='Entre los alumnos del colegio estuvo Pepe, el hijo mayor de Simeón Rodríguez Navarro. Su madre lo mandó desde La Aldea a Cuba al cuidado del albañil Pancho Evarista. Al llegar, Simeón lo matriculó en el centro de Paco. En La Aldea, Simeón construiría la Casa de las Columnas. Años más tarde la compraría el marido de Faustina, la hermana de Paco.';
   historiaDe('cuarentena').fotos.push(anuncio);
+  historiaDe('cuarentena').relacionados=['reina'];
   archivo.fuentes.diario1919[2]='Aquí se conserva el anuncio del colegio, en la parte inferior de la página de enseñanzas. El edificio de la foto superior pertenece a otro centro, el colegio San Agustín. El anuncio de Santo Tomás identifica a Francisco Ramos León al pie.';
   archivo.documentos.find(d=>d.ref==='diario1919').nota=archivo.fuentes.diario1919[2];
   relato('callePaco','Los tres Franciscos y la calle de don Paco','La Aldea de San Nicolás · años ochenta','epoca11 colegio-santo-tomas-1919 magisterio-aldea','paco faustina ramos gonzalez cronista ana','testimonio orquestas diario1919 registro sociedad',[
@@ -946,8 +948,7 @@
     if(ref==='anejaFotos'&&pagina.includes('287'))archivo.fotos[id].paginaPdf=35;
   }
   archivo.fotos['zafra-1934'].otrasFuentes=['muelle34'];
-  historiaDe('muelle').fuentes.push('muelle34');
-  historiaDe('muelle').fuentes=[...new Set(historiaDe('muelle').fuentes)];
+  if(!historiaDe('muelle').fuentes.includes('muelle34'))historiaDe('muelle').fuentes.push('muelle34');
   archivo.fotos['javier-colegio-1959'].otrasFuentes=['javierPromocion'];
   for(const id of ['pedroO','bibiano','marcos'])P[id].fotos=[...new Set([...P[id].fotos,'zafra-1934'])];
   P.nestor.retrato='nestordocente';
@@ -958,7 +959,69 @@
     rel.fotos.splice(relatoId==='antonioCharco'||relatoId==='pianos'?1:0,0,fotoId);
   }
   Object.assign(archivo.hitos.find(h=>h.fuente==='diario1919'),{foto:anuncio,historia:'reina'});
+  relato('escuelasPaco','Los libros que Paco quería llevar a La Habana','La Habana · 1920–1924','manzana reina2','paco ana','diario1919 laDiscusion24 patria26',[
+    'En el puerto de La Habana se despedía a Domingo León, que iba a embarcar en el vapor Espagne. Entre los que bajaron al muelle estaba Francisco Ramos León. La noticia de agosto de 1920 lo presenta como presidente de la Sección de Cultura de la Asociación Canaria.',
+    'Un mes después, una crónica de la misma sección agradecía a los socios que hubieran regalado libros para la biblioteca. Quienes todavía no habían contestado a la primera carta iban a recibir otra.',
+    'Había prisa. Septiembre era el mes en que empezaban las clases y la sección quería abrir escuelas de enseñanza elemental y superior. Paco conocía de cerca el comienzo de curso. El septiembre anterior había anunciado en la prensa la matrícula de su colegio de la calle Reina.',
+    'En diciembre, la Asociación acababa de mudarse a un edificio de tres plantas en el paseo de Martí. Seguía en pie la idea de las escuelas para los hijos de los socios. A los adultos recién llegados a Cuba querían ofrecerles clases de formación técnica.',
+    'En 1924 aparece el nombre de Paco en la directiva de otra entidad, la Sociedad Canarias. Desde allí, él y Cayetano Bethencourt firmaron una circular para poner en marcha El Libro Canario. Cada mes querían publicar un tomo de entre trescientas y cuatrocientas páginas.',
+    'Un lector de La Habana podía encargar el primer volumen por un peso. Para las bibliotecas, ateneos y otros centros culturales se apartarían cien ejemplares. Entre los autores elegidos estaban José de Viera y Clavijo y Agustín Millares Torres.'
+  ],'Los periódicos describen el proyecto de las escuelas y los planes de la colección. Para conocer qué se llegó a inaugurar y qué volúmenes se imprimieron falta seguir las actas de las dos asociaciones.');
+  relato('magisterioPaco','Antes de Cuba, un nombre en la Escuela Normal','Canarias · 1906–1914','magisterio-aldea epoca11','paco ramos faustina','aspirantes05 registro testimonio colegio diario1919',[
+    'El nombre de Francisco se repite en los papeles de la escuela. En 1905 y en 1906 las listas de aspirantes a las escuelas de niños de Canarias terminan con el mismo nombre, Francisco Ramos Díaz. Así se llamaba el padre de Faustina y de Paco.',
+    'Al pasar a las notas de segundo curso de 1910 cambia el segundo apellido. Un Francisco Ramos León obtuvo sobresaliente en Trabajos manuales y notable en Pedagogía.',
+    'En abril de 1911, la Gaceta de Tenerife anunció tres nombramientos de maestros interinos. El primero, para un lugar de Las Palmas que el periódico escribe «Marsagán», recayó en Francisco Ramos León.',
+    'En julio de 1913 llegó a la Escuela Normal un título de maestro de primera enseñanza elemental con ese nombre. Y en la primavera siguiente aparece un Francisco Ramos León entre quienes pidieron examinarse para ser secretarios de juzgados municipales.',
+    'El nieto de Paco recordaba 1915 como el año del viaje a Cuba. En La Habana podemos seguir a su abuelo por el nombre del colegio, por el teléfono y hasta por el portal de la calle Reina. Las noticias canarias de estos primeros años nos dejan una pregunta. ¿Era aquel estudiante el futuro director del Santo Tomás?'
+  ],'Las noticias escolares y la solicitud de examen se conservan como pistas. Para asignarlas a Paco falta un documento con su origen o filiación. La fotografía de los docentes corresponde a la generación de su padre en La Aldea en los años treinta.');
+  const prensaEscuelas=[
+    ["aspirante06","oficios","ramos","memoria-francisco-1906","Canarias · 21 jul 1906","Otra convocatoria de escuelas para Francisco Ramos Díaz","Gaceta de Madrid · 21 jul 1906 · n.º 202 · pág. 309","El rector firmó la relación en Sevilla el 12 de julio. Francisco Ramos Díaz es el séptimo y último aspirante de la lista de escuelas elementales de niños de Canarias. La convocatoria no da el resultado.","boe",21,1],
+    ["notasPaco10","magisterioPaco","paco","defensor-1910-05-30-p05-notas","Magisterio · mayo de 1910","Dos calificaciones de segundo curso","El Defensor del Magisterio · 30 may 1910 · pág. 5","Francisco Ramos León obtuvo sobresaliente en Trabajos manuales y notable en Pedagogía. El recorte no indica de dónde era el alumno.","0000020872",5,1],
+    ["interinoPaco11","magisterioPaco","paco","gaceta-1911-04-25-p02-marsagan","Las Palmas · abril de 1911","Un nombramiento interino en «Marsagán»","Gaceta de Tenerife · 25 abr 1911 · pág. 2","La primera de tres interinidades corresponde a Francisco Ramos León. El periódico imprime «Marsagán (Las Palmas)». Falta cotejar la escuela con el expediente personal.","0003948740",2,1],
+    ["tituloPaco13","magisterioPaco","paco","gaceta-1913-07-24-p02-titulo","Escuela Normal · julio de 1913","Un título en la Escuela Normal","Gaceta de Tenerife · 24 jul 1913 · pág. 2","La Normal había recibido el título de maestro de primera enseñanza elemental a nombre de Francisco Ramos León para entregárselo. El aviso no permite saber si ya lo había recogido.","0003952058",2,1],
+    ["secretarioPaco14","magisterioPaco","paco","prensa-1914-04-28-p01-oposicion","Canarias · abril de 1914","Una solicitud de examen para secretario","La Prensa · 28 abr 1914 · portada","Francisco Ramos León aparece entre los solicitantes de un examen para secretarios de juzgados municipales. No hay resultado ni dato familiar que identifique al candidato.","0004217800",1,1],
+    ["culturaAgosto20","escuelasPaco","paco","prensa-1920-08-18-p01-cultura","La Habana · agosto de 1920","Una despedida en el puerto","La Prensa · 18 ago 1920 · portada","Francisco Ramos León figura como presidente de Cultura de la Asociación Canaria entre quienes despidieron a Domingo León, que viajaba a Europa en el Espagne.","0004224145",1],
+    ["escuelasCuba20","escuelasPaco","paco","progreso-1920-09-18-p01-escuelas","La Habana · septiembre de 1920","El proyecto de escuelas de la Asociación Canaria","El Progreso · 18 sep 1920 · portada","La sección presidida por Ramos León solicitaba que se estudiara pronto el proyecto de enseñanza elemental y superior. También agradecía las donaciones de libros para la biblioteca.","0003845623",1],
+    ["culturaOctubre20","escuelasPaco","paco","prensa-1920-10-20-p01-paisano","La Habana · octubre de 1920","Francisco Ramos León, presidente de Cultura","La Prensa · 20 oct 1920 · portada","La nota «Paisano enfermo» identifica al responsable de la sección con nombre y dos apellidos.","0004224266",1],
+    ["marti20","escuelasPaco","paco","prensa-1920-12-03-p01-escuelas","Paseo de Martí · diciembre de 1920","Las clases para hijos de socios y recién llegados","La Prensa · 3 dic 1920 · portada","La mudanza de la Asociación al número 107 del paseo de Martí da pie a describir el trabajo de la sección que presidía Ramos León.","0004224345",1],
+    ["sociedadCanarias24","escuelasPaco","paco","prensa-1924-05-17-p02-sociedad","La Habana · mayo de 1924","La primera directiva de la Sociedad Canarias","La Prensa · 17 may 1924 · pág. 2","Francisco Ramos León aparece al frente de Cultura y Cayetano Bethencourt Apolinario en la presidencia general.","0004774990",2],
+    ["pilarSaavedra24","carta","paco","gaceta-1924-05-21-p01-viuda","San Nicolás y La Habana · mayo de 1924","Pilar Saavedra Benítez, la vecina de San Nicolás","Gaceta de Tenerife · 21 may 1924 · portada","La carta de Ernesto Cabrera y Tomás González Rodríguez da el nombre de la viuda y menciona las gestiones de Francisco Ramos León. Dos periódicos publicaron la carta. Se trata de un mismo testimonio.","0003967757",1],
+    ["libroCanario24","escuelasPaco","paco","gaceta-1924-06-12-p01-libro-canario","La Habana · febrero de 1924","Un proyecto editorial para acercar las islas a Cuba","Gaceta de Tenerife · 12 jun 1924 · portada","La circular lleva las firmas de Cayetano Bethencourt y Francisco Ramos León y está fechada en febrero en La Habana. Anuncia una colección de obras de autores canarios, El Libro Canario.","0003967852",1]
+  ];
+  const recortesEscuelas=[];
+  for(const [ref,relatoId,persona,fichero,lugar,titulo,origen,nota,ejemplar,pagina,pendiente] of prensaEscuelas){
+    const url=ejemplar==='boe'?'https://www.boe.es/gazeta/dias/1906/07/21/pdfs/GMD-1906-202.pdf#page=21':
+      'https://veda.bbtk.ull.es/pdf.raw?lang=es&page='+pagina+'&query=id%3A'+ejemplar+'&view=hemeroteca#page=1';
+    documento(ref,relatoId,persona,'registro',lugar,titulo,origen,nota,url);
+    recortesEscuelas.push({fichero,ref,pendiente:!!pendiente,personas:[persona],historia:relatoId,pie:titulo+'. '+nota});
+  }
+  const prensaEscuela=historiaDe('magisterioPaco');
+  prensaEscuela.fuentes.unshift('aspirante06');
+  prensaEscuela.acceso='tituloPaco13';
+  prensaEscuela.relacionados=['oficios','reina','callePaco'];
+  const cultura=historiaDe('escuelasPaco');
+  cultura.acceso='libroCanario24';
+  cultura.relacionados=['reina','beneficencia','carta','regreso'];
+  matricula.relacionados.push('magisterioPaco','escuelasPaco');
+  callePaco.relacionados.push('magisterioPaco','escuelasPaco');
+  beneficencia.relacionados.push('escuelasPaco','carta');
+  historiaDe('oficios').parrafos.splice(3,0,'Un año después, en la convocatoria de julio de 1906, Francisco Ramos Díaz volvió a cerrar la lista. Eran siete aspirantes. Las plazas ofrecían un sueldo inferior a dos mil pesetas.');
+  historiaDe('oficios').relacionados=['magisterioPaco'];
+  P.ramos.biografia+=' En julio de 1906 volvió a aparecer un Francisco Ramos Díaz en una lista de aspirantes a las escuelas de Canarias. La convocatoria no identifica el municipio del candidato.';
+  const cartaPilar=historiaDe('carta');
+  cartaPilar.titulo='Pilar Saavedra, la viuda de San Nicolás';
+  cartaPilar.fecha='Cuba y Canarias · 19 y 21 de mayo de 1924';
+  cartaPilar.parrafos[0]='El 19 de mayo de 1924, El Progreso publicó una carta que los emigrantes canarios en Cuba querían hacer llegar a los alcaldes y a los párrocos de las islas. Dos días después apareció en la Gaceta de Tenerife. La vecina de San Nicolás de la que hablaban se llamaba Pilar Saavedra Benítez.';
+  cartaPilar.relacionados=['escuelasPaco','beneficencia'];
+  cartaPilar.acceso='pilarSaavedra24';
+  Object.assign(archivo.hitos.find(h=>h.fuente==='aviso'),{historia:'carta',otras:['pilarSaavedra24'],texto:'El Progreso y la Gaceta de Tenerife publicaron una carta sobre las gestiones de Paco en favor de Pilar Saavedra Benítez, viuda de San Nicolás.'});
+  P.paco.biografia+=' En 1920 presidía Cultura en la Asociación Canaria de La Habana. Cuatro años después, ya en la Sociedad Canarias, firmó con Cayetano Bethencourt el proyecto de El Libro Canario.';
+  hito(1920,0,'Las escuelas que propuso la Asociación Canaria','La sección presidida por Paco preparaba clases para los hijos de los socios y para los recién llegados.','paco','habana','escuelasCuba20','manzana','Prensa de época');
+  Object.assign(archivo.hitos.at(-1),{historia:'escuelasPaco',otras:['culturaAgosto20','marti20']});
+  hito(1924,0,'Cien ejemplares para bibliotecas y ateneos','Paco y Cayetano Bethencourt firman en febrero la circular de El Libro Canario. En junio se publica en la Gaceta de Tenerife.','paco','habana','libroCanario24','reina2','Circular');
+  Object.assign(archivo.hitos.at(-1),{historia:'escuelasPaco',otras:['sociedadCanarias24']});
   archivo.recortes=[
+    ...recortesEscuelas,
     {fichero:patria26,ref:'patria26',foto:patria26,personas:['paco'],historia:'reina',pie:'Patria Isleña, marzo de 1926. Junto al nombre de Francisco Ramos León se lee director-propietario.'},
     {fichero:anuncio,ref:'diario1919',foto:anuncio,personas:['paco'],historia:'reina',pie:'Anuncio del Gran Colegio Santo Tomás, dirigido por Francisco Ramos León. Diario de la Marina, 1 de septiembre de 1919.'},
     {fichero:homenajePaco,ref:'laDiscusion24',foto:homenajePaco,personas:['paco'],historia:'beneficencia',pie:'Homenaje en el Conservatorio Falcón de La Habana. La Discusión, 29 de julio de 1924.'},
@@ -1021,7 +1084,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['casaColumnas','callePaco','reina','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

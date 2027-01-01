@@ -113,7 +113,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
-    casaFoto:['foto de 1929','foto de la casa terminada'],maquinaColumnas:['máquina que Simeón','máquina para hacerlos'],
+    notasPaco10:['Trabajos manuales'],interinoPaco11:['Marsagán'],tituloPaco13:['título de maestro de primera enseñanza elemental'],
+    secretarioPaco14:['secretarios de juzgados municipales'],aspirante06:['convocatoria de julio de 1906'],
+    culturaAgosto20:['Domingo León'],escuelasCuba20:['escuelas de enseñanza elemental y superior'],marti20:['paseo de Martí'],
+    sociedadCanarias24:['directiva de otra entidad'],libroCanario24:['El Libro Canario'],pilarSaavedra24:['Pilar Saavedra Benítez'],
+    casaFoto:['foto de 1929','foto de la casa terminada','las figuras 6 y 7'],maquinaColumnas:['máquina que Simeón','máquina para hacerlos'],
     ultimaObra:['15 de marzo de 1929'],donPacoCalle:['calle Don Paco Ramos'],simeon:['hijo mayor del constructor','Pancho Evarista'],
     laDiscusion24:['Conservatorio Falcón'],patria26:['Patria Isleña'],testimonio:['1 de noviembre de 2012'],
     linaguaVigas:['vigas del techo','madera de tea'],linaguaVideo:['grabado las entrevistas en vídeo'],

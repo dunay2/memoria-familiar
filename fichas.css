@@ -307,3 +307,20 @@
 }
 .arbol .legend { flex-wrap: wrap; row-gap: 3px; justify-content: center; }
 .arbol .small .node[data-person="daniIsa"] b { font-size: 13px; }
+
+/* Los recortes se leen en la misma página. El pie conserva el enlace de procedencia. */
+.abrir-recorte{display:block;width:100%;position:relative;cursor:zoom-in;background:#f8f6f1}
+.abrir-recorte .corner{top:8px;right:8px;bottom:auto}
+.abrir-recorte img{display:block;max-height:430px;object-fit:contain;max-width:100%;margin:auto}
+.visor-recorte{width:min(920px,95vw);background:var(--papel,#faf8f3)}
+.visor-recorte .modalhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px}
+.visor-recorte h2{font:600 clamp(20px,3vw,27px)/1.16 var(--serif)}
+.visor-recorte .close{flex-shrink:0}
+.visor-recorte .lienzo-recorte{background:#102f3e;max-height:58dvh;overflow:auto;overscroll-behavior:contain}
+.visor-recorte [data-tamano-recorte]{display:block;margin:auto;width:100%;padding:12px;cursor:zoom-in}
+.visor-recorte [data-tamano-recorte] img{display:block;margin:auto;width:auto;height:auto;max-width:100%;max-height:54dvh}
+.visor-recorte [aria-pressed=true][data-tamano-recorte]{width:max-content;min-width:100%;cursor:zoom-out}
+.visor-recorte [aria-pressed=true][data-tamano-recorte] img{width:max(100%,660px);max-width:none;max-height:none}
+.visor-recorte .credits strong{color:#834815;font-size:13px}
+.visor-recorte .tags{margin-top:12px}
+.fototeca .tile img[src*="documentos/"],.fototeca .tile img[src*="casa-columnas-"],.fototeca .tile img[src*="camioneta-los-"],.fototeca .tile img[src*="simeon-rodriguez"],.fototeca .tile img[src*="prensa-de-bloques"]{object-fit:contain;background:#e8e1d4}

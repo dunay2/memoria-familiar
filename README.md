@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 93 fichas, 68 relatos ilustrados, 110 acontecimientos, 152 imágenes, entre fotografías, ilustraciones y facsímiles, y 371 referencias. La sección de documentos permite filtrar 265 piezas con enlaces al original. Los 39 recortes de boletines oficiales y prensa se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 93 fichas, 70 relatos ilustrados, 112 acontecimientos, 152 imágenes y 383 referencias. En la sección de documentos se pueden consultar 277 piezas con enlaces al original. Los 51 recortes de boletines oficiales y prensa tienen visor local y enlace a la fuente. Tres de ellos también aparecen entre las 152 imágenes de la fototeca.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -60,6 +60,8 @@ En la vista general, los controles + y − despliegan cada grupo sin salir del �
 La historia de [Antonio en El Charco](https://dunay2.github.io/memoria-familiar/#historias/antonioCharco) distingue el testimonio de un alumno de Bibiano de la inscripción civil, que aún falta localizar. [Las vigas de Linagua](https://dunay2.github.io/memoria-familiar/#historias/linagua) recoge la entrevista a Marcos Sánchez Ojeda, Pepito, con las páginas y créditos de El Pajar. Las noticias familiares de 2002 a 2004 se citan como extractos del índice de prensa. Las fotografías del paisaje se conservan con su fecha, licencia y autor.
 
 La historia de [la Casa de las Columnas](https://dunay2.github.io/memoria-familiar/#historias/casaColumnas) reúne el andamio de 1929, la fachada, el detalle de la última lámina, la prensa de bloques y el retrato de Simeón. Las fotos y los recortes aparecen en la lectura y en el archivo con su procedencia. La calle de [don Paco Ramos](https://dunay2.github.io/memoria-familiar/#historias/callePaco) se atribuye al alcalde por el testimonio de su nieto. Los [anuncios habaneros de 1919 y 1926](https://dunay2.github.io/memoria-familiar/#historias/reina) pueden verse juntos.
+
+Los recortes se pueden leer en la propia web, con un control de tamaño y acceso a la fuente completa. El itinerario de [las escuelas y la biblioteca de La Habana](https://dunay2.github.io/memoria-familiar/#historias/escuelasPaco) conserva las noticias de la Asociación Canaria y de la Sociedad Canarias. Las coincidencias de nombre encontradas en [las listas de Magisterio](https://dunay2.github.io/memoria-familiar/#historias/magisterioPaco) están identificadas como pendientes de cotejo.
 
 ## Método y publicación
 

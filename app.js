@@ -175,6 +175,13 @@ function conEnlaces(texto,ids,fuentes,propia='') {
     if(id)return `<a class="mencion" data-person="${id}" href="${hashFor(destinoFicha(id))}" title="Ver ficha de ${g.etiqueta(id)}">${texto}</a>`;
     if(ref){
       const corte=texto.lastIndexOf(' ')+1;
+      const recorte=archivo.recortes.find(c=>c.ref===ref);
+      const foto=ref==='casaFoto'&&texto.includes('terminada')?'casa-columnas-fachada':fotosDeFuente(ref)[0];
+      if(recorte||foto){
+        const src=recorte?new URL('documentos/'+recorte.fichero+'.png',carpetaWeb):photos[foto].src;
+        const accion=recorte?`data-recorte="${recorte.fichero}"`:`data-zoomphoto="${foto}"`;
+        return `<a class="mencion fuente-texto" href="${src}" ${accion} title="Ver en el archivo · ${refs[ref][0]}">${texto.slice(0,corte)}<span>${texto.slice(corte)}${icon(recorte?'book':'photo',12)}</span></a>`;
+      }
       return `<a class="mencion fuente-texto" href="${refs[ref][3]}" title="${refs[ref][1]}" target="_blank" rel="noopener noreferrer">${texto.slice(0,corte)}<span>${texto.slice(corte)}${icon('external',12)}</span></a>`;
     }
     return texto;
@@ -655,9 +662,10 @@ function recorte({fichero,ref,pie,pendiente}){
   const [,origen,,url]=refs[ref];
   const src=new URL('documentos/'+fichero+'.png',carpetaWeb);
   return `<figure class="recorte">
-    <a target="_blank" rel="noopener noreferrer" href="${url}" aria-label="Abrir la página completa. ${pie}">
+    <button class="abrir-recorte" data-recorte="${fichero}" aria-label="Leer el recorte. ${pie}">
       <img src="${src}" loading="lazy" alt="${pie}">
-    </a>
+      <span class="corner">${icon('expand',16)}</span>
+    </button>
     <figcaption>${pendiente?'<strong>Identificación pendiente</strong>':''}${pie}
       ${externo(url,origen)}
     </figcaption>
@@ -704,13 +712,16 @@ function renderSheet(){
     .map(([,k,t])=>`<button class="inline" data-branch="${k}">${icon('tree')}${t}</button>`).join('');
   const archivoFotos=archivo.documentos.filter(d=>d.tipo==='foto'&&d.personas.includes(id)&&refs[d.ref][3]!==portrait?.[1]&&!p.enlaces?.some(([ref])=>ref===d.ref));
   const fotosExtra=archivoFotos.length?`<details class="extra-photos" open><summary>Fotos en documentos (${archivoFotos.length})</summary>${archivoFotos.map(d=>`${imagenesDeFuente(d.ref)}<p>${externo(refs[d.ref][3],refs[d.ref][0])}<small>${d.lugar}</small></p>`).join('')}</details>`:'';
-  const itinerarioFotos={antonioS:'antonioCharco',donPedro:'linagua',doloresO:'romero',vicente:'cuevas',padreLeon:'pianos',rayko:'pianos',pedroO:'almacen',juanRios:'juanRios',piedadM:'juanRios',ramos:'maestros',bibiano:'maestros',faustina:'cuarentena',joseLeonP:'cuentas',luisaSosa:'cuentas',chari:'javier',javier:'javier',anaR:'despedida',antonioR:'despedida',alberto:'oliver',estela:'oliver',lidia:'vivos',josePedro:'vivos',marcos:'linagua',carmela:'vivos',felix:'felix',juanFelix:'felix',lolaLeon:'felix',marina:'academia',lali:'felix'}[id];
+  const itinerarioFotos={paco:'callePaco',marilola:'columnas',anaMari:'columnas',antonioS:'antonioCharco',donPedro:'linagua',doloresO:'romero',vicente:'cuevas',padreLeon:'pianos',rayko:'pianos',pedroO:'almacen',juanRios:'juanRios',piedadM:'juanRios',ramos:'maestros',bibiano:'maestros',faustina:'cuarentena',joseLeonP:'cuentas',luisaSosa:'cuentas',chari:'javier',javier:'javier',anaR:'despedida',antonioR:'despedida',alberto:'oliver',estela:'oliver',lidia:'vivos',josePedro:'vivos',marcos:'linagua',carmela:'vivos',felix:'felix',juanFelix:'felix',lolaLeon:'felix',marina:'academia',lali:'felix'}[id];
   const leerFotos=itinerarioFotos?`<button class="go-album" data-story="${itinerarioFotos}">${icon('photo',18)}<span>${stories.find(rel=>rel.id===itinerarioFotos).titulo}</span>${icon('right',18)}</button>`:'';
   const companeros={carmenLeon:'gloriaS',gloriaS:'carmenLeon',daniel:'hermanaRayko',hermanaRayko:'daniel'};
   const companero=companeros[id];
   const enlaceCompanero=companero?row(companero,['daniel','hermanaRayko'].includes(id)?'Compañeros de estudios':'Colegio León · compañeras de trabajo'):'';
   const enlaces=p.enlaces||[];
-  const perfil=enlaces.length?`<div class="perfiles">${enlaces.map(([ref,titulo])=>externo(refs[ref][3],titulo)).join('')}</div>`:'';
+  const perfil=enlaces.length?`<div class="perfiles">${enlaces.map(([ref,titulo])=>{
+    const copia=fotosDeFuente(ref)[0];
+    return copia?`<button class="inline" data-zoomphoto="${copia}">${icon('photo',16)} ${titulo}</button>`:externo(refs[ref][3],titulo);
+  }).join('')}</div>`:'';
   const cercanos=rels.filter(r=>['padre','pareja','hijo','abuelo','nieto'].includes(r.tipo)||(state.r==='yarena'&&r.tipo==='hermano'));
   const familiares=cercanos.length?`<div class="familia-cercana" aria-label="Familia directa">${cercanos.map(r=>
     `<button data-person="${r.id}" title="${g.nombreVisible(r.id)}"><small>${r.rol}</small><b>${P[r.id].nombreFamiliar||P[r.id].nombre}</b></button>`
@@ -784,7 +795,7 @@ function contextoHistorico(h){
 }
 function eventDetail(h,showMap=true) {
   return `<article class="eventdetail">
-    <button class="cover ${photos[h.foto].tipo==='Retrato'?'portrait-cover':''}" data-zoomphoto="${h.foto}" aria-label="Ampliar imagen"><img src="${photos[h.foto].src}" alt="${photos[h.foto].titulo}"><span class="corner">${icon('expand')}</span>
+    <button class="cover ${['Retrato','Recorte'].includes(photos[h.foto].tipo)?'portrait-cover':''}" data-zoomphoto="${h.foto}" aria-label="Ampliar imagen"><img src="${photos[h.foto].src}" alt="${photos[h.foto].titulo}"><span class="corner">${icon('expand')}</span>
     <span class="caption"><span>${icon('camera',15)} ${photos[h.foto].tipo} · ${photos[h.foto].fecha}</span><b>${photos[h.foto].titulo}</b></span></button>
     <div class="sheetbody">
     <div class="eyebrow">${nombreFecha(h)} · ${h.certeza}</div><h2>${h.titulo}</h2><p class="bio">${conEnlaces(h.texto,h.ids,[h.fuente,...(h.otras||[])])}</p>
@@ -854,7 +865,7 @@ function renderDocuments(){
       return `<article class="card docitem ${d.tipo}">
         <div class="doclabel">${icon(d.tipo==='foto'?'photo':d.tipo==='voz'?'people':'book',17)}${labels[d.tipo]}<span>${d.lugar}</span></div>
         <h2><a href="${url}" rel="noopener noreferrer" target="_blank">${title}</a></h2>${imagenesDeFuente(d.ref)}<p>${d.nota}</p><small>${origin}</small>
-        ${archivo.recortes.filter(c=>c.ref===d.ref).map(c=>`<a class="doc-recorte" href="${url}" rel="noopener noreferrer" target="_blank"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${new URL('documentos/'+c.fichero+'.png',carpetaWeb)}"></a>`).join('')}
+        ${archivo.recortes.filter(c=>c.ref===d.ref&&!c.foto).map(c=>`<button class="abrir-recorte doc-recorte" data-recorte="${c.fichero}"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${new URL('documentos/'+c.fichero+'.png',carpetaWeb)}"><span class="corner">${icon('expand',16)}</span></button>`).join('')}
         <div class="tags">${d.personas.map(id=>`<button data-person="${id}">${g.nombre(id)}</button>`).join('')}</div>
         <div class="doclinks">${externo(url,'Ver original')}<button class="inline" data-story="${d.historia}">Leer historia ${icon('right',14)}</button></div>
       </article>`;
@@ -881,6 +892,22 @@ function openDialog(kind,content) {
   if(!$dialog.open)$dialog.showModal();
 }
 const closeButton=glyph('x','Cerrar','data-close','icon close');
+function abrirRecorte(fichero){
+  const c=archivo.recortes.find(x=>x.fichero===fichero);
+  if(!c)return;
+  const [titulo,origen,,url]=refs[c.ref];
+  const src=new URL('documentos/'+c.fichero+'.png',carpetaWeb);
+  const relato=stories.find(r=>r.id===(c.historia||archivo.documentos.find(d=>d.ref===c.ref)?.historia));
+  openDialog('visor-recorte',`<div class="modalhead"><h2 id="modal-heading">${titulo}</h2>${closeButton}</div>
+    <div class="lienzo-recorte" tabindex="0" aria-label="Recorte de ${origen}">
+      <button data-tamano-recorte aria-pressed="false" aria-label="Cambiar tamaño del recorte"><img src="${src}" alt="${c.pie}"></button>
+    </div>
+    <div class="credits">${c.pendiente?'<strong>Identificación pendiente</strong>':''}<p>${c.pie}</p>
+      <p class="creditline">${externo(url,origen)}</p>
+      ${relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
+      <div class="tags">${c.personas.map(id=>`<button data-person="${id}">${g.nombre(id)}</button>`).join('')}</div>
+    </div>`);
+}
 function showPhoto(id){
   const ph=photos[id];
   const linked=id==='magisterio-aldea'?['ramos','bibiano']:allIds.filter(i=>P[i].fotos.includes(id));
@@ -896,6 +923,7 @@ function showPhoto(id){
     </div><div class="credits">
     <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     <p>${ph.texto}</p>
+    ${ph.tipo==='Recorte'?`<button class="inline" data-recorte="${id}">${icon('expand',16)} Leer el recorte a mayor tamaño</button>`:''}
     <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(paginaFuente,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>
     ${(ph.otrasFuentes||[]).map(ref=>`<p class="creditline">También en ${externo(refs[ref][3],refs[ref][1])}</p>`).join('')}
     ${ph.historia?`<button class="inline" data-story="${ph.historia}">${stories.find(r=>r.id===ph.historia).titulo} →</button>`:''}
@@ -1105,7 +1133,7 @@ document.addEventListener('click',e=>{
     if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)$dialog.close();
     return;
   }
-  const b=e.target.closest('button, a[data-person], a[data-story]');
+  const b=e.target.closest('button, a[data-person], a[data-story], a[data-recorte], a[data-zoomphoto]');
   if(!b)return;
   if(b.tagName==='A'){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
@@ -1153,6 +1181,11 @@ document.addEventListener('click',e=>{
   if(d.pic){
     pic=+d.pic;renderSheet();
     if(e.detail===0)$('#sheet [aria-pressed=true][data-pic]')?.focus({preventScroll:true});
+    return;
+  }
+  if(d.recorte)return abrirRecorte(d.recorte);
+  if('tamanoRecorte' in d){
+    b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
     return;
   }
   if(d.zoomphoto)return seePhoto(d.zoomphoto);
