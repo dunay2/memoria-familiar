@@ -208,3 +208,15 @@
 .copias-foto img{width:115px;height:80px;object-fit:contain;display:block;background:var(--tinta)}
 .fototeca .tile img[src$="miguel-leon-martin.png"],.cover img[src$="miguel-leon-martin.png"]{object-fit:contain;background:#142f40}
 .fototeca .tile img[src$="jinete-anden-1922.webp"]{object-position:center 55%}
+
+.fototeca .jinete{display:flex;flex-direction:column;grid-row:span 2;min-height:0}
+.fototeca .jinete button{display:block;position:relative;width:100%;min-height:355px;flex:1;background:#f3efe6;cursor:zoom-in}
+.fototeca .jinete img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fototeca .jinete p{font-size:14px;color:#4a6070;margin-top:6px}
+.fototeca .jinete a{color:#006c69;text-decoration:underline}
+.fototeca .gallery:has(.jinete:only-child){max-width:340px}
+.fototeca .jinete:only-child button{min-height:475px}
+@media(max-width:700px){
+  .fototeca .jinete{grid-row:span 1;grid-column:1/-1}
+  .fototeca .jinete button,.fototeca .jinete:only-child button{min-height:clamp(335px,98vw,435px)}
+}

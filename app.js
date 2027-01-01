@@ -506,7 +506,7 @@ function renderList(){
 }
 function citation(key) {
   const [title,origin,description,url]=refs[key];
-  return `<article class="source"><small>${origin}</small><h3>${url?externo(url,title):title}</h3><p>${description}</p></article>`;
+  return `<article class="source"><small>${origin}</small><h3>${url?externo(url,title):title}</h3>${imagenesDeFuente(key)}<p>${description}</p></article>`;
 }
 function recorte({fichero,ref,pie,pendiente}){
   const [,origen,,url]=refs[ref];
@@ -703,7 +703,7 @@ function renderDocuments(){
       const [title,origin,,url]=refs[d.ref];
       return `<article class="card docitem ${d.tipo}">
         <div class="doclabel">${icon(d.tipo==='foto'?'photo':d.tipo==='voz'?'people':'book',17)}${labels[d.tipo]}<span>${d.lugar}</span></div>
-        <h2><a href="${url}" rel="noopener noreferrer" target="_blank">${title}</a></h2><p>${d.nota}</p><small>${origin}</small>
+        <h2><a href="${url}" rel="noopener noreferrer" target="_blank">${title}</a></h2>${imagenesDeFuente(d.ref)}<p>${d.nota}</p><small>${origin}</small>
         ${archivo.recortes.filter(c=>c.ref===d.ref).map(c=>`<a class="doc-recorte" href="${url}" rel="noopener noreferrer" target="_blank"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${new URL('documentos/'+c.fichero+'.png',carpetaWeb)}"></a>`).join('')}
         <div class="tags">${d.personas.map(id=>`<button data-person="${id}">${g.nombre(id)}</button>`).join('')}</div>
         <div class="doclinks">${externo(url,'Ver original')}<button class="inline" data-story="${d.historia}">Leer historia ${icon('right',14)}</button></div>

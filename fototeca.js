@@ -23,6 +23,15 @@ function referenciasVisuales(a){
   return [...coleccion.values()];
 }
 
+function fotosDeFuente(ref){
+  return allPhotos.filter(id=>photos[id].ref===ref);
+}
+function imagenesDeFuente(ref){
+  const ids=fotosDeFuente(ref);
+  if(!ids.length)return '';
+  return `<div class="copias-foto">${ids.map(id=>`<button data-zoomphoto="${id}" aria-label="Ver ${photos[id].titulo}"><img loading="lazy" src="${photos[id].src}" alt="${photos[id].titulo}"></button>`).join('')}</div>`;
+}
+
 function renderFototeca(filtro){
   const originales=referenciasVisuales(archivo);
   const retratos=new Set(Object.values({...archivo.portraits,...archivo.fotoDeGrupo}).map(x=>x[1]));
@@ -35,8 +44,7 @@ function renderFototeca(filtro){
     if(filtro==='retratos')return photos[id].tipo==='Retrato'||id==='magisterio-aldea'||photos[id].ref==='javierColegio';
     return photos[id].tipo===({epoca:'De época',lugar:'Del lugar'})[filtro];
   });
-  const copias=d=>allPhotos.filter(id=>photos[id].ref===d.ref);
-  const enlaces=originales.filter(d=>filtro==='originales'||!copias(d).length&&(['fotos','album'].includes(filtro)||
+  const enlaces=originales.filter(d=>filtro==='originales'||!fotosDeFuente(d.ref).length&&(['fotos','album'].includes(filtro)||
     filtro==='anden'&&['anden','cartero'].includes(d.historia)||
     filtro==='retratos'&&(['javierColegio','javierPromocion','retratoBanda','bandaFoto','nestorDocente','anejaFotos','araujo'].includes(d.ref)||retratos.has(refs[d.ref][3]))));
   const recortes=['fotos','recortes'].includes(filtro)?archivo.recortes:[];
@@ -46,7 +54,7 @@ function renderFototeca(filtro){
     ['Recortes de documentos',recortes]
   ];
   const acceso=filtro==='anden'?`<div class="puerta-fotos"><button class="inline" data-story="cartero">${icon('book',16)}Papá Juan y el cartero</button>
-    <button class="inline" data-zoomphoto="jinete-anden-1922">${icon('photo',16)}Ampliar la fotografía de 1922</button><button class="inline" data-story="anden">La carretera del Andén Verde</button></div>`:'';
+    <button class="inline" data-story="anden">${icon('book',16)}La carretera del Andén Verde</button></div>`:'';
   $('#left').innerHTML=`<section class="archive-panel fototeca">
     <div class="archiveHead">${tabs(vistas,filtro,'filter')}</div>
     <div class="busca-archivo"><label>${icon('search',19)}<input type="search" id="buscar-archivo" placeholder="Persona, lugar, fecha o tema" aria-label="Buscar en fotos" maxlength="120"></label>
@@ -64,13 +72,20 @@ function renderFototeca(filtro){
       const ids=allIds.filter(id=>P[id].fotos.includes(d));
       const historias=stories.filter(r=>r.fotos.includes(d)).map(r=>r.titulo);
       texto=[p.titulo,p.fecha,p.texto,p.autor,p.tipo,etiquetas(ids),...historias,...(p.ref?refs[p.ref].slice(0,3):[])];
-      html=`<button class="card tile" data-zoomphoto="${d}"><img src="${p.src}" alt="${p.titulo}" loading="lazy"><div><small>${p.tipo} · ${p.fecha}</small><h3>${p.titulo}</h3></div>${icon('expand')}</button>`;
+      if(filtro==='anden'&&d==='jinete-anden-1922'){
+        html=`<article class="card tile jinete">
+          <button data-zoomphoto="${d}"><img src="${p.src}" alt="${p.titulo}" fetchpriority="high"></button>
+          <div><small>${p.tipo} · 1922</small><h3>${p.titulo}</h3>
+          <p>Autor sin identificar · ${externo(p.url,'OldPik')}</p></div></article>`;
+      }else{
+        html=`<button class="card tile" data-zoomphoto="${d}"><img src="${p.src}" alt="${p.titulo}" loading="lazy"><div><small>${p.tipo} · ${p.fecha}</small><h3>${p.titulo}</h3></div>${icon('expand')}</button>`;
+      }
     }else{
       const [titulo,autor,nota,url]=refs[d.ref];
       const historia=stories.find(r=>r.id===d.historia);
       texto=[titulo,autor,nota,d.pie||'',etiquetas(d.personas),historia?.titulo||''];
       html=`<article class="card original-foto"><small>${autor}</small><h3>${externo(url,titulo)}</h3>
-        ${i===2?recorte(d):`<div class="copias-foto">${copias(d).map(id=>`<button data-zoomphoto="${id}" aria-label="Ampliar ${photos[id].titulo}"><img loading="lazy" src="${photos[id].src}" alt="${photos[id].titulo}"></button>`).join('')}</div><p>${nota}</p>`}${tags(d.personas)}
+        ${i===2?recorte(d):imagenesDeFuente(d.ref)+`<p>${nota}</p>`}${tags(d.personas)}
         ${historia?`<button class="inline" data-story="${historia.id}">${icon('book',16)}${historia.titulo}</button>`:''}</article>`;
     }
     return {d,html,texto:g.normalizar(texto.join(' '))};
