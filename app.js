@@ -4,6 +4,7 @@ const g=genealogia(archivo);
 const {personas:P, familias:F, fotos:photos, fuentes:refs, hitos:events, lugares:places}=archivo;
 const carpetaWeb=new URL('.',document.currentScript.src);
 const icons={
+  pause:'M8 5v14M16 5v14',play:'M6 4l13 8-13 8z',
   comparar:'M4 7h16l-4-4M20 17H4l4 4',
   tree:'M12 9v5M5 16v-2h14v2M10 3h4q1 0 1 1v4H9V4q0-1 1-1ZM2 17h6v5H2zM16 17h6v5h-6z',
   globe:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M2.5 12h19M12 2.5c-5.8 5-5.8 14 0 19 5.8-5 5.8-14 0-19Z',
@@ -55,6 +56,7 @@ function row(id,sub) {
 const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
+const disponerPortada=crearPortada();
 const allPhotos=[...new Set(['carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
@@ -215,8 +217,7 @@ function render() {
     recientes.innerHTML=`<div class="encabezado-recientes"><h2>Historias del archivo</h2><button class="inline" data-story="istmo">Ver las ${stories.length} historias ${icon('right',16)}</button></div>
       <div class="seleccion-recientes">${novedades.map(id=>storyButton(stories.find(h=>h.id===id))).join('')}</div>`;
   }
-  $('.titlebar .vista-istmo')?.remove();
-  if(v==='arbol')$('#actions').insertAdjacentHTML('beforebegin',`<button class="vista-istmo" data-story="istmo" aria-label="Leer el recuerdo de Papá Juan sobre el istmo de Guanarteme"><span>${icon('book',13)} Guanarteme, 1880 ${icon('right',13)}</span></button>`);
+  disponerPortada(v==='arbol');
   $('#actions').innerHTML='';
   if(v==='arbol'){
     if(state.raiz){
@@ -404,7 +405,7 @@ function buildGraph() {
   world.classList.toggle('small',small);
   world.classList.toggle('medium',medium);
   world.classList.toggle('summary',state.r==='general');
-  canvas.querySelectorAll('.pan-tree').forEach(button=>button.remove());
+  $('#left').querySelectorAll('.pan-tree').forEach(button=>button.remove());
   const a=state.raiz?dibujarAncestros(state.raiz,g,small,medium,state.limite||Infinity):dibujarFamilia(state.r,F,small,medium);
   a.x+=8;a.y+=9;a.ancho+=16;a.alto+=18;
   const point=([x,y])=>[x+a.x,y+a.y];
@@ -445,7 +446,7 @@ function buildGraph() {
   }).join('');
   world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${union}${nodes}`;
   world.style.width=a.ancho+'px';world.style.height=a.alto+'px';
-  const amplia=a.ancho>canvas.clientWidth*1.4;
+  const amplia=a.ancho>canvas.clientWidth*(small?1.54:1.4);
   const foco=a.nodos.find(n=>n.id===state.id);
   const cerca=state.raiz&&small&&foco?a.nodos.filter(n=>n.nivel<=2):[];
   const margen=cerca.length?Math.max(...cerca.map(n=>Math.abs(n.x-foco.x)+n.w/2)):0;
@@ -454,8 +455,10 @@ function buildGraph() {
     $('.level').textContent=Math.round(100*scale/base)+' %';
   });
   if(amplia){
-    canvas.insertAdjacentHTML('beforeend',`<button class="pan-tree prev" aria-label="Ver personas a la izquierda">${icon('left')}</button><button class="pan-tree next" aria-label="Ver personas a la derecha">${icon('right')}</button>`);
-    for(const button of canvas.querySelectorAll('.pan-tree')){
+    const barra=$('.arbol .zoom');
+    barra.insertAdjacentHTML('afterbegin',`<button class="pan-tree prev" aria-label="Ver personas a la izquierda">${icon('left')}</button>`);
+    barra.insertAdjacentHTML('beforeend',`<button class="pan-tree next" aria-label="Ver personas a la derecha">${icon('right')}</button>`);
+    for(const button of barra.querySelectorAll('.pan-tree')){
       button.onpointerdown=e=>e.stopPropagation();
       button.onclick=()=>surface.pan((button.matches('.prev')?1:-1)*canvas.clientWidth*.68);
     }
@@ -943,7 +946,7 @@ document.addEventListener('click',e=>{
     if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)$dialog.close();
     return;
   }
-  const b=e.target.closest('button, a[data-person]');
+  const b=e.target.closest('button, a[data-person], a[data-story]');
   if(!b)return;
   if(b.tagName==='A'){
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;

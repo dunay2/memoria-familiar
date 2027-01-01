@@ -45,6 +45,8 @@ El oficio de María Magdalena y los apodos de las dos hermanas proceden de testi
 
 [Diego y Raquel](https://dunay2.github.io/memoria-familiar/#arbol/raquel/hijasDiego) aparecen junto a sus dos hijas por confirmación de Diego. El botón de cierre junto a la identidad recupera la vista anterior a la selección. Los relatos reúnen las notas documentales en su apartado de fuentes.
 
+En la cabecera del árbol, diez imágenes del archivo enlazan con sus historias. El carrusel cambia cada nueve segundos. Se detiene al leer una foto con el puntero o el teclado, al abrir un diálogo o al salir de la pestaña. También se puede pausar manualmente y empieza en pausa si el dispositivo pide reducir el movimiento.
+
 ## Método y publicación
 
 El archivo es una investigación en curso. Las fichas citan sus fuentes, incluidas las discrepancias. Las fechas provisionales llevan un signo de interrogación. El relato de un nieto menciona doce hijos. Los doce tienen ficha pública. Se respeta el orden del relato sin interpretarlo como un orden de nacimiento. En la generación siguiente, un acta del pleno de Gáldar documenta la relación entre Lorenza y Carlos. José Antonio aparece con la firma que usó para publicar su testimonio sobre su padre. La referencia al padre de Ana María se limita al apellido y al relato. Los datos privados y los contactos quedan fuera del repositorio.
@@ -83,7 +85,7 @@ El atlas sitúa los hechos y periodos recogidos en las fuentes. Entre dos aconte
 
 ## Desarrollo
 
-Web estática sin compilación. Se puede abrir index.html o servir la carpeta con `python3 -m http.server 8000`. GitHub Pages publica desde la raíz de la rama main. Las imágenes, la tipografía [DM Sans](fonts/OFL.txt) y la cartografía se sirven desde el propio proyecto.
+Web estática sin compilación. Se puede abrir index.html o servir la carpeta con `python3 -m http.server 8000`. GitHub Pages publica desde la raíz de la rama main. Las imágenes, las tipografías [Manrope](fonts/OFL-manrope.txt) y [DM Sans](fonts/OFL.txt) y la cartografía se sirven desde el propio proyecto.
 
 - `data.js` contiene las personas, familias, imágenes, hitos y fuentes públicas.
 - `historias.js` añade las fichas y los enlaces entre generaciones, los relatos, sus fuentes y el material gráfico.
@@ -96,6 +98,7 @@ Web estática sin compilación. Se puede abrir index.html o servir la carpeta co
 - `modelo.js` calcula los parentescos, la búsqueda y la distribución de los nodos. La vista general se ha compuesto para esta familia. Las ramas se dibujan a partir de sus integrantes.
 - `explorar.js` y `parentesco.js` gestionan la perspectiva familiar y la comparación entre personas. `fototeca.js` agrupa las fotos locales y las publicadas en otras fuentes.
 - `node tests/parentesco.test.cjs` comprueba las rutas de parentesco de todas las parejas de fichas.
+- `portada.js` asocia las fotografías de la cabecera con los relatos. `detalle.css` da color a las conexiones del árbol y a las fichas.
 - `app.js` conecta el árbol, el atlas, la cronología y el archivo.
 - `node tests/modelo.test.cjs` comprueba la integridad del archivo, la reciprocidad de las relaciones, las búsquedas y la geometría del árbol.
 - [Pruebas de tamaño](tests/vistas.html) permite comparar las vistas de móvil y tableta.

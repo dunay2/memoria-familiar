@@ -288,7 +288,7 @@
   const despedida=historiaDe('despedida');
   const libroMuerte='https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf';
   documento('nota24','despedida','anaR antonioR','registro','La Aldea · página 70','La banda de música y la nota 24','Francisco Suárez Moreno · La muerte en la sociedad tradicional · pág. 70','La nota remite al capítulo «Una tragedia familiar en La Plaza, 1936» del libro de 2010, páginas 161–163. La foto está al volver la página.',libroMuerte+'#page=72');
-  documento('bibliografia10','despedida','anaR antonioR','registro','Bibliografía · 2010','La referencia del libro de 2010','Francisco Suárez Moreno · La muerte en la sociedad tradicional · bibliografía','El autor incluye Accidentes, riesgos laborales y conmociones en la sociedad tradicional. La Aldea (1801–1970), publicado por Anroart.',libroMuerte+'#page=261');
+  documento('bibliografia10','despedida','anaR antonioR','registro','Bibliografía · 2010','La referencia del libro de 2010','Francisco Suárez Moreno · La muerte en la sociedad tradicional · bibliografía','El autor remite a su libro de Anroart de 2010. La bibliografía da el periodo 1800–1970. En la ficha editorial figura 1801–1970.',libroMuerte+'#page=261');
   archivo.fuentes.libro10[2]='La referencia remite a las páginas 161–163 de Accidentes, riesgos laborales y conmociones en la sociedad tradicional. La Aldea (1801–1970). La noticia anuncia la presentación del libro en La Plaza el 5 de septiembre de 2010.';
   despedida.personas.push('marilola','anaMari','alfonsoR','pedroS');
   despedida.fuentes.push('nombresCasa');

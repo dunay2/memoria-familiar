@@ -1,0 +1,199 @@
+/* Árbol y ficha comparten la paleta. El trazado y las medidas son los del árbol. */
+.arbol .stage,
+.arbol #sheet,
+.arbol .list {
+  --petroleo: #12394b;
+  --mar: #006c63;
+  --espuma: #e4f4ef;
+  --ambar: #a45b0c;
+  --borde: #d7e3df;
+  --azul-gris: #506975;
+  border-color: var(--borde);
+  box-shadow: 0 6px 22px #12394b08, 0 1px 3px #12394b0a;
+}
+
+.arbol .stage {
+  background:
+    radial-gradient(circle, #78959650 .8px, transparent 1.1px) center / 24px 24px,
+    linear-gradient(145deg, #fdfbf5, #f3f7f4 52%, #e8f3f0);
+}
+
+/* La leyenda y el dibujo usan el mismo código cromático. */
+.arbol .stage .wire { stroke: #728c99; }
+.arbol .stage .wire.hermano { stroke: #238276; }
+.arbol .stage .wire.pareja { stroke: #b27846; }
+.arbol .stage .wire.primo { stroke: #8d5b9e; }
+.arbol .stage .wire.highlight { stroke: var(--mar); }
+.arbol .stage .wire.pareja.highlight { stroke: var(--ambar); }
+.arbol .stage .legend .line { border-color: #728c99; }
+.arbol .stage .legend .siblings { border-color: #238276; }
+.arbol .stage .legend .cousin { border-color: #8d5b9e; }
+.arbol .stage .legend .couple,
+.arbol .stage .heart { color: var(--ambar); }
+.arbol .stage .heart {
+  background: #fff7e8;
+  border-color: #e4c59d;
+}
+
+/* Las iniciales mantienen los tonos de las ramas incluso con la ficha abierta. */
+.arbol :is(.stage, #sheet, .list) .tone0 { --tone: #27557a; --wash: #e2edf7; }
+.arbol :is(.stage, #sheet, .list) .tone1 { --tone: #006861; --wash: #d7f0eb; }
+.arbol :is(.stage, #sheet, .list) .tone2 { --tone: #66507d; --wash: #eee8f5; }
+.arbol :is(.stage, #sheet, .list) .tone3 { --tone: #914b12; --wash: #fae9d8; }
+.arbol :is(.stage, #sheet, .list) .tone4 { --tone: #176249; --wash: #e0f1e7; }
+.arbol :is(.stage, #sheet, .list) .avatar {
+  background: var(--wash);
+  color: var(--tone);
+  font-family: inherit;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #12394b0b;
+}
+.arbol .stage .node:not(.on) .avatar { font-family: inherit; }
+.arbol :is(.stage, #sheet, .list) .avatar:has(img) {
+  outline: 1px solid #12394b26;
+  outline-offset: -1px;
+}
+
+.arbol .stage .node {
+  color: var(--petroleo);
+  background: #fffefa;
+  border-color: #c4d6d3;
+  box-shadow: 0 3px 8px #18394a10, 0 1px 2px #18394a0d;
+}
+.arbol .stage .node small { color: var(--azul-gris); }
+.arbol .stage .node.fold {
+  background: #eff8f5;
+  border-color: #7aa99f;
+  box-shadow: none;
+}
+.arbol .stage .node[data-rama-nodo] > svg {
+  color: var(--mar);
+  background: var(--espuma);
+  border-color: #bddbd3;
+}
+.arbol .stage .node:not(.on):hover {
+  background: #fff;
+  color: var(--mar);
+}
+.arbol .stage .node.on {
+  color: #fff;
+  background: linear-gradient(125deg, #10394c, #115766);
+  border-color: #12394b;
+  box-shadow: 0 0 0 3px #89d3c3, 0 6px 15px #12394b26;
+}
+.arbol .stage .node.on small { color: #def4ef; }
+.arbol .stage .node.on .avatar {
+  color: #fff;
+  background: #ffffff24;
+  outline: 1px solid #ffffff67;
+}
+.arbol .stage .node.on[data-rama-nodo] > svg {
+  background: #ffffff28;
+  color: #fff;
+  border-color: #ffffff50;
+}
+.arbol .stage .world:is(.small, .medium) .node.on[data-rama-nodo] > svg {
+  background: #124a58;
+  border-color: #bde8df;
+}
+.arbol .stage .node.mi-nodo,
+.arbol .list .personrow.mi-nodo {
+  box-shadow: 0 0 0 3px #20a48e;
+}
+.arbol .stage .node.primera-ficha,
+.arbol .list .personrow.primera-ficha {
+  box-shadow: 0 0 0 3px #de9b36;
+}
+.arbol .stage .node:focus-visible,
+.arbol #sheet :is(button, a, summary):focus-visible {
+  outline: 3px solid var(--mar);
+  outline-offset: 3px;
+}
+.arbol .stage .node.on:focus-visible { outline-color: #12394b; }
+
+/* Ficha. La foto conserva su encuadre y los controles su posición. */
+.arbol #sheet {
+  --blue: var(--mar);
+  --muted: var(--azul-gris);
+  --line: var(--borde);
+  --ink: var(--petroleo);
+  background: #fffefa;
+  color: var(--petroleo);
+  scrollbar-color: #bad1cc transparent;
+}
+.arbol #sheet .cover { background: var(--petroleo); }
+.arbol #sheet .caption {
+  background: linear-gradient(transparent, #092b3c91 46%, #092b3cf5);
+  text-shadow: 0 1px 4px #041e2a;
+}
+.arbol #sheet .caption span { color: #e3f6f1; }
+.arbol #sheet .corner { background: #12394bbd; }
+.arbol #sheet .cover:focus-visible {
+  outline-color: #fff;
+  outline-offset: -5px;
+}
+.arbol #sheet .thumbstrip { scrollbar-color: #bad1cc transparent; }
+.arbol #sheet .thumbstrip button {
+  box-shadow: 0 1px 3px #12394b21;
+}
+.arbol #sheet .thumbstrip button[aria-pressed=true] {
+  outline-color: var(--mar);
+  box-shadow: 0 0 0 2px #fffefa;
+}
+.arbol #sheet .portrait,
+.arbol #sheet .personrow:hover,
+.arbol #sheet .milestone:hover,
+.arbol #sheet .storylink:hover,
+.arbol #sheet .perfiles a:hover,
+.arbol .list .personrow.on {
+  background: var(--espuma);
+  color: var(--mar);
+}
+.arbol #sheet .identity h2,
+.arbol #sheet .subhead { color: var(--petroleo); }
+.arbol #sheet .facts svg,
+.arbol #sheet .identity .icon { color: var(--mar); }
+.arbol #sheet .acciones-ficha .inline:hover,
+.arbol #sheet .extra-photos summary:hover { text-decoration: underline; }
+.arbol #sheet .tabs button[aria-pressed=true] {
+  background: linear-gradient(transparent, #e6f4f0);
+  border-radius: 8px 8px 0 0;
+}
+.arbol #sheet .tabs button:hover { color: var(--mar); }
+.arbol #sheet .familia-cercana button {
+  background: #f2f7f4;
+  border-color: #dce8e2;
+}
+.arbol #sheet .familia-cercana small { color: #486963; }
+.arbol #sheet .familia-cercana button:is(:hover, :focus-visible) {
+  background: var(--espuma);
+  border-color: #80baac;
+}
+.arbol #sheet .bio { color: #314955; }
+.arbol #sheet .mencion {
+  color: var(--mar);
+  text-decoration-color: #78b9ad;
+}
+.arbol #sheet .mencion:is(:hover, :focus-visible) {
+  background: var(--espuma);
+  text-decoration-color: currentColor;
+}
+.arbol #sheet .note {
+  background: #faf4e9;
+  color: #6a4c26;
+  box-shadow: inset 3px 0 0 #d9a14b;
+}
+.arbol #sheet .source > small { color: #456b69; }
+.arbol #sheet .storylink img { box-shadow: 0 1px 3px #12394b24; }
+.arbol #sheet .storylink svg,
+.arbol #sheet .personrow > svg,
+.arbol #sheet .milestone > svg { color: #60827f; }
+.arbol #sheet :is(.source, .personrow, .milestone, .recorte, .extra-photos) {
+  border-color: var(--borde);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arbol .stage .node,
+  .arbol #sheet .cover img { transition: none; }
+  .arbol #sheet .cover:hover img { transform: none; }
+}

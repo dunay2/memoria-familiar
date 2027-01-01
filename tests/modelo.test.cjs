@@ -6,6 +6,12 @@ const read = f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('cuaderno.js'),read('aldea.js'),read('sanchez.js'),read('memorias.js'),read('archivo-historico.js'),read('relatos.js'),read('modelo.js'),
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
+const portadas=vm.runInNewContext(read('portada.js')+'\nportadas');
+assert.equal(new Set(portadas.map(p=>p[0])).size,portadas.length);
+for(const [foto,relato,pie] of portadas){
+  assert.ok(a.fotos[foto]&&pie);
+  assert.ok(a.historias.find(h=>h.id===relato)?.fotos.includes(foto),foto+' → '+relato);
+}
 const ancestros=vm.runInNewContext(read('modelo.js')+'\ndibujarAncestros');
 for (const raiz of ids) {
   const conocidos=new Set([raiz]);
