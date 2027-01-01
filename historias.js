@@ -2,6 +2,14 @@
 // Fuentes de las historias y de las nuevas filiaciones. Se conserva la
 // diferencia entre una publicación, un documento y una memoria familiar.
 Object.assign(archivo.fuentes, {
+  mejias: ['La Orquesta Mejías, en el recuerdo','Juan Dávila-García · Guía de Gran Canaria · 2006','El hijo del contrabajista recuerda a José Antonio al piano, a Maruca como vocalista y a Alberto al saxofón. Describe los viajes y los bailes del conjunto.','https://www.guiadegrancanaria.org/documentacion_reportajes_fotos_orquesta_mejias_index/'],
+  gloria: ['¡Gloria! ¡Gloria!','Archivo SGAE · Madrid · BOL/17441','El manuscrito se conserva en la colección Orquestina. La ficha distingue la música de Juan Ramos Barrionuevo y la letra de Lorenza Ramos Barrionuevo.','https://archivo.sgae.es/heritageobject/gloria-gloria/'],
+  canto: ['Con su canto','Archivo SGAE · Madrid · BOL/14122','Manuscrito para voz y piano. Lorenza Ramos Barrionuevo figura como autora de la música y de la letra.','https://archivo.sgae.es/heritageobject/con-su-canto/'],
+  candilejas: ['Los Candilejas a España','Archivo SGAE · Madrid · BOL/14123','Corrido manuscrito. El archivo atribuye a Lorenza Ramos Barrionuevo la composición y el texto.','https://archivo.sgae.es/heritageobject/los-candilejas-a-espana/'],
+  comprendi: ['Y lo comprendí','Archivo SGAE · Madrid · BOL/14124','El nombre de Lorenza aparece en los dos créditos de este manuscrito para voz y piano.','https://archivo.sgae.es/heritageobject/y-lo-comprendi/'],
+  millo: ['Millo tierno','Archivo SGAE · colección Sinfónico · AS-4793','La ficha atribuye la composición para sintetizador a Juan Ramos Barrionuevo y a Gustavo León Sosa.','https://archivo.sgae.es/heritageobject/millo-tierno/'],
+  tunte: ['Treinta y cinco voces en Tunte','Maspalomas Ahora · Fiestas de Santiago','La crónica identifica al director de la Coral Sagrada Familia durante la misa principal de las fiestas de Santiago de Tunte.','https://maspalomasahora.com/archive/26116/tunte-guardo-un-minuto-de-silencio-en-la-jornada-principal-de-sus-fiestas'],
+  coral: ['La Coral Alcaraván en Guanarteme','IV Semana Canaria de la Música Coral · 2019 · pp. 3 y 14','El concierto 10 figura en el calendario de la página 3. La página 14 recoge la fotografía de conjunto, el nombre del director y el programa de la Coral Alcaraván – Sagrada Familia.','https://www.fundacionmapfrecanarias.org/media/Concierto2019_Semana_musica_coral.pdf#page=15'],
   tarjeta: ['La tarjeta de Mary Cubaldo', 'Juan Eugenio García del Pino · BienMeSabe, n.º 258 · 2009', 'El autor reproduce el retrato dedicado de la vocalista. La publicidad la presenta con su hermano Héctor. Sus recuerdos y los de la familia discrepan sobre el lugar de nacimiento.', 'https://www.bienmesabe.org/noticia/2009/Abril/juan-cristobal-pepe-y-camilo-herreros-vi-la-musica'],
   orquestas: ['Las primeras orquestas de La Aldea', 'Francisco Suárez Moreno · Ayuntamiento de La Aldea · 2025', 'El programa de fiestas, en el apartado «Primeras orquestas aldeanas», describe la formación de Ana María, La Estudiantina, la orquesta de sus hijos y las clases de Venturita.', 'https://laaldeasanicolas.es/wp-content/uploads/programa-2025-VERSION-FINAL-R-1.pdf#page=13'],
   aviso: ['Para los canarios que vayan a Cuba', 'El Progreso · 19 de mayo de 1924 · portada', 'La sociedad Canarias cuenta las gestiones de su presidente de Cultura en favor de una viuda de San Nicolás. La carta ocupa parte de la primera página.', 'https://jable.ulpgc.es/19240519_el_progreso_p_0001.pdf?page=1&query=id%3A0005909377#page=1'],
@@ -18,6 +26,8 @@ Object.assign(archivo.fuentes, {
   solista: ['El primer piano de Iván Martín', 'Otoño Musical Soriano · programa de 2002 · p. 41 del PDF', 'La biografía del intérprete acredita que empezó a estudiar con Lorenza Ramos Barrionuevo a los cinco años.', 'https://festivalotonomusical.soria.es/wp-content/uploads/Programa-del-Oto%C3%B1o-Musical-Soriano-2002.pdf#page=41']
 });
 Object.assign(originales, {
+  "vapor": "https://commons.wikimedia.org/wiki/File:Antiguo_corre%C3%ADllo_La_Palma,_en_el_puerto_de_Santa_Cruz_de_Tenerife._Canarias,_Espa%C3%B1a._Spain.jpg",
+  "guanarteme": "https://commons.wikimedia.org/wiki/File:Guanarteme.JPG",
   "mary": "https://www.bienmesabe.org/revista_uploads/MaryCubaldo.jpg",
   "charco": "https://commons.wikimedia.org/wiki/File:El_Charco_de_La_Aldea_de_San_Nicol%C3%A1s.jpg",
   "moya": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Moya_vista_frontal.jpg",
@@ -48,6 +58,15 @@ foto('barcelona','Plaça de Catalunya, Barcelona','1960','Harry Pot · Anefo / N
 foto('consistorial','Los palcos del Teatro Consistorial','2010','Juan Ramón Rodríguez Sosa','La sala de Gáldar vista desde uno de los palcos. Es una imagen del entorno cultural de la ciudad donde enseñó Lorenza.','CC BY-SA 2.0','Del lugar');
 foto('consistorial2','El escenario del teatro de Gáldar','2010','Juan Ramón Rodríguez Sosa','El escenario visto desde el patio de butacas del Teatro Consistorial. La fotografía documenta el lugar, sin atribuir a la familia una actuación concreta.','CC BY-SA 2.0','Del lugar');
 
+
+foto('vapor','El correíllo La Palma','2020','Carlos Teixidor Cadenas','El barco se conserva en Santa Cruz de Tenerife. Juan Dávila lo cita entre los vapores en los que viajaba la Orquesta Mejías. Desconocemos la lista de músicos de cada travesía.','CC BY-SA 4.0','Del lugar');
+foto('guanarteme','Guanarteme y el auditorio','2007','Alavisan','Vista del barrio de Guanarteme con el Auditorio Alfredo Kraus al fondo. El concierto de 2019 se anunció en la iglesia del Santísimo Cristo del mismo barrio.','Dominio público','Del lugar');
+persona('alberto','Alberto','Ramos Barrionuevo','m',4,'Saxofón','',
+  'Juan Dávila-García, hijo del contrabajista de la Orquesta Mejías, incluye a Alberto entre sus saxofonistas. Un sobrino lo cita entre los nueve hijos de Paco y Ana María nacidos en La Aldea tras el regreso de Cuba.',
+  'vapor valle galdar','testimonio mejias','Saxofón · Orquesta Mejías');
+persona('juanB','Juan','Ramos Barrionuevo','m',4,'Compositor','',
+  'El Archivo de la SGAE atribuye a Juan la música de «¡Gloria! ¡Gloria!» y a su hermana Lorenza la letra. En 2019 Juan figuró como director de la Coral Alcaraván – Sagrada Familia en el programa de la Semana Canaria de la Música Coral.',
+  'guanarteme valle consistorial2','testimonio gloria millo tunte coral','Director de coro · Alcaraván · Sagrada Familia');
 
 // Se conserva el parentesco conocido aunque no se conozca el otro progenitor.
 archivo.filiaciones=[
@@ -87,17 +106,20 @@ enriquecer('paco','hotel manzana calle luz malecon canteras','aviso partido manz
 enriquecer('ana','calle manzana valle mary iglesia','orquestas sagas',
   'Formada en canto, armonía y piano en La Habana, Ana María dio clases en La Aldea desde finales de los años veinte. Entre sus alumnos estuvo Venturita, futuro director de la banda municipal. En 1936 creó La Estudiantina junto a los hermanos León Martín.');
 enriquecer('bebito','luz calle canteras','sociedad');
-enriquecer('hector','barcelona mary prado','estrenos nautico tarjeta orquestas',
+enriquecer('hector','barcelona mary prado vapor','estrenos nautico tarjeta orquestas mejias',
   'Con el nombre de Héctor Cubaldo dirigió en Madrid la orquesta en la que cantaba su hermana Maruca. Dos registros de diciembre de 1959 permiten seguir su trabajo de compositor desde Barcelona hasta Las Palmas. Su hijo dejó por escrito parte de la historia familiar.');
-enriquecer('maruca','mary calle','tarjeta orquestas',
+enriquecer('maruca','mary calle vapor','tarjeta orquestas mejias',
   'En casa la llamaban Maruca. Como Mary Cubaldo cantó con su hermano Héctor en Madrid y también pasó por la Orquesta Mejías. Según su sobrino nació en Cuba. García del Pino la recordaba como una mujer de Las Palmas. Falta su partida para resolver la diferencia.');
-enriquecer('lorenza','consistorial galdar consistorial2','solista sagas',
+enriquecer('lorenza','consistorial galdar consistorial2','solista sagas gloria canto candilejas comprendi',
   'Lorenza enseñó piano y lenguaje musical en la Escuela Pedro Espinosa de Gáldar. Con ella empezó a estudiar a los cinco años el pianista Iván Martín. El pleno de Gáldar recordó en 2022 su trabajo y dejó constancia de que su hijo Carlos también era profesor en la escuela.');
 enriquecer('elenaB','valle charco','sagas');
 enriquecer('nicolas','valle iglesia','sagas');
 // El hotel se menciona en la entrevista de un hermano sin identificar.
 // Se relaciona con la historia colectiva, nunca con un intérprete concreto.
 archivo.personas.ana.fotos.push('catalina');
+archivo.fotoDeGrupo={
+  juanB:['Ver foto de la coral · programa, pág. 14',archivo.fuentes.coral[3]]
+};
 archivo.personas.maruca.retrato='mary';
 archivo.portraits={
   juan:['Ver retrato de Juan · PDF, pág. 584',archivo.fuentes.retrato[3]],
@@ -121,6 +143,8 @@ hito(2002,0,'Una maestra en el programa de mano','El programa del Otoño Musical
 hito(2009,0,'La tarjeta dedicada de Mary','El 20 de abril, García del Pino publicó la tarjeta que guardaba de la cantante. La fecha corresponde al artículo. La fotografía sigue sin fechar.','maruca hector','','tarjeta','mary','Publicación del retrato');
 hito(2012,0,'El nieto que puso nombres','El 1 de noviembre, José Antonio Ramos añadió un comentario a la historia de Mary. Identificó a su padre, a sus abuelos y a los doce hermanos de dos orillas.','cronista hector ana paco maruca barrionuevoPadre','','testimonio','luz','Testimonio');
 archivo.hitos.find(h=>h.inicio===2022).ids.push('carlos');
+hito(2006,0,'Tres hermanos en la crónica de la orquesta','En noviembre, Juan Dávila-García publicó su recuerdo de la Orquesta Mejías. Identificó a Alberto al saxofón, a José Antonio al piano y a Maruca como vocalista. La fecha es la de publicación del artículo.','alberto hector maruca','','mejias','vapor','Memoria publicada');
+hito(2019,0,'Un coro en Guanarteme','El programa de la IV Semana Canaria de la Música Coral anuncia para el 13 de noviembre un encuentro en la iglesia del Santísimo Cristo. Juan figura al frente de la Coral Alcaraván – Sagrada Familia.','juanB','palmas','coral','guanarteme','Concierto anunciado');
 const alcaldia=archivo.hitos.find(h=>h.inicio===1941);
 alcaldia.texto='Su nieto fecha el inicio de la alcaldía en 1941. La historia de las orquestas publicada por el Ayuntamiento lo adelanta a 1940. Ambos relatos sitúan el final en 1955. Se muestra el intervalo común.';
 alcaldia.certeza='Inicio discutido';
@@ -139,6 +163,18 @@ relato('mary','La dedicatoria de Maruca','Madrid y Canarias · años cincuenta',
   'La tarjeta acabó en manos de Juan Eugenio García del Pino. De niño la había escuchado cantar con la Orquesta Mejías, en la que tocaba su padre. En 2009, al escribir sobre él, recordó la suavidad con que hablaba aquella vocalista y publicó la foto que aún conservaba.',
   'Dos años después apareció una respuesta al pie del artículo. Para quien escribía, Mary era la tía Maruca. Otro comentario, firmado en 2012 por José Antonio Ramos, enlazó aquellos nombres de escenario con la familia de La Aldea. Héctor era su padre y se llamaba, igual que él, José Antonio.'
 ], 'El anuncio presenta a Mary como cubana y su familia también la sitúa en Cuba al nacer. García del Pino la recordaba como canaria. La partida de nacimiento permitiría aclararlo.');
+relato('mejias','Tres hermanos en la Orquesta Mejías','Gran Canaria · siglo XX','vapor galdar','alberto hector maruca','mejias testimonio tarjeta',[
+  'En casa de los Dávila, el músico de la Orquesta Mejías era el padre, que tocaba el contrabajo. Fue su hijo Juan quien dejó por escrito un detalle que permite reunir a tres hermanos de La Aldea en la historia de una misma orquesta.',
+  'Al repasar la lista de pianistas, Juan menciona a José Antonio Ramos Barrionuevo. Entre las voces recuerda a Maruca y su faceta de cantante clásica. Casi al final del artículo, al llegar a los saxofones, aparece el nombre completo de Alberto.',
+  'La ropa cambiaba según la sala. El director cuidaba que todos llevaran a juego hasta los zapatos, tanto en las noches de esmoquin como en las verbenas de camisa de colores. A comienzos de los cincuenta, en un concurso de orquestas de Guía, Casablanca se llevó el primer premio y Mejías, el de popularidad.',
+  'Cuando tocaba embarcar, la orquesta viajaba entre islas en correíllos. Uno de los que recuerda Dávila es el vapor La Palma, que se ve en la fotografía. Para ir a las celebraciones de Sidi Ifni, los músicos viajaban en aviones militares.'
+], 'Los tres pasaron por la orquesta. Queda por averiguar si coincidieron en una misma actuación y quiénes participaron en cada viaje.');
+relato('gloria','La letra de Lorenza y la música de Juan','Madrid y Gran Canaria · archivo musical','guanarteme consistorial','lorenza juanB','gloria canto candilejas comprendi millo tunte coral testimonio',[
+  'En el Archivo de la SGAE en Madrid, la signatura BOL/17441 corresponde a un manuscrito titulado «¡Gloria! ¡Gloria!». Los dos apellidos se repiten en la ficha. Juan Ramos Barrionuevo compuso la música y Lorenza Ramos Barrionuevo escribió la letra.',
+  'En tres manuscritos con números consecutivos, Lorenza aparece en los dos papeles. Se titulan «Con su canto», «Los Candilejas a España» e «Y lo comprendí». El segundo está clasificado como corrido. A los recuerdos de la profesora de piano de Gáldar se suma así su trabajo como compositora y letrista.',
+  'En otra colección aparece «Millo tierno», una pieza para sintetizador que Juan compuso con Gustavo León Sosa. Fuera del archivo, una crónica de las fiestas de Santiago, en Tunte, sitúa a Juan al frente de las treinta y cinco voces de la Coral Sagrada Familia.',
+  'El programa de noviembre de 2019 permite seguir la pista de Juan hasta Guanarteme. El día 13, a las ocho de la tarde, estaba anunciado el encuentro de seis coros en la iglesia del Santísimo Cristo. En la página 14 hay una foto de la Coral Alcaraván – Sagrada Familia y, justo encima, el nombre de su director.'
+], 'La relación entre hermanos procede del testimonio de su sobrino. Las fichas de la SGAE acreditan las autorías, pero no indican cuándo se escribieron los manuscritos.');
 relato('reina','El colegio de la calle Reina','La Habana · años veinte','calle hotel','paco ana','colegio simeon escuela',[
   'En La Habana había una dirección que conocían varias familias canarias. En el número 78 de la calle Reina, también llamada Simón Bolívar, Francisco Ramos León dirigía un colegio privado. Unos alumnos volvían a casa al terminar las clases. Otros se quedaban a dormir.',
   'Una de las historias del colegio se conserva en la biografía de otro aldeano, el maestro de obras Simeón Rodríguez. Cuando uno de sus hijos llegó a Cuba, Simeón lo matriculó en el centro de Paco. El vínculo entre las dos familias volvería a aparecer en La Aldea años más tarde.',

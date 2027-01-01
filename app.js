@@ -229,8 +229,9 @@ function legend(){
 }
 function renderGraph() {
   const r=state.r;
-  const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:'6 de 12 hijos · <button class="branch-link" data-branch="legado">Ver nietos</button>',legado:'Dos líneas de descendencia · <button class="branch-link" data-branch="barrionuevo">Ver hermanos</button>'};
-  $('#left').innerHTML=`<section class="card stage">
+  const rb=F.barrionuevo;
+  const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:`${rb.hijos.length} de ${rb.total} hijos · <button class="branch-link" data-branch="legado">Ver nietos</button>`,legado:'Dos líneas de descendencia · <button class="branch-link" data-branch="barrionuevo">Ver hermanos</button>'};
+  $('#left').innerHTML=`<section class="card stage${r==='barrionuevo'&&rb.hijos.length>6?' many-children':''}">
     <div class="canvas-top">
       ${r==='general'?`<button class="float control" id="focus">${icon('target')}Ver entorno</button>`:`<button data-branch="general" class="float control">${icon('back')}Vista general</button><span class="branchmsg">${msg[r]}</span>`}
       ${glyph(expanded?'collapse':'expand',expanded?'Salir de pantalla completa':'Ampliar árbol','id="expand"','float icon')}
@@ -308,9 +309,9 @@ function renderSheet(){
   const ph=photos[keys[pic]||keys[0]];
   const rels=g.relaciones(id),when=g.itinerario(id);
   const warning=id==='paco'?'Su nieto sitúa el nacimiento en 1891. La investigación de la ULPGC recoge 1893.':p.fecha.includes('?')?'El signo de interrogación indica una fecha provisional.':'';
-  const notice=id==='paco'||id==='ana'?'El testimonio familiar cita doce hijos. Se muestran las seis fichas públicas.':'';
+  const notice=F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
-  const portrait=archivo.portraits[id];
+  const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id];
   const code=archivo.identificadores[id];
   const bio=`<p class="bio">${p.biografia}</p>
    ${texts.length?`<h3 class="subhead">Historias relacionadas</h3>${texts.map(storyButton).join('')}`:''}
@@ -701,6 +702,7 @@ function renderStories(){
       <div class="sidephoto">${figure(b)}</div>
       ${r.parrafos.slice(2).map(p=>`<p>${p}</p>`).join('')}
       ${r.nota?`<div class="note">${r.nota}</div>`:''}
+      ${r.personas.map(id=>archivo.fotoDeGrupo[id]).filter(Boolean).map(([label,url])=>`<p class="portrait">${icon('photo',18)} ${externo(url,label)}</p>`).join('')}
       <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.nombre(i)}${icon('right',13)}</button>`).join('')}</div></section>
       <details class="evidence"><summary>Fuentes de esta historia (${r.fuentes.length})</summary>${r.fuentes.map(citation).join('')}</details>
       <div class="nextstory"><small>Siguiente historia</small>${storyButton(next)}</div>

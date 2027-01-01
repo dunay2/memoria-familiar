@@ -6,9 +6,21 @@ const read = f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('modelo.js'),
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
-assert.equal(ids.length,22);
-assert.equal(a.historias.length,10);
-assert.equal(a.hitos.length,28);
+assert.equal(ids.length,24);
+assert.equal(a.historias.length,12);
+assert.equal(a.hitos.length,30);
+assert.equal(Object.keys(a.fotos).length,28);
+assert.equal(Object.keys(a.fuentes).length,35);
+for(const [id,[label,url]] of Object.entries({...a.portraits,...a.fotoDeGrupo})){
+  assert.ok(a.personas[id]&&label);
+  assert.ok(a.personas[id].fuentes.some(k=>a.fuentes[k][3]===url));
+}
+assert.equal(g.relaciones('paco').filter(r=>r.tipo==='hijo').length,8);
+assert.equal(g.relaciones('alberto').find(r=>r.id==='hector').rol,'Hermano');
+assert.equal(g.relaciones('juanB').find(r=>r.id==='lorenza').rol,'Hermana');
+assert.equal(g.buscar('saxofon')[0],'alberto');
+assert.equal(g.buscar('Juan Ramos Barrionuevo')[0],'juanB');
+assert.equal(g.gruposMapa(2019).get('palmas')[0].ids[0],'juanB');
 assert.equal(new Set(a.hitos.map(h=>h.clave)).size,a.hitos.length);
 assert.equal(new Set(a.historias.map(h=>h.id)).size,a.historias.length);
 for(const h of a.historias) {

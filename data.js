@@ -28,7 +28,7 @@ const archivo = {
   familias: {
     diaz:    {titulo:'Ramos Díaz', padres:['gonzalez','diaz'], hijos:['dolores','ramos','carmenDiaz'], fuente:'registro'},
     leon:    {titulo:'Ramos León', padres:['ramos','magdalena'], hijos:['paco','elena','marina','carmen','faustina'], fuente:'registro'},
-    barrionuevo: {titulo:'Ramos Barrionuevo', padres:['paco','ana'], hijos:['bebito','hector','maruca','nicolas','elenaB','lorenza'], fuente:'testimonio', total:12}
+    barrionuevo: {titulo:'Ramos Barrionuevo', padres:['paco','ana'], hijos:['bebito','hector','maruca','alberto','juanB','nicolas','elenaB','lorenza'], fuente:'testimonio', total:12}
   },
   hermandad: [['magdalena','juan','familia']],
   hitos: []
