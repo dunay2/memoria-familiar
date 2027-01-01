@@ -245,6 +245,3 @@ const piezasAldea=[
 ];
 archivo.documentos.unshift(...piezasAldea.map(([ref,tipo,lugar,nota,ids,historia])=>({ref,tipo,lugar,nota,personas:ids.split(' '),historia})));
 
-archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
-archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
-

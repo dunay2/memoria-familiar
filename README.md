@@ -9,7 +9,11 @@
 
 [Primos de La Aldea](https://dunay2.github.io/memoria-familiar/#arbol/alcalde) · [El grupo de Santiago y José](https://dunay2.github.io/memoria-familiar/#historias/flintstones) · [Ibiza en 1971](https://dunay2.github.io/memoria-familiar/#atlas/santiago/legado/arbol/1971) · [Documentos](https://dunay2.github.io/memoria-familiar/#documentos)
 
-El archivo reúne 35 fichas en cinco generaciones, 28 relatos ilustrados, 61 acontecimientos, 59 imágenes y 80 referencias. La sección de documentos permite filtrar 32 piezas por tipo y llegar a sus protagonistas. La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. La primera rama conserva sus datos personales fuera de la web. La vista «Abuelos y nietos» recorre solo las dos líneas con descendientes citados en fuentes públicas. Se pueden desplegar los grupos de hermanos, buscar por nombres y apodos o elegir una rama. La lista incluye todas las fichas públicas. El botón de enlace copia la selección para compartirla.
+[Los seis Sánchez Ramos](https://dunay2.github.io/memoria-familiar/#arbol/anaMari/sanchez) · [Sus cuatro abuelos](https://dunay2.github.io/memoria-familiar/#arbol/anaMari/abuelos) · [Los Sánchez Ojeda](https://dunay2.github.io/memoria-familiar/#arbol/bibiano/ojeda) · [Primos por los dos lados](https://dunay2.github.io/memoria-familiar/#arbol/estela/doble)
+
+[La Casa de las Columnas](https://dunay2.github.io/memoria-familiar/#historias/columnas) · [El molino](https://dunay2.github.io/memoria-familiar/#historias/molino) · [Las sábanas olían a romero](https://dunay2.github.io/memoria-familiar/#historias/romero) · [La Isleta y Carmela](https://dunay2.github.io/memoria-familiar/#historias/carmela) · [En el mercado de Londres](https://dunay2.github.io/memoria-familiar/#londres)
+
+El archivo reúne 52 fichas en cinco generaciones, 41 relatos ilustrados, 63 acontecimientos, 68 imágenes y 130 referencias. La sección de documentos permite filtrar 61 piezas con enlaces al original. La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. Al abrir el primer grupo se puede seleccionar a cada hermano y recorrer ambas líneas de abuelos. La vista del doble parentesco muestra la relación por los hermanos Ríos y por los primos Ramos. El orden de los hijos de Alberto y Estela y las posiciones intermedias de Pedro y Vicente en la rama Sánchez Ojeda son convenciones gráficas. El botón de enlace copia la selección para compartirla.
 
 [María Magdalena y Francisco](https://dunay2.github.io/memoria-familiar/#historias/oficios) · [Faustina y don Juan](https://dunay2.github.io/memoria-familiar/#arbol/bibiano) · [Paco Ventura y Marinita](https://dunay2.github.io/memoria-familiar/#arbol/marina/ventura) · [Álbum del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden)
 
@@ -29,7 +33,9 @@ La [fotografía y el cartel de The Flintstones](https://www.los80pasanfactura.co
 
 Siete imágenes de contexto proceden de [Francisco Suárez Moreno, «Breve historia de La Aldea de San Nicolás (II)», BienMeSabe, n.º 99, 8/04/2006](https://www.bienmesabe.org/noticia/2006/abril/breve-historia-de-la-aldea-de-san-nicolas-ii). Incluyen una recreación del puerto. Se atribuyen al artículo sin asignar a su autor la toma de las fotografías. Se utilizan en esta página familiar bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Para cualquier versión comercial hay que sustituir tanto estas imágenes como la tarjeta de Mary o conseguir permisos específicos.
 
-Las 51 imágenes restantes proceden de Wikimedia Commons. El visor enlaza la página de cada original, la autoría y su licencia. Las copias locales son vistas reducidas.
+Otras cinco vistas de los puertos y del transporte se publicaron junto al [relato de Francisco Suárez Moreno sobre el mercado de Londres](https://www.bienmesabe.org/noticia/2006/junio/los-ingleses-en-canarias-otra-historia-mas). Llevan crédito y enlace al artículo y se acogen a las mismas condiciones de uso no comercial de BienMeSabe. Las fotos de la Casa de las Columnas, la Orquesta Araújo y Las Cuevas se abren en sus fuentes originales.
+
+Las 55 imágenes restantes proceden de Wikimedia Commons. Las dos de Covent Garden de 1940 pertenecen al fondo del Imperial War Museums (D 571 y D 573). Las vistas de La Isleta son de Toni Teror (CC BY 3.0) y Simo Räsänen (CC BY-SA 4.0). El visor enlaza la página de cada original, la autoría y su licencia. Las copias locales son vistas reducidas.
 
 - [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) para los riscos del Andén Verde de Canarina.
 - [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) para El Charco, de Victor R. Ruiz.
@@ -52,7 +58,9 @@ Web estática sin compilación. Se puede abrir index.html o servir la carpeta co
 - `data.js` contiene las personas, familias, imágenes, hitos y fuentes públicas.
 - `historias.js` añade las fichas y los enlaces entre generaciones, los relatos, sus fuentes y el material gráfico.
 - `cuaderno.js` amplía las ramas y reúne las primeras piezas de consulta.
-- `aldea.js` enlaza las familias de La Aldea con las publicaciones de historia local, el boletín oficial y las nuevas galerías. Ordena la cronología antes de cargar el modelo.
+- `aldea.js` enlaza las familias de La Aldea con las publicaciones de historia local, el boletín oficial y las nuevas galerías. 
+- `sanchez.js` vincula al núcleo de don Juan y Faustina con las nuevas generaciones, el negocio del tomate y los testimonios de La Isleta. El trayecto de Londres se consulta al margen de la escala temporal porque se desconoce la fecha de la estancia.
+- `memorias.js` reúne las fuentes de la Casa de las Columnas y del molino, las dos líneas de parentesco y las nuevas memorias de los hermanos. Ordena la cronología antes de cargar el modelo.
 - `modelo.js` calcula los parentescos, la búsqueda y la distribución de los nodos. La vista general se ha compuesto para esta familia. Las ramas se dibujan a partir de sus integrantes.
 - `app.js` conecta el árbol, el atlas, la cronología y el archivo.
 - `node tests/modelo.test.cjs` comprueba la integridad del archivo, la reciprocidad de las relaciones, las búsquedas y la geometría del árbol.
