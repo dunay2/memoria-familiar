@@ -25,7 +25,7 @@ Object.assign(archivo.fuentes,{
   acequiaRosa:['Cómo llegaba el agua a La Rosa','Memoria de información urbanística de La Aldea · acequias','La memoria del Plan General menciona la derivación hacia la acequia de Jerez que llegaba a La Rosa y Mederos. Describe el recorrido del agua, sin identificar fincas familiares.',pgoAldea+'#page=74'],
   arbolSanchez:['El árbol de los Sánchez en Los Espinos','Francisco Suárez Moreno · Artevirgo · 12 ene 2011','El cronista sitúa una alcantarilla entre el árbol de los Sánchez y la casa de Carmita Díaz. Un comentario recuerda la crecida de 1953 en Los Manantiales. Son referencias al paisaje de la época.','https://artevirgo.blogia.com/2011/011201-paisajes-en-el-recuerdo-las-alcantarillas-olvidadas.php'],
   pozo4419:['El pozo, el estanque y la cantonera','Cabildo de Gran Canaria · inventario 4419','El conjunto de los Sánchez en El Barranco es una entrada distinta de la 4405. No se ha comprobado que ambos lugares pertenecieran a la misma familia.',archivo.fuentes.patrimonio4405[3]],
-  hijosRios:['José y Estela Ríos Martín','Memoria familiar','José y Estela son hermanos. José Ríos Martín y Ana María Sánchez Ramos son los padres de Diego y Daniel. Los parentescos se recogen por testimonio directo.'],
+  hijosRios:['José y Estela Ríos Martín','Memoria familiar','Diego confirma su nombre completo, Diego Javier Ríos Sánchez. José y Estela son hermanos. José Ríos Martín y Ana María Sánchez Ramos son los padres de Diego y Daniel. Los parentescos se recogen por testimonio directo.'],
   dobleRios:['Primos hermanos y primos segundos','Parentesco deducido','La relación se obtiene siguiendo dos recorridos. José y Estela son hermanos. Ana María y Alberto son primos hermanos porque sus padres Faustina y Paco eran hermanos. Los hijos de ambas parejas están emparentados por las dos vías.'],
   cuidados:['Una habitación para María Dolores','Testimonio familiar','Cuando se trasladó a María Dolores a Las Palmas, una de las habitaciones quedó para ella. Su nuera Faustina se ocupaba de cuidarla. Los tres hermanos mayores se alojaban en el piso de arriba para estudiar.'],
   consejos:['Lo que don Juan le propuso a Pepito','Memoria familiar','La familia recuerda el apoyo del hermano mayor tras las pérdidas en el negocio. Don Juan propuso a Pepito que montara una gasolinera. Pepito se quedó en casa de su madre en La Aldea y Vicente vivía en Las Palmas.'],
@@ -65,10 +65,10 @@ persona('estela','Estela','Ríos Martín','f',4,'Rama Ríos','',
 persona('hermanoE','José','Ríos Martín','m',4,'Hermano de Estela','',
   'José y su hermana Estela son el punto de unión de los primos por la rama Ríos. José y Ana María Sánchez Ramos son los padres de Diego y Daniel. Su hermana se casó con Alberto Ramos Barrionuevo, primo hermano de Ana María.',
   'paseo barrio','hijosRios familiaRios dobleRios','José Ríos · hermano de Estela');
-persona('diego','Diego','','m',5,'Rama Ríos','',
+persona('diego','Diego Javier','Ríos Sánchez','m',5,'Rama Ríos','',
   'Hijo de José Ríos Martín y Ana María Sánchez Ramos. Diego, hermano de Daniel, recoge los recuerdos de su madre. Por ella es nieto de Faustina y don Juan. La hermana de su padre, Estela, es la madre de los cuatro primos que aparecen en las dos ramas.',
   'pueblo barrio','hijosRios dobleRios casaAldea','Diego · rama Ríos Sánchez');
-persona('daniel','Daniel','','m',5,'Rama Ríos','',
+persona('daniel','Daniel','Ríos Sánchez','m',5,'Rama Ríos','',
   'Daniel y su hermano Diego son hijos de José Ríos Martín y de Ana María Sánchez Ramos. Su tía paterna es Estela. Por parte de Ana María, sus abuelos eran don Juan y Faustina. Su bisabuela María Dolores era la abuela de la casa que olía a romero.',
   'pueblo paseo','hijosRios dobleRios casaAldea','Daniel · rama Ríos Sánchez');
 
@@ -447,6 +447,83 @@ archivo.historias.unshift(...archivo.historias.splice(primerasHistorias));
 archivo.historias.unshift(archivo.historias.splice(1,1)[0]);
 
 
+archivo.fuentes.ramaIsabel=['Isabel León y su padre','Testimonio familiar','Diego identifica a Javier León como padre de Isabel. En un recuerdo anterior llamó «Yarena» a la rama de su prima Isabel León. Falta confirmar que sea la misma persona.'];
+persona('javier','Javier','León','m',6,'Padre de Isabel','',
+ 'La familia identifica a Javier León como padre de Isabel. Faltan los nombres de sus padres y su segundo apellido. Con esos datos se podrá comparar su ascendencia con la de Ana María Sánchez Ramos.',
+ 'laaldea pueblo','ramaIsabel','Rama por identificar');
+persona('isabel','Isabel','León','f',6,'Hija de Javier','',
+ 'Isabel es hija de Javier León. Diego recuerda a una prima llamada Isabel León en la rama que llamó «Yarena». La coincidencia del nombre deja abierta la identificación. Por parte de su madre, Ana María Sánchez Ramos era nieta de María Magdalena León Llarena. Falta saber si ambas familias comparten antepasados.',
+ 'laaldea pueblo','ramaIsabel','Yarena · identificación pendiente');
+archivo.filiaciones.push(['javier','isabel','ramaIsabel']);
+for(const id of ['javier','isabel']){
+  archivo.personas[id].contexto='Vistas de La Aldea como contexto de la investigación. Se desconoce el lugar de nacimiento.';
+}
+
+archivo.fuentes.fechasCasa=['Recuerdos y fechas de la familia','Memoria familiar','La familia recuerda los años de nacimiento de los seis hermanos, los lugares donde vivieron y las historias de sus tíos. Los años de fallecimiento son aproximados y quedan pendientes de cotejo.'];
+const nacimientosCasa=[1939,1942,1944,1949,1954,1959];
+archivo.familias.sanchez.hijos.forEach((id,i)=>{
+  const p=archivo.personas[id];
+  p.fecha=String(nacimientosCasa[i]);
+  p.fuentes.push('fechasCasa');
+  p.biografia='Nació en '+p.fecha+'. '+p.biografia;
+});
+const recuerdosCasa={
+  bibiano:'La familia sitúa su fallecimiento en Las Palmas hacia 1992. Recuerda su compromiso socialista y republicano, la detención y la intervención de su madre. Tras la represión tuvo que pasar a un segundo plano en la exportación de tomates. Como hermano mayor, ayudaba a los más jóvenes. En casa recuerdan que le propuso a Pepito abrir una gasolinera en La Aldea.',
+  faustina:'La familia sitúa su fallecimiento hacia 1988. Además de la finca de La Rosa, Mamá Faustina tenía terrenos en Las Tabladas y Los Cascajos. Era prima de otra Faustina León.',
+  marilola:'La familia recuerda 1984 como posible año de su fallecimiento.',
+  gloriaS:'En casa se recuerdan dos posibles años de fallecimiento, 1991 y 2001. Queda por comprobar cuál corresponde.',
+  marina:'En casa recuerdan también el nombre Eduvige. El año 1994 se ha propuesto como posible fecha de su fallecimiento.',
+  alfonsoR:'La familia cree que pudo ser el hermano que murió joven durante la Guerra Civil. Su identificación sigue pendiente.',
+  pedroO:'La familia recuerda que murió joven.',
+  lali:'La familia recuerda su nombre completo como Eulalia Ojeda Ramos. La grafía queda pendiente de cotejo.',
+  loli:'Según la familia, se casó con un hombre del sureste de Gran Canaria y tenían animales.',
+  padreC:'La familia sitúa su casa en la calle Tecén, en La Isleta.',
+  ramos:'La familia recuerda que tuvo dificultades con la inspección educativa. Vivió en el molino y construyó una casa junto a la carretera. Más tarde hizo otra cerca de la casa de La Aldea.'
+};
+for(const [id,recuerdo] of Object.entries(recuerdosCasa)){
+  archivo.personas[id].biografia+=' '+recuerdo;
+  if(!archivo.personas[id].fuentes.includes('fechasCasa'))archivo.personas[id].fuentes.push('fechasCasa');
+}
+archivo.personas.lali.alias+=' · Eulalia Ojeda Ramos';
+archivo.personas.marina.alias+=' · Eduvige';
+
+archivo.fuentes.caminoCartero=['El cartero y Papá Juan','Memoria familiar','El recuerdo del camino a Agaete procede de la familia. Quedan por identificar al cartero y la fotografía del burro.'];
+archivo.fuentes.tierrasCasa=['Las tierras y las casas de la familia','Memoria familiar','Recuerdos sobre las fincas, las viviendas y el reparto de los terrenos. Faltan las escrituras y los planos de las parcelas.'];
+archivo.personas.bibiano.fuentes.push('caminoCartero','tierrasCasa');
+archivo.personas.faustina.fuentes.push('tierrasCasa');
+archivo.personas.anaMari.fuentes.push('tierrasCasa');
+archivo.historias.find(h=>h.id==='anden').parrafos.push('La familia recuerda que Papá Juan caminaba con el cartero por la montaña hasta Agaete. En una fotografía antigua del Andén Verde se veía a un hombre con un burro. Queda por localizar esa imagen e identificar al hombre.');
+archivo.historias.find(h=>h.id==='anden').fuentes.push('caminoCartero');
+relato('tierras','Las Tabladas, Los Cascajos y La Rosa','La Aldea · memoria de los Sánchez Ramos','parral epoca10','faustina bibiano anaMari lidia josePedro marcos','tierrasCasa rosaVoz acequiaRosa',[
+  'Cuando Ana María habla de las tierras de su madre, recuerda tres nombres. Mamá Faustina tenía terrenos en Las Tabladas y Los Cascajos, además de la finca de La Rosa.',
+  'En la familia se recuerda que algunos bienes se dejaban a dos hermanos para evitar que uno pudiera venderlos por su cuenta. Así ocurría con una casa cerca de la plaza. Junto a la iglesia estaba el gran almacén de los Ramos. El de los Sánchez era el que visitaba don Juan para ocuparse de los tomates.',
+  'Tras la quiebra de la empresa, la familia recuerda que quedaron terrenos en manos de las familias de los hermanos de Papá Juan. José Pedro, marido de Lidia, habló con Ana María sobre un terreno de su padre. Ella quiso que pudieran quedarse allí.'
+], 'Las imágenes muestran el paisaje agrícola de La Aldea. Falta identificar las parcelas concretas.');
+relato('portugal','Los tres pisos de la calle Portugal','Las Palmas · años sesenta, según la familia','guanarteme barrio','anaMari faustina doloresO marilola juanS pedroS vicente','tierrasCasa estudios cuidados',[
+  'La empresa familiar compró tres pisos en la calle Portugal. Dos plantas se comunicaron para formar una sola vivienda. La familia recuerda a Vicente en aquella casa.',
+  'Arriba se quedaban Mari Lola, Pedro y Juan mientras estudiaban. En una de las habitaciones cuidaban a María Dolores Ojeda, la madre de Papá Juan, después de que sufriera un ictus.',
+  'Faustina cuidaba a su suegra. En casa recuerdan que por entonces estaba embarazada. Ana María también recuerda dos años de convivencia con su abuela en La Isleta.'
+], 'La fecha es aproximada. Las vistas de Las Palmas ilustran el entorno de la historia.');
+archivo.fuentes.cascajosPlan=['El acceso a Los Cascajos','Gesplan · Plan General de La Aldea · pág. 5','La fotografía de 2009 muestra el acceso al sector. El texto sitúa el campo de fútbol y el camino hacia Coaldea.','https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/GC/LAld/PGOS/TNP/pgo-las-LosCascajos-dop-nu.pdf#page=9'];
+archivo.fuentes.tabladasLugar=['Las Tabladas en La Aldea','Mi Gran Canaria · septiembre de 2012','La historia del topónimo recoge el cultivo de las tierras y los conflictos por su propiedad.','https://toponimograncanaria.blogspot.com/2012/09/tabladas-las-aldea-de-san-nicolas.html'];
+archivo.personas.faustina.fuentes.push('cascajosPlan','tabladasLugar');
+archivo.historias.find(h=>h.id==='tierras').fuentes.push('cascajosPlan','tabladasLugar');
+archivo.documentos.push(
+  {ref:'cascajosPlan',tipo:'foto',lugar:'Los Cascajos · 2009',nota:'Vista del acceso al sector en el trabajo de campo de Gesplan.',personas:['faustina'],historia:'tierras'},
+  {ref:'tabladasLugar',tipo:'voz',lugar:'Las Tabladas · La Aldea',nota:'Historia del lugar y de la propiedad de las tierras.',personas:['faustina'],historia:'tierras'}
+);
+archivo.historias.find(h=>h.id==='seis').parrafos[0]='Mari Lola nació en 1939, Juan en 1942, Pedro en 1944, Ana María en 1949, Gloria en 1954 y Teresa en 1959. Así recuerda la familia los nacimientos de los seis hijos de Faustina Ramos León y Bibiano Sánchez Ojeda.';
+archivo.historias.find(h=>h.id==='seis').fuentes.push('fechasCasa');
+archivo.fuentes.diegoPerfil=['Diego Ríos Sánchez en Altia','LinkedIn · perfil confirmado por Diego','El perfil recoge estudios en la Universitat Oberta de Catalunya en 2023 y 2024. Incluye certificaciones de gestión de proyectos informáticos y análisis de experiencia de usuario del CPETIG en 2021, y formación de Clúster TIC Galicia en Snowflake y redes neuronales con TensorFlow 2 en 2024.','https://es.linkedin.com/in/diego-r%C3%ADos-s%C3%A1nchez-0a217542'];
+archivo.fuentes.diegoCodigo=['Cómo añadir una extensión a VS Code','Diego Ríos Sánchez · LinkedIn · 25 ago 2024','Guía práctica de Diego sobre extensiones para Visual Studio Code.','https://www.linkedin.com/pulse/have-you-ever-wondered-how-add-extension-vs-code-its-r%C3%ADos-s%C3%A1nchez-k0naf'];
+archivo.fuentes.diegoLabyrinth=['Labyrinth en la Game Jam Talentum','Créditos de Paula Chicote Barrios · oct 2017','La ficha del proyecto atribuye la programación a Diego Javier Ríos Sánchez y Ezequiel Abraham Alemán Quintana.','https://es.linkedin.com/in/paula-chicote-barrios-a3325381/es'];
+archivo.personas.diego.fuentes.push('diegoPerfil','diegoCodigo','diegoLabyrinth');
+archivo.personas.diego.biografia+=' En octubre de 2017 participó en la programación de Labyrinth, un juego cooperativo de la Game Jam Talentum. En Altia trabaja con datos. Su perfil recoge estudios en la Universitat Oberta de Catalunya y formación en gestión de proyectos, experiencia de usuario, Snowflake y redes neuronales. En 2024 publicó artículos sobre el uso de Apache Spark para extraer datos de tráfico de dispositivos conectados y sobre las extensiones de Visual Studio Code.';
+archivo.personas.diego.perfil='diegoPerfil';
+archivo.personas.diego.descendencia='Hijas de Diego';
+archivo.personas.isabel.descendencia='Hijos de Isabel';
+archivo.fuentes.hijosRios[2]+=' Diego menciona a sus hijas.';
+archivo.fuentes.ramaIsabel[2]+=' Diego menciona también a los hijos de Isa.';
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
 
