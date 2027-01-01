@@ -578,6 +578,15 @@ archivo.documentos.push(
   {ref:'colegioLeon',tipo:'registro',lugar:'Las Palmas · El Lasso',nota:'Localización del centro. La relación laboral procede del testimonio familiar.',personas:['carmenLeon','gloriaS'],historia:'pianos'}
 );
 hito(1998,0,'Rayko funda Canaribe','El pianista crea un grupo que une el jazz con la música afrocubana y canaria.','rayko','','raykoBio','paseo','Trayectoria musical');
+archivo.fuentes.casaPaco=['La casa de Paco y el almacén de los Ramos','Recuerdo de Ana María Sánchez Ramos transmitido por Diego','La familia recuerda la venta de una casa de Paco Ramos León en La Aldea a un comprador al que describían como árabe. Ana María cree que su primo Alberto vivió en el almacén. Quedan por identificar la vivienda y la fecha de la venta.'];
+archivo.personas.paco.biografia+=' Según el recuerdo familiar, vendió una casa en La Aldea a un comprador al que en casa describían como árabe. Falta identificar la vivienda y fechar la venta.';
+archivo.personas.alberto.biografia+=' Su prima Ana María Sánchez Ramos recuerda que, al parecer, Alberto vivió una temporada en el almacén de los Ramos, cerca de la iglesia de La Aldea.';
+for(const id of ['paco','alberto','anaMari'])archivo.personas[id].fuentes.push('casaPaco');
+for(const id of ['doce','rios']){
+  const historia=archivo.historias.find(h=>h.id===id);
+  historia.fuentes.push('casaPaco');
+  historia.parrafos.push('Ana María recuerda que su primo Alberto, el padre de Estelita y Piedad, pudo vivir en el almacén de los Ramos, junto a la iglesia. En casa también recuerdan que Paco Ramos León, padre de Alberto, vendió una casa en La Aldea. Falta saber si la vivienda y el almacén formaban parte de la misma finca.');
+}
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
 

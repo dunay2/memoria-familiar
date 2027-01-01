@@ -10,7 +10,7 @@ assert.equal(ids.length,79);
 assert.equal(a.historias.length,53);
 assert.equal(a.hitos.length,70);
 assert.equal(Object.keys(a.fotos).length,76);
-assert.equal(Object.keys(a.fuentes).length,185);
+assert.equal(Object.keys(a.fuentes).length,186);
 assert.equal(a.documentos.length,91);
 assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
 for(const d of a.documentos){
