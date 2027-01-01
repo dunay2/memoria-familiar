@@ -110,10 +110,11 @@ enriquecer('carmen','epoca11 esperanza','familiaS',
 archivo.personas.carmen.alias='Titi Carmen';
 enriquecer('faustina','epoca11 epoca9 pueblo','familiaS',
   'Faustina nació en La Aldea. Era hermana de Paco, el maestro que se marchó a Cuba, y de Titi Carmen. Se casó con Bibiano Sánchez Ojeda, a quien todos conocían como don Juan. La familia recuerda a sus seis hijos. El año de nacimiento de Faustina procede de FamilySearch y queda por cotejarlo con su partida.');
-enriquecer('paco',archivo.personas.paco.fotos[0]+' epoca11','espinos doc49 negrin');
+enriquecer('paco',archivo.personas.paco.fotos[0]+' epoca11','negrin');
 enriquecer('juan',archivo.personas.juan.fotos[0]+' epoca8 parral','regantes28 comunidad28');
 archivo.personas.paco.fotos.push('epoca12');
-archivo.fotoDeGrupo.bibiano=archivo.fotoDeGrupo.paco=['Ver a Paco y a Bibiano · foto de los maestros, pág. 128',archivo.fuentes.doc49[3]];
+archivo.fotoDeGrupo.bibiano=archivo.fotoDeGrupo.ramos=['Francisco y Bibiano · documento 49, pág. 128',archivo.fuentes.doc49[3]];
+archivo.personas.ramos.fuentes.push('doc49','espinos');
 archivo.fuentes.oficios=['Los oficios de María Magdalena y Francisco','Testimonio familiar','Su familia recuerda a María Magdalena como sastre y a su marido, Francisco Ramos Díaz, como maestro. El oficio de cada uno se recoge por separado de las menciones de archivo.'];
 enriquecer('magdalena','epoca11 plaza','oficios familiaS',
   'María Magdalena León Llarena era sastre. Así la recuerdan en casa. Era hermana de Juan, el cura León, y se casó con el maestro Francisco Ramos Díaz. La genealogía familiar sitúa la boda en La Aldea en 1892. Entre sus hijos estaban Faustina, Titi Carmen y Paco.');
@@ -167,11 +168,11 @@ relato('oficios','María Magdalena, sastre. Francisco, maestro','La Aldea y Tero
   'En la página 744 del número del 10 de febrero de 1926 hay que bajar por la primera columna hasta el final del primer turno. Allí figura Francisco Ramos Díaz, excedente de Huertas del Palmar, con un nombramiento provisional para Hoyo de Tocodomán, en San Nicolás. En noviembre reaparece su número de escalafón, el 4.504, entre los maestros que reingresan.',
   'Dos de las hijas del matrimonio aparecen en el relato familiar con los nombres que les daban los sobrinos. A Marina la llamaban Marinita o Titi Marina, y a María del Carmen, Titi Carmen. Sus maridos eran Paco Ventura y Pepe Ojeda, respectivamente.'
 ], 'El nombre, el oficio y el pueblo coinciden. Para atribuir al padre de Faustina todos los destinos del maestro 4.504 falta comparar su expediente con la filiación familiar. Las publicaciones tampoco explican el motivo de la excedencia.');
-relato('maestros','Paco y don Juan en la misma foto','La Aldea · años treinta','pueblo epoca11','bibiano paco faustina','doc49 espinos negrin titulo42 titulo44 aspirante31 gaceta36 familiaS alumno',[
-  'A la derecha de la foto del magisterio de La Aldea hay dos maestros juntos. El pie de la imagen los identifica como Francisco Ramos, de El Barrio, y Bibiano Sánchez, de Los Espinos. A los dos los une Faustina. Paco era su hermano y don Juan, su marido.',
+relato('maestros','El padre y el marido de Faustina en una foto','La Aldea · años treinta','magisterio-aldea epoca11','bibiano ramos faustina','doc49 espinos negrin titulo42 titulo44 aspirante31 gaceta36 familiaS alumno',[
+  'En el extremo derecho de la fotografía está Bibiano Sánchez Ojeda, el abuelo de Diego, a quien en casa llamaban Papá Juan. A su lado, con sombrero, Diego reconoce a Francisco Ramos Díaz. Son el marido y el padre de Faustina Ramos León.',
   'Para encontrar a don Juan en los papeles hay que buscar a Bibiano Sánchez Ojeda. Dos relaciones oficiales coinciden en que nació el 1 de diciembre de 1909. La fecha de su título, el 3 de diciembre de 1930, cae dos días después de que cumpliera veintiún años.',
   'En mayo de 1931 apareció en la Gaceta como aspirante. En el curso 1933–1934, al dividirse la escuela mixta de Los Espinos en dos unitarias, Bibiano fue el primer titular de la de niños. El establecimiento ya llevaba una década abierto. El libro de Francisco Suárez también conserva una foto de la escuela mixta con la maestra Concha Romero.',
-  'El volumen de historia escolar sitúa la fotografía del magisterio hacia 1934–1935. El material didáctico del Gobierno de Canarias la fecha en 1936. En ambos pies, Ramos y Sánchez cierran la relación de maestros.'
+  'En el documento 49 del Gobierno de Canarias, el pie de 1936 enumera a ocho personas y termina con D. Ramos y Bibiano Sánchez. En la historia escolar de Francisco Suárez Moreno, el grupo se fecha hacia 1934–1935 y se enumeran nueve personas. El cronista identifica a los dos últimos por sus escuelas, Francisco Ramos en El Barrio y Bibiano Sánchez en Los Espinos. Queda abierta la fecha exacta de la toma.'
 ], 'En el documento del Gobierno de Canarias la fotografía está en la página impresa 128. En el libro de Suárez Moreno, el pie detallado se lee en la 41. Las vistas del pueblo que acompañan el relato son imágenes de contexto.');
 relato('sancion','La vuelta a Los Espinos','La Aldea · 1940–1961','esperanza pueblo','bibiano','expediente40 depura doc49 espinos escuela43 escalafon54 reingreso61 negrin',[
   'El 20 de agosto de 1940, entre los nombres de un anuncio del Juzgado de Responsabilidades Políticas de Las Palmas, aparece Bibiano Sánchez Ojeda. Tenía treinta años, estaba casado y era maestro nacional. El anuncio lo sitúa en su pueblo de origen, San Nicolás.',
@@ -234,7 +235,7 @@ hito(2011,0,'Una calle para don Juan','En julio se da a conocer la denominación
 
 const piezasAldea=[
  ['hoyo26','registro','10 feb 1926 · pág. 744','En la primera columna, justo antes del segundo turno, busca 4.504. Se leen el destino de origen en Teror y el de San Nicolás.','ramos','oficios'],
- ['doc49','foto','Pág. 128 · doc. 49','Abre la cuarta página del PDF. Al final del pie de foto están Ramos y Bibiano Sánchez, los dos maestros de la familia.','bibiano paco','maestros'],
+ ['doc49','foto','Pág. 128 · doc. 49','Diego identifica en el extremo derecho a Bibiano Sánchez Ojeda y, a su lado, con sombrero, a Francisco Ramos Díaz. El pie impreso cita solo el apellido de este último.','bibiano ramos','maestros'],
  ['viaAldea','foto','Pág. 6 · Andén Verde','La imagen inferior señala por dónde se abrió el paso de la carretera. El pie explica cómo trabajaron los obreros en la pared.','faustina bibiano','anden'],
  ['alumno','voz','1958 · relato de un alumno','En el primer párrafo se reconoce a don Juan y al maestro sustituto. Más adelante se cuenta lo que ocurrió con el dinero de la guagua.','bibiano','excursion'],
  ['empaquetado','foto','Años treinta · almacenes','Busca «Pedro Sánchez» bajo la imagen de los tomateros. El texto da un solo apellido. Más abajo aparece una foto del empaquetado.','pedroO donPedro bibiano','almacen'],
@@ -244,7 +245,7 @@ const piezasAldea=[
  ['hermanos36','foto','13 ene 1936 · pág. 71','Fotografía funeraria. El pie de la imagen superior da dos edades. En la nota 24 de la página anterior figura otra referencia sobre el caso.','anaR antonioR','despedida'],
  ['palmar21','registro','6 ene 1921 · anexo 1','Busca la Sección de Gran Canaria y el número 17. El anuncio, firmado en noviembre de 1920, atribuye la plaza al maestro Francisco Ramos Díaz.','ramos','oficios'],
  ['retorno26','registro','8 nov 1926 · aptdo. 6','En el grupo de maestros del segundo escalafón se repite el 4.504 junto al nombre de Francisco.','ramos','oficios'],
- ['espinos','foto','Págs. 34 y 40–41','El libro reproduce una foto de la antigua escuela mixta con Concha Romero. En la página 41 se identifican, de izquierda a derecha, los maestros del pueblo.','bibiano paco','maestros'],
+ ['espinos','foto','Págs. 34 y 40–41','El libro reproduce una foto de la antigua escuela mixta con Concha Romero. En la página 41 se identifican, de izquierda a derecha, los maestros del pueblo.','bibiano ramos','maestros'],
  ['depura','registro','Pág. 6 · apartado quinto','El texto de la disposición habla de dos años de inhabilitación. Compara esa cifra con la del pie de la foto del magisterio.','bibiano','sancion'],
  ['calleMaestro','registro','18 jul 2011 · callejero','Al final de la noticia se identifica la vía y aparecen juntos el nombre oficial del maestro y el que se usaba en La Aldea.','bibiano','excursion'],
  ['nuevaVia','voz','7 abr 2017 · apertura','El testimonio de don Celestino, el de Correos, acompaña las imágenes de la inauguración.','faustina bibiano','anden'],

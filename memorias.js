@@ -498,7 +498,7 @@ archivo.fuentes.tierrasCasa=['Las tierras y las casas de la familia','Memoria fa
 archivo.personas.bibiano.fuentes.push('caminoCartero','tierrasCasa');
 archivo.personas.faustina.fuentes.push('tierrasCasa');
 archivo.personas.anaMari.fuentes.push('tierrasCasa');
-archivo.historias.find(h=>h.id==='anden').parrafos.push('La familia recuerda que Papá Juan caminaba con el cartero por la montaña hasta Agaete. En una fotografía antigua del Andén Verde se veía a un hombre con un burro. Queda por localizar esa imagen e identificar al hombre.');
+archivo.historias.find(h=>h.id==='anden').parrafos.push('En la familia de Bibiano Sánchez Ojeda quedó el recuerdo de otro camino, el que Papá Juan hacía a pie con el cartero hasta Agaete. Diego recuerda también la imagen de un hombre con un burro en la montaña. La fotografía atribuida al Andén Verde en 1922 ofrece una pista para reconocer la escena.');
 archivo.historias.find(h=>h.id==='anden').fuentes.push('caminoCartero');
 relato('tierras','Las Tabladas, Los Cascajos y La Rosa','La Aldea · memoria de los Sánchez Ramos','parral epoca10','faustina bibiano anaMari lidia josePedro marcos','tierrasCasa rosaVoz acequiaRosa',[
   'Cuando Ana María habla de las tierras de su madre, recuerda tres nombres. Mamá Faustina tenía terrenos en Las Tabladas y Los Cascajos, además de la finca de La Rosa.',
@@ -805,8 +805,7 @@ archivo.documentos.push(
   {ref:'nestorDocente',tipo:'foto',lugar:'Perfil docente · Udemy',nota:'Retrato del profesor y reseña de su trayectoria.',personas:['nestor'],historia:'pianos'},
   {ref:'raykoJazz',tipo:'registro',lugar:'Teatro Guiniguada · Las Palmas',nota:'Programa del sexteto y biografía del pianista.',personas:['rayko'],historia:'pianos'}
 );
-archivo.fotoDeGrupo.bibiano=['Bibiano en la foto de 1936 · pág. 128',archivo.fuentes.doc49[3]];
-archivo.fotoDeGrupo.paco=['D. Ramos en la foto de 1936 · por identificar',archivo.fuentes.doc49[3]];
+
 archivo.fuentes.raykoRtve=['Rayko en Tenderete','RTVE · 26 de febrero de 2023','El programa presenta al pianista junto al grupo Bejeque y al cantante Sergio Cabrera.','https://www.rtve.es/play/videos/tenderete/tenderete-26-02-2023-grupo-bejeque-rayko-leon/6820674/'];
 archivo.fuentes.bandaFoto=['La banda en el Museo de la Música','Aires de La Aldea · 29 de noviembre de 2008 · pág. 42','La fotografía de la inauguración identifica a Néstor José León como director de la banda.','https://mdc.ulpgc.es/files/original/323f1b9c3781df69f6c1536c915ddedd3d88d72c.pdf#page=41'];
 archivo.personas.nestor.fuentes.push('bandaFoto');

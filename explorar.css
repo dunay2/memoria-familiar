@@ -1,0 +1,112 @@
+.titlebar:has(.controles-familia){padding-block:14px}
+.titlebar #actions:has(.controles-familia){
+  display:grid;grid-template-columns:1fr auto;gap:8px 12px;
+}
+.controles-familia{
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.controles-familia .toggle{flex:1}
+.controles-familia .toggle button{flex:1;padding-inline:9px}
+.iniciar-comparacion{
+  border:1px solid #b2d8d8;background:#e5f6f3;color:#08645d;
+  min-height:40px;padding:0 15px;border-radius:10px;font-size:14px;font-weight:bold;
+}
+.iniciar-comparacion:hover,.iniciar-comparacion[aria-pressed=true]{background:#08766f;color:white}
+.yo-actual{
+  border-radius:20px;padding:4px 10px;color:#0c6459;background:#d4f1eb;
+  font-size:12px;font-weight:700;text-align:left;
+}
+.arbol #meta .yo-actual svg{color:#08746b}
+.arbol .node.mi-nodo,.personrow.mi-nodo{box-shadow:0 0 0 3px #1aa991}
+.mi-nodo.node::before,.primera-ficha.node::before{
+  position:absolute;right:6px;top:-11px;content:"Yo";background:#07766e;color:white;
+  font-weight:bold;font-size:12px;padding:2px 8px;border-radius:14px;
+}
+.arbol .node.primera-ficha,.personrow.primera-ficha{box-shadow:0 0 0 3px #df9626}
+.node.primera-ficha::before{content:"1";background:#945500}
+.acciones-ficha{display:flex;gap:8px 15px;flex-wrap:wrap;margin:12px 0 0}
+.acciones-ficha .inline{padding:4px 0;font-size:13px;margin:0}
+.relacion-propia{display:grid;grid-template-columns:1fr auto;gap:4px;text-align:left;
+  padding:10px 14px;border:1px solid #b6dfdd;background:#edf9f7;border-radius:10px;color:#115e58;width:100%}
+.relacion-propia span{font-size:12px}
+.relacion-propia svg{grid-column:2;grid-row:1/3;align-self:center}
+.arbol .canvas-top:has(.elegir-dos)>:not(.elegir-dos){display:none}
+.elegir-dos{display:flex;align-items:center;gap:10px;width:100%;font-size:13px;color:var(--muted);text-align:left}
+.elegir-dos span{flex:1;min-width:0}
+.elegir-dos b{color:var(--ink);display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.list .elegir-dos{position:sticky;top:0;padding:12px;background:white;border-bottom:1px solid var(--line);z-index:2}
+.texto-busqueda{margin:-6px 0 14px;font-size:14px;color:var(--muted)}
+.comparativa{width:745px;padding:24px}
+.par-familiar{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:8px}
+.persona-comparada{display:grid;justify-items:center;align-content:center;gap:5px;text-align:center;
+  padding:16px;background:var(--soft);border-radius:14px;height:100%}
+.persona-comparada [data-person]{flex-direction:column;text-wrap:pretty}
+.persona-comparada small,.nota-par{color:var(--muted);font-size:13px}
+.persona-comparada .inline{font-size:13px;margin-top:3px}
+.conclusion-par{text-align:center;background:#e2f5ef;color:#075b54;border-radius:12px;margin:16px 0;padding:14px}
+.conclusion-par h3{margin-top:5px;font-size:21px}
+.rutas-familiares{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.ruta-familiar{border:1px solid var(--line);border-radius:12px;padding:15px}
+.ruta-familiar h3{font-size:16px}
+.ruta-familiar ol{list-style:none;padding:0;margin:12px 0}
+.ruta-familiar li>span{display:flex;align-items:center;font-size:13px;color:#09685e;
+  padding:4px 10px;gap:8px;line-height:1.2}
+.ruta-familiar li button{font-weight:bold;font-size:14px;text-align:left;width:100%;justify-content:start}
+.ruta-familiar li button>svg{margin-left:auto;flex-shrink:0}
+.ruta-familiar .avatar{width:34px;height:34px;font-size:12px}
+.ruta-familiar summary{color:var(--blue);font-size:13px;cursor:pointer;font-weight:bold}
+.nota-par,.comparativa>.inline{margin-top:16px}
+@media(max-width:740px){
+  .titlebar #actions:has(.controles-familia){width:100%;gap:7px;grid-template-columns:minmax(0,1fr) auto}
+  .titlebar #actions:has(.controles-familia) .picker select{width:100%;min-width:0}
+  .controles-familia{gap:7px}
+  .controles-familia .toggle button,.iniciar-comparacion{font-size:13px;padding:0 8px}
+  .comparativa{padding:16px}
+  .comparativa h2{font-size:21px}
+  .par-familiar{gap:3px;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr)}
+  .persona-comparada{padding:10px 6px;font-size:14px;overflow-wrap:anywhere}
+  .persona-comparada .avatar{height:34px;width:34px}
+  .elegir-dos{gap:5px;font-size:12px}
+}
+@media(max-width:390px){
+  .controles-familia svg{display:none}
+  .controles-familia .toggle button,.iniciar-comparacion{padding:0 5px}
+}
+.fototeca .archiveHead .tabs{display:flex;flex-wrap:wrap;gap:4px 20px}
+.fototeca .archiveHead .tabs button{padding-block:8px;white-space:nowrap}
+.fototeca .bloque-fotos{margin:22px 0 34px}
+.fototeca .bloque-fotos h2{margin-bottom:14px;font-size:21px}
+.fototeca .original-foto h3{margin:7px 0}
+.fototeca .original-foto p,.fototeca .original-foto small{color:var(--muted);font-size:14px}
+.fototeca .original-foto>.inline{margin-top:15px;text-align:left}
+.fototeca .busca-archivo label{min-width:0}
+.fototeca .busca-archivo input{width:100%;min-width:0}
+.fototeca .original-foto .recorte{margin:10px 0}
+.puerta-fotos{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.en-su-tiempo{padding:16px;margin-block:16px;background:#eff7f7;border-radius:12px}
+.en-su-tiempo>small{font-weight:bold;color:#08665d}
+.en-su-tiempo h3{margin:7px 0}
+.en-su-tiempo p{font-size:14px;line-height:1.55}
+.en-su-tiempo .inline,.en-su-tiempo>.external,.en-su-tiempo details{display:flex;font-size:13px;margin:12px 0 0;text-align:left}
+.en-su-tiempo>.external{align-items:center;gap:6px}
+.en-su-tiempo details{display:block}
+.en-su-tiempo summary{font-weight:bold;cursor:pointer}
+.en-su-tiempo .milestone{text-align:left}
+.fototeca .tile img[src$="magisterio-aldea.jpg"],.cover img[src$="magisterio-aldea.jpg"],.historias .opening.grupo-escuela .storypic img{
+  object-fit:contain;background:#162c3f;
+}
+.arbol .cover:has(img[src$="magisterio-aldea.jpg"]){height:auto;aspect-ratio:284/195}
+.cover:has(img[src$="magisterio-aldea.jpg"]) .caption b{display:none}
+.historias .opening.grupo-escuela .storypic .corner,
+.cover:has(img[src$="magisterio-aldea.jpg"]) .corner{top:auto;bottom:9px}
+.fototeca .tile[data-zoomphoto="magisterio-aldea"]>svg{top:12px;left:12px}
+.avatar.cara-escuela{overflow:hidden;position:relative;background:#b8c5c9}
+.avatar.cara-escuela img{position:absolute;height:auto;max-width:none;width:635%;object-fit:initial;left:var(--x);top:var(--y)}
+.cara-escuela.bibiano{--x:-497%;--y:-24%}
+.cara-escuela.ramos{--x:-407%;--y:-37%}
+@media(max-width:570px){
+  .fototeca .archiveHead .tabs{gap:4px 13px}
+  .fototeca .archiveHead .tabs button{font-size:13px}
+  .fototeca .busca-archivo{flex-wrap:wrap}
+  .fototeca .busca-archivo label{flex:1 1 100%}
+}

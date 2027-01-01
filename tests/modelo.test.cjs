@@ -7,12 +7,12 @@ const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),rea
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
 assert.equal(ids.length,90);
-assert.equal(a.historias.length,56);
-assert.equal(a.hitos.length,78);
-assert.equal(Object.keys(a.fotos).length,77);
-assert.equal(Object.keys(a.fuentes).length,239);
-assert.equal(a.documentos.length,137);
-assert.equal(a.recortes.length,11);
+assert.equal(a.historias.length,58);
+assert.equal(a.hitos.length,81);
+assert.equal(Object.keys(a.fotos).length,82);
+assert.equal(Object.keys(a.fuentes).length,258);
+assert.equal(a.documentos.length,154);
+assert.equal(a.recortes.length,14);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -227,15 +227,29 @@ assert.equal(g.relaciones('juan').find(p=>p.id==='magdalena').rol,'Hermana');
 for(const [q,id] of [['Hector cubaldo','hector'],['Maruca','maruca'],['paco','paco'],['leon juan','juan']])assert.equal(g.buscar(q)[0],id);
 assert.equal(g.buscar('ninguno').length,0);
 for(const [k,p] of Object.entries(a.fotos)){
-  assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
+  assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>5000);
   assert.ok(ids.some(i=>a.personas[i].fotos.includes(k)));
 }
+const imagenes=vm.runInNewContext(read('fototeca.js')+'\nreferenciasVisuales(a)',{a});
+for(const d of a.documentos.filter(d=>d.tipo==='foto'))assert.ok(imagenes.some(x=>a.fuentes[x.ref][3]===a.fuentes[d.ref][3]));
+for(const [,url] of Object.values({...a.portraits,...a.fotoDeGrupo}))assert.ok(imagenes.some(x=>a.fuentes[x.ref][3]===url));
+assert.equal(new Set(imagenes.map(x=>a.fuentes[x.ref][3])).size,imagenes.length);
+for(const id of ['bibiano','ramos'])assert.equal(a.personas[id].fotos[0],'magisterio-aldea');
+assert.equal(a.fotoDeGrupo.paco,undefined);
+assert.equal(a.documentos.find(d=>d.ref==='doc49').personas.join(','),'bibiano,ramos');
+assert.equal(a.historias.find(h=>h.id==='maestros').personas.join(','),'bibiano,ramos,faustina,padreLeon');
+assert.ok(a.personas.faustina.fuentes.includes('viajeFaustina'));
+assert.ok(g.itinerario('faustina').find(h=>h.fuente==='prensaRoger').certeza.includes('sin confirmar'));
+for(const [desde,hasta,titulo,explicacion,historia,ref] of a.epocas){
+  assert.ok(desde<=hasta&&titulo&&explicacion&&a.historias.some(r=>r.id===historia)&&a.fuentes[ref][3]);
+}
 for(const h of a.hitos) {
+  assert.equal(a.epocas.filter(([d,f])=>h.inicio>=d&&h.inicio<=f).length,1);
   assert.ok(h.inicio<=h.fin&&h.ids.every(i=>ids.includes(i)));
   assert.ok(a.fuentes[h.fuente]&&a.fotos[h.foto]&&(!h.lugar||a.lugares[h.lugar]));
 }
-assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['habana','moya']);
+assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['aldea','habana','moya','tenerife']);
 assert.equal(g.gruposMapa(1930).size,0);
 assert.equal(g.porAnio(1928).length,4);
 assert.equal(g.gruposMapa(1924).get('habana').length,3);
