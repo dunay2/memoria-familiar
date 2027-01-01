@@ -94,9 +94,6 @@ hito(2016,0,'Se abre el telón en el CICCA','El 14 de julio, el compositor Juan 
 hito(2020,0,'El musical en la radio','En La Otra Mañana, Sandra Santa Cruz habló de los autores del musical. Atribuyó la música a Juan Ramos Barrionuevo.','juanB','','entrevistaRadio','gabinete','Entrevista');
 hito(2021,0,'La versión sinfónica','Del 24 al 27 de febrero, la Filarmónica de Gran Canaria presentó en la Sala Gabriel Rodó la versión orquestada de la obra de Juan.','juanB','palmas','sinfonico','canteras','Programa');
 
-archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
-archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
-
 const anteriores=archivo.historias.length;
 relato('flintstones','La radio que sirvió de amplificador','Las Palmas y Madrid · 1969–1971','madrid jara','santiago cronista hector','santi grupo cubaldo testimonio joseFamilia',[
   'Fue en las fiestas del Carmen, en La Naval. En medio de un concierto, un espectador se puso unas gafas de alambre. Los chicos que estaban detrás empezaron a hablar. Así recordaba Santiago Ramos el día en que él y su hermano José conocieron a Pote y Manolo.',

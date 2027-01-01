@@ -9,7 +9,11 @@
 
 [Primos de La Aldea](https://dunay2.github.io/memoria-familiar/#arbol/alcalde) · [El grupo de Santiago y José](https://dunay2.github.io/memoria-familiar/#historias/flintstones) · [Ibiza en 1971](https://dunay2.github.io/memoria-familiar/#atlas/santiago/legado/arbol/1971) · [Documentos](https://dunay2.github.io/memoria-familiar/#documentos)
 
-El archivo reúne 26 fichas en cinco generaciones, 20 relatos ilustrados, 45 acontecimientos, 39 imágenes y 52 referencias. La sección de documentos permite filtrar 16 piezas por tipo y llegar a sus protagonistas. La vista general agrupa a los descendientes de Paco y Ana María. La vista «Abuelos y nietos» recorre solo las dos líneas con descendientes citados en fuentes públicas. Se pueden desplegar los grupos de hermanos, buscar por nombres y apodos o elegir una rama. La lista incluye todas las fichas públicas. El botón de enlace copia la selección para compartirla.
+El archivo reúne 35 fichas en cinco generaciones, 28 relatos ilustrados, 61 acontecimientos, 59 imágenes y 80 referencias. La sección de documentos permite filtrar 32 piezas por tipo y llegar a sus protagonistas. La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. La primera rama conserva sus datos personales fuera de la web. La vista «Abuelos y nietos» recorre solo las dos líneas con descendientes citados en fuentes públicas. Se pueden desplegar los grupos de hermanos, buscar por nombres y apodos o elegir una rama. La lista incluye todas las fichas públicas. El botón de enlace copia la selección para compartirla.
+
+[María Magdalena y Francisco](https://dunay2.github.io/memoria-familiar/#historias/oficios) · [Faustina y don Juan](https://dunay2.github.io/memoria-familiar/#arbol/bibiano) · [Paco Ventura y Marinita](https://dunay2.github.io/memoria-familiar/#arbol/marina/ventura) · [Álbum del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden)
+
+El oficio de María Magdalena y los apodos de las dos hermanas proceden de testimonios familiares. Los destinos del maestro Francisco Ramos Díaz aparecen con identificación probable hasta confirmar la filiación en su expediente. Los dos Pedro Sánchez se conservan por separado. La participación del maestro Bibiano en la comunidad de regantes requiere las actas de la entidad.
 
 ## Método y publicación
 
@@ -21,7 +25,17 @@ El hermano de Santiago que tocaba el órgano y el autor del comentario de 2012 s
 
 La tarjeta de [Mary Cubaldo](https://www.bienmesabe.org/revista_uploads/MaryCubaldo.jpg) procede del [artículo de Juan Eugenio García del Pino, BienMeSabe, n.º 258, 20/04/2009](https://www.bienmesabe.org/noticia/2009/Abril/juan-cristobal-pepe-y-camilo-herreros-vi-la-musica). Se conserva sin modificar en esta web familiar de uso no comercial. El [aviso de la revista](https://www.bienmesabe.org/aviso-legal) publica sus contenidos bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Antes de reutilizar la web con fines comerciales hay que excluir la tarjeta o conseguir el permiso correspondiente. La foto que acompaña al recuerdo de Lorenza, el retrato del cura León y la imagen de la coral dirigida por Juan Ramos Barrionuevo se consultan en sus respectivas publicaciones.
 
-La [fotografía y el cartel de The Flintstones](https://www.los80pasanfactura.com/uploads/5/2/0/8/5208357/grandes_exitos_seleccion.pdf#page=16) se consultan en la página impresa 28. Las otras 38 imágenes locales son vistas de época o de lugares. El visor enlaza cada original y su licencia en Wikimedia Commons. Las copias locales son vistas reducidas.
+La [fotografía y el cartel de The Flintstones](https://www.los80pasanfactura.com/uploads/5/2/0/8/5208357/grandes_exitos_seleccion.pdf#page=16) se consultan en la página impresa 28. La fotografía de Paco y Bibiano se consulta en la [página 128 del material del Gobierno de Canarias](https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/.content/publicaciones/archivos/documento/125-186_posguerra.pdf#page=4). El resto de las imágenes enlazadas desde documentos se mantiene en sus archivos de origen.
+
+Siete imágenes de contexto proceden de [Francisco Suárez Moreno, «Breve historia de La Aldea de San Nicolás (II)», BienMeSabe, n.º 99, 8/04/2006](https://www.bienmesabe.org/noticia/2006/abril/breve-historia-de-la-aldea-de-san-nicolas-ii). Incluyen una recreación del puerto. Se atribuyen al artículo sin asignar a su autor la toma de las fotografías. Se utilizan en esta página familiar bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). Para cualquier versión comercial hay que sustituir tanto estas imágenes como la tarjeta de Mary o conseguir permisos específicos.
+
+Las 51 imágenes restantes proceden de Wikimedia Commons. El visor enlaza la página de cada original, la autoría y su licencia. Las copias locales son vistas reducidas.
+
+- [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) para los riscos del Andén Verde de Canarina.
+- [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) para El Charco, de Victor R. Ruiz.
+- [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) para la GC-200 de Anka D.
+- [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) para las dos vistas del mirador del Balcón de Enric y la playa de kallerna.
+- [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) para la presa de Jan Helebrant y la Cola de Dragón de El Coleccionista de Instantes Fotografía & Video.
 
 - [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) para Jarek Prokop, hh oldman, Felix König, paciana, Mr R Robinson y Dennis Hobbs.
 - [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) para Rvr, Gerda Arendt, Santo Kaos, Ycubher, Carlos Teixidor Cadenas, Esther Pérez Verdú, Ivanrguez1, LBM1948 y Uviein.
@@ -37,7 +51,8 @@ Web estática sin compilación. Se puede abrir index.html o servir la carpeta co
 
 - `data.js` contiene las personas, familias, imágenes, hitos y fuentes públicas.
 - `historias.js` añade las fichas y los enlaces entre generaciones, los relatos, sus fuentes y el material gráfico.
-- `cuaderno.js` amplía las ramas, reúne las piezas de consulta y prepara el orden cronológico antes de cargar el modelo.
+- `cuaderno.js` amplía las ramas y reúne las primeras piezas de consulta.
+- `aldea.js` enlaza las familias de La Aldea con las publicaciones de historia local, el boletín oficial y las nuevas galerías. Ordena la cronología antes de cargar el modelo.
 - `modelo.js` calcula los parentescos, la búsqueda y la distribución de los nodos. La vista general se ha compuesto para esta familia. Las ramas se dibujan a partir de sus integrantes.
 - `app.js` conecta el árbol, el atlas, la cronología y el archivo.
 - `node tests/modelo.test.cjs` comprueba la integridad del archivo, la reciprocidad de las relaciones, las búsquedas y la geometría del árbol.

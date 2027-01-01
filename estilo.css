@@ -556,3 +556,20 @@ body:has(dialog[open]){overflow:hidden}
 .doc-access{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--blue);font-weight:bold}
 .doc-access>.svg,.doc-access>svg{flex:none}
 
+
+/* El grupo de cada rama lleva el apellido de sus descendientes. */
+.tone4,.tone4 .avatar{background:#e3f5f0;color:#016451}
+.small .fold[data-branch="sanchez"] small,.small .fold[data-descendencia] small{display:block;font-size:12px}
+.small .node.fold[data-branch="sanchez"] .avatar{display:none}
+.small .node.fold[data-branch="sanchez"]{padding:4px;gap:3px}
+.archive-panel .archiveHead .tabs{flex-wrap:wrap;row-gap:0}
+.sheetbody .inline{max-width:100%}
+@media(max-width:415px){
+ .archive-panel .archiveHead .tabs{width:100%;column-gap:13px;border-bottom:0}
+ .archive-panel .archiveHead .tabs button{font-size:12.5px}
+ .archive-panel .archiveHead .tabs button[data-filter="anden"]{color:#1651bb}
+}
+@media(max-width:365px){
+ .archive-panel .archiveHead .tabs{column-gap:10px}
+ .archive-panel .archiveHead .tabs button{font-size:12px}
+}
