@@ -8,7 +8,8 @@ function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primo
     personas[a].nombre.localeCompare(personas[b].nombre, 'es');
   const miembros = rama => {
     if (rama === 'general') return [...todas].sort(ordenar);
-    if (rama === 'yarena') return ['javier','isabel'];
+    if (rama === 'yarena') return ['javier','cristinaIsa','isabel','silviaIsa','silviaHija','daniIsa'];
+    if (rama === 'hijasDiego') return ['anaMari','hermanoE','diego','daniel','anaHija','juliaHija'];
     if (rama === 'musicosLeon') return ['faustina','padreLeon','luciaLeon','nestor','carmenLeon','rayko','hermanaRayko'];
     if (rama === 'doble') return [...familias.leon.padres,'faustina',...familias.riosMartin.padres,'paco','anaMari','hermanoE','estela','alberto',...familias.rios.hijos,...familias.estela.hijos];
     if (rama === 'rios') return [...familias.sanchez.padres,...familias.riosMartin.padres,...familias.rios.padres,...familias.rios.hijos];
@@ -25,7 +26,8 @@ function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primo
     return [...familias[rama].padres,...familias[rama].hijos];
   };
   const ramaDe = id => miembros('musicosLeon').includes(id)&&id!=='faustina'?'musicosLeon':
-    ['isabel','javier'].includes(id)?'yarena':id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
+    miembros('yarena').includes(id)?'yarena':['anaHija','juliaHija'].includes(id)?'hijasDiego':
+    id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
@@ -113,9 +115,24 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
     nodo('rayko',paso/2,2*fila);
     nodo('hermanaRayko',1.5*paso,2*fila);
   } else if(rama==='yarena'){
-    nodo('javier',0,0);
-    nodo('isabel',0,fila);
-    trazo('hijo',[[0,0],[0,fila]],['javier','isabel']);
+    nodo('javier',paso,0);
+    nodo('cristinaIsa',0,fila);
+    nodo('isabel',paso,fila);
+    nodo('silviaIsa',2*paso,fila);
+    trazo('hijo',[[paso,0],[paso,fila]],['javier','isabel']);
+    trazo('hermano',[[0,fila],[paso,fila]],['cristinaIsa','isabel']);
+    trazo('hermano',[[paso,fila],[2*paso,fila]],['isabel','silviaIsa']);
+    hijos(paso,fila,[['silviaHija',paso/2],['daniIsa',1.5*paso]]);
+    nodo('silviaHija',paso/2,2*fila);
+    nodo('daniIsa',1.5*paso,2*fila);
+  } else if(rama==='hijasDiego'){
+    pareja(...familias.rios.padres,paso/2,0);
+    hijos(paso/2,0,[['diego',0],['daniel',paso]]);
+    nodo('diego',0,fila);
+    nodo('daniel',paso,fila);
+    hijos(0,fila,[['anaHija',-paso/2],['juliaHija',paso/2]]);
+    nodo('anaHija',-paso/2,2*fila);
+    nodo('juliaHija',paso/2,2*fila);
   } else if(rama==='doble'){
     // A la izquierda desciende la rama de Faustina. En el centro, los dos
     // hermanos Ríos. A la derecha, el hijo de Paco y los cuatro primos.

@@ -448,10 +448,10 @@ archivo.historias.unshift(archivo.historias.splice(1,1)[0]);
 
 
 archivo.fuentes.ramaIsabel=['Isabel León y su padre','Testimonio familiar','Diego identifica a Javier León como padre de Isabel. En un recuerdo anterior llamó «Yarena» a la rama de su prima Isabel León. Falta confirmar que sea la misma persona.'];
-persona('javier','Javier','León','m',6,'Padre de Isabel','',
+persona('javier','Javier','León','m',7,'Padre de Isabel','',
  'La familia identifica a Javier León como padre de Isabel. Faltan los nombres de sus padres y su segundo apellido. Con esos datos se podrá comparar su ascendencia con la de Ana María Sánchez Ramos.',
  'laaldea pueblo','ramaIsabel','Rama por identificar');
-persona('isabel','Isabel','León','f',6,'Hija de Javier','',
+persona('isabel','Isabel','León','f',7,'Hija de Javier','',
  'Isabel es hija de Javier León. Diego recuerda a una prima llamada Isabel León en la rama que llamó «Yarena». La coincidencia del nombre deja abierta la identificación. Por parte de su madre, Ana María Sánchez Ramos era nieta de María Magdalena León Llarena. Falta saber si ambas familias comparten antepasados.',
  'laaldea pueblo','ramaIsabel','Yarena · identificación pendiente');
 archivo.filiaciones.push(['javier','isabel','ramaIsabel']);
@@ -520,10 +520,40 @@ archivo.fuentes.diegoLabyrinth=['Labyrinth en la Game Jam Talentum','Créditos d
 archivo.personas.diego.fuentes.push('diegoPerfil','diegoCodigo','diegoLabyrinth');
 archivo.personas.diego.biografia+=' En octubre de 2017 participó en la programación de Labyrinth, un juego cooperativo de la Game Jam Talentum. En Altia trabaja con datos. Su perfil recoge estudios en la Universitat Oberta de Catalunya y formación en gestión de proyectos, experiencia de usuario, Snowflake y redes neuronales. En 2024 publicó artículos sobre el uso de Apache Spark para extraer datos de tráfico de dispositivos conectados y sobre las extensiones de Visual Studio Code.';
 archivo.personas.diego.perfil='diegoPerfil';
-archivo.personas.diego.descendencia='Hijas de Diego';
-archivo.personas.isabel.descendencia='Hijos de Isabel';
-archivo.fuentes.hijosRios[2]+=' Diego menciona a sus hijas.';
-archivo.fuentes.ramaIsabel[2]+=' Diego menciona también a los hijos de Isa.';
+archivo.fuentes.hijosRios[2]+=' Diego identifica a sus hijas, Ana y Julia.';
+archivo.fuentes.ramaIsabel[2]+=' Las hermanas de Isa son Cristina y Silvia. Sus hijos son Silvia de Castro León y Dani.';
+archivo.personas.diego.biografia+=' Es padre de Ana y Julia.';
+archivo.personas.isabel.alias+=' · Isa';
+archivo.personas.isabel.biografia+=' En casa la llaman Isa. Sus hermanas son Cristina y Silvia. Tiene dos hijos, Silvia de Castro León y Dani.';
+persona('anaHija','Ana','','f',6,'Hija de Diego','',
+ 'Ana es hija de Diego Javier Ríos Sánchez y hermana de Julia. Sus abuelos paternos son José Ríos Martín y Ana María Sánchez Ramos.',
+ 'pueblo barrio','hijosRios','Ana · hija de Diego');
+persona('juliaHija','Julia','','f',6,'Hija de Diego','',
+ 'Julia es hija de Diego Javier Ríos Sánchez y hermana de Ana. Su tío paterno es Daniel Ríos Sánchez.',
+ 'pueblo barrio','hijosRios','Julia · hija de Diego');
+persona('cristinaIsa','Cristina','','f',7,'Hermana de Isa','',
+ 'Cristina es hermana de Isabel y Silvia. Es tía de Silvia de Castro León y de Dani.',
+ 'laaldea pueblo','ramaIsabel','Cristina · hermana de Isabel');
+persona('silviaIsa','Silvia','','f',7,'Hermana de Isa','',
+ 'Silvia es hermana de Isabel y Cristina. Su sobrina Silvia de Castro León lleva su mismo nombre.',
+ 'laaldea pueblo','ramaIsabel','Silvia · hermana de Isabel');
+persona('silviaHija','Silvia','de Castro León','f',7,'Hija de Isa','',
+ 'Silvia es hija de Isabel León y hermana de Dani. Por parte de madre, su abuelo es Javier León y sus tías son Cristina y Silvia.',
+ 'laaldea pueblo','ramaIsabel','Silvia · hija de Isabel');
+persona('daniIsa','Dani','','m',7,'Hijo de Isa','',
+ 'Dani es hijo de Isabel León y hermano de Silvia de Castro León. Su abuelo materno es Javier León.',
+ 'laaldea pueblo','ramaIsabel','Dani · hijo de Isabel');
+for(const id of ['anaHija','juliaHija','cristinaIsa','silviaIsa','silviaHija','daniIsa']){
+  archivo.personas[id].contexto='Imágenes de contexto familiar.';
+}
+archivo.filiaciones.push(['diego','anaHija','hijosRios'],['diego','juliaHija','hijosRios'],
+  ['isabel','silviaHija','ramaIsabel'],['isabel','daniIsa','ramaIsabel']);
+archivo.hermandad.push(['anaHija','juliaHija','hijosRios'],['silviaHija','daniIsa','ramaIsabel'],
+  ['isabel','cristinaIsa','ramaIsabel'],['isabel','silviaIsa','ramaIsabel'],['cristinaIsa','silviaIsa','ramaIsabel']);
+for(const tia of ['cristinaIsa','silviaIsa']){
+  for(const hijo of ['silviaHija','daniIsa'])archivo.tios.push([tia,hijo,'ramaIsabel']);
+}
+for(const hija of ['anaHija','juliaHija'])archivo.tios.push(['daniel',hija,'hijosRios']);
 archivo.fuentes.horchateria=['Los helados de Miguelito y sus hijos','La Aldea de Juan Antonio · enero de 2009','El vecino recuerda la horchatería de Miguelito, la formación de Néstor y sus hijos Rayko e Ithaysa.','https://premioseideas.blogspot.com/2009/01/'];
 archivo.fuentes.familiaMusical=['Miguel, Néstor y Rayko','BienMeSabe · abril de 2010','La reseña de Eternamente identifica a Néstor José León y Rayko León como hijo y nieto de Miguel León Martín.','https://www.bienmesabe.org/noticia/2010/abril/eternamente-nuevo-trabajo-discografico-del-cantante-ivan-montesdeoca-en-colaboracion-con-el-pianista-rayko-leon'];
 archivo.fuentes.entrevistaRayko=['Rayko recuerda a su abuelo','Enrique Mateu · Canarias Cultura · febrero de 2013','Rayko habla del compositor Miguel León Martín y de la etapa de su padre como pianista en Barcelona.','https://canariascultura.com/2013/02/08/rayko-leon-falta-equilibrio-a-la-hora-de-destinar-las-ayudas/'];
