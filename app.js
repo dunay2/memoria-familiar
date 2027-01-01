@@ -319,7 +319,7 @@ function buildGraph() {
     const id=n.id,p=P[id];
     const style=`left:${a.x+n.x}px;top:${a.y+n.y}px;width:${n.w}px;height:${n.h}px`;
     if(n.titulo)return `<button class="node fold tone${id==='+diaz'?0:id==='+leon'?2:id==='+sanchez'?4:3}" style="${style}" data-branch="${id.slice(1)}" aria-label="Desplegar ${n.titulo} de ${n.sub}"><span class="avatar">${icon('people',19)}</span><span><b>${n.titulo}</b><small>${n.sub}</small></span>${icon('right',16)}</button>`;
-    return `<button class="node" data-person="${id}" style="${style}" aria-label="${g.nombre(id)}, ${p.fecha}">${avatar(id)}<span><b>${p.nombre}<br>${p.apellidos}</b> <small>${p.fecha}</small></span></button>`;
+    return `<button class="node" data-person="${id}" style="${style}" aria-label="${g.nombre(id)}, ${p.fecha}">${avatar(id)}<span><b>${p.nombreFamiliar||p.nombre}<br>${p.apellidos}</b> <small>${p.fecha}</small></span></button>`;
   }).join('');
   world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${union}${nodes}`;
   world.style.width=a.ancho+'px';world.style.height=a.alto+'px';

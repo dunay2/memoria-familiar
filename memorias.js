@@ -588,7 +588,7 @@ for(const id of ['doce','rios']){
   historia.parrafos.push('Ana María recuerda que su primo Alberto, el padre de Estelita y Piedad, pudo vivir en el almacén de los Ramos, junto a la iglesia. En casa también recuerdan que Paco Ramos León, padre de Alberto, vendió una casa en La Aldea. Falta saber si la vivienda y el almacén formaban parte de la misma finca.');
 }
 archivo.fuentes.maestrosCasa=['Cinco hermanos en la enseñanza','Testimonio de Diego','Mari Lola, Pedro, Ana María, Gloria y Teresa Sánchez Ramos fueron maestros. José Ríos Martín y Ana María Sánchez Ramos son los padres de Diego y Daniel.'];
-archivo.fuentes.boeAnaPedro=['Profesores de EGB · Las Palmas','BOE · 9 de febrero de 1979 · pág. 3485','En el tribunal 3, Ana María Sánchez Ramos figura con el número 17 de Matemáticas y Ciencias Naturales. En Ciencias Sociales aparece Pedro Alfonso Sánchez Ramos, número 4. Falta confirmar el segundo nombre de Pedro.','https://www.boe.es/boe/dias/1979/02/09/pdfs/A03476-03490.pdf#page=10'];
+archivo.fuentes.boeAnaPedro=['Profesores de EGB · Las Palmas','BOE · 9 de febrero de 1979 · pág. 3485','En el tribunal 3, Ana María Sánchez Ramos figura con el número 17 de Matemáticas y Ciencias Naturales. En Ciencias Sociales aparece Pedro Alfonso Sánchez Ramos, número 4.','https://www.boe.es/boe/dias/1979/02/09/pdfs/A03476-03490.pdf#page=10'];
 archivo.fuentes.boeGloria=['Profesores de EGB · Área de Filológicas','BOE · 9 de febrero de 1979 · pág. 3484','En el tribunal 3 de Las Palmas figura Gloria Esther Sánchez Ramos, número 14. Falta confirmar si es Gloria, la hermana de Ana María.','https://www.boe.es/boe/dias/1979/02/09/pdfs/A03476-03490.pdf#page=9'];
 for(const id of ['marilola','pedroS','anaMari','gloriaS','teresaS']){
   const p=archivo.personas[id];
@@ -619,10 +619,40 @@ const historiaMaestros=archivo.historias.find(h=>h.id==='seis');
 historiaMaestros.fuentes.push('maestrosCasa','boeAnaPedro','boeGloria');
 historiaMaestros.personas.push('hermanoE');
 historiaMaestros.parrafos.push('Cinco de los seis hermanos siguieron la profesión de Papá Juan. Mari Lola, Pedro, Ana María, Gloria y Teresa, a quien llaman Teresita, fueron maestros. José Ríos Martín, pareja de Ana María y padre de Diego y Daniel, también enseñó en EGB.');
-historiaMaestros.parrafos.push('En febrero de 1979 el BOE publicó los resultados del concurso-oposición de EGB. En el tribunal 3 de Las Palmas aparece Ana María Sánchez Ramos en Matemáticas y Ciencias Naturales. En la misma relación figuran Gloria Esther y Pedro Alfonso Sánchez Ramos. Falta confirmar los segundos nombres de ambos.');
+historiaMaestros.parrafos.push('En febrero de 1979 el BOE publicó los resultados del concurso-oposición de EGB. En el tribunal 3 de Las Palmas aparecen Ana María Sánchez Ramos en Matemáticas y Ciencias Naturales y su hermano Pedro Alfonso Sánchez Ramos en Ciencias Sociales. En la misma relación figura Gloria Esther Sánchez Ramos. Falta confirmar si era su hermana Gloria.');
 archivo.documentos.push(
-  {ref:'boeAnaPedro',tipo:'registro',lugar:'Las Palmas · 1979 · pág. 3485',nota:'Ana María, número 17 de Matemáticas y Ciencias Naturales. En Ciencias Sociales aparece Pedro Alfonso, pendiente de identificación.',personas:['anaMari','pedroS'],historia:'seis'},
+  {ref:'boeAnaPedro',tipo:'registro',lugar:'Las Palmas · 1979 · pág. 3485',nota:'Ana María, número 17 de Matemáticas y Ciencias Naturales, y Pedro Alfonso, número 4 de Ciencias Sociales.',personas:['anaMari','pedroS'],historia:'seis'},
   {ref:'boeGloria',tipo:'registro',lugar:'Las Palmas · 1979 · pág. 3484',nota:'Gloria Esther Sánchez Ramos, número 14 del área de Filológicas. Identificación pendiente.',personas:['gloriaS'],historia:'seis'}
+);
+archivo.fuentes.nombresCasa=['Los nombres de los cuatro mayores','Testimonio de Diego Javier Ríos Sánchez','La familia recuerda cómo Faustina y Papá Juan eligieron los nombres de Mari Lola, Juan, Pedro Alfonso y Ana María. El segundo nombre de Pedro coincide con el que figura en el BOE de 1979.'];
+const nombresHermanos={
+  marilola:'A la primera hija iban a llamarla Ana en recuerdo de la hermana fallecida de Faustina. Papá Juan le puso María Dolores, el nombre de su madre, María Dolores Ojeda. En casa la llamaban Mari Lola.',
+  juanS:'Papá Juan le dio a su primer hijo varón el nombre por el que todos lo conocían en casa y en La Aldea.',
+  pedroS:'Pedro lleva el nombre de su abuelo paterno, Pedro Sánchez, y de su tío Pedro Sánchez Ojeda, hermano de Papá Juan. Alfonso recuerda al hermano de Faustina que murió en la guerra, según la memoria familiar.',
+  anaMari:'El nombre de Ana, que la familia había pensado para Mari Lola, llegó a la cuarta hija. Ana María llevaba así el nombre de su tía materna Ana Ramos León.'
+};
+for(const [id,recuerdo] of Object.entries(nombresHermanos)){
+  const persona=archivo.personas[id];
+  persona.biografia+=' '+recuerdo;
+  persona.fuentes.push('nombresCasa');
+}
+archivo.personas.marilola.nombre='María Dolores';
+archivo.personas.marilola.nombreFamiliar='Mari Lola';
+archivo.personas.pedroS.nombre='Pedro Alfonso';
+archivo.personas.pedroS.nombreFamiliar='Pedro';
+archivo.personas.pedroS.alias+=' · Pedro Sánchez Ramos';
+for(const id of ['bibiano','faustina','doloresO','donPedro','pedroO','anaR','alfonsoR']){
+  archivo.personas[id].fuentes.push('nombresCasa');
+}
+archivo.personas.doloresO.biografia+=' Su hijo Juan eligió el nombre de María Dolores para su primera hija, Mari Lola.';
+archivo.personas.anaR.biografia+=' La familia pensó en darle su nombre a Mari Lola y lo recuperó al nacer Ana María.';
+archivo.personas.alfonsoR.biografia+=' En casa recuerdan que su sobrino Pedro Alfonso recibió el segundo nombre en su memoria.';
+historiaMaestros.fuentes.push('nombresCasa');
+historiaMaestros.personas.push('doloresO','donPedro','pedroO','anaR','alfonsoR');
+historiaMaestros.parrafos.splice(1,1,
+  nombresHermanos.marilola,
+  'Juan, el segundo, recibió el nombre por el que todos conocían a su padre, Bibiano Sánchez Ojeda. '+nombresHermanos.pedroS,
+  nombresHermanos.anaMari
 );
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
