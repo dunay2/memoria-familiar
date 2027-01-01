@@ -57,7 +57,7 @@ const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
 const disponerPortada=crearPortada();
-const allPhotos=[...new Set(['jinete-anden-1922','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','carnaval-marcos','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
+const allPhotos=[...new Set(['jinete-anden-1922','pastor-arenas','ermita-aldea','rayko-guiniguada','aldea-panoramica','rayko-ivan','rancho-museo','rebanos-tomates','molino-aldea','aldea-fiestas-plaza','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','carnaval-marcos','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
@@ -721,7 +721,7 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const avisoFecha=id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
+  const avisoFecha=['donPedro','doloresO'].includes(id)?'<button class="revisar-dato" data-story="servicios">Padres de Bibiano · Testimonio familiar</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
   const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
@@ -882,7 +882,7 @@ function showPhoto(id){
   const ph=photos[id];
   const linked=id==='magisterio-aldea'?['ramos','bibiano']:allIds.filter(i=>P[i].fotos.includes(id));
   currentPhoto=album.indexOf(id);
-  const licenceUrl={'CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/deed.es','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/deed.es','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/deed.es','CC BY-SA 3.0 ES':'https://creativecommons.org/licenses/by-sa/3.0/es/deed.es','CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/deed.es','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/deed.es','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/deed.es','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es','Dominio público':'https://creativecommons.org/publicdomain/mark/1.0/deed.es'}[ph.licencia];
+  const licenceUrl={'CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/deed.es','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/deed.es','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/deed.es','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/deed.es','CC BY-SA 3.0 ES':'https://creativecommons.org/licenses/by-sa/3.0/es/deed.es','CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/deed.es','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/deed.es','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/deed.es','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es','Dominio público':'https://creativecommons.org/publicdomain/mark/1.0/deed.es'}[ph.licencia];
   const nav=album.length>1;
   openDialog('viewer',`<div class="photoframe">
     <img src="${ph.src}" alt="${ph.titulo}">
@@ -1230,6 +1230,9 @@ function trayectoriaDocente(r,narrar,muestras){
   return `<section class="trayectoria-docente" aria-label="Trayectoria documentada">
     <h3>De la Gaceta al aula</h3>
     <p>En estos recortes se puede seguir a don Juan desde las oposiciones hasta el escalafón. La hoja de servicios personal sigue pendiente de localizar.</p>
+    <section class="contraste"><h3>Las pistas del archivo</h3>
+      ${r.consultas.map(([titulo,nota,fuentes])=>`<details class="documentado"><summary>${titulo}</summary><p>${nota}</p>${fuentes.split(' ').map(citation).join('')}</details>`).join('')}
+    </section>
     ${etapas}
     <button class="inline" data-story="sancion">La suspensión y el regreso al aula ${icon('right',15)}</button>
     <button class="inline" data-story="dolores">María Dolores intercede por su hijo ${icon('right',15)}</button>
@@ -1269,6 +1272,7 @@ function renderStories(){
       <p>${narrar(r.parrafos[1])}</p>
       <div class="sidephoto">${figure(b)}</div>
       ${r.parrafos.slice(2).map(p=>`<p>${narrar(p)}</p>`).join('')}
+      ${r.ilustraciones?`<div class="ilustraciones-relato">${r.ilustraciones.map(id=>figure(photos[id])).join('')}</div>`:''}
       ${r.id==='juanRios'?contrasteDocumental():''}
       ${r.carrera?trayectoriaDocente(r,narrar,muestras):muestras.map(recorte).join('')}
       ${r.id==='oliver'?`<aside class="catalogue"><small>Biblioteca de Catalunya · Registro de catálogo</small><h3>Oliver Pub</h3><p>Las Palmas de Gran Canaria · Siglo XX, sin año preciso</p><p>Donación de Pilar Estrada · Àlbum Fol 48/16</p>${externo(refs.oliverBC[3],'Consultar la entrada en la página 12')}</aside>`:''}

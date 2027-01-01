@@ -56,11 +56,11 @@ assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,63);
-assert.equal(a.hitos.length,99);
-assert.equal(Object.keys(a.fotos).length,94);
-assert.equal(Object.keys(a.fuentes).length,314);
-assert.equal(a.documentos.length,208);
-assert.equal(a.recortes.length,34);
+assert.equal(a.hitos.length,103);
+assert.equal(Object.keys(a.fotos).length,103);
+assert.equal(Object.keys(a.fuentes).length,339);
+assert.equal(a.documentos.length,233);
+assert.equal(a.recortes.length,35);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -238,10 +238,26 @@ assert.deepEqual([...g.relaciones('antonioS')].map(r=>[r.tipo,r.id]),[['hermano'
 assert.equal(a.personas.marcos.fotos[0],'carnaval-marcos');
 assert.ok(a.personas.marcos.fuentes.includes('pepitoFoto'));
 assert.equal(g.gruposMapa(2006).has('londres'),false);
-assert.equal(new Set(a.anden).size,6);
+assert.equal(new Set(a.anden).size,7);
 assert.equal(a.anden[0],'jinete-anden-1922');
 assert.equal(a.fotos[a.anden[0]].tipo,'De época');
-assert.ok(a.anden.slice(1).every(k=>a.fotos[k]?.tipo==='Del lugar'));
+assert.equal(a.anden[1],'pastor-arenas');
+assert.equal(a.fotos[a.anden[1]].tipo,'De época');
+assert.ok(a.anden.slice(2).every(k=>a.fotos[k]?.tipo==='Del lugar'));
+assert.equal(a.personas.rayko.retrato,'rayko-guiniguada');
+assert.equal(a.personas.rayko.fotos[0],a.personas.rayko.retrato);
+assert.ok(a.personas.nestor.enlaces.some(([ref])=>ref==='nestorRed'));
+for(const [titulo,nota,refs] of trayectoria.consultas){
+  assert.ok(titulo&&nota);
+  for(const ref of refs.split(' '))assert.ok(trayectoria.fuentes.includes(ref)&&a.fuentes[ref],ref);
+}
+for(const h of a.historias)for(const id of h.ilustraciones||[])assert.ok(h.fotos.includes(id)&&a.fotos[id]);
+for(const id of ['donPedro','doloresO']){
+  const padre=g.relaciones('bibiano').find(x=>x.id===id);
+  assert.equal(padre.fuente,'hermanosS');
+  assert.match(a.fuentes[padre.fuente][2],/Pedro Sánchez y María Dolores Ojeda/);
+  assert.ok(a.personas[id].fuentes.includes('parroquiaSanN'));
+}
 assert.equal(a.historias.find(h=>h.id==='cartero').fotos[0],a.anden[0]);
 assert.equal(a.personas.padreLeon.retrato,'miguel-leon-martin');
 assert.equal(a.personas.javier.fotos.slice(0,2).join(','),'javier-colegio-1959,javier-colegio-2024');
