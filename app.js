@@ -37,7 +37,7 @@ const stories=archivo.historias;
 const cards=['arbol','historias','atlas','tiempo','archivo'];
 const vistas={arbol:['tree','Árbol'],historias:['book','Historias'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
 const ramas={general:'Todas las ramas',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'Primos de La Aldea',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
-const tiposDoc={todo:'Todos',voz:'Testimonios',registro:'Escritos',foto:'Fotos'};
+const tiposDoc={todo:'Todos',voz:'Testimonios',registro:'Escritos',foto:'Imágenes'};
 const shades={'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
 const $dialog=$('#dialog');
 const initial=(p)=>p.nombre[0]+p.apellidos[0];
@@ -210,11 +210,13 @@ function viewport(canvas,world,box,maxFit,report=()=>{}) {
   }
   window.addEventListener('pointerup',release);
   window.addEventListener('pointercancel',release);
-  canvas.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();e.preventDefault()}},true);
-  canvas.addEventListener('wheel',e=>{
+  const stopDragClick=e=>{if(dragged&&e.detail){e.stopPropagation();e.preventDefault()}};
+  const wheelZoom=e=>{
     if(!e.ctrlKey&&!e.metaKey&&!expanded)return;
     e.preventDefault();zoom(Math.exp(-e.deltaY*.002),...pos(e));
-  },{passive:false});
+  };
+  canvas.addEventListener('click',stopDragClick,true);
+  canvas.addEventListener('wheel',wheelZoom,{passive:false});
   canvas.onkeydown=e=>{
     const d={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key];
     if(d){e.preventDefault();tx+=d[0];ty+=d[1];paint()}
@@ -223,7 +225,25 @@ function viewport(canvas,world,box,maxFit,report=()=>{}) {
     if(e.key==='Home')fit();
   };
   fit();
-  return {fit,zoom,reveal,base:()=>base,destroy(){window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release)}};
+  // La ficha puede hacer aparecer una barra de desplazamiento tras el primer dibujo.
+  // Observamos el espacio efectivo del árbol, también dentro de un marco estrecho.
+  let observer;
+  if(world&&typeof ResizeObserver==='function'){
+    let [width,height]=size();
+    observer=new ResizeObserver(()=>{
+      if(canvas.clientWidth===width&&canvas.clientHeight===height)return;
+      [width,height]=size();
+      if(width&&height)fit();
+    });
+    observer.observe(canvas);
+  }
+  return {fit,zoom,reveal,base:()=>base,destroy(){
+    observer?.disconnect();
+    window.removeEventListener('pointerup',release);
+    window.removeEventListener('pointercancel',release);
+    canvas.removeEventListener('click',stopDragClick,true);
+    canvas.removeEventListener('wheel',wheelZoom);
+  }};
 }
 function zoomBar() {
   return `<div class="zoom float">${glyph('minus','Alejar','data-zoom="out"')}<button class="level" data-zoom="fit" title="Ajustar a la vista" aria-label="Ajustar a la vista">100 %</button>${glyph('plus','Acercar','data-zoom="in"')}<span></span>${glyph('focus','Restablecer vista','data-zoom="fit"')}</div>`;
@@ -236,7 +256,7 @@ function renderGraph() {
   const r=state.r;
   const rb=F.barrionuevo;
   const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:`${rb.hijos.length} de ${rb.total} hijos · <button class="branch-link" data-branch="legado">Ver nietos</button>`,legado:'Dos líneas de descendencia · <button class="branch-link" data-branch="barrionuevo">Ver hermanos</button>'};
-  msg.primos='La Aldea · <button class="branch-link" data-branch="llarena">Ver hermanos</button>';
+  msg.primos='<button class="branch-link" data-branch="llarena">Ver a los Ramos León</button>';
   msg.llarena='León Llarena · <button class="branch-link" data-branch="primos">Ver primos</button>';
   $('#left').innerHTML=`<section class="card stage${r==='barrionuevo'&&rb.hijos.length>6?' many-children':r==='primos'?' cousin-stage':''}">
     <div class="canvas-top">
