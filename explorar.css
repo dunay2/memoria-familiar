@@ -104,6 +104,9 @@
 .avatar.cara-escuela img{position:absolute;height:auto;max-width:none;width:635%;object-fit:initial;left:var(--x);top:var(--y)}
 .cara-escuela.bibiano{--x:-497%;--y:-24%}
 .cara-escuela.ramos{--x:-407%;--y:-37%}
+.historias .mini-collection figure:has(img[src$="/istmo.png"]){grid-column:1/-1;width:100%}
+.historias .mini-collection .storypic:has(img[src$="/istmo.png"]){aspect-ratio:4.3;height:auto;min-height:0}
+.historias .mini-collection img[src$="/istmo.png"]{object-fit:contain}
 @media(max-width:570px){
   .fototeca .archiveHead .tabs{gap:4px 13px}
   .fototeca .archiveHead .tabs button{font-size:13px}

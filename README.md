@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 90 fichas, 58 relatos ilustrados, 81 acontecimientos, 82 fotografías e ilustraciones y 258 referencias. La sección de documentos permite filtrar 154 piezas con enlaces al original. Catorce recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 90 fichas, 59 relatos ilustrados, 86 acontecimientos, 83 fotografías e ilustraciones y 267 referencias. La sección de documentos permite filtrar 162 piezas con enlaces al original. Los 14 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -38,6 +38,8 @@ En [la familia de Isa](https://dunay2.github.io/memoria-familiar/#arbol/isabel/y
 [María Magdalena y Francisco](https://dunay2.github.io/memoria-familiar/#historias/oficios) · [Faustina y don Juan](https://dunay2.github.io/memoria-familiar/#arbol/bibiano) · [Paco Ventura y Marinita](https://dunay2.github.io/memoria-familiar/#arbol/marina/ventura) · [Álbum del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden)
 
 El oficio de María Magdalena y los apodos de las dos hermanas proceden de testimonios familiares. Los destinos del maestro Francisco Ramos Díaz aparecen con identificación probable hasta confirmar la filiación en su expediente. Los dos Pedro Sánchez se conservan por separado. La participación del maestro Bibiano en la comunidad de regantes requiere las actas de la entidad.
+
+[Cuando el mar cruzaba el arenal](https://dunay2.github.io/memoria-familiar/#historias/istmo) reúne el recuerdo de Papá Juan, las fotografías de Luis Ojeda Pérez y la [carta náutica de 1879](https://commons.wikimedia.org/wiki/File:Isleta_Confital_Puerto_de_la_Luz_Las_Palmas_Gran_Canaria_1879.jpg) de la Dirección de Hidrografía, BNE, detalle de Pepelopex en dominio público. El episodio de 1922 procede de la memoria de otro vecino. La [historia de Miguelito](https://dunay2.github.io/memoria-familiar/#historias/pianos) enlaza los retratos de los dos compositores de Playa de La Aldea en la guía municipal de La Marciega.
 
 ## Método y publicación
 

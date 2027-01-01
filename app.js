@@ -55,7 +55,7 @@ function row(id,sub) {
 const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
-const allPhotos=[...new Set(['magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
+const allPhotos=[...new Set(['carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
@@ -1039,6 +1039,7 @@ function renderStories(){
       ${r.fotos.length>2?`<div class="mini-collection">${r.fotos.slice(2).map(k=>figure(photos[k])).join('')}</div>`:''}
       ${r.nota?`<div class="note">${r.nota}</div>`:''}
       ${[...new Set(r.personas.map(id=>archivo.fotoDeGrupo[id]))].filter(p=>p&&p[1]!==acceso?.[3]&&(r.fuentes.includes('grupo')||p===archivo.fotoDeGrupo.juanB)).map(([label,url])=>`<p class="portrait">${icon('photo',18)} ${externo(url,label)}</p>`).join('')}
+      ${r.id==='istmo'?'<button class="inline" data-map="1922">Ver el contexto de 1922 en el atlas →</button>':''}
       ${r.id==='faustina'?'<button class="inline" data-story="cuarentena">El viaje interrumpido y la cuarentena →</button>':''}
       ${r.id==='cuarentena'?'<button class="inline" data-map="1920">Ver los acontecimientos de 1920 en el atlas →</button>':''}
       ${r.id==='doce'?`<button class="inline" data-person="ana" data-doce>${icon('tree',17)}Los doce en el árbol</button>`:''}

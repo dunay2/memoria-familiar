@@ -199,6 +199,62 @@
   Object.assign(archivo.hitos.at(-1),{historia:'cuarentena',otras:['viajeFaustina','vueltaRoger','llegadaRoger']});
   hito(1920,0,'El correo a pie desde Agaete','Con las carterías rurales llegó el servicio a pie desde Agaete. La familia recuerda que Bibiano acompañó al cartero en otra ocasión, sin fecha conocida.','bibiano','aldea','correistas','anden','Historia local');
   Object.assign(archivo.hitos.at(-1),{historia:'cartero',otras:['caminoCartero']});
+  originales['carta-isleta-1879']='https://commons.wikimedia.org/wiki/File:Isleta_Confital_Puerto_de_la_Luz_Las_Palmas_Gran_Canaria_1879.jpg';
+  foto('carta-isleta-1879','La Isleta entre dos bahías','1879','Dirección de Hidrografía · J. M. Riudavets y Monjo, M. Rodríguez y S. Bregante y Martínez · BNE · detalle de Pepelopex','La carta náutica dibuja la franja de tierra que une La Isleta con Gran Canaria. Al oeste se lee Puerto del Arrecife y al este, Puerto de la Luz. El muelle figura todavía en proyecto.');
+  archivo.fuentes.istmoFamilia=['Cuando La Isleta se quedaba separada','Recuerdo de Bibiano Sánchez Ojeda, transmitido por su nieto Diego','Papá Juan contaba que el istmo era un arenal y que, al subir el mar, el agua podía cubrirlo. Diego no atribuye el recuerdo a un temporal concreto.'];
+  relato('istmo','Cuando el mar cruzaba el arenal','Guanarteme · Un recuerdo de Papá Juan','puntilla-1885 carta-isleta-1879 istmo bahia canteras isleta paseo','bibiano diego','istmoFamilia',[
+    'Papá Juan le contaba a su nieto Diego que entre la ciudad y La Isleta se extendía un arenal. Cuando subía el mar, el agua llegaba a cubrirlo y La Isleta se quedaba separada. Hoy, entre las calles de Santa Catalina, cuesta imaginar que allí se juntaran las aguas de las dos orillas.',
+    'En la carta náutica de 1879 se entiende enseguida el recuerdo de Bibiano Sánchez Ojeda. Basta seguir con el dedo la delgada franja de tierra que baja desde La Isleta. A la izquierda está la bahía del Confital. A la derecha, el Puerto de La Luz. Al año siguiente Luis Ojeda Pérez fotografió ambas orillas en una misma panorámica.',
+    'La ficha de Santa Catalina y Las Canteras del Ministerio de Fomento describe un arenal que el mar invadía en ocasiones. En las grandes mareas, con oleaje de fondo, el agua podía cruzar por las zonas más bajas. Era un episodio excepcional.',
+    'El Diario de Las Palmas del 14 de enero de 1895 contó cómo el mar avanzó más de cien metros por la zona del Arrecife. Dejó lagunas y entró en algunas casas. Aquella noticia permite imaginar lo que la crecida significaba para quienes vivían junto a la playa.',
+    'Otro vecino, el pescador Chano Ceballos, conservó la historia de la noche en que nació. El 29 de mayo de 1922, durante un temporal, el agua habría cruzado desde la playa del Arrecife hasta la de San Rafael. Papá Juan tenía entonces doce años. No sabemos si hablaba de aquella noche ni si lo vio personalmente.',
+    'Las casas fueron frenando el paso de la arena. Al crecer el barrio y cambiar la orilla del puerto, también cambió el camino entre La Isleta y la ciudad. En las fotos de 1880 y 1925 se puede seguir esa transformación. El paseo de Las Canteras ocupa hoy uno de los bordes de aquel arenal.'
+  ],'El recuerdo es de Papá Juan. La fecha de 1922 corresponde al testimonio de Chano Ceballos. La carta y las fotografías muestran el paisaje, sin representar el momento de una inundación.');
+  documento('istmoFomento','istmo','bibiano','registro','Santa Catalina · Las Canteras','El arenal que invadía la marea','Ministerio de Fomento · Catálogo de barrios vulnerables de 2001 · Canarias · pág. 126 del PDF','La sección sobre el origen del barrio describe el istmo antes de su urbanización y el avance ocasional de la marea.','https://cdn.mitma.gob.es/portal-web-drupal/vivienda/barrios_vunerables/bbvv_2001_05_canarias.pdf#page=126');
+  documento('istmoCronicas','istmo','bibiano','registro','Las Palmas · 1895 y 1922','El temporal que recordaba Chano Ceballos','Mi Playa de Las Canteras · 26 de octubre de 2024','La recopilación incluye una noticia del Diario de Las Palmas de 1895, el recuerdo de las mareas del Pino de Luis García de Vegueta y el testimonio de Chano Ceballos recogido en 2007.','https://miplayadelascanteras.com/2024/10/26/cuando-fue-la-ultima-vez-que-las-olas-atravesaron-el-istmo-de-poniente-a-naciente/');
+  documento('istmoBarrio','istmo','bibiano','registro','Las Palmas · Santa Catalina','Cómo se fue poblando el istmo','José Barrera Artiles · Mi Playa de Las Canteras','Historia del tránsito por la arena y de la construcción de las primeras viviendas del barrio.','https://miplayadelascanteras.com/2004/04/11/el-istmo-de-guanarteme-por-jose-barrera-artiles/');
+  documento('istmoCarta','istmo','bibiano','foto','Bahías del Confital y de La Luz · 1879','El istmo en la carta náutica','Dirección de Hidrografía · Biblioteca Nacional de España · detalle de Pepelopex','El mapa sitúa el castillo de Santa Catalina y el de La Luz en extremos distintos del arenal.',originales['carta-isleta-1879']);
+  archivo.fotos['carta-isleta-1879'].historia='istmo';
+  archivo.fotos.istmo.historia='istmo';
+  archivo.fotos['puntilla-1885'].historia='istmo';
+  P.bibiano.fotos.splice(1,0,'puntilla-1885','carta-isleta-1879','istmo','canteras');
+  P.bibiano.fuentes.push('istmoFamilia');
+  P.diego.fuentes.push('istmoFamilia');
+  P.bibiano.biografia+=' Papá Juan le contaba a Diego que el istmo de Guanarteme era un arenal. Cuando el mar lo cubría, La Isleta se quedaba separada. Las crónicas de Las Canteras recogen otros recuerdos de aquellas mareas.';
+  P.bibiano.enlaces.push(['istmoCronicas','Las mareas que cruzaban el istmo']);
+  hito(1922,0,'El mar cruza el istmo de Guanarteme','Chano Ceballos situó el cruce del agua entre las playas del Arrecife y San Rafael durante el temporal del 29 de mayo, la noche en que nació. Bibiano contaba a su nieto que a veces La Isleta quedaba aislada. Su recuerdo no tiene fecha.','bibiano','palmas','istmoCronicas','carta-isleta-1879','Contexto · testimonio de un vecino');
+  Object.assign(archivo.hitos.at(-1),{historia:'istmo',otras:['istmoFamilia','istmoFomento','istmoCarta']});
+  const marciega='https://www.bienmesabe.org/uploads/publicaciones/GUIA-PATRIMONIO-LA-MARCIEGA-A-LA-MAR-20-6754a8cfe865a.pdf';
+  documento('valsMiguel','pianos','padreLeon','registro','La Aldea · 1959','El vals marinero de Miguel y Tomás','F. Suárez Moreno y A. Suárez Pérez · Guía de La Marciega · Ayuntamiento de La Aldea, 2024 · pág. 66','La guía fecha la composición en 1959, identifica a ambos autores y a su primera intérprete y explica la diferencia de ritmo entre la versión local y la grabada.',marciega+'#page=68');
+  documento('retratoMiguel','pianos','padreLeon','foto','La Aldea · página 67','Miguel León Martín y Tomás Fernández Trelles','Guía de La Marciega · edición municipal de 2024 · pág. 67','Al pie de la página aparecen los retratos y los nombres de los dos autores. Miguel está a la izquierda, con gafas.',marciega+'#page=69');
+  archivo.portraits.padreLeon=['Retrato de Miguelito junto a Tomás · pág. 67',marciega+'#page=69'];
+  P.padreLeon.fecha='1914–1986 · compositor';
+  P.padreLeon.biografia+=' Miguel y Tomás Fernández Trelles son los autores de Playa de La Aldea. La guía de La Marciega reproduce sus retratos y recuerda que la primera intérprete fue Faustina Suárez. Los dos hermanos León Martín tienen calles en La Hoya del Viejo.';
+  P.padreLeon.enlaces.push(['valsMiguel','La historia de Playa de La Aldea']);
+  P.juanLeonM.biografia+=' En 2011 el Ayuntamiento anunció que las calles A y B de La Hoya del Viejo llevarían respectivamente el nombre de su hermano Miguel y el suyo.';
+  for(const id of ['padreLeon','juanLeonM'])P[id].fuentes.push('calleMaestro');
+  historiaDe('pianos').fuentes.push('calleMaestro');
+  historiaDe('pianos').parrafos.splice(2,0,
+    'Del repertorio de Miguelito hay una pieza que habla de salir a pescar y de comer junto al mar. En los años cincuenta compuso con Tomás Fernández Trelles el vals marinero Playa de La Aldea. Lo cantó por primera vez Faustina Suárez en las galas del Moderno Cinema, a comienzos de los sesenta.',
+    'Cuando Atis Tirma lo llevó al disco, Miguel preparó los arreglos. La guía de La Marciega señala una diferencia que los vecinos podían reconocer de oído. En el pueblo se cantaba más despacio que en la grabación. Al pie de la página siguiente se ven los retratos de los dos compositores.');
+  historiaDe('pianos').parrafos.push('La noticia del 18 de julio de 2011 que anunciaba una calle para Papá Juan también nombraba a los dos hermanos de la rondalla. En La Hoya del Viejo, las calles A y B pasaron a llevar los nombres de Miguel y Juan León Martín.');
+  hito(1959,0,'Miguelito y la canción de la playa','La guía municipal fecha en 1959 el vals de Miguel León Martín y Tomás Fernández Trelles. Rayko lo sitúa hacia 1954. Falta precisar el año.','padreLeon','aldea','valsMiguel','puerto','Fecha discutida · 1954 o 1959');
+  Object.assign(archivo.hitos.at(-1),{historia:'pianos',otras:['retratoMiguel']});
+  documento('tenderete84','pianos','padreLeon rayko','voz','Las Palmas · 1984','Miguel León Martín en Tenderete','TVE · actuación con Bentayga · canal de Rayko León Music, 22 de septiembre de 2023','Rayko identifica a su abuelo y atribuye la composición con Tomás al entorno de 1954. El vídeo se consulta en el canal del nieto.','https://www.youtube.com/watch?v=Rd6JjdniRCQ');
+  documento('legados25','pianos','padreLeon rayko','registro','Octubre de 2025','El nieto de Miguel arregla nueve de sus obras','Solar Latin Club · 16 de octubre de 2025','Créditos de Herencias y Legados, de Sergio Cabrera y Rayko León. La reseña fecha Playa de La Aldea en 1954.','https://www.solarlatinclub.com/sergio-cabrera-rayko-leon-herencias-y-legados/');
+  historiaDe('pianos').parrafos.splice(4,0,'Miguel aparece en Tenderete con el grupo Bentayga en 1984. El vídeo lo publicó su nieto Rayko. La fecha de composición del vals tiene dos versiones. La guía municipal propone 1959. Rayko lo sitúa hacia 1954, el mismo año que se lee en los créditos de Herencias y Legados, el disco en el que arregló nueve obras de su abuelo para la voz de Sergio Cabrera.');
+  P.rayko.biografia+=' En su canal publicó la actuación de su abuelo Miguel en Tenderete. Con el cantante Sergio Cabrera recuperó nueve composiciones de Miguel en Herencias y Legados, con sus propios arreglos y piano eléctrico.';
+  P.padreLeon.enlaces.unshift(['tenderete84','Ver a Miguelito en Tenderete, 1984']);
+  P.rayko.enlaces=[...(P.rayko.enlaces||[]),['tenderete84','La actuación de su abuelo en TVE'],['legados25','Nueve canciones de su abuelo']];
+  archivo.hitos.at(-1).otras.push('tenderete84','legados25');
+  hito(1984,0,'Miguelito con Bentayga en Tenderete','Miguel León Martín interpreta su obra en el programa de TVE. Su nieto Rayko publicó la actuación en 2023.','padreLeon','palmas','tenderete84','charco','Grabación · fecha según Rayko');
+  archivo.hitos.at(-1).historia='pianos';
+  hito(2025,0,'El repertorio del abuelo al piano','Sergio Cabrera y Rayko León reúnen nueve obras de Miguel León Martín en Herencias y Legados. Rayko prepara los arreglos y toca el piano eléctrico.','rayko','','legados25','charco','Publicación musical');
+  archivo.hitos.at(-1).historia='pianos';
+  const homenaje=archivo.hitos.find(h=>h.fuente==='calleMaestro');
+  Object.assign(homenaje,{historia:'maestros',otras:['actaCalles','postalBibiano']});
+  hito(2011,0,'Dos calles para los hermanos León Martín','El Ayuntamiento anuncia que las calles A y B en La Hoya del Viejo llevarán los nombres de Miguel y Juan. La misma noticia incluye el homenaje al maestro Bibiano Sánchez Ojeda.','padreLeon juanLeonM','aldea','calleMaestro','pueblo','Prensa local');
+  Object.assign(archivo.hitos.at(-1),{historia:'pianos',otras:['actaCalles','galasLeon']});
   // Fragmentos del facsímil oficial. El testimonio sobre las compañeras
   // se conserva aparte de las relaciones administrativas de centros.
   archivo.recortes=[
@@ -237,9 +293,9 @@ archivo.epocas=[
   [1980,2004,'La memoria entra en la escuela','Desde 1980 el Proyecto de Desarrollo Comunitario de La Aldea incorporó a los mayores a la vida escolar. Los alumnos pudieron aprender de ellos oficios, juegos y canciones.','vivos','inicioVivos'],
   [2005,2016,'La voz de los vecinos','En el pregón de 2005 se proyectaron imágenes antiguas de las fiestas de El Charco y se escuchó a los propios vecinos.','vivos','pregonVivos'],
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
-  [2024,2024,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
+  [2024,2025,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['cuarentena','maestros','cartero','cuentas','javier'];
+const destacados=['istmo','cuarentena','maestros','despedida','cartero','cuentas','javier'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

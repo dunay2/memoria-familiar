@@ -109,7 +109,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     leonLasso:['colegio León de El Lasso','colegio León de Las Palmas'],
     boeAnaPedro:['BOE de 1979'],javierColegio:['foto del reencuentro'],
     vueltaRoger:['crónica escrita en Las Palmas'],prensaRoger:['Roger de Lluria'],llegadaRoger:['18 de febrero'],barcoFoto:['El Sol'],aduanaHabana:['Archivo Nacional de Cuba'],
-    calleMaestro:['Maestro don Bibiano Sánchez Ojeda'],postalBibiano:['calle Bibiano Sánchez Ojeda'],
+    calleMaestro:['Maestro don Bibiano Sánchez Ojeda','noticia del 18 de julio de 2011'],postalBibiano:['calle Bibiano Sánchez Ojeda'],
+    actaCalles:['acta municipal del 28 de diciembre de 2023'],valsMiguel:['Playa de La Aldea','guía de La Marciega'],retratoMiguel:['retratos de los dos compositores'],
+    tenderete84:['Tenderete'],legados25:['Herencias y Legados'],
+    istmoFomento:['ficha de Santa Catalina y Las Canteras'],istmoCronicas:['Chano Ceballos','Diario de Las Palmas del 14 de enero de 1895','crónicas de Las Canteras'],
+    istmoCarta:['carta náutica de 1879'],istmoBarrio:['Las casas fueron frenando el paso de la arena'],
     elBarrio34:['Gaceta de 1934'],doc49:['documento 49'],anden1922:['fotografía de 1922'],
     correistas:['Andrés Segura Navarro'],correistaViaje:['Cecilio el Correísta'],cafeAgaete:['almuerzo en el campo'],
     contabilidad:['clases de Contabilidad','clases particulares de Contabilidad'],bancoBilbao:['Banco de Bilbao'],
@@ -158,6 +162,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     // Las coincidencias de nombre aún en estudio no enlazan a una identidad.
     if(/excursión|sustituto/.test(texto))destinos.set('Néstor León',null).set('Néstor',null);
     if(/dos maestros llamados/.test(texto))destinos.set('Juan Ríos Martín',null);
+    destinos.set('Faustina Suárez',null);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){
       for(const forma of textosFuentes[ref]||[])documentos.set(forma,ref);

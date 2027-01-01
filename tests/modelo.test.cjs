@@ -7,11 +7,11 @@ const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),rea
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
 assert.equal(ids.length,90);
-assert.equal(a.historias.length,58);
-assert.equal(a.hitos.length,81);
-assert.equal(Object.keys(a.fotos).length,82);
-assert.equal(Object.keys(a.fuentes).length,258);
-assert.equal(a.documentos.length,154);
+assert.equal(a.historias.length,59);
+assert.equal(a.hitos.length,86);
+assert.equal(Object.keys(a.fotos).length,83);
+assert.equal(Object.keys(a.fuentes).length,267);
+assert.equal(a.documentos.length,162);
 assert.equal(a.recortes.length,14);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -240,6 +240,10 @@ assert.equal(a.fotoDeGrupo.paco,undefined);
 assert.equal(a.documentos.find(d=>d.ref==='doc49').personas.join(','),'bibiano,ramos');
 assert.equal(a.historias.find(h=>h.id==='maestros').personas.join(','),'bibiano,ramos,faustina,padreLeon');
 assert.ok(a.personas.faustina.fuentes.includes('viajeFaustina'));
+assert.ok(a.personas.bibiano.fuentes.includes('istmoFamilia'));
+assert.ok(a.personas.padreLeon.fuentes.includes('tenderete84'));
+assert.ok(!g.menciones('Faustina Suárez',['padreLeon'],[]).some(t=>t.id==='faustina'));
+assert.equal(g.itinerario('bibiano').find(h=>h.inicio===1922).historia,'istmo');
 assert.ok(g.itinerario('faustina').find(h=>h.fuente==='prensaRoger').certeza.includes('sin confirmar'));
 for(const [desde,hasta,titulo,explicacion,historia,ref] of a.epocas){
   assert.ok(desde<=hasta&&titulo&&explicacion&&a.historias.some(r=>r.id===historia)&&a.fuentes[ref][3]);
