@@ -1,18 +1,19 @@
 'use strict';
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
-function genealogia({personas, familias, hermandad, hitos, filiaciones=[]}) {
+function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primos=[]}) {
   const todas = Object.keys(personas);
   const ordenar = (a,b) => personas[a].generacion - personas[b].generacion ||
     personas[a].apellidos.localeCompare(personas[b].apellidos, 'es') ||
     personas[a].nombre.localeCompare(personas[b].nombre, 'es');
   const miembros = rama => {
     if (rama === 'general') return [...todas].sort(ordenar);
-    if (rama === 'legado') return ['barrionuevoPadre','paco','ana','hector','lorenza','cronista','carlos'];
+    if (rama === 'legado') return ['barrionuevoPadre','paco','ana','hector','lorenza','cronista','santiago','carlos'];
+    if (rama === 'primos') return ['magdalena','juan','alcalde'];
     if (rama === 'llarena') return ['magdalena','juan','ramos',...familias.leon.hijos];
     return [...familias[rama].padres,...familias[rama].hijos];
   };
-  const ramaDe = id => Object.keys(familias).find(r=>familias[r].hijos.includes(id))
+  const ramaDe = id => id==='alcalde'?'primos':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => personas[id].nombre+' '+personas[id].apellidos;
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
@@ -39,11 +40,13 @@ function genealogia({personas, familias, hermandad, hitos, filiaciones=[]}) {
       }
     }
     for(const [a,b,fuente] of hermandad) if([a,b].includes(id)) add(a===id?b:a,'Hermano','Hermana',fuente,'hermano');
+    for(const [a,b,fuente] of primos) if([a,b].includes(id)) add(a===id?b:a,'Primo','Prima',fuente,'primo');
     for(const [padre,hijo,fuente] of filiaciones) {
       if(padre===id)add(hijo,'Hijo','Hija',fuente,'hijo');
       if(hijo===id)add(padre,'Padre','Madre',fuente,'padre');
     }
-    return [...out.values()].sort((a,b)=>['padre','pareja','hermano','hijo'].indexOf(a.tipo)-['padre','pareja','hermano','hijo'].indexOf(b.tipo));
+    const orden=['padre','pareja','hermano','hijo','primo'];
+    return [...out.values()].sort((a,b)=>orden.indexOf(a.tipo)-orden.indexOf(b.tipo));
   }
   function itinerario(id) { return hitos.filter(h=>h.ids.includes(id)); }
   function porAnio(y) { return hitos.filter(h=>h.inicio<=y&&h.fin>=y); }
@@ -79,16 +82,23 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
       trazo('hijo',[[x,cruce],[destino,cruce],[destino,y+fila]],[id]);
     }
   }
-  if(rama==='legado'){
-    nodo('barrionuevoPadre',paso,0);
-    trazo('hijo',[[paso,0],[paso,fila]],['barrionuevoPadre','ana']);
-    pareja('paco','ana',paso/2,fila);
-    hijos(paso/2,fila,[['hector',0],['lorenza',paso]]);
-    for(const [padre,hijo,x] of [['hector','cronista',0],['lorenza','carlos',paso]]){
-      nodo(padre,x,2*fila);
-      nodo(hijo,x,3*fila);
-      trazo('hijo',[[x,2*fila],[x,3*fila]],[hijo]);
-    }
+  if(rama==='primos'){
+    nodo('magdalena',0,0);
+    nodo('juan',paso,0);
+    nodo('alcalde',2*paso,0);
+    trazo('hermano',[[0,0],[paso,0]],['juan','magdalena']);
+    trazo('primo',[[paso,0],[2*paso,0]],['juan','alcalde']);
+  } else if(rama==='legado'){
+    const x=.75*paso;
+    nodo('barrionuevoPadre',x+paso/2,0);
+    trazo('hijo',[[x+paso/2,0],[x+paso/2,fila]],['barrionuevoPadre','ana']);
+    pareja('paco','ana',x,fila);
+    hijos(x,fila,[['hector',0],['lorenza',1.5*paso]]);
+    nodo('hector',0,2*fila);
+    nodo('lorenza',1.5*paso,2*fila);
+    hijos(0,2*fila,[['cronista',-.5*paso],['santiago',.5*paso]]);
+    for(const [hijo,cx] of [['cronista',-.5*paso],['santiago',.5*paso],['carlos',1.5*paso]])nodo(hijo,cx,3*fila);
+    trazo('hijo',[[1.5*paso,2*fila],[1.5*paso,3*fila]],['lorenza','carlos']);
   } else if(movil) {
     // Los grupos plegados usan el espacio entre generaciones. Así, en un
     // teléfono se leen tres columnas de personas, en lugar de cuatro.

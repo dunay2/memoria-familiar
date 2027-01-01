@@ -149,8 +149,6 @@ const alcaldia=archivo.hitos.find(h=>h.inicio===1941);
 alcaldia.texto='Su nieto fecha el inicio de la alcaldía en 1941. La historia de las orquestas publicada por el Ayuntamiento lo adelanta a 1940. Ambos relatos sitúan el final en 1955. Se muestra el intervalo común.';
 alcaldia.certeza='Inicio discutido';
 alcaldia.otras=['orquestas'];
-archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
-archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
 
 
 // El orden de lectura es temático. Los acontecimientos se ordenan aparte.
@@ -175,7 +173,7 @@ relato('gloria','La letra de Lorenza y la música de Juan','Madrid y Gran Canari
   'En otra colección aparece «Millo tierno», una pieza para sintetizador que Juan compuso con Gustavo León Sosa. Fuera del archivo, una crónica de las fiestas de Santiago, en Tunte, sitúa a Juan al frente de las treinta y cinco voces de la Coral Sagrada Familia.',
   'El programa de noviembre de 2019 permite seguir la pista de Juan hasta Guanarteme. El día 13, a las ocho de la tarde, estaba anunciado el encuentro de seis coros en la iglesia del Santísimo Cristo. En la página 14 hay una foto de la Coral Alcaraván – Sagrada Familia y, justo encima, el nombre de su director.'
 ], 'La relación entre hermanos procede del testimonio de su sobrino. Las fichas de la SGAE acreditan las autorías, pero no indican cuándo se escribieron los manuscritos.');
-relato('reina','El colegio de la calle Reina','La Habana · años veinte','calle hotel','paco ana','colegio simeon escuela',[
+relato('reina','El colegio de la calle Reina','La Habana · años veinte','reina reina2','paco ana','colegio simeon escuela',[
   'En La Habana había una dirección que conocían varias familias canarias. En el número 78 de la calle Reina, también llamada Simón Bolívar, Francisco Ramos León dirigía un colegio privado. Unos alumnos volvían a casa al terminar las clases. Otros se quedaban a dormir.',
   'Una de las historias del colegio se conserva en la biografía de otro aldeano, el maestro de obras Simeón Rodríguez. Cuando uno de sus hijos llegó a Cuba, Simeón lo matriculó en el centro de Paco. El vínculo entre las dos familias volvería a aparecer en La Aldea años más tarde.',
   'El colegio también fue el primer trabajo en Cuba del maestro palmero José Miguel Pérez. Su trayectoria permitió recuperar el nombre del director, el domicilio del centro y hasta la preferencia que sentían por él los emigrantes canarios.'
@@ -212,11 +210,11 @@ relato('estrenos','Dos estrenos en veintiocho días','Barcelona y Las Palmas · 
   'El 3 de diciembre de 1959 se estrenó en los Jardines Granada de Barcelona su guaracha Las penas de un guajiro. El 31 de diciembre, en el hotel Carrasco de Las Palmas, sonó por primera vez Torero, toreros de España, un pasodoble con letra de Valerio Delgado López y música de José Antonio.',
   'Otra anotación, publicada en 1974, lleva hasta el Real Club Náutico de Gran Canaria. Allí se estrenó el 10 de febrero de 1970 el chachachá Es mi amor. Esta vez José Antonio firmó tanto la letra como la música.'
 ], 'Los asientos documentan dónde se estrenaron las obras. No sitúan necesariamente al compositor entre los intérpretes de aquellas noches.');
-relato('hoteles','De los bailes a los hoteles','Gran Canaria, Europa y África · siglo XX','catalina consistorial','ana nicolas elenaB lorenza','sagas sagasTexto testimonio',[
+relato('hoteles','De los bailes a los hoteles','Gran Canaria, Europa y África · siglo XX','catalina consistorial','ana nicolas elenaB lorenza','sagas sagasTexto testimonio santi',[
   'En su estudio sobre familias de músicos, Sagrario Martínez Berriel recoge una cifra llamativa. De los doce hermanos Ramos Barrionuevo, siete hicieron de la música su profesión. En sus recuerdos, la orquesta de baile, la banda militar y el atril de la filarmónica aparecen como trabajos que cabían en una misma vida.',
   'Uno de los hermanos contó que empezó a trabajar a los catorce años. Tocó en verbenas y luego en hoteles como el Santa Catalina. Tras el servicio militar formó un conjunto con dos hermanos y otros dos músicos. Actuaron en Europa y llegaron a Nigeria y Sudán.',
   'Otra de las hermanas tocó el violonchelo en la Filarmónica desde los dieciséis años. Interrumpió su carrera mientras sus hijas eran pequeñas y, a mediados de los setenta, volvió a la orquesta durante otra década.'
-], 'El estudio no da los nombres de esos intérpretes. Sus viajes y sus instrumentos se conservan como historia colectiva. El intervalo de nacimientos que propone tampoco encaja con los testimonios de los tres hermanos mayores.');
+], 'El estudio omite los nombres de esos dos intérpretes. Otra entrevista aporta una pista independiente. Santiago recuerda que su padre, Héctor, actuó en Italia, Nigeria y Francia. El intervalo de nacimientos del estudio sigue sin encajar con el relato familiar.');
 relato('galdar','Una escuela, dos generaciones','Gáldar · años ochenta–2022','consistorial2 galdar','lorenza carlos ana','pleno inmemoriam solista',[
   'Cuando el pianista Iván Martín participó en el Otoño Musical Soriano de 2002, el programa de mano dedicó sus primeras líneas a una profesora canaria. A los cinco años, el intérprete había empezado a estudiar con Lorenza Ramos Barrionuevo.',
   'Lorenza fue una de las primeras profesoras de piano de la Escuela de Música Pedro Espinosa de Gáldar. A lo largo de tres décadas pasaron por sus clases alumnos que también aprendían con ella a leer y entender la música.',

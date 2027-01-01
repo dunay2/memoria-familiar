@@ -3,14 +3,32 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
 const read = f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
-const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('modelo.js'),
+const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('cuaderno.js'),read('modelo.js'),
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
-assert.equal(ids.length,24);
-assert.equal(a.historias.length,12);
-assert.equal(a.hitos.length,30);
-assert.equal(Object.keys(a.fotos).length,28);
-assert.equal(Object.keys(a.fuentes).length,35);
+assert.equal(ids.length,26);
+assert.equal(a.historias.length,20);
+assert.equal(a.hitos.length,45);
+assert.equal(Object.keys(a.fotos).length,39);
+assert.equal(Object.keys(a.fuentes).length,52);
+assert.equal(a.documentos.length,16);
+assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
+for(const d of a.documentos){
+  assert.ok(a.fuentes[d.ref][3].startsWith('https://'));
+  assert.ok(a.historias.find(r=>r.id===d.historia).fuentes.includes(d.ref));
+  assert.ok(d.personas.every(k=>a.personas[k].fuentes.includes(d.ref)));
+}
+assert.equal(g.buscar('organista').join(','),'cronista');
+assert.equal(g.relaciones('hector').filter(p=>p.tipo==='hijo').length,2);
+assert.equal(g.relaciones('cronista').find(p=>p.id==='santiago').rol,'Hermano');
+assert.equal(g.relaciones('santiago').find(p=>p.id==='hector').rol,'Padre');
+assert.equal(g.relaciones('juan').find(p=>p.id==='alcalde').fuente,'tierras');
+assert.equal(g.relaciones('alcalde').find(p=>p.id==='juan').rol,'Primo');
+assert.equal(g.relaciones('alcalde').length,1);
+assert.ok(a.personas.cronista.fuentes.includes('joseFamilia'));
+assert.ok(!a.fuentes.joseFamilia[3]);
+assert.equal(g.gruposMapa(1971).get('ibiza')[0].ids.join(','),'santiago,cronista,hector');
+assert.deepEqual([...g.gruposMapa(1927).keys()].sort(),['aldea','habana']);
 for(const [id,[label,url]] of Object.entries({...a.portraits,...a.fotoDeGrupo})){
   assert.ok(a.personas[id]&&label);
   assert.ok(a.personas[id].fuentes.some(k=>a.fuentes[k][3]===url));
@@ -66,7 +84,7 @@ assert.equal(g.porAnio(1928).length,3);
 assert.equal(g.gruposMapa(1924).get('habana').length,3);
 assert.deepEqual([...g.gruposMapa(1959).keys()].sort(),['barcelona','palmas']);
 assert.equal(g.gruposMapa(1966).has('habana'),false);
-for(const branch of ['general','diaz','leon','llarena','barrionuevo','legado'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
+for(const branch of ['general','diaz','leon','llarena','primos','barrionuevo','legado'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
   const layout=graph(branch,a.familias,sm,medium);
   const items=layout.nodos;
   if(branch!=='general')assert.deepEqual([...g.miembros(branch)].sort(),[...items].map(n=>n.id).sort());
@@ -82,4 +100,4 @@ for(const branch of ['general','diaz','leon','llarena','barrionuevo','legado'])f
     }
   }
 }
-console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · '+a.historias.length+' historias · '+Object.keys(a.fuentes).length+' fuentes · 18 distribuciones');
+console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · '+a.historias.length+' historias · '+Object.keys(a.fuentes).length+' fuentes · 21 distribuciones');

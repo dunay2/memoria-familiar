@@ -503,3 +503,56 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:529px){nav button svg{display:none}nav button{font-size:12.5px}nav{gap:6px}}
 @media(max-width:355px){nav button{font-size:11.5px;letter-spacing:-.025em}nav{gap:4px}.archiveHead .tabs{gap:11px}.archiveHead .tabs button{font-size:12px}}
 
+
+/* Documentación y parentesco colateral */
+.wire.primo{stroke:#b55c16;stroke-dasharray:1.55 5;stroke-width:3}
+.line.cousin{border-top:3px dotted #b55c16}
+.stage.cousin-stage{grid-template-rows:auto minmax(0,1fr) auto auto}
+.context-panel{display:grid;grid-template-columns:31% 1fr;border-top:1px solid var(--line);background:white;align-items:stretch}
+.context-panel img{width:100%;height:100%;object-fit:cover;min-height:0;max-height:236px}
+.context-panel>div{align-self:center;padding:20px}
+.context-panel h2{font-size:21px;letter-spacing:-.03em;margin:4px 0 6px}
+.context-panel p{font-size:14px;color:var(--muted);max-width:65ch;line-height:1.55}
+.docitem{display:flex;flex-direction:column;align-items:stretch}
+.docitem h2{font-size:21px;line-height:1.2;letter-spacing:-.03em;margin:14px 0 8px}
+.docitem p{color:#334865;font-size:15px;line-height:1.52}
+.docitem small{font-size:13px;color:var(--muted);display:block;margin:10px 0 18px}
+.doclabel,.doclinks{display:flex;align-items:center;font-size:14px;font-weight:bold;gap:6px;flex-wrap:wrap}
+.doclabel{color:#1f58ca}
+.voz .doclabel{color:#07706a}
+.foto .doclabel{color:#7243ac}
+.doclabel span{font-size:12px;color:var(--muted);margin-left:auto}
+.docitem .tags{margin-top:auto;min-height:34px}
+.doclinks{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);justify-content:space-between}
+.doclinks .inline{margin:0}
+.docs .sourcegrid{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+@media(max-width:899px){
+  .context-panel>div{padding:15px}
+  .context-panel h2{font-size:18px}
+  .context-panel p{font-size:13px}
+  .context-panel .inline{margin-top:7px}
+}
+@media(max-width:585px){
+  .context-panel{grid-template-columns:1fr}
+  .context-panel img{display:none}
+  .context-panel .eyebrow{font-size:11px}
+  .context-panel h2{margin-block:2px 3px}
+  .docs .sourcegrid>.card{padding:17px}
+  .docs .archiveHead{gap:9px}
+  .doclabel span{font-size:11.5px}
+  .titlebar:has(+.archivo) .tools{justify-content:flex-start}
+  .titlebar:has(+.archivo) .toggle{width:100%}
+  .titlebar:has(+.archivo) .toggle button{flex:1}
+}
+@media(max-width:380px){
+  .docs .archiveHead .tabs{gap:14px}
+  .docs .archiveHead .tabs button{font-size:12px}
+  .docitem h2{font-size:19px}
+  .docitem p{font-size:14px}
+  .doclabel{font-size:12px}
+}
+
+
+.doc-access{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--blue);font-weight:bold}
+.doc-access>.svg,.doc-access>svg{flex:none}
+
