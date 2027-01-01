@@ -1,0 +1,367 @@
+/* Relatos del archivo familiar */
+#layout.historias {
+  --paper: #fff;
+  --sea: #006c69;
+  --caption: #496079;
+  --story-rule: #d7e3ed;
+  --story-space: clamp(18px, 3vw, 44px);
+}
+
+.historias .reading {
+  container: relato / inline-size;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+
+.historias .opening,
+.historias .opening.autograph {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  align-items: center;
+  gap: var(--story-space);
+  padding: var(--story-space);
+  background: #f0f6fa;
+  border-color: var(--story-rule);
+}
+
+.historias .opening.autograph {
+  grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+  background: #eaf5f2;
+}
+
+.historias .reading figure {
+  min-width: 0;
+  min-height: 0;
+  align-self: center;
+  grid-template-rows: auto auto;
+  overflow: visible;
+}
+
+.historias .reading .storypic {
+  height: auto;
+  min-height: 0;
+  border-radius: 10px;
+  background: #132d46;
+  box-shadow: 0 3px 12px #1637551a;
+}
+
+.historias .opening .storypic {
+  aspect-ratio: 4 / 3;
+}
+
+.historias .opening .storypic img,
+.historias .sidephoto .storypic img {
+  object-fit: contain;
+}
+
+.historias .opening.autograph .storypic {
+  aspect-ratio: 3 / 4;
+  background: #123d3c;
+}
+
+.historias .reading figcaption {
+  padding-top: 9px;
+  font-size: 13px;
+  color: var(--caption);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.historias .lead {
+  min-width: 0;
+}
+
+.historias .lead .eyebrow {
+  color: var(--sea);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+
+.historias .lead h2 {
+  margin: 10px 0 18px;
+  font-size: clamp(26px, 4.6cqi, 46px);
+  line-height: 1.09;
+  letter-spacing: -.042em;
+  text-wrap: balance;
+}
+
+.historias .lead p {
+  font-size: clamp(16px, 2.05cqi, 20px);
+  line-height: 1.58;
+  color: #233d56;
+  text-wrap: pretty;
+}
+
+.historias .reading .tags {
+  gap: 8px;
+}
+
+.historias .reading .tags button {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 8px 11px;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: left;
+  color: #28415f;
+  background: var(--paper);
+  border: 1px solid #c9d8e6;
+  border-radius: 9px;
+}
+
+.historias .reading .tags button:hover {
+  background: #e6f0ff;
+  color: #174ca9;
+  border-color: #9cb8dc;
+}
+
+.historias .doc-access {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--sea);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+.historias .doc-access svg {
+  margin-top: 2px;
+}
+
+.historias .narration {
+  max-width: 820px;
+  padding: var(--story-space);
+  font-size: clamp(16px, 2.12cqi, 18px);
+}
+
+.historias .narration > p:not(.portrait) {
+  font-size: inherit;
+  color: #223b53;
+  line-height: 1.73;
+  margin-bottom: 1.14em;
+  text-wrap: pretty;
+}
+
+.historias .sidephoto {
+  margin: 5px 0 22px 30px;
+  width: 43%;
+}
+
+.historias .sidephoto .storypic {
+  aspect-ratio: 4 / 3;
+}
+
+.historias .mini-collection {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  align-items: start;
+  gap: 22px;
+  margin-block: 30px;
+}
+
+.historias .mini-collection figure {
+  align-self: start;
+}
+
+.historias .mini-collection figcaption {
+  margin: 0;
+}
+
+.historias .narration .note {
+  padding: 16px 18px;
+  color: #315169;
+  background: #eff7f7;
+  border-left: 3px solid #25908a;
+  line-height: 1.65;
+}
+
+.historias .narration > .inline,
+.historias .story-links {
+  clear: both;
+}
+
+.historias .tree-mentions {
+  margin: 32px 0;
+}
+
+.historias .tree-mentions h3 {
+  font-size: 19px;
+}
+
+.historias .evidence {
+  padding: 0;
+  border-color: var(--story-rule);
+}
+
+.historias .evidence summary {
+  padding: 17px 0;
+  color: #164992;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.historias .evidence[open] summary {
+  border-bottom: 1px solid var(--story-rule);
+}
+
+.historias .nextstory > small {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sea);
+}
+
+/* Índice y navegación entre relatos */
+.historias .sheet {
+  padding: 0 12px 12px;
+  scroll-padding: 68px 0 12px;
+}
+
+.historias .sheet h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  padding: 20px 10px 16px;
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--story-rule);
+  font-size: 20px;
+}
+
+.historias .storylink {
+  min-height: 78px;
+  padding: 11px;
+  gap: 13px;
+  text-align: left;
+  border-radius: 11px;
+}
+
+.historias .storylink img {
+  width: 60px;
+  height: 58px;
+  border-radius: 8px;
+}
+
+.historias .storylink span {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+
+.historias .storylink b {
+  font-size: 15px;
+  line-height: 1.32;
+  letter-spacing: -.015em;
+  text-wrap: pretty;
+}
+
+.historias .storylink small {
+  color: var(--caption);
+  line-height: 1.45;
+}
+
+.historias .storylink[aria-current="page"] {
+  background: #e5efff;
+  box-shadow: inset 3px 0 #2460c9;
+  color: #163f86;
+}
+
+.historias .nextstory .storylink {
+  padding: 14px;
+  background: #edf4fa;
+}
+
+.historias .nextstory .storylink:hover {
+  background: #e2edff;
+}
+
+.historias .nextstory .storylink b {
+  font-size: 17px;
+}
+
+.titlebar:has(+ #layout.historias) .tools .float {
+  min-height: 42px;
+  min-width: 42px;
+}
+
+@container relato (max-width: 650px) {
+  .historias .opening,
+  .historias .opening.autograph {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .historias .opening .storypic {
+    aspect-ratio: 16 / 10;
+  }
+
+  .historias .opening.autograph figure {
+    width: min(100%, 280px);
+    justify-self: center;
+  }
+
+  .historias .opening.autograph .storypic {
+    aspect-ratio: 3 / 4;
+  }
+
+  .historias .lead h2 {
+    font-size: clamp(27px, 6.4cqi, 36px);
+    margin-bottom: 12px;
+  }
+
+  .historias .sidephoto {
+    width: 100%;
+    float: none;
+    margin: 24px 0;
+  }
+
+  .historias .sidephoto .storypic {
+    aspect-ratio: 16 / 10;
+  }
+
+  .historias .narration > p:not(.portrait) {
+    line-height: 1.65;
+  }
+}
+
+@media (max-width: 899px) {
+  .historias .sheet {
+    scroll-margin-top: 12px;
+  }
+
+  .historias .sheet h2 {
+    position: static;
+  }
+
+  .historias .reading .tags button {
+    min-height: 42px;
+  }
+
+  .titlebar:has(+ #layout.historias) .tools {
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .titlebar:has(+ #layout.historias) .tools {
+    gap: 4px;
+  }
+
+  .titlebar:has(+ #layout.historias) .tools .float {
+    min-width: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .historias .storypic img {
+    transition: none;
+  }
+
+  .historias .storypic:hover img {
+    transform: none;
+  }
+}

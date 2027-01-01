@@ -1,0 +1,130 @@
+.arbol .sheet .photohead {
+  min-width: 0;
+}
+.arbol .sheet .cover:not(.portrait-cover) {
+  height: clamp(152px, 20dvh, 232px);
+}
+.arbol .sheet .caption {
+  padding: 48px 18px 14px;
+  background: linear-gradient(transparent, #081928e8);
+}
+.arbol .sheet .caption b {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.arbol .sheet .thumbs {
+  margin-top: 7px;
+  gap: 12px;
+  overflow: hidden;
+  padding: 3px 4px;
+}
+.arbol .sheet .thumbstrip {
+  flex: 1;
+}
+.arbol .sheet .album {
+  flex-shrink: 0;
+  margin-left: 0;
+}
+.arbol .sheet .thumbstrip button {
+  border-radius: 8px;
+}
+.arbol .sheet .sheetbody {
+  min-width: 0;
+}
+.arbol .sheet .identity h2 {
+  line-height: 1.15;
+  font-size: clamp(23px, 1.85vw, 29px);
+  letter-spacing: -.035em;
+}
+.arbol .sheet .facts {
+  margin-bottom: 10px;
+}
+.arbol .sheet .tabs {
+  gap: 0;
+  justify-content: space-between;
+}
+.arbol .sheet .tabs button {
+  flex: 1;
+  padding-inline: 5px;
+}
+.familia-cercana {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+.familia-cercana button {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  text-align: left;
+  background: var(--soft);
+  color: var(--ink);
+  border: 1px solid transparent;
+}
+.familia-cercana button:hover,
+.familia-cercana button:focus-visible {
+  background: white;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.familia-cercana small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.familia-cercana b {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.arbol .sheet .tabcontent > a.external {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.arbol .sheet .bio {
+  line-height: 1.68;
+  font-size: 15px;
+}
+.arbol .sheet .subhead {
+  margin: 22px 0 8px;
+  font-size: 17px;
+}
+.arbol .sheet .storylink {
+  padding-inline: 0;
+  gap: 12px;
+}
+.arbol .sheet .storylink img {
+  border-radius: 10px;
+  width: 58px;
+  height: 54px;
+}
+@media (max-width: 740px) {
+  .arbol .sheet .cover:not(.portrait-cover) {
+    height: clamp(168px, 47vw, 260px);
+  }
+  .familia-cercana {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arbol .small .node[data-person="silviaIsa"] small,
+  .arbol .small .node[data-person="silviaHija"] small {
+    display: block;
+    font-size: 11px;
+  }
+  .arbol .small .node[data-person="silviaHija"] b {
+    font-size: 13px;
+  }
+  .titlebar .tools:has(.picker) {
+    gap: 8px;
+  }
+  .titlebar .tools .picker {
+    flex: 1;
+    min-width: 0;
+  }
+  .titlebar .tools .picker select {
+    width: 100%;
+    text-overflow: ellipsis;
+  }
+}

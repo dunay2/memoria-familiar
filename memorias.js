@@ -684,6 +684,36 @@ historiaMaestros.parrafos.splice(1,1,
   'Juan, el segundo, recibió el nombre por el que todos conocían a su padre, Bibiano Sánchez Ojeda. '+nombresHermanos.pedroS,
   nombresHermanos.anaMari
 );
+archivo.fuentes.albertoCasa=['Alberto al piano y los cuatro hijos en el Oliver','Recuerdo de Diego Javier Ríos Sánchez','Diego recuerda a su tío Alberto tocando varios instrumentos, entre ellos el piano. Cree que también tocaba el violín. Sus primos Alberto, Paco, Estela Marina y Piedad Desire trabajaron en el Oliver y después en el sur de Gran Canaria.'];
+const albertoMusico=archivo.personas.alberto;
+albertoMusico.fecha='Músico y compositor';
+albertoMusico.alias+=' · piano · compositor';
+albertoMusico.fuentes.push('albertoCasa');
+albertoMusico.biografia+=' Diego recuerda haber visto a su tío tocar varios instrumentos cuando era niño. Recuerda especialmente el piano y cree que también tocaba el violín.';
+archivo.personas.estelita.nombre='Estela Marina';
+archivo.personas.estelita.nombreFamiliar='Estelita';
+archivo.personas.estelita.alias+=' · Estela Marina';
+archivo.personas.piedad.nombre='Piedad Desire';
+archivo.personas.piedad.nombreFamiliar='Piedad';
+archivo.personas.piedad.alias+=' · Piedad Desiré';
+const trabajoOliver='Alberto, Paco, Estela Marina y Piedad Desire trabajaron en el Oliver, el local de su padre en Las Palmas. Después trabajaron en el sur de Gran Canaria.';
+for(const id of hijosEstela){
+  archivo.personas[id].fuentes.push('albertoCasa');
+  archivo.personas[id].biografia+=' También trabajó con sus hermanos en el Oliver y después en el sur de Gran Canaria.';
+}
+archivo.personas.estela.fuentes.push('albertoCasa');
+archivo.personas.estela.biografia+=' Sus cuatro hijos, Alberto, Paco, Estela Marina y Piedad Desire, trabajaron en el Oliver y más tarde en el sur de Gran Canaria.';
+const relatoOliver=historiaDe('oliver');
+relatoOliver.personas.push(...hijosEstela);
+relatoOliver.fuentes.push('albertoCasa');
+relatoOliver.parrafos.splice(1,0,trabajoOliver+' Diego recuerda esa etapa de sus primos. Falta precisar los negocios y las fechas.');
+const relatoAlberto=historiaDe('alberto');
+relatoAlberto.titulo='Alberto Ramos Barrionuevo, músico y compositor';
+relatoAlberto.fuentes.push('albertoCasa');
+relatoAlberto.personas.push(...hijosEstela);
+relatoAlberto.parrafos.unshift('De niño, Diego veía a su tío tocar distintos instrumentos. Recuerda el piano y cree que también tocaba el violín. La crónica de la Orquesta Mejías lo identifica como saxofonista y el registro de Furel documenta su faceta de compositor.');
+historiaDe('rios').fuentes.push('albertoCasa');
+historiaDe('rios').parrafos.push(trabajoOliver);
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
 

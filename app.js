@@ -405,11 +405,13 @@ function renderSheet(){
   const companero=companeros[id];
   const enlaceCompanero=companero?row(companero,['daniel','hermanaRayko'].includes(id)?'Compañeros de estudios':'Colegio León · compañeras de trabajo'):'';
   const perfil=p.perfil?externo(refs[p.perfil][3],'Perfil profesional · LinkedIn'):'';
-  const parejaRios=F.rios.padres.includes(id)?row(F.rios.padres.find(k=>k!==id),'Pareja · padres de Diego y Daniel'):'';
-  const hijosDirectos=rels.filter(r=>r.tipo==='hijo'&&['diego','isabel'].includes(id));
-  const enlacesHijos=hijosDirectos.map(r=>row(r.id,r.rol)).join('');
-  const bio=`${parejaRios}${enlacesHijos}${perfil}${p.contexto?`<p class="note">${p.contexto}</p>`:''}${leerFotos}<p class="bio">${p.biografia}</p>${id==='marcos'||id==='carmela'?rutaInglesa():''}${fotosExtra}${enlaceCompanero}${otherBranch}
-   ${texts.length?`<h3 class="subhead">Historias relacionadas</h3>${texts.map(storyButton).join('')}`:''}
+  const cercanos=rels.filter(r=>['padre','pareja','hijo'].includes(r.tipo));
+  const familiares=cercanos.length?`<div class="familia-cercana" aria-label="Familia directa">${cercanos.map(r=>
+    `<button data-person="${r.id}" title="${g.nombre(r.id)}"><small>${r.rol}</small><b>${P[r.id].nombreFamiliar||P[r.id].nombre}</b></button>`
+  ).join('')}</div>`:'';
+  const historiasRelacionadas=texts.filter(rel=>rel.id!==itinerarioFotos);
+  const bio=`${familiares}${perfil}${p.contexto?`<p class="note">${p.contexto}</p>`:''}${leerFotos}<p class="bio">${p.biografia}</p>${id==='marcos'||id==='carmela'?rutaInglesa():''}${fotosExtra}${enlaceCompanero}${otherBranch}
+   ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
    ${warning?`<p class="note">${warning}</p>`:''}
    <button class="inline" data-tab="familia">Ver familia ${icon('right',15)}</button>`;
@@ -437,7 +439,7 @@ function renderSheet(){
    </div>
    <div class="sheetbody">
     <div class="identity"><h2>${g.nombre(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
-    <div class="facts">${icon('calendar',15)} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
+    <div class="facts">${/^\d|^†/.test(p.fecha)?icon('calendar',15):''} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
     ${tabs([['historia','Historia'],['familia','Familia'],['fuentes','Fuentes']],tab,'tab')}
     <div class="tabcontent">${tab==='historia'?bio:tab==='familia'?otherBranch+related:more}</div>
    </div>`;
