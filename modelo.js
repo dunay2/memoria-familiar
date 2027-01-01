@@ -102,7 +102,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const nombresTexto=new Map(todas.filter(id=>personas[id].apellidos&&id!=='barrionuevoPadre').map(id=>[nombre(id),id]));
   const apodos={
     bibiano:['Bibiano','Papá Juan'],faustina:['Faustina','Mamá Faustina'],
-    marcos:['Pepito Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
+    marcos:['Marcos Sánchez Ojeda','Pepito Sánchez','Pepe Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
     juan:['cura León'],magdalena:['María Magdalena'],carmen:['Titi Carmen'],
     hector:['Héctor Cubaldo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
     piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],raquel:['Raquel'],daniel:['Daniel'],
@@ -113,6 +113,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
+    linaguaVigas:['vigas del techo','madera de tea'],linaguaVideo:['grabado las entrevistas en vídeo'],
+    esquelaMarcos:['esquela del 4 de septiembre de 2003','estación Cepsa'],aniversarioMarcos:['primer aniversario'],
+    pesadorLloret:['Ginés Lloret Padrón'],ganadoCormeja:['lomo de Cormeja'],alumno:['El 10 de agosto de 1920','10 de agosto de 1920'],
+    nietosGonzalez:['una esquela de diciembre de 2002'],cursillos31:['Las Noticias'],
     furel:['Furel'],ojosAlberto:['Mis ojos brillarán'],feAlberto:['La negrita Fé'],
     gloria:['¡Gloria! ¡Gloria!'],millo:['Millo tierno'],canto:['Con su canto'],pleno:['pleno de Gáldar'],
     colegio:['colegio Santo Tomás'],sociedad:['La Sociedad de La Aldea'],solfeo:['La Estudiantina'],

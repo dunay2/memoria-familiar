@@ -3,7 +3,9 @@
 // Cada fotografía conduce a un relato que la contiene. Los pies breves
 // identifican la escena, incluso si es distinta de la fecha de la historia.
 const portadas=[
+  ['orilla-aldea','antonioCharco','El Charco de La Aldea','54%'],
   ['istmo','istmo','Guanarteme, 1880','46%'],
+  ['inagua-ojeda','linagua','El pinar de Ojeda','44%'],
   ['puerto-habana-1921','cuarentena','La Habana, 1921','50%'],
   ['epoca10','almacen','Las cajas de tomates','46%'],
   ['jinete-anden-1922','cartero','El jinete del Andén Verde','54%'],

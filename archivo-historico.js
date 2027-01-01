@@ -680,7 +680,119 @@
   hito(2026,0,'El sexteto de Rayko en el Guiniguada','La prensa musical recoge el programa del Día Internacional del Jazz y la trayectoria de Rayko León como pianista y profesor.','rayko','palmas','perfilJazz26','rayko-guiniguada','Programa de concierto');
   archivo.hitos.at(-1).historia='pianos';
 
+  // Los Espinos. Las fotografías del paisaje tienen su propia fecha y procedencia.
+  for(const [id,titulo,fecha,autor,nota,licencia,enlace] of [
+    ['inagua-ojeda','Un pino centenario en Ojeda','16 dic 2014','Juan Carlos Morata Martín','El pinar de Ojeda, en la reserva de Inagua. Pepito recordaba las vigas de tea de la casa familiar.','CC BY-SA 3.0 ES','https://commons.wikimedia.org/wiki/File:Ojeda_-_Pino_centenario.JPG'],
+    ['inagua-agua','El agua entre los riscos de Ojeda','10 dic 2014','Juan Carlos Morata Martín','La cascada de Ojeda, en la reserva de Inagua. En sus excursiones, Pepito y sus amigos buscaban agua en un barranco. La fotografía muestra el paisaje de la reserva.','CC BY-SA 3.0 ES','https://commons.wikimedia.org/wiki/File:Ojeda_-_El_principal_ingrediente_de_la_vida.JPG'],
+    ['orilla-aldea','El Charco y la orilla del mar','7 jul 2012','Jarek Prokop','El agua de El Charco junto a la playa de La Aldea. La fotografía se tomó noventa y dos años después del verano en que murió Antonio.','CC BY 3.0','https://commons.wikimedia.org/wiki/File:Playa_La_Aldea_V_(GPS)_-_panoramio.jpg']
+  ]){
+    originales[id]=enlace;
+    foto(id,titulo,fecha,autor,nota,licencia,'Del lugar');
+  }
+  for(const id of ['marcos','donPedro'])P[id].fotos.push('inagua-ojeda','inagua-agua');
+  P.antonioS.fotos.unshift('orilla-aldea');
+  P.bibiano.fotos.push('orilla-aldea');
+  relato('antonioCharco','Antonio, el hermano pequeño de Papá Juan','El Charco · 10 de agosto de 1920','orilla-aldea charca','antonioS bibiano','alumno alumnoCronista titulo44 archivoAPSNT registroAldea parroquiaSanN',[
+    'Los niños habían llevado una burra a El Charco. Allí había crecido hierba en abundancia y habían ido a recogerla. Entre ellos iba Antonio Sánchez, hermano de Bibiano. Tenía cinco años.',
+    'Era el 10 de agosto de 1920. Pasado el mediodía, Antonio entró en el agua para refrescarse. Nadó hasta el centro de El Charco. Los demás niños lo vieron agitar los brazos. No pudieron salvarlo.',
+    'Bibiano tenía entonces diez años. En casa acabarían llamándolo Papá Juan. En la escuela de Los Espinos, donde muchos años después enseñó a leer y a escribir, era don Juan Sánchez.',
+    'En 1958, una mañana de excursión, los alumnos de aquella escuela volvieron a la orilla. El maestro que sustituía a don Juan les dejó jugar entre los tarahales. Bañarse en El Charco estaba prohibido.',
+    'Uno de los niños de la excursión se llamaba Francisco Suárez Moreno. De mayor se hizo maestro y cronista de La Aldea. Al escribir lo que recordaba de aquel día de 1958, dejó también escrito el nombre del hermano de su maestro.',
+    'Francisco cuenta que en 1920 habían ido a buscar hierba los niños de dos familias, la de Pedro Segura Almeida y la de Pedro Sánchez Rodríguez. De Antonio da un solo apellido.'
+  ],'El relato procede de Las Manchas del Charco, publicado en 2006. El autor fue alumno de Bibiano. El accidente ocurrió décadas antes de aquella excursión. La inscripción de defunción aún no se ha localizado. Las fotografías muestran el lugar en fechas distintas.');
+  const antonioCharco=historiaDe('antonioCharco');
+  antonioCharco.acceso='alumno';
+  P.antonioS.biografia='Antonio Sánchez era hermano de Bibiano Sánchez Ojeda, Papá Juan. El 10 de agosto de 1920, con cinco años, murió ahogado en El Charco. Había ido a recoger hierba con otros niños. Sabemos su nombre por un alumno de Bibiano, el cronista Francisco Suárez Moreno.';
+  P.antonioS.alias+=' · El Charco · Las Manchas · 1920';
+  archivo.hitos.find(h=>h.fuente==='alumno'&&h.ids.includes('antonioS')).historia='antonioCharco';
+  documento('charcoTresEpocas','antonioCharco','antonioS bibiano','foto','La Marciega · c. 1900, c. 1928 y 1971','El Charco antes y después de 1920','Francisco Suárez Moreno y Amanhuy Suárez Pérez · Guía de La Marciega · pág. 40','La vista superior es anterior a la pesca. Abajo, la de la izquierda se fecha hacia 1928. En la de 1971 la fiesta ya se celebraba en una charca artificial. Créditos de FEDAC, Archivo Tyldet y Paco Rivero.','https://www.bienmesabe.org/uploads/publicaciones/GUIA-PATRIMONIO-LA-MARCIEGA-A-LA-MAR-20-6754a8cfe865a.pdf#page=42');
+  documento('charcoVeinte','antonioCharco','antonioS bibiano','foto','La Aldea · años veinte','La pesca en El Charco hacia 1926','Programa de fiestas de La Aldea · 2018 · págs. 8 y 11','Imagen del álbum Suárez Hernández, cedida por Tyldet. Los autores proponen hacia 1926 y, con cautela, la posible autoría de Teodor Maisch. Es una fiesta, no una imagen del suceso.','https://laaldeasanicolas.es/wp-content/uploads/2018/programa2018.pdf#page=8');
+  documento('cementerioLlanos','antonioCharco','antonioS','foto','Los Llanos · 1861–1929','El cementerio que conocieron los vecinos de La Aldea','Francisco Suárez Moreno · La muerte en la sociedad tradicional · pág. 183','La recreación del recinto y una vista de 1925–1927 sitúan el antiguo camposanto. La página no señala la sepultura de Antonio.','https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=185');
+  documento('defuncionesAPSNT','antonioCharco','antonioS donPedro doloresO','registro','San Nicolás de Tolentino · Archivo parroquial','Los libros de defunciones de San Nicolás','Francisco Suárez Moreno · La muerte en la sociedad tradicional · pág. 250','El autor enumera varios libros de defunciones del archivo parroquial de San Nicolás de Tolentino y distingue el archivo del Juzgado de Paz. La relación no especifica el tomo de 1920.','https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=252');
+  documento('inscripcion1870','antonioCharco','antonioS donPedro doloresO','registro','Registro Civil · 1870','Qué puede contar la inscripción de Antonio','Gaceta de Madrid · 20 jun 1870 · artículos 75, 79 y 86','El artículo 79 preveía anotar, cuando fuera posible, nombres, apellidos y oficios de los padres. El 86 explica por qué las circunstancias de una muerte violenta podían quedar fuera de la inscripción.','https://www.boe.es/gazeta/dias/1870/06/20/pdfs/GMD-1870-171.pdf#page=2');
+  documento('literalAntonio','antonioCharco','antonioS','registro','Juzgado de Paz de La Aldea','Solicitud de una certificación literal de defunción','Ministerio de Justicia · Registro Civil','Referencia para la consulta de Antonio Sánchez, cinco años, fallecido el 10 de agosto de 1920. El enlace abre el trámite. Se desconoce el tomo y el folio del asiento.','https://www.mjusticia.gob.es/es/ciudadania/tramites/solicitud-certificado-defuncion-presencial');
+  documento('peticionParroquial','antonioCharco','antonioS bibiano','registro','Archivo Histórico Diocesano de Las Palmas','Bautismos y defunciones de la parroquia','Diócesis de Canarias · Petición de documentos parroquiales','El impreso distingue entre bautismo, matrimonio y defunción. Detalla la autorización o acreditación que pide el archivo. Para Antonio, además de agosto de 1920, interesa el libro de bautismos de 1914 o 1915 si la edad de la crónica es exacta.','https://www.diocesisdecanarias.es/es/cmsAdmin/uploads/o_1htpn0sjknedgtqh80fke1uafb.pdf');
+  antonioCharco.consulta={
+    titulo:'La partida de Antonio',
+    texto:'Para dar con sus padres falta localizar la inscripción de defunción del 10 de agosto de 1920 o de los días siguientes, en San Nicolás de Tolentino. El artículo 79 de la ley de 1870 preveía anotar los nombres, apellidos y oficios de los padres cuando se conocieran.',
+    enlaces:[['inscripcion1870','Leer el artículo 79'],['literalAntonio','Consultar el trámite del Registro Civil'],['peticionParroquial','Consultar el archivo diocesano']]
+  };
+  const indagacionAntonio=['inscripcion1870','defuncionesAPSNT','literalAntonio','peticionParroquial'];
+  padresBibiano.fuentes.push(...indagacionAntonio);
+  servicio.consultas[0][2]+=' '+indagacionAntonio.join(' ');
+  servicio.fuentes.push(...indagacionAntonio);
+  excursion.fuentes.push('charcoTresEpocas');
+  documento('canaAldea','excursion','bibiano','foto','Los Caserones · años cincuenta','La caña y las botellas del Ron del Charco','Fiestas de La Aldea · 2025 · pág. 27 · Gerardo Quevedo','La recolección de caña y el envasado de ron ayudan a situar los montones de bagazo que los niños encontraron al bajar a El Charco.','https://laaldeasanicolas.es/wp-content/uploads/programa-2025-VERSION-FINAL-R-1.pdf#page=27');
+  relato('linagua','Las vigas que enterraron en casa de Pepito','Los Espinos · 5 de junio de 2001','carnaval-marcos inagua-ojeda inagua-agua','marcos donPedro bibiano doloresO','pepitoFoto cencerras hermanosS',[
+    'Una vez, en casa de Pepito, quitaron las vigas del techo y las enterraron. Cuando terminó la inspección, las desenterraron y las colocaron otra vez en su sitio. Así lo contó Marcos Sánchez Ojeda a unos estudiantes de La Aldea.',
+    'Las vigas eran de tea. Su padre iba a buscarlas al pinar de Linagua, como llamaban allí a Inagua. Cortaban la madera de día. Para evitar la multa del guardamontes esperaban a la noche para bajarla, con sogas o al hombro.',
+    'Los muchachos que se sentaron con Pepito el 5 de junio de 2001 eran alumnos de segundo de ESO. Su profesor, Francisco Suárez Moreno, había sido alumno de Bibiano, el hermano mayor de Pepito. Esta vez eran los escolares quienes hacían las preguntas.',
+    'Pepito también subía al pinar de cacería con sus amigos. Llevaban en las yeguas comida para una semana y buscaban agua en un barranco. A la altura de Los Piñones, recordaba, un gato blanco los acompañaba a la ida y volvía a aparecer cuando regresaban.',
+    'En una de aquellas noches de cueva, un amigo se despertó a gritos. Algo le había rozado la cara. Al levantar la pinocha encontraron una camada de ratones. Lo que había pasado sobre la cara del muchacho era la madre, que iba a dar de mamar a sus crías.',
+    'Los alumnos explicaron que habían grabado las entrevistas en vídeo. Su trabajo, Siete historias de antes, se publicó en marzo de 2002. Dedicaron el artículo a los mayores de Los Espinos.'
+  ],'Los estudiantes identifican al narrador como Marcos Sánchez Ojeda, Pepito Sánchez, y hablan de su padre sin nombrarlo. El nombre de Pedro Sánchez lo aporta la familia. En la página 122 el retrato es de Josefa Rodríguez. La foto de Pepito que abre este relato procede de otro número de El Pajar.');
+  documento('linaguaVigas','linagua','marcos donPedro','voz','Los Espinos · entrevista de 2001','Pepito recuerda a su padre en el pinar','El Pajar · n.º 11, marzo de 2002 · pág. 122','En la columna central, en Historias del pinar, Marcos Sánchez Ojeda cuenta cómo su padre traía la madera del monte y cómo guardaron las vigas durante una inspección.','https://veda.bbtk.ull.es/pdf.raw?lang=es&page=122&query=id%3A0005995130&view=hemeroteca#page=1');
+  documento('linaguaNota','linagua','marcos','registro','Los Espinos · 5 jun 2001','La fecha de la entrevista y dos edades','El Pajar · n.º 11 · pág. 123 · nota 4','La nota fecha la entrevista el 5 de junio de 2001. La relación de informantes da a Marcos 76 años y la nota 4 le atribuye 78.','https://veda.bbtk.ull.es/pdf.raw?lang=es&page=123&query=id%3A0005995130&view=hemeroteca#page=1');
+  documento('linaguaAutoria','linagua','marcos bibiano','voz','IES San Nicolás de Tolentino · 2002','Seis estudiantes de Los Espinos','Bernardo Gordillo Díaz, Davinia Montesdeoca Afonso, Oribel Díaz Valencia, Ágora Suárez Sánchez, Yasmina y Aruma Suárez Godoy · El Pajar · pág. 119','El trabajo, coordinado por Francisco Suárez Moreno, obtuvo el tercer premio del certamen de investigación de la revista.','https://veda.bbtk.ull.es/pdf.raw?lang=es&page=119&query=id%3A0005995130&view=hemeroteca#page=1');
+  documento('linaguaVideo','linagua','marcos','voz','Trabajo escolar · curso de segundo de ESO','Los alumnos grabaron los testimonios en vídeo','El Pajar · n.º 11 · introducción, pág. 120','Los autores explican cómo prepararon y grabaron las entrevistas. Es una pista para localizar la voz de Marcos. La publicación no indica dónde se custodian hoy las cintas.','https://veda.bbtk.ull.es/pdf.raw?lang=es&page=120&query=id%3A0005995130&view=hemeroteca#page=1');
+  historiaDe('linagua').acceso='linaguaVigas';
+  historiaDe('linagua').fuentes.push('alumnoCronista');
+  historiaDe('pepito').fuentes.push('aniversarioMarcos','esquelaMarcos');
+  historiaDe('padresBibiano').parrafos.splice(-1,0,'El 5 de junio de 2001, en Los Espinos, unos escolares preguntaron a Pepito por la vida en el pinar. Habló de su padre y de la madera de tea que traía de noche para techar la casa. Los alumnos conservaron la historia de las vigas, aunque en el texto publicado el padre quedó sin nombre.');
+  padresBibiano.fuentes.push('linaguaVigas','linaguaNota');
+  P.donPedro.biografia+=' Su hijo Pepito contó a unos escolares que su padre bajaba del pinar de Linagua la madera de tea para el techo de la casa.';
+  hito(2001,0,'Pepito recuerda las vigas del techo','El 5 de junio, los alumnos del instituto recogieron en Los Espinos los recuerdos de Marcos Sánchez Ojeda sobre su padre y el pinar.','marcos donPedro','aldea','linaguaNota','inagua-ojeda','Entrevista');
+  Object.assign(archivo.hitos.at(-1),{historia:'linagua',otras:['linaguaVigas','linaguaVideo']});
+  // La prensa de 2002 a 2004 se cita a partir de los extractos públicos del catálogo.
+  const disf=historiaDe('disa');
+  documento('esquelaMarcos','disa','marcos','registro','La Aldea · 30 ago 2003','Marcos Sánchez Ojeda, concesionario de la estación Cepsa','La Provincia · 4 sep 2003 · pág. 60 · índice público de la ULL','El extracto de la esquela da el nombre de Marcos Sánchez Ojeda, la concesión de la estación Cepsa de San Nicolás de Tolentino y la fecha de fallecimiento. La reproducción de la página es de consulta restringida.','https://veda.bbtk.ull.es/results.vm?o=&w=%22Marcos+S%C3%A1nchez+Ojeda%22&lang=es&view=general&f=');
+  documento('aniversarioMarcos','disa','marcos','registro','Primer aniversario · 30 ago 2004','El primer aniversario de Pepe Sánchez','Canarias 7 · 30 ago 2004 · pág. 58 · índice público de la ULL','El extracto se refiere a Marcos Antonio Sánchez Ojeda, Pepe Sánchez. Sitúa su fallecimiento en San Nicolás de Tolentino el 30 de agosto de 2003, a los 79 años. Solo se ha consultado el texto del índice.','https://veda.bbtk.ull.es/results.vm?o=&w=%22S%C3%A1nchez+Ojeda%22+%22San+Nicol%C3%A1s+de+Tolentino%22&lang=es&view=general&f=');
+  documento('nietosGonzalez','disa','marcos lidia pedrin loli carmela','registro','San Nicolás · 20 dic 2002','Tres nietos, Pedro, Lidia y Dolores Sánchez González','Canarias 7 · 20 dic 2002 · pág. 82 · índice público de la ULL','El extracto reúne el nombre de Marcos Sánchez Ojeda y los de Pedro, Lidia y Dolores Sánchez González. Los nombres encajan con Pedrín, Lidia y Loli. Se desconoce la identidad de la persona fallecida.','https://veda.bbtk.ull.es/results.vm?o=&w=%22Pedro%22+%22Lidia+y+Dolores+S%C3%A1nchez+Gonz%C3%A1lez%22&lang=es&view=general&f=');
+  disf.parrafos[2]='Francisco Suárez Moreno recordaba las tardes de tertulia con Pepito en la Disa, al abrigo del viento. Hablaban de Londres, de los barcos y de los mercados del tomate.';
+  disf.parrafos.splice(3,0,'La esquela del 4 de septiembre de 2003 le pone nombre a su oficio en La Aldea. Marcos Sánchez Ojeda había sido concesionario de la estación Cepsa de San Nicolás de Tolentino. Murió el 30 de agosto. Al año siguiente, en el primer aniversario, aparece como Marcos Antonio Sánchez Ojeda, Pepe Sánchez.',
+    'Unos meses antes de su muerte, una esquela de diciembre de 2002 había reunido en una misma línea los nombres de Pedro, Lidia y Dolores Sánchez González. Los tres nombres coinciden con los que se oyen en casa al hablar de los hijos de Pepito y Carmela, Pedrín, Lidia y Loli.');
+  disf.nota='El recuerdo de la propuesta de Bibiano procede de la familia. La crónica sitúa las tertulias en la Disa y la esquela menciona la concesión de Cepsa. Falta saber si se trataba del mismo establecimiento. Los tres anuncios se han cotejado en los extractos públicos de la hemeroteca de la ULL. Las páginas completas son de consulta restringida.';
+  disf.fotos.unshift('carnaval-marcos');
+  disf.acceso='esquelaMarcos';
+  disf.fuentes.push('pepitoFoto','cencerras');
+  disf.personas.push('carmela','lidia','pedrin','loli');
+  P.marcos.nombre='Marcos Antonio';
+  P.marcos.nombreFamiliar='Marcos';
+  P.marcos.alias+=' · Marcos Sánchez Ojeda · Pepe Sánchez · Cepsa · concesionario';
+  P.marcos.fecha='Pepito · † 2003';
+  P.marcos.biografia+=' Fue concesionario de la estación Cepsa de San Nicolás de Tolentino. Murió el 30 de agosto de 2003. En su primer aniversario figura como Marcos Antonio Sánchez Ojeda, Pepe Sánchez, y se indica que tenía 79 años.';
+  P.marcos.enlaces=[['esquelaMarcos','Su esquela en La Provincia · 2003'],['linaguaVigas','La historia que contó a los escolares']];
+  for(const [id,nombre,apodo] of [['pedrin','Pedro','Pedrín'],['loli','Dolores','Loli']]){
+    const p=P[id];
+    p.alias+=' · '+nombre+' Sánchez González';
+    p.biografia+=' Una esquela de Canarias 7 menciona a Marcos Sánchez Ojeda y a tres nietos llamados Pedro, Lidia y Dolores Sánchez González. El grupo de nombres sugiere que '+apodo+' podría ser '+nombre+' Sánchez González.';
+    p.propuesta={forma:'Sánchez González',motivo:'El extracto de diciembre de 2002 reúne a Marcos Sánchez Ojeda y los tres nombres de los hermanos. El nombre de '+nombre+' y los apellidos de '+apodo+' están pendientes de cotejo en la página completa.'};
+  }
+  P.pedroO.fecha='Exportador · 1938';
+  P.vicente.fecha='Las Palmas · años 60';
+  P.vicente.lugar='palmas';
+  hito(2003,0,'El 30 de agosto murió Pepito Sánchez','La esquela lo recuerda como concesionario de la estación Cepsa de San Nicolás. En su primer aniversario se lee Marcos Antonio Sánchez Ojeda.','marcos','aldea','esquelaMarcos','carnaval-marcos','Esquela · índice público');
+  Object.assign(archivo.hitos.at(-1),{historia:'disa',otras:['aniversarioMarcos']});
+  documento('pesadorLloret','almacen','pedroO marcos bibiano','voz','Gran Tarajal · hacia 1959','El pesador de tomates del almacén de Sánchez Ojeda','Carmelo Torres entrevista a Ginés Lloret Padrón · El Enfoque de Fuerteventura · julio de 2021 · págs. 30–31','Ginés, nacido en febrero de 1943, recuerda que trabajó para una empresa de La Aldea cuando tenía unos dieciséis años. El nombre coincide con los dos apellidos de los hermanos. La entrevista no da los nombres de los dueños ni precisa la dirección del almacén.','https://elenfoque.es/wp-content/uploads/2020/07/El-Enfoque-de-Fuerteventura-julio-2021_compressed.pdf#page=31');
+  documento('ganadoCormeja','almacen','pedroO marcos bibiano vicente','registro','Lomo de Cormeja · 1950–1960','Los Sánchez Ojeda y las vacas del lomo de Cormeja','Francisco Suárez Moreno · La tradición ganadera en La Aldea · pág. 8','El apartado sobre el vacuno menciona a los Sánchez-Ojeda entre las explotaciones grandes de la época. No especifica el nombre de quien llevaba la finca.','https://www.saltodelpastorcanario.org/web/wp-content/uploads/2011/09/La-Tradici%C3%B3n-Ganadera-en-La-Aldea..pdf#page=8');
+  historiaDe('almacen').parrafos.splice(5,0,
+    'En Gran Tarajal, Ginés Lloret Padrón contó cómo pasó de la pesca a la báscula de un almacén de tomates. Tenía unos dieciséis años, hacia 1959. Al recordar para quién trabajaba, dio los dos apellidos de la empresa de La Aldea, Sánchez Ojeda.',
+    'Los mismos apellidos aparecen en la historia del ganado vacuno del pueblo. Francisco Suárez Moreno sitúa a los Sánchez Ojeda en el lomo de Cormeja, entre las explotaciones grandes de los años cincuenta. La pareja de vacas servía al agricultor para arar y el estiércol volvía a la tierra.');
+  historiaDe('almacen').nota+=' El pesador y el cronista recuerdan nombres colectivos. Falta identificar quiénes eran los titulares de cada negocio.';
+  documento('cursillos31','servicios','bibiano','registro','Las Palmas · 2 nov 1931','El número 51 en los cursillos de selección','Las Noticias · 2 nov 1931 · pág. 2 · Biblioteca de la Universidad de La Laguna','En la lista de maestros de Las Palmas, entre Santiago Rosas y Juan Santana, se lee el número 51 junto a Sánchez Ojeda, Bibiano. El índice automático lee 54, que en la imagen corresponde a Antonio Sánchez Sánchez.','https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0000293028&view=hemeroteca#page=1');
+  servicio.carrera.splice(2,0,['Noviembre de 1931','De nuevo en una lista de maestros','El 2 de noviembre, Las Noticias publicó los nombres de los admitidos a los cursillos convocados en agosto. En la columna de Las Palmas, a Bibiano le correspondió el 51. En la lista de las oposiciones de mayo había aparecido con el 44.','cursillos31']);
+  hito(1931,0,'Bibiano en los cursillos de selección','El 2 de noviembre figura con el número 51 entre los maestros admitidos de la provincia de Las Palmas.','bibiano','palmas','cursillos31','magisterio-aldea','Prensa de 1931');
+  archivo.hitos.at(-1).historia='servicios';
+  for(const [relatoId,rutas] of Object.entries({
+    excursion:['antonioCharco'],padresBibiano:['antonioCharco','linagua'],servicios:['antonioCharco'],
+    disa:['linagua'],pepito:['linagua'],carnaval:['linagua'],romero:['linagua'],
+    linagua:['disa','padresBibiano'],antonioCharco:['excursion','padresBibiano']
+  })){
+    const entrada=historiaDe(relatoId);
+    entrada.relacionados=rutas;
+  }
   archivo.recortes=[
+    {fichero:'bibiano-cursillos-1931',ref:'cursillos31',personas:['bibiano'],pie:'Las Noticias, 2 de noviembre de 1931. Bibiano figura con el 51, entre el 50 y el 52.'},
     {fichero:'espinos-1959',ref:'escuela59',personas:['bibiano'],pie:'Santiago Sosa Pérez, de Gáldar a la unitaria de Los Espinos. La columna central recoge el 834 de la oposición de 1957.'},
     {fichero:'aldea-escuelas-1924',ref:'espinos24',personas:['bibiano','juanRios'],pie:'En las filas 130, 131 y 132 se leen El Hoyo, Los Espinos y Tasarte. El 1 cambia de columna según se asigne la escuela a un maestro o a una maestra.'},
     {fichero:'aldea-espinos-1925',ref:'espinos25',personas:['bibiano'],pie:'En octubre de 1925, Los Espinos aparece entre las plazas vacantes.'},
@@ -739,7 +851,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['servicios','padresBibiano','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

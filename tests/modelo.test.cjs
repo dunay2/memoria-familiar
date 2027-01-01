@@ -55,12 +55,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,64);
-assert.equal(a.hitos.length,103);
-assert.equal(Object.keys(a.fotos).length,103);
-assert.equal(Object.keys(a.fuentes).length,344);
-assert.equal(a.documentos.length,238);
-assert.equal(a.recortes.length,35);
+assert.equal(a.historias.length,66);
+assert.equal(a.hitos.length,106);
+assert.equal(Object.keys(a.fotos).length,106);
+assert.equal(Object.keys(a.fuentes).length,362);
+assert.equal(a.documentos.length,256);
+assert.equal(a.recortes.length,36);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -71,7 +71,8 @@ assert.doesNotMatch(JSON.stringify(a),/trabaj(?:ó|aron)(?: con sus hermanos)? e
 for(const c of a.recortes){
   const doc=a.documentos.find(d=>d.ref===c.ref);
   assert.ok(doc&&c.personas.every(id=>doc.personas.includes(id)));
-  assert.ok(a.fuentes[c.ref][3].startsWith('https://www.boe.es/'));
+  if(c.ref==='cursillos31')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0000293028&view=hemeroteca#page=1');
+  else assert.ok(a.fuentes[c.ref][3].startsWith('https://www.boe.es/'));
   assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.fichero+'.png')).size>1000);
 }
 assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
@@ -232,6 +233,23 @@ assert.equal(g.relaciones('hermanoE').find(p=>p.id==='juanRios').rol,'Padre');
 assert.equal(g.relaciones('lali').find(p=>p.id==='carmen').rol,'Madre');
 assert.equal(g.relaciones('juanA').find(p=>p.id==='pepeO').rol,'Padre');
 assert.equal(g.buscar('Pepito').join(','),'marcos');
+assert.equal(g.nombre('marcos'),'Marcos Antonio Sánchez Ojeda');
+for(const alias of ['Marcos Sánchez Ojeda','Pepe Sánchez','Marcos Antonio Sánchez Ojeda'])assert.ok(g.buscar(alias).includes('marcos'));
+assert.ok(a.personas.marcos.fuentes.includes('esquelaMarcos'));
+assert.ok(a.personas.marcos.fuentes.includes('aniversarioMarcos'));
+for(const id of ['pedrin','loli']){
+  assert.equal(a.personas[id].apellidos,'');
+  assert.equal(g.apellidosVisibles(id),'Sánchez González*');
+}
+assert.equal(a.personas.donPedro.apellidos,'Sánchez');
+assert.ok(a.hitos.some(h=>h.historia==='antonioCharco'&&h.ids.includes('antonioS')&&h.fuente==='alumno'));
+assert.ok(a.hitos.some(h=>h.historia==='linagua'&&h.fuente==='linaguaNota'));
+assert.ok(a.hitos.some(h=>h.historia==='servicios'&&h.fuente==='cursillos31'));
+for(const h of a.historias){
+  if(h.acceso)assert.ok(h.fuentes.includes(h.acceso),h.id);
+  for(const [ref] of h.consulta?.enlaces||[])assert.ok(h.fuentes.includes(ref),ref);
+  for(const id of h.relacionados||[])assert.ok(h.id!==id&&a.historias.some(rel=>rel.id===id),id);
+}
 assert.equal(g.buscar('cambuyonero').join(','),'padreC');
 assert.equal(g.relaciones('marcos').find(p=>p.id==='carmela').rol,'Esposa');
 assert.equal(g.relaciones('carmela').find(p=>p.id==='padreC').rol,'Padre');

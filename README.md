@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 93 fichas, 64 relatos ilustrados, 103 acontecimientos, 103 fotografías e ilustraciones y 344 referencias. La sección de documentos permite filtrar 238 piezas con enlaces al original. Los 35 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 93 fichas, 66 relatos ilustrados, 106 acontecimientos, 106 fotografías e ilustraciones y 362 referencias. La sección de documentos permite filtrar 256 piezas con enlaces al original. Los 36 recortes de boletines oficiales y prensa se pueden leer en las fichas y ampliar en el documento de procedencia.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -56,6 +56,8 @@ En la vista general, los controles + y − despliegan cada grupo sin salir del �
 [Papá Juan, maestro de Los Espinos](https://dunay2.github.io/memoria-familiar/#historias/servicios) enlaza las páginas de la Gaceta y del BOE, con los recortes en orden cronológico. Los inventarios de expedientes y archivos parroquiales se indican como vías de búsqueda. Las nueve imágenes de BienMeSabe incorporadas a este recorrido y a los de la música y el Andén Verde conservan los bytes de la publicación y enlazan al artículo, a sus créditos y a la [licencia de contenido de la revista](https://www.bienmesabe.org/aviso-legal), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.es). No se atribuye la autoría fotográfica al autor de un artículo sin un crédito expreso.
 
 [Pedro y María Dolores, los padres de Papá Juan](https://dunay2.github.io/memoria-familiar/#historias/padresBibiano) enlaza el testimonio de Ana María, el relato sobre Antonio Sánchez, el archivo parroquial y el índice parcial de reclutamiento de Las Palmas. Se conserva el nombre familiar de Pedro sin dar por probado su segundo apellido.
+
+La historia de [Antonio en El Charco](https://dunay2.github.io/memoria-familiar/#historias/antonioCharco) distingue el testimonio de un alumno de Bibiano de la inscripción civil, que aún falta localizar. [Las vigas de Linagua](https://dunay2.github.io/memoria-familiar/#historias/linagua) recoge la entrevista a Marcos Sánchez Ojeda, Pepito, con las páginas y créditos de El Pajar. Las noticias familiares de 2002 a 2004 se citan como extractos del índice de prensa. Las fotografías del paisaje se conservan con su fecha, licencia y autor.
 
 ## Método y publicación
 

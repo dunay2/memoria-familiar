@@ -115,7 +115,7 @@ relato('romero','Las sábanas olían a romero','La Aldea · memoria de Ana Marí
 ], 'Las fotografías muestran la plaza de La Aldea y un almacén de empaquetado. Quedan por identificar en fotografías la casa de María Dolores y el almacén al que iba don Juan.');
 relato('pepito','Pepito y los tomates de Londres','La Aldea y Londres · relato publicado en 2006','mercado ingles8','marcos carmela bibiano pedroO vicente','pepito hermanosS vozCarmela westIndia mercadoIWM camionesIWM muelle34 marciega',[
   'En las tertulias de la Disa, a resguardo del alisio, Pepito Sánchez le contaba a Francisco Suárez Moreno cómo era la vida en Londres. Había vivido allí para atender los mercados del tomate de su familia.',
-  'El cronista dejó escrito su nombre completo, Marcos Sánchez Ojeda. En la familia lo sitúan como el menor de los hermanos de papá Juan. Su mujer, Carmela, era de La Isleta.',
+  'El cronista lo llama Marcos Sánchez Ojeda. En la familia lo sitúan como el menor de los hermanos de papá Juan. Su mujer, Carmela, era de La Isleta.',
   'Pepito recordaba el movimiento de los tomates canarios al llegar al Támesis y el viaje de buena parte de la mercancía hasta Covent Garden. En una fotografía de 1940, una vendedora y varios compradores aparecen entre las cajas de aquel mercado.',
   'En la otra punta del recorrido queda un nombre en el mapa de Londres. El London Museum explica que en 1936 se levantó en los West India Docks un almacén para las frutas y hortalizas de Canarias. De ahí viene el nombre de Canary Wharf.'
 ], '1936 corresponde al almacén londinense y 1940 a las fotografías. La crónica se publicó el 9 de junio de 2006. La estancia de Marcos sigue sin fecha.');
