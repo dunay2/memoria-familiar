@@ -10,8 +10,8 @@ assert.equal(ids.length,79);
 assert.equal(a.historias.length,53);
 assert.equal(a.hitos.length,70);
 assert.equal(Object.keys(a.fotos).length,76);
-assert.equal(Object.keys(a.fuentes).length,186);
-assert.equal(a.documentos.length,91);
+assert.equal(Object.keys(a.fuentes).length,190);
+assert.equal(a.documentos.length,93);
 assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
 for(const d of a.documentos){
   assert.ok(a.fuentes[d.ref][3].startsWith('https://'));
@@ -43,6 +43,8 @@ for(const id of a.familias.sanchez.hijos){
   assert.equal(parientes.filter(p=>p.tipo==='hermano').length,5);
   assert.equal(parientes.filter(p=>p.tipo==='padre').map(p=>p.id).sort().join(','),'bibiano,faustina');
 }
+assert.equal(g.relaciones('anaMari').find(r=>r.id==='hermanoE').tipo,'pareja');
+assert.equal(g.relaciones('hermanoE').find(r=>r.id==='anaMari').tipo,'pareja');
 assert.equal(g.relaciones('anaMari').filter(p=>p.tipo==='primo').length,17);
 assert.equal(g.relaciones('alberto').find(p=>p.id==='anaMari').rol,'Prima');
 assert.equal(g.relaciones('estela').find(p=>p.id==='hermanoE').rol,'Hermano');

@@ -375,7 +375,7 @@ function renderSheet(){
   const otrasRamas=[
     [[...g.miembros('musicosLeon'),'bibiano','gloriaS','daniel','anaMari'],'musicosLeon','Miguelito León y su familia'],
     [['anaMari','magdalena','juan','faustina'],'yarena','Isabel y Javier · rama «Yarena» por comprobar'],
-    [g.miembros('rios'),'rios','José, Ana María y sus hijos'],
+    [g.miembros('rios'),'rios','José y Ana María con Diego y Daniel'],
     [[...g.miembros('riosMartin'),...F.rios.hijos,...F.estela.hijos],'riosMartin','Juan Ríos y Piedad Martín'],
     [[...g.miembros('barrionuevo'),...F.estela.hijos],'barrionuevo','Los doce Ramos Barrionuevo'],
     [['marilola','navas'],'navas','Mari Lola y Navas'],
@@ -403,7 +403,8 @@ function renderSheet(){
   const enlaceCompanero=companero?row(companero,['daniel','hermanaRayko'].includes(id)?'Compañeros de estudios':'Colegio León · compañeras de trabajo'):'';
   const perfil=p.perfil?externo(refs[p.perfil][3],'Perfil profesional · LinkedIn'):'';
   const descendencia=p.descendencia?'<p class="note">'+p.descendencia+' · Fichas pendientes de identificar</p>':'';
-  const bio=`${perfil}${descendencia}${p.contexto?`<p class="note">${p.contexto}</p>`:''}${leerFotos}<p class="bio">${p.biografia}</p>${id==='marcos'||id==='carmela'?rutaInglesa():''}${fotosExtra}${enlaceCompanero}${otherBranch}
+  const parejaRios=F.rios.padres.includes(id)?row(F.rios.padres.find(k=>k!==id),'Pareja · padres de Diego y Daniel'):'';
+  const bio=`${parejaRios}${perfil}${descendencia}${p.contexto?`<p class="note">${p.contexto}</p>`:''}${leerFotos}<p class="bio">${p.biografia}</p>${id==='marcos'||id==='carmela'?rutaInglesa():''}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${texts.length?`<h3 class="subhead">Historias relacionadas</h3>${texts.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
    ${warning?`<p class="note">${warning}</p>`:''}
