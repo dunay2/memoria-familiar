@@ -126,6 +126,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     if(['diego','daniel','marcos','doloresO','pedroO','vicente','felix'].includes(propia))destinos.set('don Juan','bibiano');
     if(['diego','daniel','hermanoE','juanRios','piedadM'].includes(propia))destinos.set('Estela','estela');
+    if(texto.includes('Alberto, Paco, Estela Marina y Piedad Desire')){
+      destinos.set('Alberto','albertoH').set('Paco','pacoH');
+    }
     if(propia==='lorenza')destinos.set('Carlos','carlos');
     if(propia==='elena')destinos.set('Marina','marina').set('María del Carmen','carmen').set('Francisco','paco');
     if(propia==='bebito')destinos.set('José Antonio','hector').set('María','maruca');

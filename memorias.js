@@ -691,7 +691,8 @@ historiaMaestros.parrafos.splice(1,1,
   'Juan, el segundo, recibió el nombre por el que todos conocían a su padre, Bibiano Sánchez Ojeda. '+nombresHermanos.pedroS,
   nombresHermanos.anaMari
 );
-archivo.fuentes.albertoCasa=['Alberto al piano y los cuatro hijos en el Oliver','Recuerdo de Diego Javier Ríos Sánchez','Diego recuerda a su tío Alberto tocando varios instrumentos, entre ellos el piano. Cree que también tocaba el violín. Sus primos Alberto, Paco, Estela Marina y Piedad Desire trabajaron en el Oliver y después en el sur de Gran Canaria.'];
+const hijosDeAlberto='Alberto, Paco, Estela Marina y Piedad Desire eran todavía muy pequeños cuando su padre tenía el Oliver en Las Palmas. Más adelante, los cuatro trabajaron con sus padres. Diego también los recuerda trabajando en el sur de Gran Canaria.';
+archivo.fuentes.albertoCasa=['Alberto al piano y el trabajo de sus hijos con sus padres','Recuerdo de Diego Javier Ríos Sánchez','Diego recuerda a su tío Alberto tocando varios instrumentos, entre ellos el piano. Cree que también tocaba el violín. '+hijosDeAlberto];
 const albertoMusico=archivo.personas.alberto;
 albertoMusico.fecha='Músico y compositor';
 albertoMusico.alias+=' · piano · compositor';
@@ -703,24 +704,24 @@ archivo.personas.estelita.alias+=' · Estela Marina';
 archivo.personas.piedad.nombre='Piedad Desire';
 archivo.personas.piedad.nombreFamiliar='Piedad';
 archivo.personas.piedad.alias+=' · Piedad Desiré';
-const trabajoOliver='Alberto, Paco, Estela Marina y Piedad Desire trabajaron en el Oliver, el local de su padre en Las Palmas. Después trabajaron en el sur de Gran Canaria.';
+albertoMusico.biografia+=' Sus hijos eran todavía muy pequeños en la época del Oliver. Años después, los cuatro trabajaron con él y con Estela.';
 for(const id of hijosEstela){
   archivo.personas[id].fuentes.push('albertoCasa');
-  archivo.personas[id].biografia+=' También trabajó con sus hermanos en el Oliver y después en el sur de Gran Canaria.';
+  archivo.personas[id].biografia+=' En la época del Oliver, los cuatro hermanos eran todavía muy pequeños. Más adelante trabajó con sus padres. Diego recuerda también el trabajo de sus primos en el sur de Gran Canaria.';
 }
 archivo.personas.estela.fuentes.push('albertoCasa');
-archivo.personas.estela.biografia+=' Sus cuatro hijos, Alberto, Paco, Estela Marina y Piedad Desire, trabajaron en el Oliver y más tarde en el sur de Gran Canaria.';
+archivo.personas.estela.biografia+=' '+hijosDeAlberto;
 const relatoOliver=historiaDe('oliver');
 relatoOliver.personas.push(...hijosEstela);
 relatoOliver.fuentes.push('albertoCasa');
-relatoOliver.parrafos.splice(1,0,trabajoOliver+' Diego recuerda esa etapa de sus primos. Falta precisar los negocios y las fechas.');
+relatoOliver.parrafos.splice(1,0,'En la época del Oliver, Alberto, Paco, Estela Marina y Piedad Desire eran todavía muy pequeños. Fue años después cuando los cuatro trabajaron con sus padres, Alberto Ramos Barrionuevo y Estela Ríos Martín.');
 const relatoAlberto=historiaDe('alberto');
 relatoAlberto.titulo='Alberto Ramos Barrionuevo, músico y compositor';
 relatoAlberto.fuentes.push('albertoCasa');
 relatoAlberto.personas.push(...hijosEstela);
 relatoAlberto.parrafos.unshift('De niño, Diego veía a su tío tocar distintos instrumentos. Recuerda el piano y cree que también tocaba el violín. La crónica de la Orquesta Mejías lo identifica como saxofonista y el registro de Furel documenta su faceta de compositor.');
 historiaDe('rios').fuentes.push('albertoCasa');
-historiaDe('rios').parrafos.push(trabajoOliver);
+historiaDe('rios').parrafos.push(hijosDeAlberto);
 archivo.fuentes.juanSanMateo=['Un maestro llamado Juan Ríos Martín en San Mateo','BOE · 23 de julio de 1965 · pág. 10421','El tribunal de Las Palmas recoge en segundo lugar a Juan Ríos Martín, maestro de San Mateo, entre los nombrados para las escuelas graduadas anejas a las Escuelas del Magisterio. Falta confirmar si era el abuelo de Diego.','https://www.boe.es/boe/dias/1965/07/23/pdfs/A10420-10421.pdf#page=2'];
 archivo.fuentes.juanVolante=['Otro registro de Juan Ríos Martín','BOE · 17 de junio de 1958 · lista provisional de maestros volantes','El número 24 de la lista de maestros aprobados en Las Palmas figura con fecha de nacimiento de 3 de octubre de 1934. La fecha permite distinguir esta candidatura de un maestro del mismo nombre que ya figuraba en las oposiciones de 1946.','https://www.boe.es/diario_gazeta/comun/pdf.php?do=1&p=1958%2F06%2F17%2Fpdfs%2FBOE-1958-144.pdf#page=14'];
 archivo.fuentes.juan1946=['Un Juan Ríos Martín en las oposiciones de 1946','BOE · 26 de junio de 1946 · número 986','En la relación de maestros aparece Juan Ríos Martín, del tribunal de Las Palmas, con seis años, nueve meses y veintitrés días de servicios interinos.','https://www.boe.es/gazeta/dias/1946/06/26/pdfs/BOE-1946-177.pdf#page=7'];

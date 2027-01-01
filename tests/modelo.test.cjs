@@ -13,6 +13,13 @@ assert.equal(Object.keys(a.fotos).length,77);
 assert.equal(Object.keys(a.fuentes).length,231);
 assert.equal(a.documentos.length,130);
 assert.equal(a.recortes.length,10);
+for(const id of ['alberto','estela',...a.familias.estela.hijos]){
+  assert.match(a.personas[id].biografia,/muy pequeños/);
+}
+for(const id of ['oliver','rios']){
+  assert.match(a.historias.find(h=>h.id===id).parrafos.join(' '),/trabajaron con sus padres/);
+}
+assert.doesNotMatch(JSON.stringify(a),/trabaj(?:ó|aron)(?: con sus hermanos)? en el Oliver/i);
 for(const c of a.recortes){
   const doc=a.documentos.find(d=>d.ref===c.ref);
   assert.ok(doc&&c.personas.every(id=>doc.personas.includes(id)));
@@ -69,6 +76,7 @@ function enlaces(id){
   const p=a.personas[id];
   return g.menciones(p.biografia,[id],p.fuentes,id);
 }
+for(const id of a.familias.estela.hijos)assert.ok(enlaces('estela').some(m=>m.id===id));
 assert.equal(enlaces('gloriaS').find(m=>m.texto==='Carmen León').id,'carmenLeon');
 assert.equal(enlaces('carmenLeon').find(m=>m.texto==='Gloria Sánchez Ramos').id,'gloriaS');
 assert.equal(enlaces('gloriaS').find(m=>m.ref==='leonLasso').texto,'colegio León de El Lasso');
