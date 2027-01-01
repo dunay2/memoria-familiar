@@ -33,13 +33,14 @@ function icon(k,size=18) {
 }
 const glyph=(k,label,attr='',cls='icon')=>`<button type="button" class="${cls}" aria-label="${label}" title="${label}" ${attr}>${icon(k)}</button>`;
 const externo=(url,title)=>`<a class="external" target="_blank" rel="noopener noreferrer" href="${url}">${title} ${icon('external',15)}</a>`;
-const cards=['arbol','atlas','tiempo','archivo'];
-const vistas={arbol:['tree','Árbol'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
-const ramas={general:'Todas las ramas',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',barrionuevo:'Ramos Barrionuevo'};
+const stories=archivo.historias;
+const cards=['arbol','historias','atlas','tiempo','archivo'];
+const vistas={arbol:['tree','Árbol'],historias:['book','Historias'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
+const ramas={general:'Todas las ramas',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
 const shades={'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
 const $dialog=$('#dialog');
 const initial=(p)=>p.nombre[0]+p.apellidos[0];
-function avatar(id) {const p=P[id];return `<span class="avatar tone${shades[p.apellidos]??0}" aria-hidden="true">${initial(p)}</span>`;}
+function avatar(id) {const p=P[id];return `<span class="avatar tone${shades[p.apellidos]??0}" aria-hidden="true">${p.retrato?`<img src="${photos[p.retrato].src}" alt="">`:initial(p)}</span>`;}
 function names(id,sub) {
   return `${avatar(id)}<span class="rowtext"><b>${g.nombre(id)}</b>${sub?`<small>${sub}</small>`:''}</span>`;
 }
@@ -48,16 +49,18 @@ function row(id,sub) {
 }
 const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
-const allPhotos=Object.keys(photos);
+const allPhotos=[...new Set(['mary','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
 function readState() {
-  const [v,id,r,mode,year,filter]=location.hash.slice(1).split('/');
+  const [v,id,r,mode,year,filter,evento]=location.hash.slice(1).split('/');
   const s={
     v:guard(v,cards,'arbol'),id:guard(id,allIds,'paco'),
     r:guard(r,Object.keys(ramas),'general'),mode:mode==='lista'?'lista':'arbol',
     year:Number.isInteger(+year)&&+year>=1838&&+year<=2022?+year:1920,
-    filter:guard(filter,['fuentes','fotos','epoca','lugar','persona'],'fotos')
+    filter:guard(filter,['fuentes','fotos','epoca','lugar','persona','retratos'],'fotos'),
+    story:v==='historias'?guard(id,stories.map(rel=>rel.id),stories[0].id):stories[0].id,
+    evento:guard(evento,events.map(h=>h.clave),'')
   };
   if(!g.miembros(s.r).includes(s.id))s.r='general';
   if(s.v==='arbol'&&s.mode==='arbol'&&s.r==='general'&&!dibujarFamilia('general',F,false).nodos.some(n=>n.id===s.id))s.r=g.ramaDe(s.id);
@@ -67,7 +70,9 @@ let state=readState(),tab='historia',pic=0,expanded=false,modeModal='';
 let album=[], currentPhoto=0, atlasPoint=null, surface=null, small=false;
 const compact=()=>matchMedia('(max-width: 899px)').matches;
 function hashFor(s) {
+  if(s.v==='historias')return '#historias/'+s.story;
   const parts=[s.v,s.id,s.r,s.mode,s.year,s.filter];
+  if(s.v==='tiempo'&&s.evento)parts.push(s.evento);
   const defaults=['arbol','paco','general','arbol',1920,'fotos'];
   if(s.v==='arbol')parts.length=4;
   while(parts.length>2 && parts.at(-1)===defaults[parts.length-1])parts.pop();
@@ -104,7 +109,7 @@ function pick(id,detail=true,fromGraph=false) {
   change({id,v:'arbol',r,mode},detail);
 }
 function branch(r) {
-  const def={general:'paco',diaz:'ramos',leon:'faustina',llarena:'juan',barrionuevo:'ana'};
+  const def={general:'paco',diaz:'ramos',leon:'faustina',llarena:'juan',barrionuevo:'ana',legado:'ana'};
   const keep=g.miembros(r).includes(state.id)&&(r!=='general'||overviewIds.includes(state.id)||state.mode==='lista');
   const id=keep?state.id:r==='general'?def[g.ramaDe(state.id)]:def[r];
   if(state.r===r&&state.mode==='arbol')return surface.fit();
@@ -122,12 +127,13 @@ function render() {
   document.title=(v==='arbol'?g.nombre(id):vistas[v][1])+' · Memoria familiar';
   $('#layout').className='layout '+v;
   $('#sheet').hidden=v==='archivo';
-  $('#sheet').setAttribute('aria-label',v==='arbol'?'Ficha de la persona seleccionada':'Detalle de los acontecimientos');
-  $('#page-title').textContent={arbol:'Familia Ramos León',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
+  $('#sheet').setAttribute('aria-label',v==='arbol'?'Ficha de la persona seleccionada':v==='historias'?'Índice de historias':'Detalle de los acontecimientos');
+  $('#page-title').textContent={arbol:'Familia Ramos León',historias:'Historias de familia',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
   $('#meta').innerHTML={
     arbol:`${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${new Set(ids.map(i=>P[i].generacion)).size} generaciones <em></em> ${icon('pin',16)} Gran Canaria y Cuba`,
     tiempo:`${icon('time',16)} ${events.length} acontecimientos <em></em> 1838 – 2022`,
     atlas:'Los lugares y las fechas que aparecen en las fuentes familiares.',
+    historias:`${icon('book',16)} ${stories.length} relatos <em></em> Gran Canaria y Cuba`,
     archivo:`${icon('photo',16)} ${allPhotos.length} imágenes <em></em> ${icon('book',16)} ${Object.keys(refs).length} referencias`
   }[v];
   $('#actions').innerHTML='';
@@ -139,6 +145,7 @@ function render() {
     renderSheet();
   }
   if(v==='tiempo')renderTimeline();
+  if(v==='historias')renderStories();
   if(v==='atlas')renderAtlas();
   if(v==='archivo')renderArchive();
 }
@@ -222,7 +229,7 @@ function legend(){
 }
 function renderGraph() {
   const r=state.r;
-  const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:'12 hijos según la familia · 6 fichas públicas'};
+  const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:'6 de 12 hijos · <button class="branch-link" data-branch="legado">Ver nietos</button>',legado:'Dos líneas de descendencia · <button class="branch-link" data-branch="barrionuevo">Ver hermanos</button>'};
   $('#left').innerHTML=`<section class="card stage">
     <div class="canvas-top">
       ${r==='general'?`<button class="float control" id="focus">${icon('target')}Ver entorno</button>`:`<button data-branch="general" class="float control">${icon('back')}Vista general</button><span class="branchmsg">${msg[r]}</span>`}
@@ -285,7 +292,7 @@ function setExpanded(value) {
 }
 function renderList(){
   const ids=g.miembros(state.r);
-  $('#left').innerHTML=`<section class="card list" id="list">${[1,2,3,4].map(gen=>{
+  $('#left').innerHTML=`<section class="card list" id="list">${[...new Set(allIds.map(id=>P[id].generacion))].sort().map(gen=>{
     const entries=ids.filter(i=>P[i].generacion===gen);
     if(!entries.length)return '';
     return `<h3>${gen}.ª generación</h3>${entries.map(i=>row(i,P[i].fecha+(P[i].alias?' · '+P[i].alias:''))).join('')}`;
@@ -302,23 +309,27 @@ function renderSheet(){
   const rels=g.relaciones(id),when=g.itinerario(id);
   const warning=id==='paco'?'Su nieto sitúa el nacimiento en 1891. La investigación de la ULPGC recoge 1893.':p.fecha.includes('?')?'El signo de interrogación indica una fecha provisional.':'';
   const notice=id==='paco'||id==='ana'?'El testimonio familiar cita doce hijos. Se muestran las seis fichas públicas.':'';
+  const texts=stories.filter(rel=>rel.personas.includes(id));
+  const portrait=archivo.portraits[id];
+  const code=archivo.identificadores[id];
   const bio=`<p class="bio">${p.biografia}</p>
+   ${texts.length?`<h3 class="subhead">Historias relacionadas</h3>${texts.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
    ${warning?`<p class="note">${warning}</p>`:''}
    <button class="inline" data-tab="familia">Ver familia ${icon('right',15)}</button>`;
-  const related=`${notice?`<p class="note">${notice}</p>`:''}${rels.map(x=>row(x.id,x.rol)).join('')}`;
-  const more=`${warning?`<p class="note">${warning}</p>`:''}${p.fuentes.map(citation).join('')}`;
+  const related=`${notice?`<p class="note">${notice}</p>`:''}${g.miembros('legado').includes(id)&&state.r!=='legado'?`<button data-branch="legado" class="inline">${icon('tree')}Ver cuatro generaciones</button>`:''}${rels.map(x=>row(x.id,x.rol+' · '+refs[x.fuente][1])).join('')}`;
+  const more=`${warning?`<p class="note">${warning}</p>`:''}${code?externo('https://www.familysearch.org/es/tree/person/details/'+code,'FamilySearch · '+code):''}${p.fuentes.map(citation).join('')}`;
   const sheet=$('#sheet');
   sheet.innerHTML=`<button class="inline return" data-backtop>${icon('back')} Volver al árbol</button>
    <div class="photohead">
-    <button class="cover" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
+    <button class="cover ${ph.tipo==='Retrato'?'portrait-cover':''}" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
       <img src="${ph.src}" alt="${ph.titulo}" fetchpriority="high">
       <span class="corner">${icon('expand',17)}</span>
       <span class="caption"><span>${icon('camera',15)} ${ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
     </button>
-    <div class="thumbs">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}
+    <div class="thumbs"><div class="thumbstrip">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}</div>
     <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
-    ${id==='juan'?`<div class="portrait">${icon('book',18)} ${externo(refs.retrato[3],'Ver retrato de Juan · PDF, pág. 584')}</div>`:''}
+    ${portrait?`<div class="portrait">${icon('book',18)} ${externo(portrait[1],portrait[0])}</div>`:''}
    </div>
    <div class="sheetbody">
     <div class="identity"><h2>${g.nombre(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
@@ -326,6 +337,10 @@ function renderSheet(){
     ${tabs([['historia','Historia'],['familia','Familia'],['fuentes','Fuentes']],tab,'tab')}
     <div class="tabcontent">${tab==='historia'?bio:tab==='familia'?related:more}</div>
    </div>`;
+  if(pic){
+    const active=$('.thumbstrip [aria-pressed=true]');
+    if(active)$('.thumbstrip').scrollLeft=active.offsetLeft-64;
+  }
   sheet.scrollTop=0;
   $('#status').textContent='Ficha de '+g.nombre(id);
 }
@@ -335,18 +350,18 @@ function eventButton(h) {
 
 function eventDetail(h,showMap=true) {
   return `<article class="eventdetail">
-    <button class="cover" data-zoomphoto="${h.foto}" aria-label="Ampliar foto de contexto"><img src="${photos[h.foto].src}" alt="${photos[h.foto].titulo}"><span class="corner">${icon('expand')}</span>
+    <button class="cover ${h.foto==='mary'?'portrait-cover':''}" data-zoomphoto="${h.foto}" aria-label="Ampliar imagen"><img src="${photos[h.foto].src}" alt="${photos[h.foto].titulo}"><span class="corner">${icon('expand')}</span>
     <span class="caption"><span>${icon('camera',15)} ${photos[h.foto].tipo} · ${photos[h.foto].fecha}</span><b>${photos[h.foto].titulo}</b></span></button>
     <div class="sheetbody">
     <div class="eyebrow">${nombreFecha(h)} · ${h.certeza}</div><h2>${h.titulo}</h2><p class="bio">${h.texto}</p>
     ${h.lugar&&showMap?`<button class="inline" data-map="${h.inicio}">${icon('pin',16)} ${places[h.lugar][0]} ${icon('right',14)}</button>`:''}
-    <h3 class="subhead">En el árbol</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}
+    <h3 class="subhead">En el árbol</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}${(h.otras||[]).map(citation).join('')}
     </div></article>`;
 }
 function renderTimeline(){
   const personal=state.filter==='persona',list=personal?g.itinerario(state.id):events;
   $('#actions').innerHTML=tabs([['fotos','Toda la familia'],['persona',P[state.id].nombre]],personal?'persona':'fotos','filter','toggle');
-  const current=list.find(h=>h.inicio===state.year)||list.find(h=>h.inicio<=state.year&&h.fin>=state.year)||list[0];
+  const current=list.find(h=>h.inicio===state.year&&h.clave===state.evento)||list.find(h=>h.inicio===state.year)||list.find(h=>h.inicio<=state.year&&h.fin>=state.year)||list[0];
   $('#left').innerHTML=`<section class="list timeline card" aria-label="Acontecimientos por año">
     ${list.map(h=>`<button data-event="${events.indexOf(h)}" class="timeitem" aria-pressed="${current===h}">
       <time>${nombreFecha(h)}</time><i></i><img alt="" src="${photos[h.foto].src}"><span><b>${h.titulo}</b><small>${h.lugar?places[h.lugar][0]+' · ':''}${h.certeza}</small></span>${icon('right',16)}
@@ -369,9 +384,10 @@ function renderArchive(){
     }).join('')}</section>`;
     return;
   }
-  album=allPhotos.filter(i=>filter==='fotos'||photos[i].tipo===(filter==='epoca'?'De época':'Del lugar'));
+  album=allPhotos.filter(i=>filter==='fotos'||photos[i].tipo===({epoca:'De época',lugar:'Del lugar',retratos:'Retrato'})[filter]);
   $('#left').innerHTML=`<section class="archive-panel">
-    <div class="archiveHead">${tabs([['fotos','Todas'],['epoca','De época'],['lugar','Del lugar']],filter,'filter')}<p>Las imágenes muestran el entorno de la familia. En cada foto puedes consultar el original y su autoría.</p></div>
+    <div class="archiveHead">${tabs([['fotos','Todas'],['retratos','Retratos'],['epoca','De época'],['lugar','Del lugar']],filter,'filter')}<p>Abre cada imagen para consultar el original, la autoría y las fichas relacionadas.</p></div>
+    ${filter==='retratos'?`<div class="moreportraits">${Object.entries(archivo.portraits).map(([id,[label,url]])=>`<div class="card">${row(id)}${externo(url,label)}</div>`).join('')}</div>`:''}
     <div class="gallery">${album.map(i=>{
       const p=photos[i];
       return `<button class="card tile" data-zoomphoto="${i}"><img src="${p.src}" alt="${p.titulo}" loading="lazy"><div><small>${p.tipo} · ${p.fecha}</small><h3>${p.titulo}</h3></div>${icon('expand')}</button>`;
@@ -386,7 +402,7 @@ function showPhoto(id){
   const ph=photos[id];
   const linked=allIds.filter(i=>P[i].fotos.includes(id));
   currentPhoto=album.indexOf(id);
-  const licenceUrl={'CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es','Dominio público':'https://creativecommons.org/publicdomain/mark/1.0/deed.es'}[ph.licencia];
+  const licenceUrl={'CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/deed.es','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/deed.es','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/deed.es','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es','Dominio público':'https://creativecommons.org/publicdomain/mark/1.0/deed.es'}[ph.licencia];
   const nav=album.length>1;
   openDialog('viewer',`<div class="photoframe">
     <img src="${ph.src}" alt="${ph.titulo}">
@@ -396,14 +412,16 @@ function showPhoto(id){
     </div><div class="credits">
     <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     <p>${ph.texto}</p>
-    <p class="creditline">${ph.autor} · ${externo(ph.url,'Wikimedia Commons')} · ${externo(licenceUrl,ph.licencia)}</p>
-    ${linked.length?`<h3 class="subhead">Fichas relacionadas con este lugar o época</h3><div class="tags">${linked.map(i=>`<button data-person="${i}">${g.nombre(i)}</button>`).join('')}</div>`:''}
+    <p class="creditline">${ph.autor} · ${id==='mary'?externo(refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Tarjeta original'):externo(ph.url,'Wikimedia Commons')} · ${externo(licenceUrl,ph.licencia)}</p>
+    ${id==='mary'?'<button class="inline" data-story="mary">Leer la historia de Maruca →</button>':''}
+    ${linked.length?`<h3 class="subhead">${id==='mary'?'Familia de Maruca':'Fichas relacionadas con este lugar o época'}</h3><div class="tags">${linked.map(i=>`<button data-person="${i}">${g.nombre(i)}</button>`).join('')}</div>`:''}
     </div>`);
   $dialog.scrollTop=0;
   $('.close').focus({preventScroll:true});
 }
 function seePhoto(id) {
   if(state.v==='arbol')album=P[state.id].fotos.slice();
+  else if(state.v==='historias')album=stories.find(r=>r.id===state.story).fotos.slice();
   else if(state.v!=='archivo')album=allPhotos.slice();
   if(!album.includes(id))album=[id];
   showPhoto(id);
@@ -501,12 +519,12 @@ function area(key) {
   const W=$('#map').clientWidth,H=$('#map').clientHeight;
   document.querySelectorAll('[data-area]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.area===key)));
   if(key==='mundo')surface.fit();
-  if(key==='ruta')surface.reveal(132,64,0,0,true,Math.min(W/100,H/58));
+  if(key==='ruta')surface.reveal(138,61,0,0,true,Math.min(W/115,H/61));
   if(key==='cuba')surface.reveal(100.48,68.52,0,0,true,Math.min(W/13,H/6.4));
   if(key==='isla')surface.reveal(164.399,62.04,0,0,true,Math.min(W/.83,H/.61));
 }
 function setYear(year,replace=false) {
-  state.year=year;updateHash(replace);$('#year').value=year;atlasPoint=null;showMapYear();
+  state.year=year;state.evento='';updateHash(replace);$('#year').value=year;atlasPoint=null;showMapYear();
 }
 function showMapYear() {
   const y=state.year;
@@ -557,7 +575,7 @@ async function share(btn){
 }
 function selectEvent(i) {
   const h=events[i], same=state.v==='tiempo';
-  change({v:'tiempo',year:h.inicio,filter:same?state.filter:'fotos'},true);
+  change({v:'tiempo',year:h.inicio,evento:h.clave,filter:same?state.filter:'fotos'},true);
 }
 function pickFromMenu(v) {
   if(v==='arbol'&&state.r==='general'&&!overviewIds.includes(state.id))state.r=g.ramaDe(state.id);
@@ -574,6 +592,8 @@ document.addEventListener('click',e=>{
   if(!b)return;
   const d=b.dataset;
   if('close' in d)return $dialog.close();
+  if(d.story)return change({v:'historias',story:d.story});
+  if('indice' in d)return $('#sheet').scrollIntoView({block:'start'});
   if(d.view)return pickFromMenu(d.view);
   if(d.mode){
     const r=d.mode==='arbol'&&state.r==='general'&&!overviewIds.includes(state.id)?g.ramaDe(state.id):state.r;
@@ -649,3 +669,45 @@ $('#search').onclick=search;
 $('#help').onclick=help;
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon,20));
 render();
+
+function storyButton(r) {
+  return `<button data-story="${r.id}" class="storylink" ${state.v==='historias'&&state.story===r.id?'aria-current="page"':''}>
+    <img alt="" src="${photos[r.fotos[0]].src}">
+    <span><b>${r.titulo}</b><small>${r.fecha}</small></span>${icon('right',16)}</button>`;
+}
+function renderStories(){
+  const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
+  const [a,b]=r.fotos.map(k=>photos[k]);
+  document.title=r.titulo+' · Memoria familiar';
+  $('#actions').innerHTML=`<button class="float control goindex" data-indice>${icon('list',16)}Índice</button>
+    <button class="float control" data-story="${stories[(index+stories.length-1)%stories.length].id}" aria-label="Historia anterior">${icon('left',16)}</button>
+    <span class="count">${index+1} / ${stories.length}</span>
+    <button class="float control" data-story="${next.id}" aria-label="Historia siguiente">${icon('right',16)}</button>
+    ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
+  const figure=p=>`<figure><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
+    <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
+    <figcaption>${p.titulo} · ${p.fecha}</figcaption></figure>`;
+  $('#left').innerHTML=`<article class="card reading">
+    <div class="opening ${a.tipo==='Retrato'?'autograph':''}">
+      ${figure(a)}
+      <div class="lead">
+        <small class="eyebrow">${r.fecha}</small><h2>${r.titulo}</h2>
+        <p>${r.parrafos[0]}</p>
+        <div class="tags">${r.personas.slice(0,3).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.nombre(i)}</button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="narration">
+      <p>${r.parrafos[1]}</p>
+      <div class="sidephoto">${figure(b)}</div>
+      ${r.parrafos.slice(2).map(p=>`<p>${p}</p>`).join('')}
+      ${r.nota?`<div class="note">${r.nota}</div>`:''}
+      <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.nombre(i)}${icon('right',13)}</button>`).join('')}</div></section>
+      <details class="evidence"><summary>Fuentes de esta historia (${r.fuentes.length})</summary>${r.fuentes.map(citation).join('')}</details>
+      <div class="nextstory"><small>Siguiente historia</small>${storyButton(next)}</div>
+    </div>
+  </article>`;
+  $('#sheet').innerHTML=`<h2>Todos los relatos</h2>${stories.map(storyButton).join('')}`;
+  const current=$('#sheet [aria-current=page]');
+  $('#sheet').scrollTop=current?Math.max(0,current.offsetTop-146):0;
+}
+
