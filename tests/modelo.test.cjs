@@ -55,12 +55,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,62);
-assert.equal(a.hitos.length,97);
+assert.equal(a.historias.length,63);
+assert.equal(a.hitos.length,99);
 assert.equal(Object.keys(a.fotos).length,94);
-assert.equal(Object.keys(a.fuentes).length,308);
-assert.equal(a.documentos.length,198);
-assert.equal(a.recortes.length,26);
+assert.equal(Object.keys(a.fuentes).length,314);
+assert.equal(a.documentos.length,208);
+assert.equal(a.recortes.length,34);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -75,6 +75,16 @@ for(const c of a.recortes){
   assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.fichero+'.png')).size>1000);
 }
 assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
+const trayectoria=a.historias.find(h=>h.id==='servicios');
+for(const [fecha,titulo,relato,refs] of trayectoria.carrera){
+  assert.ok(fecha&&titulo&&relato);
+  for(const ref of refs.split(' ')){
+    assert.ok(trayectoria.fuentes.includes(ref)&&a.personas.bibiano.fuentes.includes(ref),ref);
+    assert.ok(a.recortes.some(c=>c.ref===ref&&c.personas.includes('bibiano')),ref);
+  }
+}
+assert.match(a.fuentes.expediente40[1],/3862/);
+assert.match(a.fuentes.negrin[3],/#page=20$/);
 for(const d of a.documentos){
   assert.ok(a.fuentes[d.ref][3].startsWith('https://'));
   assert.ok(a.historias.find(r=>r.id===d.historia).fuentes.includes(d.ref));

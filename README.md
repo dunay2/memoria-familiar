@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 93 fichas, 62 relatos ilustrados, 97 acontecimientos, 94 fotografías e ilustraciones y 308 referencias. La sección de documentos permite filtrar 198 piezas con enlaces al original. Los 26 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 93 fichas, 63 relatos ilustrados, 99 acontecimientos, 94 fotografías e ilustraciones y 314 referencias. La sección de documentos permite filtrar 208 piezas con enlaces al original. Los 34 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 

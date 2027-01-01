@@ -511,7 +511,55 @@
   Object.assign(archivo.hitos.at(-1),{historia:'juanRios',otras:['guguyEscuela']});
   archivo.hitos.find(h=>h.fuente==='juan55').historia='juanRios';
 
+  // Las fechas de una publicación, una adjudicación y una toma de posesión se conservan por separado.
+  relato('servicios','Papá Juan, maestro de Los Espinos','La Aldea · 1924–1961','magisterio-aldea epoca11 plaza','bibiano donPedro doloresO faustina ramos','familiaS nombresCasa doc49 fotoMaestros espinos titulo44 titulo42 aspirante31 gaceta36 negrin depura expediente40 escuela43 escalafon54 reingreso61 alumnoCronista alumno',[
+    'En casa era Papá Juan. Sus alumnos lo llamaban don Juan Sánchez. Para seguir su rastro en las páginas de la Gaceta hay que buscar a Bibiano Sánchez Ojeda. En la fotografía de los maestros de La Aldea es el último de la derecha. A su lado está Francisco Ramos Díaz, el padre de Faustina.',
+    'Pedro Sánchez y María Dolores Ojeda son los padres que recuerda la familia. En casa se siguió contando cómo Bibiano quiso que su primera hija se llamara como su madre. A María Dolores Sánchez Ramos, la niña, todos la llamaron Mari Lola.',
+    'En 1924, cuando a Bibiano aún le faltaban unas semanas para cumplir quince años, el Gobierno creó definitivamente tres escuelas en San Nicolás. El Hoyo, Los Espinos y Tasarte ocuparon tres renglones seguidos. En Los Espinos, una maestra se haría cargo de niños y niñas juntos.',
+    'Años después el aula se desdobló. Bibiano fue el primer titular de la escuela de niños. Uno de sus alumnos, Francisco Suárez Moreno, acabó escribiendo la historia de aquel colegio. En su libro cuenta que el maestro volvió a Los Espinos después de la suspensión y sitúa su cambio de destino en 1958.',
+    'Una columna en la lista de traslados de 1943 conserva un detalle de aquellos años. Junto al nombre de Bibiano se lee Los Espinos dos veces. Era la escuela de la que procedía y también la que le adjudicaban provisionalmente.'
+  ],'El parentesco procede de la familia. La documentación permite reconstruir etapas de la carrera de Bibiano. La hoja de servicios individual y la partida de nacimiento siguen sin localizar.');
+  const servicio=historiaDe('servicios');
+  const referenciaServicio=(ref,ids,lugar,titulo,origen,nota,url)=>documento(ref,'servicios',ids,'registro',lugar,titulo,origen,nota,url);
+  referenciaServicio('espinos24','bibiano juanRios','San Nicolás · 1924','Tres escuelas en tres renglones','Gaceta de Madrid · 16 nov 1924 · pág. 770','La orden de 8 de noviembre recoge la creación definitiva de las escuelas mixtas de El Hoyo y Tacademán, Los Espinos y Tasarte. Los números de orden son 130, 131 y 132.','https://www.boe.es/gazeta/dias/1924/11/16/pdfs/GMD-1924-321.pdf#page=10');
+  referenciaServicio('espinos25','bibiano juanRios','San Nicolás · 1925','La primera escuela mixta de Los Espinos','Gaceta de Madrid · 13 oct 1925 · anexo 1, pág. 92','La relación de vacantes asigna a una maestra la escuela mixta de Los Espinos. El dato de 577 corresponde a los habitantes de la localidad. En la primera columna figuran El Hoyo y Tasarte.','https://www.boe.es/gazeta/dias/1925/10/13/pdfs/C00089-00096.pdf#page=4');
+  referenciaServicio('ascenso54','bibiano','Magisterio · 1954','Cuándo entró en vigor el ascenso','BOE · 9 abr 1954 · pág. 2261','La orden de 12 de marzo de 1954 fija la antigüedad y los efectos económicos desde el 1 de enero. La lista se publicó por entregas. La de Bibiano apareció el 24 de abril.','https://www.boe.es/gazeta/dias/1954/04/09/pdfs/BOE-1954-99.pdf#page=25');
+  referenciaServicio('negrinDepura','bibiano','Los Espinos · 1936–1942','Bibiano en el estudio de la depuración','Olegario Negrín Fajardo · Tebeto 20 · 2012 · pág. 161','El número 66 del listado de docentes depurados identifica a Sánchez, Bibiano, en la escuela de niños de Los Espinos.','https://oai.e-spacio.uned.es/server/api/core/bitstreams/0493bbe3-543d-4bae-b741-ba418c85de02/content#page=37');
+  referenciaServicio('negrinFete','bibiano','San Nicolás · Magisterio','El nombre completo de Bibiano','Olegario Negrín Fajardo · Tebeto 20 · 2012 · págs. 163–166','En la relación de Trabajadores de la Enseñanza, el autor sitúa a Bibiano Sánchez Ojeda en Aldea San Nicolás. La fuente que cita es un trabajo de J. Medina de 1998.','https://oai.e-spacio.uned.es/server/api/core/bitstreams/0493bbe3-543d-4bae-b741-ba418c85de02/content#page=42');
+  referenciaServicio('espinos78','bibiano','San Nicolás · 1978','Los Espinos en la reorganización escolar','BOE · 11 ene 1978 · pág. 615','La disposición sobre el colegio nacional de San Nicolás de Tolentino menciona expresamente la supresión de las unitarias de Los Espinos.','https://www.boe.es/boe/dias/1978/01/11/pdfs/A00615-00616.pdf#page=1');
+  for(const ref of ['aspirante31','gaceta36','escalafon54','reingreso61']){
+    const [,lugar,nota]=archivo.fuentes[ref];
+    archivo.documentos.push({ref,historia:servicio.id,personas:['bibiano'],tipo:'registro',lugar,nota});
+  }
+  historiaDe('juanRios').fuentes.push('espinos24','espinos25');
+  historiaDe('sancion').fuentes.push('negrinDepura','negrinFete','ascenso54');
+  P.bibiano.biografia=P.bibiano.biografia.replace('Era el mayor de los hijos de Pedro Sánchez y María Dolores Ojeda.','La familia lo recuerda como el hijo mayor de Pedro Sánchez y María Dolores Ojeda. Su título de maestro lleva fecha de 3 de diciembre de 1930.').replace('Su hija Ana María recuerda','En 1954 ascendió a quinta categoría del Magisterio. Su hija Ana María recuerda');
+  hito(1924,0,'Tres escuelas para San Nicolás','Los Espinos, El Hoyo y Tasarte figuran en la misma orden de creación definitiva. Bibiano tenía catorce años.','bibiano','aldea','espinos24','pueblo','Historia escolar');
+  Object.assign(archivo.hitos.at(-1),{historia:servicio.id,otras:['espinos25']});
+  hito(1978,0,'La reorganización de las escuelas','El BOE recoge la supresión de las unitarias de Los Espinos al reorganizar la enseñanza en San Nicolás.','bibiano','aldea','espinos78','plaza','Historia escolar');
+  archivo.hitos.at(-1).historia=servicio.id;
+  for(const h of archivo.hitos)if(['titulo44','aspirante31','gaceta36','escuela43','escalafon54','reingreso61'].includes(h.fuente)){
+    h.historia=servicio.id;
+    if(h.fuente==='escalafon54')h.otras=['ascenso54'];
+  }
+  servicio.carrera=[
+    ['1924–1925','La escuela antes de don Juan','La primera plaza de Los Espinos era para una maestra. El anuncio de 1925 cuenta 577 habitantes en el lugar.','espinos24 espinos25'],
+    ['1930–1931','Dos días después de cumplir veintiún años','El asiento 133 de la lista definitiva de 1944 repite las dos fechas de la de 1942. Bibiano nació el 1 de diciembre de 1909 y obtuvo el título el 3 de diciembre de 1930. En mayo de 1931 ya figuraba entre los admitidos a las oposiciones libres.','titulo44 aspirante31'],
+    ['1935–1936','El segundo nombre de Las Palmas','La Gaceta de marzo de 1936 lo sitúa entre los maestros propuestos para ocupar plaza tras los cursillos de selección de 1935.','gaceta36'],
+    ['1940','El maestro y el juzgado','En agosto un anuncio de apertura de expediente lo describe como maestro nacional, casado, natural y vecino de San Nicolás. Tenía treinta años.','expediente40'],
+    ['1943','La misma escuela en dos columnas','La lista provisional del concurso de traslados le asignó 4,91082 puntos. En la fila se distinguen la procedencia y el destino.','escuela43'],
+    ['1954','Un ascenso con efecto desde enero','El 4.612 indica el orden de la lista. El 15.079 es el número de escalafón. Para la quinta categoría, la orden fijaba 15.500 pesetas anuales y dos pagas extraordinarias.','escalafon54'],
+    ['1958–1961','Después de Los Espinos','Tres años después del cambio de destino que recuerda su alumno, Bibiano figura en Las Palmas con el número 28.662 bis. Junto al nuevo sueldo de 27.600 pesetas se lee «reingresado». El 6 de septiembre corresponde a la vacante de sueldo. El asiento deja abierta la fecha de su vuelta y el nombre de la escuela.','reingreso61']
+  ];
   archivo.recortes=[
+    {fichero:'aldea-escuelas-1924',ref:'espinos24',personas:['bibiano','juanRios'],pie:'En las filas 130, 131 y 132 se leen El Hoyo, Los Espinos y Tasarte. El 1 cambia de columna según se asigne la escuela a un maestro o a una maestra.'},
+    {fichero:'aldea-espinos-1925',ref:'espinos25',personas:['bibiano'],pie:'En octubre de 1925, Los Espinos aparece entre las plazas vacantes.'},
+    {fichero:'bibiano-1931',ref:'aspirante31',personas:['bibiano'],pie:'N.º 44. Bibiano Sánchez Ojeda, admitido a las oposiciones.'},
+    {fichero:'bibiano-1936',ref:'gaceta36',personas:['bibiano'],pie:'N.º 2 de los maestros propuestos en Las Palmas.'},
+    {fichero:'bibiano-1940',ref:'expediente40',personas:['bibiano'],pie:'El anuncio judicial de agosto de 1940 recoge la edad y el pueblo de Bibiano.'},
+    {fichero:'bibiano-1944',ref:'titulo44',personas:['bibiano'],pie:'Fila 133. Primero aparece la fecha de nacimiento y a la derecha la del título.'},
+    {fichero:'bibiano-1954',ref:'escalafon54',personas:['bibiano'],pie:'Bibiano en la relación de ascensos a quinta categoría.'},
+    {fichero:'bibiano-1961',ref:'reingreso61',personas:['bibiano'],pie:'En el apartado del día 6 de septiembre, junto a su nombre se lee «reingresado, Las Palmas».'},
     {fichero:'juan-sep46',ref:'juanSep46',personas:['juanRios'],pendiente:true,pie:'20 de septiembre de 1946. En la fila 986, destino provisional en Pelúgano, Aller.'},
     {fichero:'juan-oct46',ref:'juanOct46',personas:['juanRios'],pendiente:true,pie:'1 de octubre de 1946. En la misma fila 986, destino definitivo en Sobrefoz, Ponga.'},
     {fichero:'tasarte-1950',ref:'tasarte50',personas:['juanRios'],pie:'Tasarte. Se propone crear una escuela para niños y transformar la mixta en escuela de niñas.'},
@@ -561,7 +609,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2025,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['servicios','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
