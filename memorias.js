@@ -446,22 +446,26 @@ archivo.historias.unshift(...archivo.historias.splice(primerasHistorias));
 archivo.historias.unshift(archivo.historias.splice(1,1)[0]);
 
 
-archivo.fuentes.ramaIsabel=['Las hijas de Javier y sus cuatro nietos','Testimonio de Diego Javier Ríos Sánchez','Diego identifica a Cristina (Cris) e Isabel León (Isa) como hijas de Javier León Sosa. Silvia es hermana de ambas. Cris tiene dos hijos, Pedro y Julia. Los de Isa son Silvia de Castro León y Dani.'];
-archivo.fuentes.padresJavier=['José León del Pino y Luisa Sosa Suárez','Testimonio de Diego Javier Ríos Sánchez','Diego identifica a José y Luisa como padres de Javier León Sosa. Sus hijas Cris e Isa son nietas de José y Luisa por parte de padre. Confirma los dos oficios de José, profesor de Contabilidad y corresponsal del Banco de Bilbao para La Aldea y Mogán.'];
+archivo.fuentes.ramaIsabel=['Las hijas de Javier y sus cuatro nietos','Testimonio de Diego Javier Ríos Sánchez','Diego identifica a Cristina (Cris), Isabel León (Isa) y Silvia como hijas de Javier León Sosa. Cris tiene dos hijos, Pedro y Julia. Los de Isa son Silvia de Castro León y Dani.'];
+archivo.fuentes.padresJavier=['José León del Pino y Luisa Sosa Suárez','Testimonio de Diego Javier Ríos Sánchez','Diego identifica a José y Luisa como padres de Javier León Sosa. Las tres hijas de Javier son nietas de José y Luisa por parte de padre. Confirma los dos oficios de José, profesor de Contabilidad y corresponsal del Banco de Bilbao para La Aldea y Mogán.'];
 persona('joseLeonP','José','León del Pino','m',7,'Contabilidad','aldea',
- 'José León del Pino y Luisa Sosa Suárez son los padres de Javier León Sosa y los abuelos paternos de Cristina e Isabel León, a quienes la familia llama Cris e Isa. En los años cuarenta, José daba clases de Contabilidad en el casco de La Aldea. Muchos de sus alumnos pasaron a llevar las cuentas de los negocios del pueblo. El cronista que habla de sus clases recuerda en el mismo párrafo las de costura de Marinita. En 1958, José figura como corresponsal del Banco de Bilbao para La Aldea y Mogán.',
+ 'José León del Pino y Luisa Sosa Suárez son los padres de Javier León Sosa y los abuelos paternos de Cristina, Isabel León y Silvia. En los años cuarenta, José daba clases de Contabilidad en el casco de La Aldea. Muchos de sus alumnos pasaron a llevar las cuentas de los negocios del pueblo. El cronista que habla de sus clases recuerda en el mismo párrafo las de costura de Marinita. En 1958, José figura como corresponsal del Banco de Bilbao para La Aldea y Mogán.',
  'epoca11 plaza','padresJavier','Profesor de Contabilidad · corresponsal del Banco de Bilbao · Mogán · abuelo paterno de Isa');
 persona('luisaSosa','Luisa','Sosa Suárez','f',7,'Abuela de Isa','',
- 'Luisa Sosa Suárez y José León del Pino son los padres de Javier León Sosa. Por él, Luisa es abuela de Cristina e Isabel León. Entre sus bisnietos están Pedro y Julia, hijos de Cris, y Silvia de Castro León y Dani, hijos de Isa. En la foto del reencuentro de 2024, su hijo Javier aparece segundo por la derecha. La familia ha conservado el nombre completo de Luisa. Su fecha y lugar de nacimiento siguen por documentar.',
+ 'Luisa Sosa Suárez y José León del Pino son los padres de Javier León Sosa. Por él, Luisa es abuela de Cristina, Isabel León y Silvia. Entre sus bisnietos están Pedro y Julia, hijos de Cris, y Silvia de Castro León y Dani, hijos de Isa. En la foto del reencuentro de 2024, su hijo Javier aparece segundo por la derecha. La familia ha conservado el nombre completo de Luisa. Su fecha y lugar de nacimiento siguen por documentar.',
  'plaza pueblo','padresJavier','Madre de Javier · abuela paterna de Isa');
-persona('javier','Javier','León Sosa','m',7,'Padre de Cris e Isa','',
- 'Javier León Sosa es hijo de José León del Pino y Luisa Sosa Suárez y padre de Cristina e Isabel León. Pedro y Julia son sus nietos por parte de Cris. Silvia de Castro León y Dani lo son por parte de Isa. Fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
+persona('javier','Javier','León Sosa','m',7,'Padre de Cris, Isa y Silvia','',
+ 'Javier León Sosa es hijo de José León del Pino y Luisa Sosa Suárez. Javier y Chari Ponte son los padres de Cristina, Isabel León y Silvia. Pedro y Julia son sus nietos por parte de Cris. Silvia de Castro León y Dani lo son por parte de Isa. Fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
  'laaldea pueblo','ramaIsabel padresJavier','Padre de Isa · Sagrado Corazón de Jesús');
-persona('isabel','Isabel','León','f',7,'Hija de Javier','',
- 'En casa la llaman Isa. Su padre es Javier León Sosa. Sus abuelos paternos son José León del Pino y Luisa Sosa Suárez. Sus hermanas son Cristina y Silvia. Isa tiene dos hijos, Silvia de Castro León y Dani. Sus sobrinos Pedro y Julia son hijos de Cris.',
- 'laaldea pueblo','ramaIsabel padresJavier','Isa · Yarena');
-archivo.filiaciones.push(['joseLeonP','javier','padresJavier'],['luisaSosa','javier','padresJavier'],['javier','cristinaIsa','ramaIsabel'],['javier','isabel','ramaIsabel']);
-for(const id of ['joseLeonP','luisaSosa','javier','isabel']){
+archivo.fuentes.madreIsa=['Chari Ponte y sus tres hijas','Testimonio de Diego','Diego confirma que Chari Ponte y Javier León Sosa son los padres de Isabel, Cristina y Silvia.'];
+persona('chari','Chari','Ponte','f',7,'Madre de Isa, Cris y Silvia','',
+ 'Chari Ponte y Javier León Sosa son los padres de Cristina, Isabel León y Silvia. Sus nietos Pedro y Julia son hijos de Cris. Silvia de Castro León y Dani son hijos de Isa.',
+ 'laaldea pueblo','madreIsa ramaIsabel','Madre de Isa · madre de Cris');
+persona('isabel','Isabel','León','f',7,'Hija de Javier y Chari','',
+ 'En casa la llaman Isa. Sus padres son Javier León Sosa y Chari Ponte. Sus abuelos paternos son José León del Pino y Luisa Sosa Suárez. Sus hermanas son Cristina y Silvia. Isa tiene dos hijos, Silvia de Castro León y Dani. Sus sobrinos Pedro y Julia son hijos de Cris.',
+ 'laaldea pueblo','ramaIsabel padresJavier madreIsa','Isa · Yarena');
+archivo.filiaciones.push(['joseLeonP','javier','padresJavier'],['luisaSosa','javier','padresJavier']);
+for(const id of ['joseLeonP','luisaSosa','javier','isabel','chari']){
   archivo.personas[id].contexto='Vistas de La Aldea como contexto de la investigación. Se desconoce el lugar de nacimiento.';
 }
 
@@ -539,36 +543,39 @@ persona('anaHija','Ana','','f',6,'Hija de Diego y Raquel','',
 persona('juliaHija','Julia','','f',6,'Hija de Diego y Raquel','',
  'Julia es hija de Diego Javier Ríos Sánchez y Raquel Quiñones Pereira. Su hermana es Ana. Su tío paterno es Daniel Ríos Sánchez.',
  'pueblo barrio','hijosRios familiaDiego','Julia · hija de Diego y Raquel');
-persona('cristinaIsa','Cristina','','f',7,'Cris · hija de Javier','',
- 'A Cristina la llaman Cris. Es hija de Javier León Sosa y hermana de Isabel León y Silvia. Sus hijos son Pedro y Julia. Por parte de su padre, sus abuelos son José León del Pino y Luisa Sosa Suárez. Los hijos de Isa, Silvia de Castro León y Dani, son sus sobrinos.',
- 'laaldea pueblo','ramaIsabel padresJavier','Cris · hermana de Isabel · hija de Javier');
+persona('cristinaIsa','Cristina','','f',7,'Cris · hija de Javier y Chari','',
+ 'A Cristina la llaman Cris. Es hija de Javier León Sosa y Chari Ponte y hermana de Isabel León y Silvia. Sus hijos son Pedro y Julia. Por parte de su padre, sus abuelos son José León del Pino y Luisa Sosa Suárez. Los hijos de Isa, Silvia de Castro León y Dani, son sus sobrinos.',
+ 'laaldea pueblo','ramaIsabel padresJavier madreIsa','Cris · hermana de Isabel · hija de Javier');
 persona('pedroCris','Pedro','','m',7,'Hijo de Cris','',
- 'Pedro y su hermana Julia son hijos de Cristina, a quien llaman Cris. Su abuelo materno es Javier León Sosa. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
+ 'Pedro y su hermana Julia son hijos de Cristina, a quien llaman Cris. Sus abuelos maternos son Javier León Sosa y Chari Ponte. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
  'laaldea pueblo','ramaIsabel','Hijo de Cris · Cristina');
 persona('juliaCris','Julia','','f',7,'Hija de Cris','',
- 'Julia y su hermano Pedro son hijos de Cristina, a quien llaman Cris. Su abuelo materno es Javier León Sosa. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
+ 'Julia y su hermano Pedro son hijos de Cristina, a quien llaman Cris. Sus abuelos maternos son Javier León Sosa y Chari Ponte. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
  'laaldea pueblo','ramaIsabel','Hija de Cris · Cristina');
-persona('silviaIsa','Silvia','','f',7,'Hermana de Isa','',
- 'Silvia es hermana de Isabel León y Cristina. Su sobrina Silvia de Castro León lleva su mismo nombre. También es tía de Dani, Pedro y Julia.',
- 'laaldea pueblo','ramaIsabel','Silvia · hermana de Isabel');
+persona('silviaIsa','Silvia','','f',7,'Hija de Javier y Chari','',
+ 'Silvia es hija de Javier León Sosa y Chari Ponte y hermana de Isabel León y Cristina. Sus abuelos paternos son José León del Pino y Luisa Sosa Suárez. Su sobrina Silvia de Castro León lleva su mismo nombre. También es tía de Dani, Pedro y Julia.',
+ 'laaldea pueblo','ramaIsabel madreIsa','Silvia · hermana de Isabel');
 persona('silviaHija','Silvia','de Castro León','f',7,'Hija de Isa','',
- 'Silvia de Castro León es hija de Isabel León y hermana de Dani. Por parte de madre, su abuelo es Javier León Sosa y sus tías son Cristina y Silvia. Pedro y Julia son sus primos.',
+ 'Silvia de Castro León es hija de Isabel León y hermana de Dani. Sus abuelos maternos son Javier León Sosa y Chari Ponte. Sus tías son Cristina y Silvia. Pedro y Julia son sus primos.',
  'laaldea pueblo','ramaIsabel','Silvia · hija de Isabel');
 persona('daniIsa','Dani','','m',7,'Hijo de Isa','',
- 'Dani es hijo de Isabel León y hermano de Silvia de Castro León. Su abuelo materno es Javier León Sosa. Su tía Cristina es madre de sus primos Pedro y Julia.',
+ 'Dani es hijo de Isabel León y hermano de Silvia de Castro León. Sus abuelos maternos son Javier León Sosa y Chari Ponte. Su tía Cristina es madre de sus primos Pedro y Julia.',
  'laaldea pueblo','ramaIsabel','Dani · hijo de Isabel');
 const hijosCris=['pedroCris','juliaCris'], hijosIsa=['silviaHija','daniIsa'];
 // Los apellidos deducidos no forman parte del nombre acreditado.
 function sugerirApellidos(ids,forma,motivo){
   for(const id of ids)archivo.personas[id].propuesta={forma,motivo};
 }
-sugerirApellidos(['cristinaIsa'],'León','León se deduce del primer apellido de su padre, Javier León Sosa. Falta confirmar los dos apellidos de Cris.');
-sugerirApellidos(['silviaIsa'],'León','Se propone León por su hermana Isabel León. Aún no se han confirmado los apellidos de Silvia.');
+sugerirApellidos(['isabel'],'Ponte','León está confirmado. Ponte se deduce del apellido de su madre, Chari Ponte.');
+sugerirApellidos(['cristinaIsa','silviaIsa'],'León Ponte','Se proponen León por su padre, Javier León Sosa, y Ponte por su madre, Chari Ponte.');
 sugerirApellidos(hijosCris,'… León','León sería el apellido materno por Cris y su padre, Javier León Sosa. Los puntos indican que falta el primer apellido.');
 sugerirApellidos(['daniIsa'],'de Castro León','Se proponen los apellidos de su hermana Silvia de Castro León. Falta confirmar que Dani usa los mismos.');
 sugerirApellidos(hijosEstela,'Ramos Ríos','Se han tomado los primeros apellidos de Alberto Ramos Barrionuevo y Estela Ríos Martín. Falta confirmar el nombre completo.');
 for(const id of ['raquel','anaHija','juliaHija','cristinaIsa','silviaIsa',...hijosIsa,...hijosCris]){
   archivo.personas[id].contexto='Imágenes de contexto familiar.';
+}
+for(const hija of ['cristinaIsa','isabel','silviaIsa']){
+  archivo.filiaciones.push(['javier',hija,'ramaIsabel'],['chari',hija,'madreIsa']);
 }
 archivo.hermandad.push(
   ['isabel','cristinaIsa','ramaIsabel'],['isabel','silviaIsa','ramaIsabel'],['cristinaIsa','silviaIsa','ramaIsabel']);

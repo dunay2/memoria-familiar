@@ -16,7 +16,7 @@
   revisar('javier', 'En el plano de La Aldea',
     'Entre el Ayuntamiento y el colegio de La Palmilla, frente al Cinema X, había unos carrillos de dulces. Allí también se podían conseguir cuentos y novelas. En el plano de La Aldea, el número 6 señala la primera sede del colegio y el 17, la segunda.');
   revisar('javier', 'Javier León Sosa es hijo',
-    'Los padres de Javier eran José León del Pino y Luisa Sosa Suárez. A las hijas de Javier, Cristina e Isabel León, en casa las llaman Cris e Isa. Pedro y Julia son hijos de Cris. Silvia de Castro León y Dani son hijos de Isa. Los cuatro primos tienen una tía que también se llama Silvia, hermana de Cris e Isa.');
+    'Los padres de Javier eran José León del Pino y Luisa Sosa Suárez. Javier y Chari Ponte tienen tres hijas, Cristina, Isabel y Silvia. A las dos primeras en casa las llaman Cris e Isa. Pedro y Julia son hijos de Cris. Silvia de Castro León y Dani son hijos de Isa. Los cuatro primos tienen una tía que también se llama Silvia.');
 
   revisar('oliver', 'Pilar Estrada donó',
     'Entre los posavasos que donó Pilar Estrada hay uno catalogado como Oliver Pub, de Las Palmas de Gran Canaria. En la página 12 del inventario del álbum Fol 48/16 se menciona un dibujo y se indica que el posavasos lleva datos del establecimiento.');

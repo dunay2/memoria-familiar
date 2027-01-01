@@ -133,6 +133,13 @@ function crearParentesco(archivo,g) {
     if(a===b)return {resumen:'Es la misma persona',caminos:[]};
     const directa=relacion(a,b);
     if(directa?.tipo==='pareja')return {resumen:directa.rol,caminos:[camino(directa.rol,[a,b])]};
+    const comunes=[...relaciones.get(a).values()].filter(r=>r.tipo==='hijo'&&relacion(b,r.id)?.tipo==='hijo');
+    if(comunes.length){
+      const quienes=comunes.length===1?genero(comunes[0].id,'un hijo','una hija'):
+        comunes.length+' '+(comunes.every(r=>personas[r.id].genero==='f')?'hijas':'hijos');
+      return {resumen:'Tienen '+quienes+' en común',caminos:comunes.map(({id})=>
+        camino('Por '+g.nombreVisible(id),[a,id,b]))};
+    }
     const caminos=consanguinidad(a,b);
     const afinidad=afinidadTio(a,b,false)||afinidadTio(b,a,true);
     if(afinidad){

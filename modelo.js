@@ -1,6 +1,6 @@
 'use strict';
 // Su posición respecto a los Sánchez Ramos sigue por documentar.
-const nivelesIsa=[['joseLeonP','luisaSosa'],['javier'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
+const nivelesIsa=[['joseLeonP','luisaSosa'],['javier','chari'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
 function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[]}) {
@@ -34,7 +34,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
-  const apellidosVisibles = id => personas[id].apellidos || (personas[id].propuesta ? personas[id].propuesta.forma+'*' : '');
+  const apellidosVisibles = id => {
+    const {apellidos,propuesta}=personas[id];
+    return propuesta ? (apellidos+' '+propuesta.forma+'*').trim() : apellidos;
+  };
   const nombreVisible = id => (personas[id].nombre+' '+apellidosVisibles(id)).trim();
   const repeticiones = new Set(todas.map(nombre).filter((n,i,ns)=>ns.indexOf(n)!==i));
   const etiqueta = id => nombreVisible(id)+(repeticiones.has(nombre(id))?' · '+personas[id].fecha:'');
@@ -96,7 +99,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     hector:['Héctor Cubaldo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
     piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],raquel:['Raquel'],daniel:['Daniel'],
     padreLeon:['Miguelito León','Miguelito'],nestor:['Néstor León','Néstor'],rayko:['Rayko','Raico'],
-    hermanaRayko:['Ithaysa'],isabel:['Isa'],cristinaIsa:['Cris','Cristina'],daniIsa:['Dani'],
+    hermanaRayko:['Ithaysa'],isabel:['Isa'],cristinaIsa:['Cris','Cristina'],chari:['Chari'],daniIsa:['Dani'],
     carmela:['Carmela'],lidia:['Lidia'],pedrin:['Pedrín'],loli:['Loli'],lali:['Lali'],
     lorenza:['Lorenza'],maruca:['Maruca','Mary Cubaldo'],bebito:['Bebito']
   };
@@ -112,6 +115,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     calleMaestro:['Maestro don Bibiano Sánchez Ojeda','noticia del 18 de julio de 2011'],postalBibiano:['calle Bibiano Sánchez Ojeda'],
     actaCalles:['acta municipal del 28 de diciembre de 2023'],valsMiguel:['Playa de La Aldea','guía de La Marciega'],retratoMiguel:['retratos de los dos compositores'],
     tenderete84:['Tenderete'],legados25:['Herencias y Legados'],
+    aspirantes05:['Gaceta del 30 de agosto'],pedro38:['registro de exportadores de 1938'],cabecera38:['cabecera del registro'],juan55:['boletín de octubre de 1955'],
+    nota24:['nota 24'],cancionero22:['Cancionero de La Aldea'],canciones09:['Canciones de La Aldea'],
     istmoFomento:['ficha de Santa Catalina y Las Canteras'],istmoCronicas:['Chano Ceballos','Diario de Las Palmas del 14 de enero de 1895','crónicas de Las Canteras'],
     istmoCarta:['carta náutica de 1879'],istmoBarrio:['Las casas fueron frenando el paso de la arena'],
     elBarrio34:['Gaceta de 1934'],doc49:['documento 49'],anden1922:['fotografía de 1922'],
@@ -293,13 +298,17 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
       trazo('hijo',[[x,-fila],[x,-fila/2],[centro,-fila/2]],[id,'javier']);
     }
     trazo('hijo',[[centro,-fila/2],[centro,0]],[...nivelesIsa[0],'javier']);
+    const madre=2*paso;
     nodo('javier',centro,0);
-    nodo('cristinaIsa',0,fila);
-    nodo('isabel',2*paso,fila);
-    nodo('silviaIsa',3*paso,fila);
-    hijos(centro,0,[['cristinaIsa',0],['isabel',2*paso]]);
-    trazo('hermano',[[0,fila],[2*paso,fila]],['cristinaIsa','isabel']);
-    trazo('hermano',[[2*paso,fila],[3*paso,fila]],['isabel','silviaIsa']);
+    nodo('chari',madre,0);
+    const hijas=[['cristinaIsa',0],['isabel',2*paso],['silviaIsa',3*paso]];
+    for(const [id,x] of [['javier',centro],['chari',madre]]){
+      trazo('hijo',[[x,0],[x,fila/2]],[id,...nivelesIsa[2]]);
+    }
+    for(const [id,x] of hijas){
+      nodo(id,x,fila);
+      trazo('hijo',[[(centro+madre)/2,fila/2],[x,fila/2],[x,fila]],[...nivelesIsa[1],id]);
+    }
     filaHijos(0,fila,['pedroCris','juliaCris']);
     filaHijos(2*paso,fila,['silviaHija','daniIsa']);
   } else if(rama==='hijasDiego'){
