@@ -1,5 +1,5 @@
 'use strict';
-// Su posición respecto a los Sánchez Ramos sigue por documentar.
+// La familia sitúa a Javier y Ana María como primos sin precisar el grado.
 const nivelesIsa=[['joseLeonP','luisaSosa'],['javier','chari'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
@@ -26,12 +26,13 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if (rama === 'ventura') return ['ramos','magdalena','faustina','marina','ventura'];
     if (rama === 'ojedaR') return ['ramos','magdalena','faustina','carmen','pepeO',...familias.ojedaR.hijos];
     if (rama === 'legado') return ['barrionuevoPadre','paco','ana','hector','lorenza','cronista','santiago','carlos'];
-    if (rama === 'primos') return ['magdalena','juan','alcalde'];
+    if (rama === 'primos') return ['magdalena','juan','alcalde','faustina','joseLeonP','luisaSosa','juanS','anaMari','javier','diego','isabel'];
+    if (rama === 'maestrosLeon') return ['joseLL','pedroLL'];
     if (rama === 'llarena') return ['magdalena','juan','ramos',...familias.leon.hijos];
     return [...familias[rama].padres,...familias[rama].hijos];
   };
   const ramaDe = id => miembros('musicosLeon').includes(id)&&id!=='faustina'?'musicosLeon':
-    miembros('yarena').includes(id)?'yarena':
+    miembros('yarena').includes(id)?'yarena':miembros('maestrosLeon').includes(id)?'maestrosLeon':
     id==='antonioS'?'ojeda':id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
@@ -412,12 +413,31 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
       nodo('lali',paso,2*fila);
       nodo('juanA',2*paso,2*fila);
     }
+  } else if(rama==='maestrosLeon'){
+    nodo('joseLL',0,0);
+    nodo('pedroLL',paso,0);
+    trazo('hermano',[[0,0],[paso,0]],['joseLL','pedroLL']);
   } else if(rama==='primos'){
-    nodo('magdalena',0,0);
-    nodo('juan',paso,0);
-    nodo('alcalde',2*paso,0);
-    trazo('hermano',[[0,0],[paso,0]],['juan','magdalena']);
-    trazo('primo',[[paso,0],[2*paso,0]],['juan','alcalde']);
+    // Los dos enlaces de primos son testimonios independientes. No unir
+    // al alcalde con José León del Pino sin una fuente de filiación.
+    const izq=paso/2, der=2*paso;
+    nodo('magdalena',izq,0);
+    nodo('juan',izq+paso,0);
+    nodo('alcalde',izq+2*paso,0);
+    trazo('hermano',[[izq,0],[izq+paso,0]],['juan','magdalena']);
+    trazo('primo',[[izq+paso,0],[izq+2*paso,0]],['juan','alcalde']);
+    nodo('faustina',izq,fila);
+    trazo('hijo',[[izq,0],[izq,fila]],['magdalena','faustina']);
+    filaHijos(izq,fila,['juanS','anaMari']);
+    for(const [id,x] of [['joseLeonP',der-paso/2],['luisaSosa',der+paso/2]]){
+      nodo(id,x,fila);
+      trazo('hijo',[[x,fila],[x,1.5*fila],[der,1.5*fila]], [id,'javier']);
+    }
+    nodo('javier',der,2*fila);
+    trazo('hijo',[[der,1.5*fila],[der,2*fila]],['joseLeonP','luisaSosa','javier']);
+    trazo('primo',[[paso,2*fila],[der,2*fila]],['anaMari','javier']);
+    filaHijos(paso,2*fila,['diego']);
+    filaHijos(der,2*fila,['isabel']);
   } else if(rama==='legado'){
     const x=.75*paso;
     nodo('barrionuevoPadre',x+paso/2,0);

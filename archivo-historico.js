@@ -853,7 +853,7 @@
   callePaco.acceso='testimonio';
   archivo.fuentes.testimonio[2]+=' En su comentario del 1 de noviembre de 2012, José Antonio Ramos identifica a su abuelo Francisco Ramos León como el homenajeado en la calle Paco Ramos.';
   P.paco.biografia+=' Según dejó escrito su nieto José Antonio, en los años ochenta le dedicaron la calle Don Paco Ramos en La Aldea.';
-  P.cronista.biografia+=' Fue él quien dejó por escrito que la calle Don Paco Ramos llevaba el nombre de su abuelo.';
+  P.cronista.biografia+=' El hijo, José Antonio Ramos, dejó por escrito que la calle Don Paco Ramos llevaba el nombre de su abuelo.';
   hito(1980,1989,'Una calle para don Paco Ramos','Su nieto José Antonio sitúa en esta década la dedicación de una calle de La Aldea a Francisco Ramos León.','paco cronista','aldea','testimonio','epoca11','Testimonio del nieto');
   Object.assign(archivo.hitos.at(-1),{historia:'callePaco',otras:['donPacoCalle','orquestas']});
   for(const [id,destinos] of Object.entries({
@@ -1119,6 +1119,124 @@
     {fichero:'furel',ref:'furel',personas:['alberto'],pie:'Alberto Ramos Barrionuevo, compositor del tango Furel.'},
     {fichero:'hector-1953',ref:'hectorPasodoble',personas:['hector'],pie:'José Antonio Ramos Barrionuevo, autor de No te olvido, mi España.'}
   ];
+  // Solo el testimonio de Diego une a Javier con Ana María. La escuela y los
+  // partidos explican el entorno, pero no dan el grado de parentesco.
+  archivo.fuentes.futbolJavier=['Javier, primo de Ana María, y los partidos con Juan','Testimonio de Diego Javier Ríos Sánchez',
+    'Diego recuerda que Javier León Sosa, el padre de Isa, era primo de su madre, Ana María Sánchez Ramos. Cuando era joven jugaba al fútbol con Juan Sánchez Ramos, hermano de Ana María. Diego no precisa el grado, el campo ni el equipo.'];
+  archivo.primos.push(['anaMari','javier','futbolJavier']);
+  P.anaMari.biografia+=' Entre sus primos, Diego recuerda a Javier León Sosa, el padre de Isa.';
+  P.javier.biografia+=' En casa de Diego lo recuerdan como primo de Ana María Sánchez Ramos. De joven jugaba al fútbol con Juan, el hermano mayor de Ana María.';
+  P.juanS.biografia+=' De joven jugaba al fútbol con Javier León Sosa, el padre de Isa.';
+  P.isabel.biografia+=' Diego recuerda que el padre de Isa y su madre, Ana María Sánchez Ramos, eran primos.';
+  for(const id of ['anaMari','javier','juanS','isabel'])P[id].fuentes.push('futbolJavier');
+  relato('futbolJavier','Javier y Juan, compañeros de fútbol','La Aldea · Los años del colegio',
+    'javier-colegio-1959 imperio cascajosc javier-colegio-2024','javier juanS anaMari isabel magdalena faustina diego joseLeonP luisaSosa',
+    'futbolJavier javierColegio javierPromocion padresJavier seis familia',[
+      'En casa de Diego, al hablar de Javier León Sosa, salen dos recuerdos. Era primo de Ana María Sánchez Ramos. Y de jovencito jugaba al fútbol con Juan Sánchez Ramos, el hermano mayor de Ana María. Al cabo de los años, Javier sería el padre de Isa.',
+      'En la fotografía del 15 de agosto de 1959, Javier está de pie, el segundo por la izquierda. Acababa de terminar el bachillerato con la primera promoción del Sagrado Corazón de Jesús. Juan, nacido en 1942, tenía por entonces unos diecisiete años.',
+      'En La Aldea había un llano junto a La Sociedad que servía para las clases de Educación Física y para jugar al fútbol. Francisco Suárez Moreno recordaba el gentío que acudió allí a ver al San Nicolás enfrentarse al Imperio. Era un niño y aún se acordaba del gol del empate, obra de Fefo Navarro Casas.',
+      'En 1960, los domingos del llano de Los Calixtos se los repartían los Estudiantes, del colegio, y los Aparceros, con jugadores del resto del pueblo. En una foto sin fecha, los jugadores del Imperio posan en dos filas. El pie de foto solo da el nombre del equipo.',
+      'Del lado de Ana María, la rama León pasa por su madre, Faustina Ramos León, y por su abuela, María Magdalena León Llarena. Del lado de Javier están sus padres, José León del Pino y Luisa Sosa Suárez. En el árbol, la línea de primos reúne a Ana María y Javier.'
+    ],'El parentesco procede de Diego. El grado y los antepasados comunes siguen abiertos. La fotografía del Imperio carece de nombres y fecha. No tenemos identificado el equipo ni el campo de Javier y Juan.');
+  historiaDe('futbolJavier').relacionados=['leonLlarena','javier','cuentas'];
+  historiaDe('futbolJavier').ilustraciones=['cascajosc','javier-colegio-2024'];
+  documento('imperioAldea','futbolJavier','javier juanS','foto','La Aldea · sin fecha','Los jugadores del Imperio','Artevirgo · 29 de marzo de 2006',
+    'Una formación del Imperio. El pie identifica el equipo y deja sin identificar a los jugadores.','https://artevirgo.blogia.com/2006/032902-el-equipo-imperio.php');
+  documento('cascajosFutbol','futbolJavier','javier juanS','foto','La Aldea · hacia 1957–1958','El San Nicolás frente al Imperio','Francisco Suárez Moreno · Artevirgo · 25 de septiembre de 2006',
+    'El cronista recuerda un empate a un gol en el llano de Los Calixtos. La foto que acompaña el texto es del campo de Los Cascajos. Son dos escenarios distintos.','https://artevirgo.blogia.com/2006/092501-paisajes-en-el-recuerdo-iii-los-cascajos-el-san-nicolas-y-el-imperio.php');
+  documento('estudiantesAparceros','futbolJavier','javier juanS','registro','Los Calixtos · 1960','Los domingos de los Estudiantes y los Aparceros','Francisco Suárez Moreno · El Colegio Libre Adoptado · 2004 · pp. 152–153',
+    'Suárez Moreno describe los partidos de 1960 y el origen de la Unión Deportiva San Nicolás. La foto de la página siguiente no identifica a Javier ni a Juan.','https://mdc.ulpgc.es/files/original/93ab10e57acb40e53ec9c63d7a4bea1f44e43537.pdf#page=149');
+  imagenPublicada('imperio.jpg','imperioAldea','Artevirgo · 29 de marzo de 2006','futbolJavier','El equipo Imperio de La Aldea','Sin fecha · Publicada en 2006','Artevirgo · Fotógrafo sin identificar',
+    'Los jugadores del Imperio posan en dos filas. El pie de la foto no da los nombres. Imagen de contexto del fútbol aldeano.');
+  imagenPublicada('cascajosc.jpg','cascajosFutbol','Artevirgo · 25 de septiembre de 2006','futbolJavier','La Aldea y el campo de Los Cascajos','Publicada en 2006','Artevirgo · Fotógrafo sin identificar',
+    'Desde Los Cascajos, con el campo en primer plano, el cronista vuelve en su relato a los partidos de Los Calixtos.','Del lugar');
+  for(const id of ['javier','juanS'])P[id].fotos.push('imperio','cascajosc');
+  historiaDe('javier').relacionados=[...new Set(['futbolJavier',...(historiaDe('javier').relacionados||[]),'cuentas'])];
+  hito(1960,0,'Los domingos de fútbol en Los Calixtos','Los Estudiantes y los Aparceros se enfrentaban cada domingo. La familia recuerda a Javier y Juan jugando juntos, sin precisar el año ni el equipo.','javier juanS','aldea','estudiantesAparceros','imperio','Contexto histórico');
+  Object.assign(archivo.hitos.at(-1),{historia:'futbolJavier',otras:['futbolJavier','cascajosFutbol']});
+
+  // José y Pedro son hermanos entre sí. No se asignan padres ni se enlazan
+  // como hermanos de Magdalena y Juan solo por coincidir los dos apellidos.
+  persona('joseLL','José','León Llarena','m',0,'Maestro · Moya','moya',
+    'José y su hermano Pedro estudiaron en la Escuela Normal de Las Palmas. En la lista de aspirantes de 1905 aparecen seguidos. En 1919 la Gaceta computó a José León Llarena más de tres años como interino. En 1923 el periódico de los maestros lo sitúa en Caboverde, en Moya. En el anuario de 1927 el nombre del maestro está justo debajo del del cura, Juan León Llarena.',
+    'moya villa','normal aspirantes05','José de León y Llarena · maestro de Caboverde');
+  persona('pedroLL','Pedro','León Llarena','m',0,'Maestro · La Plaza','aldea',
+    'Pedro y José León Llarena eran hermanos. En el curso de 1890 a 1891, Pedro tuvo que dejar la escuela de Mogán. Después de varios meses sin cobrar, volvió a casa de sus padres en La Aldea. Más tarde enseñó en la escuela de La Plaza. El anuario de 1927 lo sitúa en San Nicolás como maestro nacional.',
+    'plaza pueblo','normal aspirantes05 escuelaPedro prensaPedro','Pedro de León y Llarena · maestro de Mogán');
+  archivo.hermandad.push(['joseLL','pedroLL','normal']);
+  archivo.fuentes.normal[3]=archivo.fuentes.normal[3].replace('#page=30','#page=31');
+  archivo.fuentes.prensaPedro[2]='La noticia enumera a los maestros de los que aún no se había recibido el oficio de apertura de las clases de adultos. Pedro León Llarena está en esa relación. El aviso trata del trámite administrativo.';
+  archivo.documentos.find(d=>d.ref==='prensaPedro').nota=archivo.fuentes.prensaPedro[2];
+  for(const [ref,ids] of [['aspirantes05',['joseLL','pedroLL']],['prensaPedro',['pedroLL']],['escuelaPedro',['pedroLL']]]){
+    archivo.documentos.find(d=>d.ref===ref).personas.push(...ids);
+  }
+  archivo.recortes.find(c=>c.ref==='aspirantes05').personas.push('joseLL','pedroLL');
+  archivo.documentos.push({ref:'normal',personas:['joseLL','pedroLL','magdalena','juan','ramos'],historia:'leonLlarena',tipo:'registro',lugar:'Las Palmas · 1887–1888',nota:archivo.fuentes.normal[2]});
+  relato('leonLlarena','Los hermanos León Llarena','La Aldea, Mogán y Moya · 1888–1927',
+    'juan-leon-llarena moya plaza villa','magdalena juan joseLL pedroLL ramos alcalde faustina anaMari javier joseLeonP',
+    'familia registro normal aspirantes05 escuelaPedro prensaPedro librosAldea archivoAPSNT futbolJavier tierras',[
+      'En la familia de Faustina, los León Llarena eran su madre y su tío. María Magdalena León Llarena era sastre. Juan León Llarena, el cura León, formó la primera banda de música del pueblo. A los dos los recuerda la familia como hermanos.',
+      'Al pasar las páginas de la historia del colegio aparecen otros dos hermanos con los mismos apellidos. Francisco Suárez Moreno los llama José y Pedro y los sitúa en la Escuela Normal de Las Palmas en 1888, un año después de Francisco Ramos Díaz, el hombre con quien se casaría Magdalena.',
+      'Pedro salió de La Aldea para enseñar en Mogán. En el curso de 1890 a 1891, el Ayuntamiento estaba tan endeudado que dejó de pagar al maestro. Pasaron los meses y Pedro acabó por volver a casa de sus padres en La Aldea. Años después enseñó en la escuela de La Plaza.',
+      'En 1905, los dos hermanos volvieron a coincidir en una lista de nueve aspirantes a escuelas de niños en Canarias. Pedro tenía el número cuatro y José el cinco. Cerraba la relación, con el nueve, Francisco Ramos Díaz.',
+      'La primera vez que encontramos juntos los nombres de Juan y José en estos documentos es en un acta de San Nicolás del 8 de mayo de 1910. Los dos figuran como interventores. Diecisiete años después basta abrir el anuario por Moya. Debajo del nombre de Juan León Llarena, el cura, se lee el de José León Llarena, el maestro. Cuatro páginas más adelante, el maestro de San Nicolás es Pedro.',
+      'En la historia de la familia, el hilo sigue por Faustina y por su hija Ana María. Diego recuerda que su madre y Javier León Sosa eran primos. Para remontar la otra rama, el nombre que nos lleva una generación más atrás es el del padre de Javier, José León del Pino.'
+    ],'La familia identifica a Magdalena y Juan como hermanos. El cronista identifica a José y Pedro como hermanos. Para reunir a los cuatro hace falta cotejar los nombres de sus padres. La boda de Magdalena y Francisco, situada el 18 de mayo de 1892 por la genealogía familiar, es una pista para buscarlos.');
+  historiaDe('leonLlarena').relacionados=['futbolJavier','cuentas','pleito','callePaco'];
+  historiaDe('leonLlarena').ilustraciones=['plaza','villa'];
+  documento('magdalenaFS','leonLlarena','magdalena ramos','registro','La Aldea · 18 de mayo de 1892',
+    'María Magdalena León Llarena en el árbol colaborativo','FamilySearch · GPZL-BZK',
+    'La ficha recoge la boda con Francisco Ramos Díaz y cinco hijos. En la consulta pública no figuran padres ni hermanos y el contador de fuentes está a cero. La fecha es una pista para buscar la partida.','https://ancestors.familysearch.org/es/GPZL-BZK/mar%C3%ADa-magdalena-le%C3%B3n-llarena-');
+  documento('pedroMogan','leonLlarena','pedroLL','registro','Mogán · 1890–1891','El regreso de Pedro a casa de sus padres',
+    'Francisco Suárez Moreno · Mogán, de pueblo aislado a cosmopolita · 1997 · pág. 108',
+    'La crisis de las cuentas municipales dejó a Pedro León Llarena sin cobrar. Volvió con sus padres a La Aldea. La página no los nombra.','https://www.saltodelpastorcanario.org/web/wp-content/uploads/2026/05/Mog%C3%A1ndPuebloAisladoaCosmopolita-FranciscoSu%C3%A1rezMoreno-EdAytodMog%C3%A1n-MemoriaDigitCanariasULPGC-Mog%C3%A1nLAldeaSN-GC-ArchDocFSPC1997..pdf#page=110');
+  documento('joseInterino','leonLlarena','joseLL','registro','Gran Canaria · 9 de mayo de 1919','José encabeza la relación de maestros interinos',
+    'Gaceta de Madrid · anexo 1 · pág. 480',
+    'Se computan tres años, cuatro meses y diecisiete días de servicios interinos a José León Llarena. La lista recoge solicitudes de plaza en propiedad.','https://www.boe.es/gazeta/dias/1919/05/09/pdfs/C00473-00488.pdf#page=8');
+  documento('joseTelde','leonLlarena','joseLL','registro','Partido de Telde · 1918','Las cuentas de las clases de adultos',
+    'La Voz del Magisterio Canario · 16 de noviembre de 1922 · pág. 8',
+    'En una relación sobre el segundo semestre de 1918 figuran Francisco Ramos y José León Llarena en el partido de Telde. A Francisco le falta el segundo apellido.','https://pandora02.bbtk.ull.es/pdf.raw?lang=es&page=8&query=id%3A0000294865&view=hemeroteca#page=1');
+  for(const [ref,ids,lugar,titulo,origen,nota,pagina,numero] of [
+    ['leonActa10','juan joseLL','San Nicolás · 8 de mayo de 1910','Dos interventores con los mismos apellidos','Boletín Oficial de Canarias · 18 de mayo de 1910 · pág. 3','En el acta de San Nicolás aparecen seguidos Juan León Llarena y José León Llarena. No indica su filiación ni sus oficios.',3,'0002129494'],
+    ['leonLista11','alcalde gonzalez ramos joseLL','San Nicolás · 1911','Dos Franciscos en la misma lista','Boletín Oficial de Canarias · 24 de marzo de 1911 · pág. 2','José León Martín figura entre los concejales. Entre los mayores contribuyentes se leen Francisco Ramos González, Francisco Ramos Díaz, José León Llarena, Nicolás Sosa Suárez y Pedro Sosa Suárez. La relación no especifica parentescos.',2,'0002130169'],
+    ['leonEdicto11','alcalde joseLL','San Nicolás · 27 de marzo de 1911','El alcalde y el secretario de San Nicolás','Boletín Oficial de Canarias · 21 de abril de 1911 · pág. 2','El edicto distingue al alcalde José León Martín del secretario José León Llarena. La identidad del secretario con el maestro del mismo nombre está por cotejar.',2,'0002130224'],
+    ['joseMoya23','joseLL','Caboverde · Moya','Los papeles del maestro de Caboverde','El Eco del Magisterio Canario · 22 de marzo de 1923 · pág. 9','La sección administrativa de Primera Enseñanza pidió documentos para completar el expediente personal de José León Llarena, en Caboverde.',9,'0000018506'],
+    ['leonMoya27','juan joseLL','Moya · 1927','Juan y José en dos renglones consecutivos','Anuario General de las Islas Canarias · 1927 · pág. 373','El anuario identifica al cura Juan León Llarena y al maestro nacional José León Llarena en Moya. La cercanía en la página corresponde a los cargos.',373,'0000295634'],
+    ['pedroAldea27','pedroLL','San Nicolás · 1927','Pedro, maestro nacional de San Nicolás','Anuario General de las Islas Canarias · 1927 · pág. 377','En el mismo anuario que recoge los nombres de Juan y José en Moya, la ficha de San Nicolás identifica al maestro Pedro León Llarena.',377,'0000295634']
+  ])documento(ref,'leonLlarena',ids,'registro',lugar,titulo,origen+' · Biblioteca de la ULL',nota,
+    'https://veda.bbtk.ull.es/pdf.raw?lang=es&page='+pagina+'&query=id%3A'+numero+'&view=hemeroteca#page=1');
+  for(const [fichero,ref,pendiente=false,pie=archivo.fuentes[ref][2]] of [
+    ['leon-llarena-pedro-mogan-1890','pedroMogan'],
+    ['san-nicolas-1910-05-18-interventores','leonActa10',true],
+    ['san-nicolas-1911-03-24-concejales','leonLista11',true],
+    ['san-nicolas-1911-04-21-autoridades','leonEdicto11',true],
+    ['leon-llarena-jose-1919','joseInterino'],
+    ['leon-llarena-jose-1922-encabezado','joseTelde',false,'Primera columna. La Sección de Primera Enseñanza de Gran Canaria enumera las cuentas de material recibidas.'],
+    ['leon-llarena-jose-1922','joseTelde'],
+    ['leon-llarena-pedro-1922','prensaPedro'],
+    ['eco-magisterio-1923-03-22-moya','joseMoya23'],
+    ['moya-1927-anuario-p373-leon','leonMoya27'],
+    ['san-nicolas-1927-anuario-p377-pedro-leon','pedroAldea27']
+  ]){
+    const personas=ref==='prensaPedro'?['pedroLL']:archivo.documentos.find(d=>d.ref===ref).personas;
+    archivo.recortes.push({fichero,ref,personas,historia:'leonLlarena',pie,pendiente});
+  }
+  P.juan.biografia+=' En el anuario de Moya de 1927, justo debajo de su nombre figura un maestro llamado José León Llarena.';
+  P.alcalde.biografia+=' En 1911 firmó otro edicto junto al secretario José León Llarena.';
+  const calle=historiaDe('callePaco');
+  calle.parrafos.splice(2,0,'En marzo de 1911, el boletín oficial reunió en una sola columna a dos vecinos llamados Francisco Ramos González y Francisco Ramos Díaz. Los dos figuraban entre los mayores contribuyentes de San Nicolás. El documento recoge sus nombres, pero no dice si eran padre e hijo.');
+  calle.fuentes.push('leonLista11');
+  calle.relacionados=[...new Set(['leonLlarena',...(calle.relacionados||[])])];
+  hito(1890,1891,'Pedro regresa a casa de sus padres','Tras meses sin cobrar en la escuela de Mogán, Pedro León Llarena regresa a La Aldea.','pedroLL','aldea','pedroMogan','pueblo','Crónica local');
+  archivo.hitos.at(-1).historia='leonLlarena';
+  hito(1927,0,'Los León Llarena en el anuario','En Moya, Juan es el cura y José el maestro. En San Nicolás enseña Pedro.','juan joseLL','moya','leonMoya27','moya','Anuario');
+  Object.assign(archivo.hitos.at(-1),{historia:'leonLlarena',otras:['pedroAldea27']});
+  hito(1927,0,'Pedro en la escuela de San Nicolás','El anuario de las islas recoge el nombre de Pedro León Llarena en la ficha del municipio.','pedroLL','aldea','pedroAldea27','plaza','Anuario');
+  archivo.hitos.at(-1).historia='leonLlarena';
+  documento('escorialJavier','javier','javier','registro','Playa del Inglés · recuerdo publicado en 2026','El cartel del futuro Hotel Escorial','Pedro José Franco López · testimonio de Rafael Vicente Armas Rodríguez · 14 de marzo de 2026',
+    'Rafael Vicente Armas Rodríguez atribuye a un Javier León Sosa su entrada en la hostelería. Su primer encargo fue preparar y colgar el anuncio de la futura construcción del hotel. El artículo no nombra a sus familiares.','https://pedrojosefrancolopez.blogspot.com/2026/03/rafael-vicente-armas-rodriguez.html');
+  historiaDe('javier').parrafos.push('En otro recuerdo, esta vez en Playa del Inglés, el nombre de Javier León Sosa aparece ligado a una farola. Rafael Vicente Armas Rodríguez cuenta que un hombre de ese nombre le abrió las puertas de la hostelería. Su primer encargo fue diseñar y colgar allí un cartel que anunciaba la construcción del Hotel Escorial.');
+  historiaDe('javier').nota='Los pies de foto identifican a Javier en las dos reuniones del colegio. El relato sobre el Hotel Escorial coincide en nombre y apellidos. Falta una segunda referencia para saber si era el padre de Isa.';
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1141,7 +1259,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

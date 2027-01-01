@@ -71,7 +71,14 @@ for(const id of ['cristinaIsa','isabel','silviaIsa']){
   comprobar(id,'chari','Madre',id+'/chari');
 }
 comprobar('daniIsa','chari','Abuela materna','daniIsa/isabel/chari');
-assert.equal(comparar('diego','isabel').caminos.length,0);
+comprobar('anaMari','javier','Primo','anaMari/javier');
+comprobar('javier','anaMari','Prima','javier/anaMari');
+comprobar('diego','isabel','Parentesco indirecto','diego/anaMari/javier/isabel');
+assert.equal(comparar('diego','isabel').caminos[0].pasos[1].fuente,'futbolJavier');
+comprobar('joseLL','pedroLL','Hermano','joseLL/pedroLL');
+for(const a of ['pedroLL','joseLL'])for(const b of ['juan','magdalena','javier','joseLeonP']){
+  assert.equal(comparar(a,b).caminos.length,0);
+}
 assert.equal(comparar('isabel','isabel').caminos.length,0);
 assert.equal(comparar('desconocido','isabel').caminos.length,0);
 
