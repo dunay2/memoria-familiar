@@ -6,13 +6,13 @@ const portadas=[
   ['istmo','istmo','Guanarteme, 1880','46%'],
   ['puerto-habana-1921','cuarentena','La Habana, 1921','50%'],
   ['epoca10','almacen','Las cajas de tomates','46%'],
-  ['balcon','cartero','El camino del cartero','43%'],
+  ['jinete-anden-1922','cartero','El jinete del Andén Verde','54%'],
   ['reina','reina','El colegio de Paco','46%'],
   ['epoca11','maestros','Maestros de La Aldea','55%'],
   ['playa04','oliver','Las Canteras y el Oliver','51%'],
   ['charca','pianos','Los músicos de La Aldea','54%'],
   ['ingles8','muelle','El antiguo muelle','46%'],
-  ['cafe-agaete','cartero','Café de Agaete','43%']
+  ['javier-colegio-1959','javier','La primera promoción, 1959','34%']
 ];
 
 function crearPortada(){

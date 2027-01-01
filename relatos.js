@@ -69,7 +69,7 @@
   revisar('oficios', 'Dos de las hijas del matrimonio',
     'En casa, las hijas de Francisco y María Magdalena tenían nombres más cortos. A Marina, la mujer de Paco Ventura, los sobrinos le decían Marinita o Titi Marina. A María del Carmen, la mujer de Pepe Ojeda, la llamaban Titi Carmen.');
   revisar('anden', 'En la familia de Bibiano Sánchez Ojeda',
-    'Antes de que hubiera carretera, el camino del cartero se apartaba del mar. Diego recuerda que su abuelo, Papá Juan, lo recorría a pie con él hasta Agaete. También recuerda una imagen de un hombre con un burro por la montaña. La foto de 1922 atribuida al Andén Verde se parece a esa escena. ¿Será la misma?');
+    'Antes de que hubiera carretera, el camino del cartero se apartaba del mar. Diego recuerda que su abuelo, Papá Juan, lo recorría a pie con él hasta Agaete. En la fotografía del Andén Verde, el hombre a caballo bordea el risco. Papá Juan y el cartero seguían el camino del interior.');
   revisar('flintstones', 'El nombre de José aparece',
     'Según cuenta la familia, el organista de aquel grupo era José Antonio Ramos. Años después, al escribir sobre su padre, Héctor Cubaldo, dejó una lista con los nombres de los doce hijos de Paco y Ana María.');
   revisar('beneficencia', 'En 1925 Francisco figuraba',

@@ -197,3 +197,14 @@
   .arbol #sheet .cover img { transition: none; }
   .arbol #sheet .cover:hover img { transform: none; }
 }
+
+#page-title{overflow-wrap:anywhere;text-wrap:balance}
+.historias .opening .storypic:has(img[src$="jinete-anden-1922.webp"]){aspect-ratio:1200/1969;height:auto;max-height:520px}
+.historias .opening figure:has(img[src$="jinete-anden-1922.webp"]){width:min(100%,317px);justify-self:center}
+.historias .credito-foto{display:inline-block;margin-top:3px;font-size:.92em;font-weight:500}
+.historias .credito-foto a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.copias-foto{display:flex;flex-wrap:wrap;gap:6px}
+.copias-foto button{padding:0;border-radius:6px;overflow:hidden}
+.copias-foto img{width:115px;height:80px;object-fit:contain;display:block;background:var(--tinta)}
+.fototeca .tile img[src$="miguel-leon-martin.png"],.cover img[src$="miguel-leon-martin.png"]{object-fit:contain;background:#142f40}
+.fototeca .tile img[src$="jinete-anden-1922.webp"]{object-position:center 55%}

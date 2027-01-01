@@ -57,7 +57,7 @@ const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
 const disponerPortada=crearPortada();
-const allPhotos=[...new Set(['carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
+const allPhotos=[...new Set(['jinete-anden-1922','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
@@ -202,7 +202,9 @@ function render() {
   $('#layout').className='layout '+v;
   $('#sheet').hidden=v==='archivo';
   $('#sheet').setAttribute('aria-label',v==='arbol'?'Ficha de la persona seleccionada':v==='historias'?'Índice de historias':'Detalle de los acontecimientos');
-  $('#page-title').textContent={arbol:({familiaAna:'Ana María y sus descendientes',familiaJose:'José, Estela y sus hijos',musicosLeon:'Los León · tres generaciones',hijasDiego:'Diego y Raquel',yarena:'Javier León y Chari Ponte',rios:'Familia Ríos Sánchez',riosMartin:'Familia Ríos Martín',ojedaR:'Titi Carmen y Pepe',doble:'Primos por los dos lados',estela:'Alberto y Estela',navas:'Mari Lola y Navas',sanchez:'Familia Sánchez Ramos',ojeda:'Familia Sánchez Ojeda',abuelos:'Los cuatro abuelos',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia'})[r]||'Familia Ramos León',historias:'Historias de familia',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
+  const titulo=$('#page-title');
+  titulo.removeAttribute('title');
+  if(v!=='arbol')titulo.textContent={historias:'Historias de familia',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
   $('#meta').innerHTML={
     arbol:`${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='primos'?'1 generación':r==='yarena'?nivelesIsa.length+' generaciones':new Set(ids.map(i=>P[i].generacion).filter(n=>n!==7)).size+' generaciones'} <em></em> ${icon('pin',16)} ${['doble','estela','navas','rios','riosMartin','musicosLeon','hijasDiego','familiaAna','familiaJose','yarena'].includes(r)?'Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':'Gran Canaria y Cuba'}`,
     tiempo:`${icon('time',16)} ${events.length} acontecimientos <em></em> ${desde} – ${hasta}`,
@@ -213,8 +215,8 @@ function render() {
   const recientes=$('#recientes');
   recientes.hidden=v!=='arbol';
   if(!recientes.hidden){
-    const novedades=['istmo','cuarentena','maestros','almacen'];
-    recientes.innerHTML=`<div class="encabezado-recientes"><h2>Historias del archivo</h2><button class="inline" data-story="istmo">Ver las ${stories.length} historias ${icon('right',16)}</button></div>
+    const novedades=stories.slice(0,4).map(h=>h.id);
+    recientes.innerHTML=`<div class="encabezado-recientes"><h2>Historias del archivo</h2><button class="inline" data-story="${stories[0].id}">Ver las ${stories.length} historias ${icon('right',16)}</button></div>
       <div class="seleccion-recientes">${novedades.map(id=>storyButton(stories.find(h=>h.id===id))).join('')}</div>`;
   }
   disponerPortada(v==='arbol');
@@ -223,7 +225,6 @@ function render() {
     if(state.raiz){
       const {nodos,niveles}=dibujarAncestros(state.raiz,g,false,false,state.limite||Infinity);
       const total=new Set(nodos.map(n=>n.id)).size-1;
-      $('#page-title').textContent='Ancestros de '+g.nombreVisible(state.raiz);
       $('#meta').innerHTML=total?`${icon('people',16)} ${total} ${total===1?'ancestro':'ancestros'} <em></em> ${icon('layers',16)} ${niveles+1} generaciones`:'Aún no constan los padres en esta ficha.';
     }
     $('#meta').insertAdjacentHTML('beforeend',explorador.referencia());
@@ -469,10 +470,15 @@ function buildGraph() {
 function revealNode(n) {if(n)surface.reveal(n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight)}
 function revealSelected() {revealNode($('#graph .node.on'))}
 function syncTree(){
+  const titulo=$('#page-title');
+  const familia=g.tituloFamilia(state.id);
+  if(titulo.textContent!==familia)titulo.textContent=familia;
+  if(familia.endsWith('*'))titulo.title=P[state.id].propuesta.motivo;
+  else titulo.removeAttribute('title');
   explorador.sincronizar();
   const boton=$('#left [data-ancestros]');
   if(boton)boton.title='Ancestros de '+g.nombreVisible(state.id);
-  document.title=(state.raiz?'Ancestros de '+g.nombreVisible(state.raiz):g.etiqueta(state.id))+' · Memoria familiar';
+  document.title=(state.raiz?'Ancestros de '+g.nombreVisible(state.raiz)+' · '+g.etiqueta(state.id):g.etiqueta(state.id))+' · Memoria familiar';
   document.querySelectorAll('#left [data-person]').forEach(n=>{
     n.classList.toggle('on',n.dataset.person===state.id);
     n.setAttribute('aria-pressed',String(n.dataset.person===state.id));
@@ -1073,7 +1079,7 @@ function renderStories(){
     ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
   const figure=p=>`<figure><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
-    <figcaption>${p.titulo} · ${p.fecha}</figcaption></figure>`;
+    <figcaption>${p.titulo} · ${p.fecha}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
   const narrar=texto=>conEnlaces(texto,r.personas,r.fuentes);
   const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref));
   const portada=r.id==='elLasso'?muestras.shift():null;

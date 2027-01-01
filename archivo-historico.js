@@ -10,6 +10,15 @@
     for(const id of personas)P[id].fuentes.push(ref);
   }
 
+  // La fuente enlaza la página con su pie editorial. Varias imágenes pueden
+  // proceder de la misma página sin compartir autor, fecha ni protagonistas.
+  function imagenPublicada(archivoLocal,ref,pagina,historia,titulo,fecha,autor,texto,tipo='De época'){
+    const id=archivoLocal.split('.')[0];
+    originales[id]=archivo.fuentes[ref][3];
+    foto(id,titulo,fecha,autor,texto,'Sin licencia abierta indicada',tipo);
+    Object.assign(archivo.fotos[id],{src:'photos/'+archivoLocal,ref,pagina,historia});
+  }
+
   relato('elLasso','Gloria y Carmen en el colegio León','El Lasso · Las Palmas de Gran Canaria','barrio paseo','gloriaS carmenLeon','leonFamilia colegioLeon maestrosCasa',[
     'Diego recuerda que su tía Gloria Sánchez Ramos y Carmen León trabajaron juntas en el colegio León. Gloria era la quinta de los seis hijos de Bibiano y Faustina. Carmen era hija de Miguelito León, el de la horchatería de La Aldea.',
     'En una misma página del BOE de 1991 se leen dos nombres muy parecidos. Uno es el colegio León y Castillo. El otro, el que recuerda la familia, figura como León, con el código 35002901. En aquellos años se impartía la Educación General Básica, conocida como EGB.',
@@ -150,14 +159,14 @@
   documento('juanMayo46','jose','juanRios','registro','Las Palmas · mayo de 1946','La nota de Juan Ríos Martín en mayo de 1946','BOE de 10 de mayo de 1946 · pág. 4006, n.º 1.461','En la relación provisional del tribunal de Las Palmas obtuvo 10,89 puntos. El nombre, tribunal y puntuación coinciden en junio. Queda por saber si era el abuelo de Diego.','https://www.boe.es/gazeta/dias/1946/05/10/pdfs/BOE-1946-130.pdf#page=22');
   documento('juanEscalafon59','jose','juanRios','registro','Las Palmas · diciembre de 1959','El número 47.112-38 del escalafón','BOE de 4 de diciembre de 1959 · pág. 15495','Los tres nombres inmediatamente anteriores coinciden en el mismo orden con la lista de volantes de junio de 1958. La coincidencia apunta al maestro nacido en 1934. La lista no da el nombre de su familia.','https://www.boe.es/gazeta/dias/1959/12/04/pdfs/BOE-1959-290.pdf#page=15');
   historiaDe('jose').parrafos.push('Una manera de distinguirlos es leer también las filas vecinas. En mayo y junio de 1946 se repite la nota de 10,89 del opositor de Las Palmas. En la lista de 1958 el otro Juan viene después de tres compañeros que vuelven a precederlo, en el mismo orden, en el escalafón de diciembre de 1959.');
-  relato('cartero','Papá Juan y el camino del cartero','La Aldea · Tirma · Agaete','cafe-agaete anden balcon','bibiano faustina','caminoCartero viaAldea nuevaVia',[
-    'Diego recuerda dos escenas. En una, su abuelo Bibiano Sánchez Ojeda, Papá Juan, cruza la montaña a pie con el cartero hasta Agaete. La otra es una fotografía en la que un hombre va con un burro por el risco. ¿Quién era el hombre y por dónde pasaba?',
-    'En una fotografía de 1922 atribuida al Andén Verde, el jinete da la espalda a la cámara. Monta un animal claro y se acerca al recodo de una senda bajo la roca. La ficha de OldPik lo etiqueta como caballo. No da el nombre del hombre. El parecido con la escena que recuerda Diego es una pista.',
-    'El antiguo camino entre El Risco y La Aldea pasaba por el interior. Tirma era uno de los puntos de paso. En una etapa del servicio los carteros de los dos pueblos se encontraban allí para intercambiar las valijas. La carretera que se abrió más tarde tomó otro rumbo, junto al mar.',
+  relato('cartero','Papá Juan y el camino del cartero','La Aldea · Tirma · Agaete','jinete-anden-1922 cafe-agaete anden balcon','bibiano faustina','caminoCartero viaAldea nuevaVia',[
+    'El jinete va de espaldas. A la derecha se levanta la pared de roca y, un poco más allá, el camino desaparece en una curva. Al ver al hombre a caballo en el Andén Verde, Diego se acuerda de un viaje que su abuelo hacía a pie. Papá Juan acompañaba al cartero hasta Agaete.',
+    'Para seguir los pasos de Bibiano Sánchez Ojeda hay que dejar la costa de la fotografía y subir hacia Tirma.',
+    'Por allí pasaba el antiguo camino entre La Aldea y El Risco. Durante una época, los carteros de los dos pueblos se daban cita en Tirma. Cada uno entregaba al otro su valija y volvía por donde había venido, esta vez con las cartas de los vecinos.',
     'En la historia local aparecen dos correístas, como se llamaba a los que llevaban el correo a pie. El primero fue Andrés Segura Navarro, Andrés Muda. Después llegó Cecilio el Correísta. Vicente García cuenta que salía de madrugada y volvía con periódicos, medicinas y encargos. Cuando el tiempo lo permitía, podía aprovechar una embarcación hasta el Puerto de las Nieves.',
     'Aquella valija era también una forma de conseguir medicinas en un pueblo al que aún no llegaba la carretera. El día en que un desprendimiento hirió a Cecilio, fueron otros los que tuvieron que transportarlo a él, a lomos de un mulo.',
     'El camino a pie, la travesía por mar y las primeras obras de la carretera convivieron durante años. Para los agricultores, la nueva vía abrió la posibilidad de sacar las cosechas en camión. Para quien llevaba el correo, significó poder hacer parte del trayecto en un vehículo.'
-  ],'El recuerdo familiar no identifica al compañero de Bibiano. Tampoco consta que el jinete fuera cartero. La fotografía de Ricardo Pavón muestra una comida en el campo y se conserva como imagen de época.');
+  ],'OldPik sitúa la fotografía en el Andén Verde en 1922. El nombre del jinete y el del cartero que acompañó Bibiano se desconocen. Diego recordaba también una imagen de un hombre con un burro. La escena de la comida en el campo es de Ricardo Pavón.');
   documento('anden1922','cartero','bibiano','foto','Andén Verde · atribuida a 1922','El jinete en el risco del Andén Verde','OldPik · Andén Verde · ficha de 1922 publicada en 2024','La imagen muestra una montura clara de espaldas en una senda del risco. La familia recuerda un burro. OldPik emplea la etiqueta «Caballo». El fotógrafo y el jinete siguen sin identificar.','https://oldpik.com/es/foto/uBcwDw_z8-s');
   documento('correistas','cartero','bibiano','registro','La Aldea · desde 1920','El correo a pie desde Agaete','Francisco Suárez Moreno · Infonortedigital · 14 de julio de 2025','El cronista sitúa las carterías rurales en 1920. Nombra a Andrés Segura Navarro y, después, a Cecilio Suárez Afonso. No dice quién caminó con Bibiano.','https://infonortedigital.com/art/183947/la-comunicacion-tradicional-en-el-oeste-de-gran-canaria-pregoneros-silbos-y-campanas-como-vinculo-social');
   documento('correistaViaje','cartero','bibiano','voz','Entre La Aldea y Agaete','La valija de Cecilio','Vicente García Rodríguez · El Correista · 15 de abril de 2007','Sitúa el comienzo del servicio de Cecilio en 1934. Recuerda los encargos y el accidente. Da el nombre Antonio Suárez Alonso, que difiere del que publica el cronista.','https://miplayadelascanteras.com/2007/04/15/el-correista/');
@@ -318,6 +327,31 @@
   Object.assign(archivo.hitos.at(-1),{historia:'pianos',otras:['cancionero22']});
   // Fragmentos del facsímil oficial. El testimonio sobre las compañeras
   // se conserva aparte de las relaciones administrativas de centros.
+  imagenPublicada('jinete-anden-1922.webp','anden1922','Ficha de OldPik','cartero',
+    'El jinete del Andén Verde','1922, según OldPik','Autor sin identificar · OldPik',
+    'Un hombre a caballo se acerca a un recodo del risco. La copia lleva escrito el lugar y el año en el margen superior. OldPik publicó esta imagen el 7 de enero de 2024. Se desconoce el nombre del jinete.');
+  archivo.anden.unshift('jinete-anden-1922');
+  P.bibiano.fotos.splice(1,0,'jinete-anden-1922');
+  historiaDe('anden').fotos.push('jinete-anden-1922');
+  historiaDe('anden').nota='El rótulo de la foto antigua sitúa al jinete en el Andén Verde en 1922. Las otras vistas muestran la costa en tiempos recientes.';
+
+  imagenPublicada('javier-colegio-1959.jpg','javierColegio','Crónica y pie de foto','javier',
+    'La primera promoción de Javier','15 de agosto de 1959','Autor sin identificar · Infonortedigital',
+    'Javier León es el segundo de pie por la izquierda, entre Ricardo León y Román Segura. El grupo acababa de terminar el Bachillerato. Francisco Suárez Moreno incluyó la foto en la página 66 de su libro sobre el colegio.');
+  imagenPublicada('javier-colegio-2024.jpg','javierColegio','Crónica y pie de foto','javier',
+    'De vuelta en el Ayuntamiento','22 de noviembre de 2024','Marcos Afonso Suárez · Infonortedigital',
+    'Javier León Sosa es el segundo por la derecha. Los antiguos alumnos entraron en el salón de actos del Ayuntamiento. Setenta años antes, cuando abrió el colegio, aquel era su salón de estudio.');
+  P.javier.fotos.unshift('javier-colegio-1959','javier-colegio-2024');
+  historiaDe('javier').fotos.unshift('javier-colegio-2024','javier-colegio-1959');
+  historiaDe('javier').parrafos[0]+=' Al entrar en el salón de actos del Ayuntamiento volvieron a la sala donde estudiaban de muchachos.';
+
+  imagenPublicada('miguel-leon-martin.png','retratoMiguel','Guía de La Marciega · pág. 67','pianos',
+    'Miguelito León Martín','Guía de 2024','Fotógrafo sin identificar · Ayuntamiento de La Aldea de San Nicolás',
+    'El retrato ovalado de Miguel León Martín aparece junto al de Tomás Fernández Trelles. La guía de Francisco Suárez Moreno y Amanhuy Suárez Pérez los reúne como autores de Playa de La Aldea.','Retrato');
+  P.padreLeon.retrato='miguel-leon-martin';
+  P.padreLeon.fotos.unshift(P.padreLeon.retrato);
+  historiaDe('pianos').fotos.unshift(P.padreLeon.retrato);
+
   archivo.recortes=[
     {fichero:'ramos-1905',ref:'aspirantes05',personas:['ramos'],pie:'Los dos León Llarena y Francisco Ramos Díaz en una lista de nueve aspirantes a maestro.'},
     {fichero:'pedro-1938',ref:'pedro38',personas:['pedroO'],pie:'El asiento 466 identifica a Pedro Sánchez Ojeda en La Aldea y la mercancía que exportaba.'},
@@ -359,7 +393,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2025,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['istmo','cuarentena','maestros','despedida','cartero','cuentas','javier'];
+const destacados=['cartero','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

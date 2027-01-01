@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 92 fichas, 59 relatos ilustrados, 90 acontecimientos, 83 fotografías e ilustraciones y 278 referencias. La sección de documentos permite filtrar 170 piezas con enlaces al original. Los 17 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 92 fichas, 59 relatos ilustrados, 90 acontecimientos, 87 fotografías e ilustraciones y 278 referencias. La sección de documentos permite filtrar 170 piezas con enlaces al original. Los 17 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -46,6 +46,8 @@ El oficio de María Magdalena y los apodos de las dos hermanas proceden de testi
 [Diego y Raquel](https://dunay2.github.io/memoria-familiar/#arbol/raquel/hijasDiego) aparecen junto a sus dos hijas por confirmación de Diego. El botón de cierre junto a la identidad recupera la vista anterior a la selección. Los relatos reúnen las notas documentales en su apartado de fuentes.
 
 En la cabecera del árbol, diez imágenes del archivo enlazan con sus historias. El carrusel cambia cada nueve segundos. Se detiene al leer una foto con el puntero o el teclado, al abrir un diálogo o al salir de la pestaña. También se puede pausar manualmente y empieza en pausa si el dispositivo pide reducir el movimiento.
+
+El título del árbol sigue a la persona seleccionada. El [jinete del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden), el retrato de Miguel León Martín y las fotografías de la promoción de Javier de 1959 y 2024 se conservan en el catálogo, con el crédito y la publicación de procedencia en cada ampliación.
 
 ## Método y publicación
 

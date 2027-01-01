@@ -34,7 +34,7 @@ assert.deepEqual(Array.from(ancestros('pedroCris',g).nodos,n=>n.id),['pedroCris'
 assert.equal(ids.length,92);
 assert.equal(a.historias.length,59);
 assert.equal(a.hitos.length,90);
-assert.equal(Object.keys(a.fotos).length,83);
+assert.equal(Object.keys(a.fotos).length,87);
 assert.equal(Object.keys(a.fuentes).length,278);
 assert.equal(a.documentos.length,170);
 assert.equal(a.recortes.length,17);
@@ -202,8 +202,14 @@ assert.equal(g.relaciones('marcos').find(p=>p.id==='carmela').rol,'Esposa');
 assert.equal(g.relaciones('carmela').find(p=>p.id==='padreC').rol,'Padre');
 assert.equal(g.relaciones('bibiano').filter(p=>p.tipo==='hermano').map(p=>p.id).sort().join(','),'marcos,pedroO,vicente');
 assert.equal(g.gruposMapa(2006).has('londres'),false);
-assert.equal(new Set(a.anden).size,5);
-assert.ok(a.anden.every(k=>a.fotos[k]?.tipo==='Del lugar'));
+assert.equal(new Set(a.anden).size,6);
+assert.equal(a.anden[0],'jinete-anden-1922');
+assert.equal(a.fotos[a.anden[0]].tipo,'De época');
+assert.ok(a.anden.slice(1).every(k=>a.fotos[k]?.tipo==='Del lugar'));
+assert.equal(a.historias.find(h=>h.id==='cartero').fotos[0],a.anden[0]);
+assert.equal(a.personas.padreLeon.retrato,'miguel-leon-martin');
+assert.equal(a.personas.javier.fotos.slice(0,2).join(','),'javier-colegio-1959,javier-colegio-2024');
+for(const [id,titulo] of Object.entries({gonzalez:'Familia Ramos González',diego:'Familia Ríos Sánchez',raquel:'Familia Quiñones Pereira',bibiano:'Familia Sánchez Ojeda',isabel:'Familia León Ponte*',juliaCris:'Familia de Julia',anaHija:'Familia de Ana'}))assert.equal(g.tituloFamilia(id),titulo);
 assert.equal(g.buscar('organista').join(','),'cronista');
 assert.equal(g.relaciones('hector').filter(p=>p.tipo==='hijo').length,2);
 assert.equal(g.relaciones('cronista').find(p=>p.id==='santiago').rol,'Hermano');
@@ -256,7 +262,11 @@ assert.equal(g.relaciones('juan').find(p=>p.id==='magdalena').rol,'Hermana');
 for(const [q,id] of [['Hector cubaldo','hector'],['Maruca','maruca'],['paco','paco'],['leon juan','juan']])assert.equal(g.buscar(q)[0],id);
 assert.equal(g.buscar('ninguno').length,0);
 for(const [k,p] of Object.entries(a.fotos)){
-  assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
+  if(p.ref){
+    assert.ok(p.autor&&p.pagina&&p.licencia&&p.url===a.fuentes[p.ref][3]);
+    assert.ok(['oldpik.com','www.bienmesabe.org','infonortedigital.com','revistaelpajar.com'].includes(new URL(p.url).hostname));
+    assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
+  }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>5000);
   assert.ok(ids.some(i=>a.personas[i].fotos.includes(k)));
 }

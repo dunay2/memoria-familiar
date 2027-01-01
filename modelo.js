@@ -39,6 +39,13 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     return propuesta ? (apellidos+' '+propuesta.forma+'*').trim() : apellidos;
   };
   const nombreVisible = id => (personas[id].nombre+' '+apellidosVisibles(id)).trim();
+  function tituloFamilia(id) {
+    // Conservar los apellidos propuestos con el mismo asterisco que la ficha.
+    const apellidos=apellidosVisibles(id);
+    if(id==='padreC')return 'Familia de Carmela';
+    if(!apellidos||apellidos.includes('…'))return 'Familia de '+personas[id].nombre;
+    return 'Familia '+apellidos;
+  }
   const repeticiones = new Set(todas.map(nombre).filter((n,i,ns)=>ns.indexOf(n)!==i));
   const etiqueta = id => nombreVisible(id)+(repeticiones.has(nombre(id))?' · '+personas[id].fecha:'');
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
@@ -201,7 +208,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     return puntos;
   }
-  return {miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
+  return {miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, tituloFamilia, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
 // Se recorre exclusivamente la filiación. Si falta un lado, se deja sin
