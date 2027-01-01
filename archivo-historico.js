@@ -1020,6 +1020,63 @@
   Object.assign(archivo.hitos.at(-1),{historia:'escuelasPaco',otras:['culturaAgosto20','marti20']});
   hito(1924,0,'Cien ejemplares para bibliotecas y ateneos','Paco y Cayetano Bethencourt firman en febrero la circular de El Libro Canario. En junio se publica en la Gaceta de Tenerife.','paco','habana','libroCanario24','reina2','Circular');
   Object.assign(archivo.hitos.at(-1),{historia:'escuelasPaco',otras:['sociedadCanarias24']});
+  // El mismo viaje, desde la llegada a la playa hasta la lectura en la plaza.
+  const creditoSorriba='Fotógrafo sin identificar · P. Suárez · La Sorriba, n.º 15, abril de 1984';
+  imagenPublicada('camino-galo-ponte.png','sorriba','Pág. 7 · fotografía superior','gaceta',
+    'Desde la playa con Galo Ponte','14 feb 1927',creditoSorriba,
+    'El ministro y el alcalde, a lomos de un camello, emprenden el camino desde la playa hasta el casco de La Aldea.');
+  imagenPublicada('peticion-aldea-1927.png','sorriba','Pág. 7 · fotografía inferior','gaceta',
+    'Un niño lee la petición de La Aldea','14 feb 1927',creditoSorriba,
+    'Entre el público de la plaza, un niño de ocho años lee ante Galo Ponte la petición de los vecinos por el pleito de las tierras.');
+  const visitaPonte=['camino-galo-ponte','peticion-aldea-1927'];
+  historiaDe('gaceta').fotos.unshift(...visitaPonte);
+  historiaDe('pleito').fotos.push(...visitaPonte);
+  P.juan.fotos.push(...visitaPonte);
+  Object.assign(archivo.hitos.find(h=>h.fuente==='sorriba'),{historia:'gaceta',foto:'peticion-aldea-1927'});
+
+  const destinosFotos={
+    cambu:['carmela',['carmela','padreC']],
+    fotosGanania:['vivos',['lidia','josePedro']],
+    inmemoriam:['galdar',['lorenza','carlos'],'Retrato','Gáldar · 2022'],
+    raykoBanda:['pianos',['rayko'],'Retrato'],
+    coral:['gloria',['juanB'],'De época','Guanarteme · 2019 · pág. 14'],
+    mirador:['mirador',['hector']],
+    nuevaVia:['anden',['bibiano','faustina'],'Del lugar']
+  };
+  for(const [fichero,ref,titulo,fecha,autor,texto,pagina] of [
+    ["cambulloneros-puerto-luz.jpg","cambu","Cambulloneros en el Puerto de La Luz","Sin fecha · Publicada el 22 de mayo de 2010","Caridad Rodríguez Pérez-Galdós, FEDAC","Un hombre sube por una escalera de cuerda al costado de un buque. Otros hombres esperan en las barcas y varios pasajeros miran desde la cubierta.","BienMeSabe, n.º 314 · Foto de portada del artículo"],
+    ["ganania-mayores-ninos.jpg","fotosGanania","Mayores y niños en La Gañanía","Publicada el 20 de agosto de 2026","Redacción BienMeSabe · Fotógrafo sin identificar","Un grupo de niños escucha a los mayores en el patio, ante la fachada de piedra del museo.","BienMeSabe, n.º 1162 · Foto de portada del artículo"],
+    ["ganania-tostando-millo.jpg","fotosGanania","Tostando millo en La Gañanía","Publicada el 20 de agosto de 2026","Redacción BienMeSabe · Fotógrafo sin identificar","Una mujer remueve el millo en un tostador al aire libre mientras otra observa sentada.","BienMeSabe, n.º 1162 · Foto interior del artículo"],
+    ["lorenza.jpeg","inmemoriam","Lorenza Ramos Barrionuevo","Publicada el 7 de febrero de 2022","Radio Faro del Noroeste · Fotógrafo sin identificar","Retrato de la profesora de la Escuela de Música Pedro Espinosa de Gáldar, con gafas de sol.","In memoriam"],
+    ["rayko.jpeg","raykoBanda","Rayko León al piano","Sin fecha","Perinké Big Band · Fotógrafo sin identificar","El pianista toca un piano blanco en una fotografía en blanco y negro.","Perfil de Rayko León"],
+    ["coral-alcaravan.jpeg","coral","Coral Alcaraván – Sagrada Familia","Programa de 2019","IV Semana Canaria de la Música Coral · Fotógrafo sin identificar","La coral ante el altar, con el director y el pianista en primer plano. El programa identifica al director como Juan Ramos Barrionuevo.","Pág. 14"],
+    ["hotel-costa-del-sol.jpeg","mirador","El Hotel Costa del Sol de Torremolinos","Sin fecha · Hotel inaugurado en 1954","Archivo CTI-UMA","La entrada del hotel con su rótulo y una escalinata. En su sala Mirador del Barco actuaba la orquesta Héctor-Cubaldo.","Pág. 190"],
+    ["viaPortada.jpeg","nuevaVia","La inauguración del tramo de El Risco","7 de abril de 2017","Galería de Infonortedigital · Fotógrafo sin identificar","Escolares y adultos reunidos al pie del risco durante la apertura del nuevo tramo de carretera entre El Risco y el Andén Verde.","Portada de la galería"]
+  ]){
+    const [historia,personas,tipo,lugar]=destinosFotos[ref];
+    const id=fichero.split('.')[0];
+    imagenPublicada(fichero,ref,pagina,historia,titulo,fecha,autor,texto,tipo);
+    const relato=historiaDe(historia);
+    if(ref==='inmemoriam')relato.fotos.unshift(id);
+    else relato.fotos.push(id);
+    if(!relato.fuentes.includes(ref))relato.fuentes.push(ref);
+    if(!archivo.documentos.some(d=>d.ref===ref)){
+      archivo.documentos.push({ref,historia,personas,tipo:'foto',lugar,nota:archivo.fuentes[ref][2]});
+    }
+    for(const persona of personas){
+      P[persona].fotos.push(id);
+      if(!P[persona].fuentes.includes(ref))P[persona].fuentes.push(ref);
+    }
+  }
+  P.lorenza.retrato='lorenza';
+  P.lorenza.fotos=['lorenza',...P.lorenza.fotos.filter(x=>x!=='lorenza')];
+  // Un único ejemplar cuando el mismo retrato o foto aparece en varias obras.
+  archivo.fotos['juan-leon-llarena'].otrasFuentes=['retrato','rancho'];
+  archivo.fotos.mary.otrasFuentes=['tarjeta'];
+  archivo.fotos.pregon2.otrasFuentes=['pregonVivos'];
+  archivo.fotos.ganania.otrasFuentes=['fotosGanania'];
+  historiaDe('panderos').fotos.unshift('juan-leon-llarena');
+
   archivo.recortes=[
     ...recortesEscuelas,
     {fichero:patria26,ref:'patria26',foto:patria26,personas:['paco'],historia:'reina',pie:'Patria Isleña, marzo de 1926. Junto al nombre de Francisco Ramos León se lee director-propietario.'},
@@ -1084,7 +1141,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

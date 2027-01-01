@@ -57,9 +57,9 @@ assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.le
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,70);
 assert.equal(a.hitos.length,112);
-assert.equal(Object.keys(a.fotos).length,152);
+assert.equal(Object.keys(a.fotos).length,162);
 assert.equal(Object.keys(a.fuentes).length,383);
-assert.equal(a.documentos.length,277);
+assert.equal(a.documentos.length,279);
 assert.equal(a.recortes.length,51);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -357,13 +357,25 @@ assert.equal(g.relaciones('paco').find(p=>p.id==='faustina').rol,'Hermana');
 assert.equal(g.relaciones('juan').find(p=>p.id==='magdalena').rol,'Hermana');
 for(const [q,id] of [['Hector cubaldo','hector'],['Maruca','maruca'],['paco','paco'],['leon juan','juan']])assert.equal(g.buscar(q)[0],id);
 assert.equal(g.buscar('ninguno').length,0);
+assert.equal(a.personas.lorenza.retrato,'lorenza');
+assert.equal(a.hitos.find(h=>h.fuente==='sorriba').foto,'peticion-aldea-1927');
+for (const [persona,ref,historia] of [['lorenza','inmemoriam','galdar'],['juanB','coral','gloria'],['rayko','raykoBanda','pianos'],['juan','sorriba','gaceta']]){
+  const imagenes=Object.values(a.fotos).filter(f=>f.ref===ref);
+  assert.equal(imagenes.length,ref==='sorriba'?2:1);
+  const relato=a.historias.find(h=>h.id===historia);
+  assert.ok(a.documentos.some(d=>d.ref===ref&&d.historia===historia));
+  for (const foto of imagenes)assert.ok(a.personas[persona].fotos.includes(foto.id)&&relato.fotos.includes(foto.id));
+}
 for(const [k,p] of Object.entries(a.fotos)){
+  for(const ref of p.otrasFuentes||[])assert.ok(a.fuentes[ref]?.[3],k+' / '+ref);
   if(p.ref){
     assert.ok(p.autor&&p.pagina&&p.licencia&&p.url===a.fuentes[p.ref][3]);
     assert.ok(['oldpik.com','www.bienmesabe.org','infonortedigital.com','revistaelpajar.com',
       'mdc.ulpgc.es','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','dialnet.unirioja.es',
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
-      'www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com'].includes(new URL(p.url).hostname));
+      'www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
+      'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
+      'www.realacademiasantelmo.org'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));

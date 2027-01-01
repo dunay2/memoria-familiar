@@ -57,7 +57,7 @@ const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
 const disponerPortada=crearPortada();
-const allPhotos=[...new Set(['casa-columnas-1929','casa-columnas-fachada','casa-columnas-detalle','colegio-santo-tomas-1919','santo-tomas-1926','prensa-de-bloques','simeon-rodriguez','camioneta-los-machitos','paco-conservatorio-1924','charco-1900','charco-1928','charco-1971','orilla-aldea','carnaval-marcos','inagua-ojeda','inagua-agua','jinete-anden-1922','pastor-arenas','ermita-aldea','rayko-guiniguada','aldea-panoramica','rayko-ivan','rancho-museo','rebanos-tomates','molino-aldea','aldea-fiestas-plaza','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
+const allPhotos=[...new Set(['casa-columnas-1929','casa-columnas-fachada','casa-columnas-detalle','colegio-santo-tomas-1919','santo-tomas-1926','prensa-de-bloques','simeon-rodriguez','camioneta-los-machitos','paco-conservatorio-1924','camino-galo-ponte','peticion-aldea-1927','lorenza','rayko','coral-alcaravan','charco-1900','charco-1928','charco-1971','orilla-aldea','carnaval-marcos','inagua-ojeda','inagua-agua','jinete-anden-1922','pastor-arenas','ermita-aldea','rayko-guiniguada','aldea-panoramica','rayko-ivan','rancho-museo','rebanos-tomates','molino-aldea','aldea-fiestas-plaza','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
@@ -682,7 +682,7 @@ function renderSheet(){
   const relatoPortada=({faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'callePaco',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
-  const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]):[];
+  const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
   const usaPortada=relatoPortada?stories.find(h=>h.id===relatoPortada):null;
   const code=archivo.identificadores[id];
   const otrasRamas=[
