@@ -1,14 +1,16 @@
 'use strict';
+// Su posición respecto a los Sánchez Ramos sigue por documentar.
+const nivelesIsa=[['javier'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
-function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primos=[], tios=[]}) {
+function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[]}) {
   const todas = Object.keys(personas);
   const ordenar = (a,b) => personas[a].generacion - personas[b].generacion ||
     personas[a].apellidos.localeCompare(personas[b].apellidos, 'es') ||
     personas[a].nombre.localeCompare(personas[b].nombre, 'es');
   const miembros = rama => {
     if (rama === 'general') return [...todas].sort(ordenar);
-    if (rama === 'yarena') return ['javier','cristinaIsa','isabel','silviaIsa','silviaHija','daniIsa'];
+    if (rama === 'yarena') return nivelesIsa.flat();
     if (rama === 'hijasDiego') return ['anaMari','hermanoE','diego','daniel','anaHija','juliaHija'];
     if (rama === 'musicosLeon') return ['faustina','padreLeon','juanLeonM','luciaLeon','nestor','carmenLeon','rayko','hermanaRayko'];
     if (rama === 'doble') return [...familias.leon.padres,'faustina',...familias.riosMartin.padres,'paco','anaMari','hermanoE','estela','alberto',...familias.rios.hijos,...familias.estela.hijos];
@@ -32,6 +34,8 @@ function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primo
     id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
   const nombre = id => (personas[id].nombre+' '+personas[id].apellidos).trim();
+  const repeticiones = new Set(todas.map(nombre).filter((n,i,ns)=>ns.indexOf(n)!==i));
+  const etiqueta = id => repeticiones.has(nombre(id)) ? nombre(id)+' · '+personas[id].fecha : nombre(id);
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   const buscar = s => {
     const palabras=normalizar(s).split(/\s+/);
@@ -71,6 +75,89 @@ function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primo
     const orden=['padre','pareja','hermano','hijo','tio','sobrino','primo'];
     return [...out.values()].sort((a,b)=>orden.indexOf(a.tipo)-orden.indexOf(b.tipo));
   }
+  // Solo las formas inequívocas se reconocen en todas las ramas. Las formas
+  // cortas que se repiten se habilitan para personas y relatos concretos.
+  const nombresTexto=new Map(todas.filter(id=>personas[id].apellidos&&id!=='barrionuevoPadre').map(id=>[nombre(id),id]));
+  const apodos={
+    bibiano:['Bibiano','Papá Juan'],faustina:['Faustina','Mamá Faustina'],
+    marcos:['Pepito Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
+    juan:['cura León'],magdalena:['María Magdalena'],carmen:['Titi Carmen'],
+    hector:['Héctor Cubaldo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
+    piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],daniel:['Daniel'],
+    padreLeon:['Miguelito León','Miguelito'],nestor:['Néstor León','Néstor'],rayko:['Rayko','Raico'],
+    hermanaRayko:['Ithaysa'],isabel:['Isa'],cristinaIsa:['Cris','Cristina'],daniIsa:['Dani'],
+    carmela:['Carmela'],lidia:['Lidia'],pedrin:['Pedrín'],loli:['Loli'],lali:['Lali'],
+    lorenza:['Lorenza'],maruca:['Maruca','Mary Cubaldo'],bebito:['Bebito']
+  };
+  for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
+  const textosFuentes={
+    furel:['Furel'],ojosAlberto:['Mis ojos brillarán'],feAlberto:['La negrita Fé'],
+    gloria:['¡Gloria! ¡Gloria!'],millo:['Millo tierno'],canto:['Con su canto'],pleno:['pleno de Gáldar'],
+    colegio:['colegio Santo Tomás'],sociedad:['La Sociedad de La Aldea'],solfeo:['La Estudiantina'],
+    leonEgb:['BOE de 1991'],leonInfantil:['segundo ciclo de Educación Infantil'],
+    leonLasso:['colegio León de El Lasso','colegio León de Las Palmas'],
+    boeAnaPedro:['BOE de 1979'],javierColegio:['foto del reencuentro'],
+    javierPromocion:['15 de agosto de 1959'],javierMagisterio:['estudiantes de Magisterio'],
+    diario1918:['27 de agosto de 1918'],diario1919:['1 de septiembre de 1919'],
+    libro10:['Una tragedia familiar en La Plaza'],retratoBanda:['libro de la banda'],
+    librosAldea:['libros parroquiales de San Nicolás de Tolentino'],escuelaPedro:['escuela de La Plaza'],
+    prensaPedro:['prensa del magisterio de 1922'],diegoLabyrinth:['Labyrinth'],diegoPerfil:['Altia'],
+    raykoBio:['Canaribe'],raykoJazz:['Teatro Guiniguada'],bandaNestor:['Banda Aires de La Aldea'],
+    tesisNestor:['tesis doctoral'],salseros:['Salseros de La Aldea'],hectorPasodoble:['No te olvido, mi España'],
+    campillo:['estreno de Campillo','pasodoble Campillo'],elenaGaceta:['Gaceta de 1932'],elenaPlantilla:['BOE de 1942']
+  };
+  function menciones(texto,ids,refs,propia='') {
+    const destinos=new Map(nombresTexto);
+    if(ids.some(id=>miembros('yarena').includes(id))){
+      destinos.set('Pedro','pedroCris').set('Julia','juliaCris').set('Silvia','silviaIsa');
+    }
+    if(ids.some(id=>['diego','anaHija','juliaHija'].includes(id))){
+      destinos.set('Julia','juliaHija');
+      if(['diego','anaHija','juliaHija'].includes(propia))destinos.set('Ana','anaHija');
+    }
+    if(ids.some(id=>familias.sanchez.hijos.includes(id))&&!ids.includes('ana')){
+      destinos.set('Ana María','anaMari').set('Teresita','teresaS').set('Teresa','teresaS').set('Gloria','gloriaS');
+    }
+    if(ids.some(id=>['padreLeon','nestor','luciaLeon','carmenLeon'].includes(id))){
+      destinos.set('Lucía','luciaLeon').set('Carmen','carmenLeon');
+    }
+    if(['paco','barrionuevoPadre',...familias.barrionuevo.hijos].includes(propia)){
+      destinos.set('Ana María','ana').set('Héctor','hector').set('Santiago','santiago');
+    }
+    if(['diego','daniel','marcos','doloresO','pedroO','vicente','felix'].includes(propia))destinos.set('don Juan','bibiano');
+    if(['diego','daniel','hermanoE','juanRios','piedadM'].includes(propia))destinos.set('Estela','estela');
+    if(propia==='lorenza')destinos.set('Carlos','carlos');
+    if(propia==='elena')destinos.set('Marina','marina').set('María del Carmen','carmen').set('Francisco','paco');
+    if(propia==='bebito')destinos.set('José Antonio','hector').set('María','maruca');
+    if(propia==='hector')destinos.set('José Antonio','cronista');
+    if(propia==='faustina')destinos.set('Ana María','anaMari').set('Gloria','gloriaS').set('Teresa','teresaS').set('Antonio','antonioR');
+    if(propia==='anaR')destinos.set('Antonio','antonioR').set('Ana María','anaMari');
+    if(propia==='antonioR')destinos.set('Ana','anaR');
+    if(propia==='pedrin')destinos.set('Marcos','marcos');
+    // Las coincidencias de nombre aún en estudio no enlazan a una identidad.
+    if(/excursión|sustituto/.test(texto))destinos.set('Néstor León',null).set('Néstor',null);
+    if(/dos maestros llamados/.test(texto))destinos.set('Juan Ríos Martín',null);
+    const documentos=new Map();
+    for(const ref of refs)if(fuentes[ref]?.[3]){
+      for(const forma of textosFuentes[ref]||[])documentos.set(forma,ref);
+    }
+    const formas=[...destinos.keys(),...documentos.keys()].filter(f=>texto.includes(f)).sort((a,b)=>b.length-a.length);
+    if(!formas.length)return [{texto}];
+    const patron=formas.map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+    const re=new RegExp('(?<![\\p{L}\\p{N}])('+patron+')(?![\\p{L}\\p{N}])','gu');
+    const partes=[],vistos=new Set([propia]);
+    let inicio=0;
+    for(const {0:forma,index} of texto.matchAll(re)){
+      const id=destinos.get(forma),ref=documentos.get(forma);
+      if(id===null||vistos.has(id||ref))continue;
+      if(inicio<index)partes.push({texto:texto.slice(inicio,index)});
+      partes.push({texto:forma,id,ref});
+      vistos.add(id||ref);
+      inicio=index+forma.length;
+    }
+    if(inicio<texto.length)partes.push({texto:texto.slice(inicio)});
+    return partes;
+  }
   function itinerario(id) { return hitos.filter(h=>h.ids.includes(id)); }
   function porAnio(y) { return hitos.filter(h=>h.inicio<=y&&h.fin>=y); }
   function gruposMapa(y) {
@@ -82,7 +169,7 @@ function genealogia({personas, familias, hermandad, hitos, filiaciones=[], primo
     }
     return puntos;
   }
-  return {miembros, ramaDe, nombre, relaciones, buscar, itinerario, porAnio, gruposMapa};
+  return {miembros, ramaDe, nombre, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
 function dibujarFamilia(rama, familias, compacto, mediano=false) {
@@ -124,16 +211,15 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
     nodo('rayko',paso/2,2*fila);
     nodo('hermanaRayko',1.5*paso,2*fila);
   } else if(rama==='yarena'){
-    nodo('javier',paso,0);
+    nodo('javier',2*paso,0);
     nodo('cristinaIsa',0,fila);
-    nodo('isabel',paso,fila);
-    nodo('silviaIsa',2*paso,fila);
-    trazo('hijo',[[paso,0],[paso,fila]],['javier','isabel']);
-    trazo('hermano',[[0,fila],[paso,fila]],['cristinaIsa','isabel']);
-    trazo('hermano',[[paso,fila],[2*paso,fila]],['isabel','silviaIsa']);
-    hijos(paso,fila,[['silviaHija',paso/2],['daniIsa',1.5*paso]]);
-    nodo('silviaHija',paso/2,2*fila);
-    nodo('daniIsa',1.5*paso,2*fila);
+    nodo('isabel',2*paso,fila);
+    nodo('silviaIsa',3*paso,fila);
+    trazo('hijo',[[2*paso,0],[2*paso,fila]],['javier','isabel']);
+    trazo('hermano',[[0,fila],[2*paso,fila]],['cristinaIsa','isabel']);
+    trazo('hermano',[[2*paso,fila],[3*paso,fila]],['isabel','silviaIsa']);
+    filaHijos(0,fila,['pedroCris','juliaCris']);
+    filaHijos(2*paso,fila,['silviaHija','daniIsa']);
   } else if(rama==='hijasDiego'){
     pareja(...familias.rios.padres,paso/2,0);
     hijos(paso/2,0,[['diego',0],['daniel',paso]]);

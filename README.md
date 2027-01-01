@@ -19,7 +19,13 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 86 fichas, 54 relatos ilustrados, 70 acontecimientos, 77 imágenes y 210 referencias. La sección de documentos permite filtrar 108 piezas con enlaces al original. La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. Al abrir el primer grupo se puede seleccionar a cada hermano y recorrer ambas líneas de abuelos. La vista del doble parentesco muestra la relación por los hermanos Ríos y por los primos Ramos. El orden de los hijos de Alberto y Estela y las posiciones intermedias de Pedro y Vicente en la rama Sánchez Ojeda son convenciones gráficas. El botón de enlace copia la selección para compartirla.
+El archivo reúne 88 fichas, 55 relatos ilustrados, 77 acontecimientos, 77 fotografías e ilustraciones y 231 referencias. La sección de documentos permite filtrar 130 piezas con enlaces al original. Diez recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+
+Los nombres subrayados en azul abren una ficha. Los enlaces en verde llevan al documento que respalda el pasaje. Al cambiar de rama, el botón Volver recupera la vista anterior. La búsqueda en [documentos](https://dunay2.github.io/memoria-familiar/#documentos) y [fuentes](https://dunay2.github.io/memoria-familiar/#fuentes) conserva el término en la dirección para compartir una selección, por ejemplo [Gloria y Carmen en El Lasso](https://dunay2.github.io/memoria-familiar/#documentos/todo/Gloria%20Carmen).
+
+La vista general agrupa a los seis hijos de Faustina y Bibiano y a los doce de Paco y Ana María. Al abrir el primer grupo se puede seleccionar a cada hermano y recorrer ambas líneas de abuelos. La vista del doble parentesco muestra la relación por los hermanos Ríos y por los primos Ramos. El orden de los hijos de Alberto y Estela y las posiciones intermedias de Pedro y Vicente en la rama Sánchez Ojeda son convenciones gráficas. El botón de enlace copia la selección para compartirla.
+
+En [la familia de Isa](https://dunay2.github.io/memoria-familiar/#arbol/isabel/yarena), Diego identifica a Javier León Sosa como padre de Isabel. La línea discontinua une a Isa con sus hermanas, Cris y Silvia. Los hijos de Cris y los de Isa comparten nivel. Falta documentar los padres de Javier para comparar esta rama con los ascendientes de Faustina y Miguelito.
 
 [María Magdalena y Francisco](https://dunay2.github.io/memoria-familiar/#historias/oficios) · [Faustina y don Juan](https://dunay2.github.io/memoria-familiar/#arbol/bibiano) · [Paco Ventura y Marinita](https://dunay2.github.io/memoria-familiar/#arbol/marina/ventura) · [Álbum del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden)
 
@@ -68,7 +74,8 @@ Web estática sin compilación. Se puede abrir index.html o servir la carpeta co
 - `cuaderno.js` amplía las ramas y reúne las primeras piezas de consulta.
 - `aldea.js` enlaza las familias de La Aldea con las publicaciones de historia local, el boletín oficial y las nuevas galerías. 
 - `sanchez.js` vincula al núcleo de don Juan y Faustina con las nuevas generaciones, el negocio del tomate y los testimonios de La Isleta. El trayecto de Londres se consulta al margen de la escala temporal porque se desconoce la fecha de la estancia.
-- `memorias.js` reúne las fuentes de la Casa de las Columnas y del molino, las dos líneas de parentesco y las nuevas memorias de los hermanos. Ordena la cronología antes de cargar el modelo.
+- `memorias.js` reúne las fuentes de la Casa de las Columnas y del molino, las dos líneas de parentesco y las nuevas memorias de los hermanos.
+- `archivo-historico.js` relaciona las investigaciones de prensa y registros con sus fichas y relatos. Asocia cada imagen de `documentos/` con las páginas originales de la Gaceta de Madrid o del BOE y ordena la cronología antes de cargar el modelo.
 - `modelo.js` calcula los parentescos, la búsqueda y la distribución de los nodos. La vista general se ha compuesto para esta familia. Las ramas se dibujan a partir de sus integrantes.
 - `app.js` conecta el árbol, el atlas, la cronología y el archivo.
 - `node tests/modelo.test.cjs` comprueba la integridad del archivo, la reciprocidad de las relaciones, las búsquedas y la geometría del árbol.

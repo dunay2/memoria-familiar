@@ -104,7 +104,7 @@ enriquecer('marina','charco','registro');
 enriquecer('paco','hotel manzana calle luz malecon canteras','aviso partido manzana beneficencia simeon sociedad orquestas',
   'Paco dirigió el colegio Santo Tomás de La Habana y trabajó en varias asociaciones de la emigración canaria. En 1928 volvió con Ana María y tres hijos. Fue el primer presidente de La Sociedad de La Aldea y después alcalde del municipio.');
 enriquecer('ana','calle manzana valle mary iglesia','orquestas sagas',
-  'Formada en canto, armonía y piano en La Habana, Ana María dio clases en La Aldea desde finales de los años veinte. Entre sus alumnos estuvo Venturita, futuro director de la banda municipal. En 1936 creó La Estudiantina junto a los hermanos León Martín.');
+  'Formada en canto, armonía y piano en La Habana, Ana María fue la primera maestra de solfeo de Venturita Araújo, futuro director de la banda municipal de La Aldea. El cronista sitúa las primeras clases hacia 1928.');
 enriquecer('bebito','luz calle canteras','sociedad');
 enriquecer('hector','barcelona mary prado vapor','estrenos nautico tarjeta orquestas mejias',
   'Con el nombre de Héctor Cubaldo dirigió en Madrid la orquesta en la que cantaba su hermana Maruca. Dos registros de diciembre de 1959 permiten seguir su trabajo de compositor desde Barcelona hasta Las Palmas. Su hijo dejó por escrito parte de la historia familiar.');

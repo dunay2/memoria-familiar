@@ -57,7 +57,6 @@ enriquecer('alberto','vapor pueblo guanarteme','familiaRios oliverVoz araujo sol
 archivo.personas.alberto.biografia+=' Se casó con Estela Ríos Martín, hermana de José. En la familia recuerdan el Oliver, el local que tenía en Las Palmas. A su hijo Alberto lo distinguimos aquí por el nombre de sus padres.';
 archivo.personas.alberto.alias+=' · Oliver';
 enriquecer('ana','habana epoca11','solfeo araujo');
-archivo.personas.ana.biografia+=' En La Aldea fue la primera maestra de solfeo de Venturita Araújo. El cronista sitúa sus primeras clases de solfeo hacia 1928.';
 enriquecer('juan',archivo.personas.juan.fotos[0],'solfeo');
 persona('estela','Estela','Ríos Martín','f',4,'Rama Ríos','',
   'Estela se casó con el saxofonista Alberto Ramos Barrionuevo. Tuvieron cuatro hijos. Su hermano José es el padre de Diego y Daniel. Los hijos de ambos son primos por las dos ramas.',
@@ -121,7 +120,6 @@ archivo.personas.vicente.biografia+=' En la etapa que recuerda la familia, Vicen
 enriquecer('marcos','mercado ingles8 pueblo','consejos tertulia repostaje');
 archivo.personas.marcos.biografia+=' Cuando la empresa pasó por dificultades, don Juan le propuso abrir una gasolinera. Pepito se quedó en La Aldea, en casa de su madre.';
 enriquecer('anaMari','barrio epoca11','hijosRios dobleRios');
-archivo.personas.anaMari.biografia+=' Ana María y José Ríos Martín son los padres de Diego y Daniel.';
 enriquecer('estela','guanarteme paseo','hijosRios dobleRios');
 enriquecer('faustina','epoca11 barrio','cuidados');
 archivo.personas.faustina.biografia+=' En Las Palmas, Faustina se ocupó de cuidar a su suegra María Dolores.';
@@ -448,13 +446,13 @@ archivo.historias.unshift(...archivo.historias.splice(primerasHistorias));
 archivo.historias.unshift(archivo.historias.splice(1,1)[0]);
 
 
-archivo.fuentes.ramaIsabel=['Isabel León y su padre','Testimonio familiar','Diego identifica a Javier León como padre de Isabel. En un recuerdo anterior llamó «Yarena» a la rama de su prima Isabel León. Falta confirmar que sea la misma persona.'];
-persona('javier','Javier','León','m',7,'Padre de Isabel','',
- 'La familia identifica a Javier León como padre de Isabel. Faltan los nombres de sus padres y su segundo apellido. Con esos datos se podrá comparar su ascendencia con la de Ana María Sánchez Ramos.',
- 'laaldea pueblo','ramaIsabel','Rama por identificar');
+archivo.fuentes.ramaIsabel=['Javier León Sosa, Isa y sus hermanas','Testimonio de Diego Javier Ríos Sánchez','Diego confirma que Javier León Sosa es el padre de Isabel León, a quien llaman Isa. Sus hermanas son Cristina (Cris) y Silvia. Isa es madre de Silvia de Castro León y Dani. Cris es madre de Pedro y Julia.'];
+persona('javier','Javier','León Sosa','m',7,'Padre de Isabel','',
+ 'Javier León Sosa, padre de Isabel León, fue alumno de la primera promoción del colegio Sagrado Corazón de Jesús de La Aldea. En 2024 volvió a reunirse con sus compañeros, setenta años después de la apertura del colegio.',
+ 'laaldea pueblo','ramaIsabel','Padre de Isa · Sagrado Corazón de Jesús');
 persona('isabel','Isabel','León','f',7,'Hija de Javier','',
- 'Isabel es hija de Javier León. Diego recuerda a una prima llamada Isabel León en la rama que llamó «Yarena». La coincidencia del nombre deja abierta la identificación. Por parte de su madre, Ana María Sánchez Ramos era nieta de María Magdalena León Llarena. Falta saber si ambas familias comparten antepasados.',
- 'laaldea pueblo','ramaIsabel','Yarena · identificación pendiente');
+ 'En casa la llaman Isa. Su padre es Javier León Sosa y sus hermanas son Cristina y Silvia. Isa tiene dos hijos, Silvia de Castro León y Dani. Sus sobrinos Pedro y Julia son hijos de Cris.',
+ 'laaldea pueblo','ramaIsabel','Isa · Yarena');
 archivo.filiaciones.push(['javier','isabel','ramaIsabel']);
 for(const id of ['javier','isabel']){
   archivo.personas[id].contexto='Vistas de La Aldea como contexto de la investigación. Se desconoce el lugar de nacimiento.';
@@ -522,38 +520,46 @@ archivo.personas.diego.fuentes.push('diegoPerfil','diegoCodigo','diegoLabyrinth'
 archivo.personas.diego.biografia+=' En octubre de 2017 participó en la programación de Labyrinth, un juego cooperativo de la Game Jam Talentum. En Altia trabaja con datos. Su perfil recoge estudios en la Universitat Oberta de Catalunya y formación en gestión de proyectos, experiencia de usuario, Snowflake y redes neuronales. En 2024 publicó artículos sobre el uso de Apache Spark para extraer datos de tráfico de dispositivos conectados y sobre las extensiones de Visual Studio Code.';
 archivo.personas.diego.enlaces=[['diegoPerfil','Perfil profesional · LinkedIn']];
 archivo.fuentes.hijosRios[2]+=' Diego identifica a sus hijas, Ana y Julia.';
-archivo.fuentes.ramaIsabel[2]+=' Las hermanas de Isa son Cristina y Silvia. Sus hijos son Silvia de Castro León y Dani.';
 archivo.personas.diego.biografia+=' Es padre de Ana y Julia.';
-archivo.personas.isabel.alias+=' · Isa';
-archivo.personas.isabel.biografia+=' En casa la llaman Isa. Sus hermanas son Cristina y Silvia. Tiene dos hijos, Silvia de Castro León y Dani.';
 persona('anaHija','Ana','','f',6,'Hija de Diego','',
  'Ana es hija de Diego Javier Ríos Sánchez y hermana de Julia. Sus abuelos paternos son José Ríos Martín y Ana María Sánchez Ramos.',
  'pueblo barrio','hijosRios','Ana · hija de Diego');
 persona('juliaHija','Julia','','f',6,'Hija de Diego','',
  'Julia es hija de Diego Javier Ríos Sánchez y hermana de Ana. Su tío paterno es Daniel Ríos Sánchez.',
  'pueblo barrio','hijosRios','Julia · hija de Diego');
-persona('cristinaIsa','Cristina','','f',7,'Hermana de Isa','',
- 'Cristina es hermana de Isabel y Silvia. Es tía de Silvia de Castro León y de Dani.',
- 'laaldea pueblo','ramaIsabel','Cristina · hermana de Isabel');
+persona('cristinaIsa','Cristina','','f',7,'Cris · hermana de Isa','',
+ 'A Cristina la llaman Cris. Es madre de Pedro y Julia y hermana de Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus sobrinos.',
+ 'laaldea pueblo','ramaIsabel','Cris · hermana de Isabel');
+persona('pedroCris','Pedro','','m',7,'Hijo de Cris','',
+ 'Pedro y su hermana Julia son hijos de Cristina, a quien llaman Cris. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
+ 'laaldea pueblo','ramaIsabel','Hijo de Cris · Cristina');
+persona('juliaCris','Julia','','f',7,'Hija de Cris','',
+ 'Julia y su hermano Pedro son hijos de Cristina, a quien llaman Cris. Sus tías son Isabel León y Silvia. Los hijos de Isa, Silvia de Castro León y Dani, son sus primos.',
+ 'laaldea pueblo','ramaIsabel','Hija de Cris · Cristina');
 persona('silviaIsa','Silvia','','f',7,'Hermana de Isa','',
- 'Silvia es hermana de Isabel y Cristina. Su sobrina Silvia de Castro León lleva su mismo nombre.',
+ 'Silvia es hermana de Isabel León y Cristina. Su sobrina Silvia de Castro León lleva su mismo nombre. También es tía de Dani, Pedro y Julia.',
  'laaldea pueblo','ramaIsabel','Silvia · hermana de Isabel');
 persona('silviaHija','Silvia','de Castro León','f',7,'Hija de Isa','',
- 'Silvia es hija de Isabel León y hermana de Dani. Por parte de madre, su abuelo es Javier León y sus tías son Cristina y Silvia.',
+ 'Silvia de Castro León es hija de Isabel León y hermana de Dani. Por parte de madre, su abuelo es Javier León Sosa y sus tías son Cristina y Silvia. Pedro y Julia son sus primos.',
  'laaldea pueblo','ramaIsabel','Silvia · hija de Isabel');
 persona('daniIsa','Dani','','m',7,'Hijo de Isa','',
- 'Dani es hijo de Isabel León y hermano de Silvia de Castro León. Su abuelo materno es Javier León.',
+ 'Dani es hijo de Isabel León y hermano de Silvia de Castro León. Su abuelo materno es Javier León Sosa. Su tía Cristina es madre de sus primos Pedro y Julia.',
  'laaldea pueblo','ramaIsabel','Dani · hijo de Isabel');
-for(const id of ['anaHija','juliaHija','cristinaIsa','silviaIsa','silviaHija','daniIsa']){
+const hijosCris=['pedroCris','juliaCris'], hijosIsa=['silviaHija','daniIsa'];
+for(const id of ['anaHija','juliaHija','cristinaIsa','silviaIsa',...hijosIsa,...hijosCris]){
   archivo.personas[id].contexto='Imágenes de contexto familiar.';
 }
-archivo.filiaciones.push(['diego','anaHija','hijosRios'],['diego','juliaHija','hijosRios'],
-  ['isabel','silviaHija','ramaIsabel'],['isabel','daniIsa','ramaIsabel']);
-archivo.hermandad.push(['anaHija','juliaHija','hijosRios'],['silviaHija','daniIsa','ramaIsabel'],
+archivo.filiaciones.push(['diego','anaHija','hijosRios'],['diego','juliaHija','hijosRios']);
+archivo.hermandad.push(['anaHija','juliaHija','hijosRios'],
   ['isabel','cristinaIsa','ramaIsabel'],['isabel','silviaIsa','ramaIsabel'],['cristinaIsa','silviaIsa','ramaIsabel']);
-for(const tia of ['cristinaIsa','silviaIsa']){
-  for(const hijo of ['silviaHija','daniIsa'])archivo.tios.push([tia,hijo,'ramaIsabel']);
+for(const [madre,hijos,otraTia] of [['isabel',hijosIsa,'cristinaIsa'],['cristinaIsa',hijosCris,'isabel']]){
+  archivo.hermandad.push([...hijos,'ramaIsabel']);
+  for(const hijo of hijos){
+    archivo.filiaciones.push([madre,hijo,'ramaIsabel']);
+    for(const tia of [otraTia,'silviaIsa'])archivo.tios.push([tia,hijo,'ramaIsabel']);
+  }
 }
+for(const a of hijosIsa)for(const b of hijosCris)archivo.primos.push([a,b,'ramaIsabel']);
 for(const hija of ['anaHija','juliaHija'])archivo.tios.push(['daniel',hija,'hijosRios']);
 archivo.fuentes.horchateria=['Los helados de Miguelito y sus hijos','La Aldea de Juan Antonio · enero de 2009','El vecino recuerda la horchatería de Miguelito, la formación de Néstor y sus hijos Rayko e Ithaysa.','https://premioseideas.blogspot.com/2009/01/'];
 archivo.fuentes.familiaMusical=['Miguel, Néstor y Rayko','BienMeSabe · abril de 2010','La reseña de Eternamente identifica a Néstor José León y Rayko León como hijo y nieto de Miguel León Martín.','https://www.bienmesabe.org/noticia/2010/abril/eternamente-nuevo-trabajo-discografico-del-cantante-ivan-montesdeoca-en-colaboracion-con-el-pianista-rayko-leon'];
@@ -569,7 +575,7 @@ persona('padreLeon','Miguel','León Martín','m',3,'Compositor','aldea',
  'iglesia plaza pueblo','leonFamilia horchateria familiaMusical entrevistaRayko','Miguelito León · heladora · horchatería');
 persona('nestor','Néstor','León','m',4,'Maestro y pianista','aldea',
  'Hermano de Lucía y Carmen. En casa recuerdan que por la noche tocaba en el sur de Gran Canaria. Rayko cuenta que en los años setenta su padre tocó en Barcelona con un conjunto que acompañaba a Celia Cruz. Fue padre de Rayko y de una hija que estudió con Daniel.',
- 'charca manchas pueblo','leonFamilia alumno pianoNestor raykoBio leonHijos horchateria familiaMusical entrevistaRayko','Don Néstor · maestro sustituto');
+ 'charca manchas pueblo','leonFamilia alumno pianoNestor raykoBio leonHijos horchateria familiaMusical entrevistaRayko','Don Néstor · maestro y músico');
 persona('luciaLeon','Lucía','León','f',4,'Hermana de Néstor','',
  'Hermana de Néstor y Carmen. Su padre era primo de Faustina Ramos León. La familia recuerda que tenían una heladería.',
  'pueblo plaza','leonFamilia');
@@ -630,7 +636,7 @@ for(const id of ['marilola','pedroS','anaMari','gloriaS','teresaS']){
   p.fuentes.push('maestrosCasa');
 }
 archivo.personas.teresaS.alias+=' · Teresita';
-archivo.personas.anaMari.biografia+=' En casa la llaman Ana Mari. Con José Ríos Martín, también maestro, tuvo a Diego Javier y Daniel. En el BOE de 1979 figura en el área de Matemáticas y Ciencias Naturales del tribunal 3 de Las Palmas.';
+archivo.personas.anaMari.biografia+=' Con José Ríos Martín, también maestro, tuvo a Diego Javier y Daniel. En el BOE de 1979 figura en el área de Matemáticas y Ciencias Naturales del tribunal 3 de Las Palmas.';
 archivo.personas.anaMari.fuentes.push('boeAnaPedro');
 archivo.personas.pedroS.fuentes.push('boeAnaPedro');
 archivo.personas.gloriaS.fuentes.push('boeGloria');
@@ -722,9 +728,10 @@ archivo.personas.juanRios.fuentes.push('juanSanMateo','juanVolante','juan1946');
 archivo.personas.juanRios.biografia+=' Los boletines de Las Palmas recogen al menos dos maestros con este nombre. En 1965 aparece uno destinado en San Mateo. Falta comprobar cuál era el abuelo de Diego.';
 historiaDe('jose').fuentes.push('juanSanMateo','juanVolante','juan1946');
 historiaDe('jose').parrafos.push('En Las Palmas hubo al menos dos maestros llamados Juan Ríos Martín. Uno acumulaba más de seis años de servicios interinos en 1946. Otro, nacido en 1934, aparece en la lista de maestros volantes de 1958. El nombramiento de 1965 menciona a un maestro de San Mateo. El año de nacimiento o una escuela del abuelo ayudarían a identificarlo.');
-archivo.fuentes.javierColegio=['Javier León Sosa en la primera promoción del colegio de La Aldea','Infonortedigital · 23 de noviembre de 2024','La crónica reúne dos fotografías. En la de 1959 figura Javier León y en la de 2024 aparece el nombre Javier León Sosa. Queda por saber si era el padre de Isabel.','https://infonortedigital.com/art/178444/encuentro-setenta-anos-despues-lo-que-va-de-ayer-a-hoy'];
-archivo.personas.javier.fuentes.push('javierColegio');
-archivo.personas.javier.biografia+=' La primera promoción del colegio Sagrado Corazón de Jesús de La Aldea incluía a un Javier León Sosa. La fotografía del grupo de 1959 y la reunión de 2024 permiten comprobar esta pista. Falta confirmar su identidad y su filiación.';
+archivo.fuentes.javierColegio=['Javier León Sosa en la primera promoción del colegio de La Aldea','Infonortedigital · 23 de noviembre de 2024','La crónica reúne dos fotografías. El pie de 1959 nombra a Javier León y el de 2024 a Javier León Sosa. La relación con Isa está confirmada por Diego.','https://infonortedigital.com/art/178444/encuentro-setenta-anos-despues-lo-que-va-de-ayer-a-hoy'];
+archivo.fuentes.javierPromocion=['La fotografía de la primera promoción','Francisco Suárez Moreno · El Colegio Libre Adoptado · 2004 · pág. 66','El libro reproduce la foto de agosto de 1959. Sitúa a Javier León entre Ricardo León y Román Segura en la fila de atrás.',colegioAldea+'#page=63'];
+archivo.fuentes.javierMagisterio=['Clases en el nuevo edificio de La Palmilla','Francisco Suárez Moreno · El Colegio Libre Adoptado · 2004 · pág. 75','El cronista menciona a un Javier León entre los alumnos de Magisterio que dieron clases puntuales. Solo figura el primer apellido.',colegioAldea+'#page=72'];
+archivo.personas.javier.fuentes.push('javierColegio','javierPromocion','javierMagisterio');
 archivo.fuentes.galasLeon=['Los hermanos Miguel y Juan León Martín','Néstor José León · Artevirgo · 26 de marzo de 2011','Néstor recuerda a su tío Juan León Martín, hermano de Miguelito. Miguel dirigía la rondalla Alas del Nublo y Juan preparaba las coreografías de los bailes canarios.','https://artevirgo.blogia.com/2011/032601-las-primeras-galas-del-charco-yo-estaba-alli-.php'];
 archivo.fuentes.plazaHelados=['La horchatería de Miguelito en la plaza','Francisco Suárez Moreno · Memoria Digital de Canarias · pág. 32','El estudio sobre el comercio en Gran Canaria entre 1890 y 1970 sitúa la horchatería de Miguelito León en La Plaza de La Aldea.','https://mdc.ulpgc.es/files/original/fedf39ef9cd2320b09c3cb09a41ba41faf7f8ff1.pdf#page=32'];
 persona('juanLeonM','Juan','León Martín','m',3,'Bailes canarios','aldea',
@@ -749,7 +756,7 @@ archivo.fuentes.juan1964=['Candidatos a las escuelas anejas','BOE · 21 de abril
 archivo.personas.juanRios.fuentes.push('juan1964');
 historiaDe('jose').fuentes.push('juan1964');
 archivo.documentos.push({ref:'juan1964',tipo:'registro',lugar:'Las Palmas · 1964',nota:'Lista de aspirantes a las escuelas anejas. Identificación pendiente.',personas:['juanRios'],historia:'jose'});
-archivo.personas.javier.enlaces=[['javierColegio','Fotos del colegio · 1959 y 2024, por identificar']];
+archivo.personas.javier.enlaces=[['javierColegio','Ver a Javier en las fotos de 1959 y 2024']];
 archivo.fuentes.bandaNestor=['Néstor José León Ojeda, director de la banda','Banda de Música Aires de La Aldea · 2001–2021 · pág. 37','La historia de la banda sitúa su nacimiento en La Aldea en 1946 y su etapa como director entre 2005 y 2008.','https://mdc.ulpgc.es/files/original/323f1b9c3781df69f6c1536c915ddedd3d88d72c.pdf#page=36'];
 archivo.fuentes.nestorDocente=['Néstor José León Ojeda','Udemy · perfil de docente','El profesor describe su formación en Magisterio, Música y Didáctica, así como su docencia en la Universidad de Las Palmas de Gran Canaria.','https://www.udemy.com/user/nestor13/'];
 archivo.fuentes.raykoJazz=['Rayko León Sexteto','Teatro Guiniguada · Gobierno de Canarias','La ficha del concierto sitúa el nacimiento del músico en 1976 y presenta su sexteto y su trayectoria como pianista, arreglista y compositor.','https://www3.gobiernodecanarias.org/cultura/ocio/teatroguiniguada/eventos/rayko-leon-sexteto-dia-internacional-del-jazz/'];
@@ -769,7 +776,6 @@ archivo.personas.rayko.enlaces=[['raykoBanda','Retrato y discografía'],['raykoP
 archivo.personas.ana.biografia+=' En 1936 fundó con los hermanos León Martín la Agrupación Musical de San Nicolás, conocida como La Estudiantina.';
 archivo.personas.ana.enlaces=[['solfeo','La Estudiantina · pág. 13']];
 archivo.personas.padreLeon.enlaces=[['galasLeon','Las primeras galas del Charco']];
-historiaDe('piano').parrafos.push('En 1936, Ana María Barrionuevo Roig y los hermanos León Martín crearon la Agrupación Musical de San Nicolás, conocida como La Estudiantina. El programa de fiestas de 2025 recuerda este encuentro entre las dos familias de músicos.');
 historiaDe('piano').fuentes.push('solfeo');
 historiaDe('pianos').fuentes.push('bandaNestor','nestorDocente','raykoJazz');
 historiaDe('pianos').parrafos.push('Néstor José León Ojeda dirigió la Banda Aires de La Aldea de 2005 a 2008. Su hijo Rayko, nacido en 1976, presentó sus composiciones con su sexteto en el Teatro Guiniguada.');
@@ -809,12 +815,17 @@ despedida.personas.push('anaMari','marilola');
 archivo.personas.faustina.fotos.push('ramos-leon-1936');
 archivo.personas.faustina.fuentes.push('hermanos36');
 archivo.personas.faustina.biografia+=' Sus hermanos Ana y Antonio fallecieron el 12 de enero de 1936. La banda de La Aldea acompañó su entierro al día siguiente.';
-relato('javier','Javier León en la primera promoción de La Aldea','Colegio Sagrado Corazón de Jesús · 1954–2024','pueblo plaza','javier isabel','javierColegio ramaIsabel',[
-  'En julio de 1954 abrió el colegio Sagrado Corazón de Jesús de La Aldea. Una crónica del reencuentro de su primera promoción, setenta años después, permite seguir la pista de un alumno llamado Javier León.',
-  'En la fotografía del 15 de agosto de 1959, Javier es el segundo por la izquierda de la fila superior. En la del 22 de noviembre de 2024, el pie identifica a Javier León Sosa como el penúltimo por la derecha.',
-  'Diego recuerda a Javier León como padre de Isabel. Para saber si era el alumno del colegio necesitamos confirmar su segundo apellido o reconocerlo en las fotografías. La crónica no identifica a sus padres.'
-], 'Las imágenes del colegio se consultan en la crónica original. Las vistas de La Aldea ilustran el lugar.');
-archivo.documentos.push({ref:'javierColegio',tipo:'foto',lugar:'La Aldea · 1959 y 2024',nota:'Dos fotografías de la primera promoción. Falta confirmar si el alumno era el padre de Isabel.',personas:['javier'],historia:'javier'});
-archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
-archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
+relato('javier','Javier León Sosa y la primera promoción de La Aldea','Colegio Sagrado Corazón de Jesús · 1954–2024','pueblo plaza','javier isabel cristinaIsa silviaIsa pedroCris juliaCris silviaHija daniIsa','javierColegio javierPromocion javierMagisterio ramaIsabel',[
+  'El 22 de noviembre de 2024, Javier León Sosa posó con sus antiguos compañeros ante el Ayuntamiento de La Aldea. En la fachada, una placa recuerda que allí abrió en julio de 1954 el colegio Sagrado Corazón de Jesús. Habían pasado setenta años.',
+  'En la foto del reencuentro, Javier es el segundo por la derecha. Hay otra imagen de la misma promoción, tomada el 15 de agosto de 1959. Acababan de terminar el Bachillerato. En esa foto, Javier está de pie, segundo por la izquierda, entre Ricardo León y Román Segura.',
+  'Cuando el colegio se trasladó a La Palmilla hizo falta ampliar el profesorado. El cronista Francisco Suárez Moreno menciona a un Javier León entre los estudiantes de Magisterio que dieron algunas clases. Falta el segundo apellido para atribuirle esa experiencia con seguridad.',
+  'Diego confirma que Javier León Sosa es el padre de Isabel León, Isa. Las tres hermanas son Isa, Cristina y Silvia. A Cristina la llaman Cris. Sus hijos, Pedro y Julia, son primos de Silvia de Castro León y Dani, los hijos de Isa.'
+], 'La crónica de Infonortedigital reproduce las dos fotografías. Si el PDF de la biblioteca no se abre, la foto de 1959 también está en la página impresa 66 del libro El Colegio Libre Adoptado de San Nicolás de Tolentino, de Francisco Suárez Moreno (2004). Las vistas de La Aldea ilustran el lugar.');
+archivo.documentos.push(
+  {ref:'javierColegio',tipo:'foto',lugar:'La Aldea · 1959 y 2024',nota:'Javier aparece segundo por la izquierda en la fila de atrás de 1959 y segundo por la derecha en el reencuentro de 2024.',personas:['javier'],historia:'javier'},
+  {ref:'javierPromocion',tipo:'foto',lugar:'La Aldea · 1959',nota:'Foto de la primera promoción, con nombres y apellidos al pie. Página impresa 66.',personas:['javier'],historia:'javier'},
+  {ref:'javierMagisterio',tipo:'registro',lugar:'La Palmilla · pág. 75',nota:'Se menciona a un Javier León como docente ocasional. Identidad pendiente de cotejo.',personas:['javier'],historia:'javier'}
+);
+hito(1959,0,'La foto de la primera promoción','El 15 de agosto, Javier León posa con sus compañeros del colegio Sagrado Corazón de Jesús tras terminar el Bachillerato.','javier','aldea','javierPromocion','pueblo','Fotografía');
+hito(2024,0,'Javier vuelve al colegio','El 22 de noviembre, el Ayuntamiento recibe a los antiguos alumnos de la primera promoción en el edificio donde estudiaron.','javier','aldea','javierColegio','plaza','Crónica local');
 

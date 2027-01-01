@@ -109,7 +109,7 @@ persona('ana','Ana María','Barrionuevo Roig','f',3,'Boda en 1918','habana',
   'En Cuba, Ana María y Francisco tuvieron a sus tres primeros hijos. Tras el regreso de 1928, enseñó piano y canto en La Aldea. La música pasó de su academia a las orquestas y las aulas de la siguiente generación.',
   'habana hotel prado valle','escuela testimonio','Ana María Barrionuevo y Roig');
 persona('bebito','Francisco','Ramos Barrionuevo','m',4,'Antes de 1928','',
-  'La familia lo llamaba Bebito. Nació en Cuba y en 1928 viajó a La Aldea con sus padres, José Antonio y María, según el relato de su sobrino.',
+  'La familia lo llamaba Bebito. Según el relato de su sobrino, nació en Cuba. En 1928 viajó a La Aldea con sus padres, Francisco Ramos León y Ana María Barrionuevo Roig, y sus hermanos José Antonio y Maruca.',
   'muelle hotel laaldea','testimonio','Bebito');
 persona('hector','José Antonio','Ramos Barrionuevo','m',4,'Antes de 1928','',
   'Nacido en Cuba, utilizó el nombre artístico de Héctor Cubaldo. Su hijo recuerda a Maruca, hermana de José Antonio, como vocalista en la orquesta que él dirigía.',
