@@ -40,8 +40,8 @@ assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['habana','moya']);
 assert.equal(g.gruposMapa(1930).size,0);
 assert.equal(g.porAnio(1928).length,2);
 assert.equal(g.gruposMapa(1966).has('habana'),false);
-for(const branch of ['general','diaz','leon','llarena','barrionuevo'])for(const sm of [true,false]){
-  const layout=graph(branch,a.familias,sm);
+for(const branch of ['general','diaz','leon','llarena','barrionuevo'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
+  const layout=graph(branch,a.familias,sm,medium);
   const items=layout.nodos;
   if(branch!=='general')assert.deepEqual([...g.miembros(branch)].sort(),[...items].map(n=>n.id).sort());
   for(const n of items){
@@ -56,4 +56,4 @@ for(const branch of ['general','diaz','leon','llarena','barrionuevo'])for(const 
     }
   }
 }
-console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · 10 distribuciones');
+console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · 15 distribuciones');

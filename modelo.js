@@ -54,11 +54,12 @@ function genealogia({personas, familias, hermandad, hitos}) {
   return {miembros, ramaDe, nombre, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
-function dibujarFamilia(rama, familias, compacto) {
+function dibujarFamilia(rama, familias, compacto, mediano=false) {
   const nodos=[], lineas=[], uniones=[];
-  const w = compacto ? 108 : 212, h = compacto ? 94 : 84;
-  const paso=compacto?135:265, fila=compacto?154:157;
-  const grupo=(id, x,y,titulo,sub,ancho=w)=>nodos.push({id,x,y,w:ancho,h:h-18,titulo,sub});
+  const movil=compacto&&rama==='general';
+  const w=compacto?112:mediano?151:212, h=movil?70:compacto?81:mediano?89:84;
+  const paso=movil?134:compacto?140:mediano?187:265, fila=movil?128:compacto?121:mediano?136:145;
+  const grupo=(id,x,y,titulo,sub,ancho=w,alto=h-18)=>nodos.push({id,x,y,w:ancho,h:alto,titulo,sub});
   const nodo=(id,x,y)=>nodos.push({id,x,y,w,h});
   const trazo=(tipo,puntos,ids=[])=>lineas.push({tipo,puntos,ids});
   const pareja=(a,b,x,y)=>{
@@ -73,7 +74,26 @@ function dibujarFamilia(rama, familias, compacto) {
       trazo('hijo',[[x,cruce],[destino,cruce],[destino,y+fila]],[id]);
     }
   }
-  if(rama==='general') {
+  if(movil) {
+    // Los grupos plegados usan el espacio entre generaciones. Así, en un
+    // teléfono se leen tres columnas de personas, en lugar de cuatro.
+    const {diaz,leon,barrionuevo}=familias;
+    const x=paso/2, derecha=paso*2;
+    pareja(...diaz.padres,x,0);
+    hijos(x,0,[['ramos',0]]);
+    pareja(...leon.padres,x,fila);
+    nodo('juan',derecha,fila);
+    trazo('hermano',[[paso,fila],[derecha,fila]],['juan','magdalena']);
+    hijos(x,fila,[['faustina',0],['paco',paso]]);
+    for (const [id,y,nombre,sub] of [['+diaz',fila/2,'2 hermanas','Ramos Díaz'],['+leon',fila*1.5,'3 hermanas','Ramos León']]){
+      trazo('hijo',[[x,y],[derecha-30,y]],[id]);
+      grupo(id,derecha-30,y,nombre,sub,161,39);
+    }
+    nodo('faustina',0,fila*2);
+    pareja(...barrionuevo.padres,paso+x,2*fila);
+    trazo('hijo',[[paso+x,2*fila],[paso+x,2*fila+93]],['+barrionuevo']);
+    grupo('+barrionuevo',paso+x,2*fila+93,'12 hijos','Ramos Barrionuevo',216,54);
+  } else if(rama==='general') {
     // De izquierda a derecha, los hermanos colaterales y el matrimonio.
     const [a,b,c,d]=[0,paso,2*paso,3*paso];
     const {diaz,leon,barrionuevo}=familias;
@@ -88,7 +108,7 @@ function dibujarFamilia(rama, familias, compacto) {
     nodo('faustina',b,fila*2);
     pareja(...barrionuevo.padres,(c+d)/2,2*fila);
     trazo('hijo',[[(c+d)/2,2*fila],[(c+d)/2,3*fila-15]],['+barrionuevo']);
-    grupo('+barrionuevo',(c+d)/2,3*fila-15,'12 hijos','Ramos Barrionuevo',compacto?225:w+36);
+    grupo('+barrionuevo',(c+d)/2,3*fila-15,'12 hijos','Ramos Barrionuevo',w+36);
   } else {
     const {padres,hijos:lista}=familias[rama==='llarena'?'leon':rama];
     const columnas=Math.min(lista.length, compacto?2:3);
@@ -103,10 +123,10 @@ function dibujarFamilia(rama, familias, compacto) {
     }
     // El ramal se prolonga por fuera de las tarjetas. Apilarlas sobre
     // el mismo eje de filiación aparentaría generaciones que no existen.
-    const separacion=compacto?123:119, cruce=fila/2;
+    const separacion=compacto?105:119, cruce=fila/2;
     trazo('hijo',[[x,0],[x,cruce]],lista);
     cols.forEach((col,i)=>{
-      const cx=paso*i, lateral=cx-w/2-(compacto?15:23);
+      const cx=paso*i, lateral=cx-w/2-(compacto?15:mediano?18:23);
       trazo('hijo',[[x,cruce],[lateral,cruce],[lateral,fila+(col.length-1)*separacion]],col);
       col.forEach((id,j)=>{
         const cy=fila+j*separacion;

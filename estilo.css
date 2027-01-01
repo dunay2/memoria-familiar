@@ -49,7 +49,7 @@ kbd{font:13px DM;background:white;border:1px solid var(--line);border-radius:5px
 .picker{display:flex;align-items:center;position:relative;cursor:pointer}
 .picker>svg{position:absolute;left:13px;pointer-events:none}
 .picker>svg:last-child{left:auto;right:11px}
-.picker select{appearance:none;display:block;width:195px;border:0;border-radius:10px;color:inherit;background:transparent;padding:0 27px 0 40px;height:40px;font-size:14px;font-weight:bold}
+.picker select{appearance:none;display:block;width:217px;border:0;border-radius:10px;color:inherit;background:transparent;padding:0 27px 0 40px;height:40px;font-size:14px;font-weight:bold}
 .toggle{display:flex;padding:3px;gap:2px}
 .toggle button{padding:0 13px;height:34px;border-radius:7px;font-size:14px;font-weight:bold;color:#566984;white-space:nowrap}
 .toggle button[aria-pressed=true],.tags [aria-pressed=true]{color:var(--blue);background:#e8efff}
@@ -96,16 +96,19 @@ kbd{font:13px DM;background:white;border:1px solid var(--line);border-radius:5px
 .fold .avatar{width:36px;height:36px}
 .fold>svg{margin-left:auto;color:var(--muted)}
 .fold:hover{border-color:var(--blue);background:#eef4ff}
-.small .node{padding:5px 4px;justify-content:center;text-align:center;border-radius:12px}
-.small .node .avatar{display:none}
-.small .node span b,.small .node small{font-size:14.5px;line-height:1.22}
-.small .node small{font-size:12px;white-space:normal}
-.small .heart{width:21px;height:21px}
-.small .fold{gap:0;flex-direction:column;justify-content:center}
-.small .fold>svg{display:none}
-.small .fold .avatar{display:grid;width:24px;height:24px;margin-bottom:3px}
+.small .node,.medium .node{padding:4px;justify-content:center;text-align:center;border-radius:12px}
+.small .node .avatar,.medium .node .avatar,.medium .node.fold>svg{display:none}
+.medium .node span b{font-size:16.5px;line-height:1.12}
+.medium .node small{font-size:13.5px}
+.small .node span b{font-size:16px;line-height:1.13}
+.small .node:not(.fold) small{display:none}
+.small .heart{width:19px;height:19px}
+.small .fold{gap:7px;justify-content:center}
+.small .fold>svg{margin:0}
+.small .fold:not([data-branch="barrionuevo"]) small{display:none}
+.small .node.fold .avatar{display:grid;width:24px;height:24px;margin:0}
 .small .fold .avatar svg{width:15px}
-.small .fold span b{font-size:13.5px}
+.small .fold span b{font-size:15px}
 .legend{color:#50627c;font-size:13px;gap:20px;background:#fafdffed;border-radius:6px;padding:5px 0}
 .legend span{gap:7px}
 .line{width:24px;border-top:2px solid #7396c2}
@@ -133,6 +136,7 @@ kbd{font:13px DM;background:white;border:1px solid var(--line);border-radius:5px
 .thumbs{gap:7px;margin:13px 20px 0}
 .thumbs button:not(.album){height:37px;flex:0 1 50px;overflow:hidden;position:relative;border-radius:6px}
 .thumbs [aria-pressed=true]{outline:2px solid var(--blue);outline-offset:2px}
+.portrait{margin:14px 15px 0;display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border-radius:9px;color:var(--blue);background:#eef4ff;font-size:13px;font-weight:bold}
 .album{margin-left:auto;font-size:13px;gap:5px;color:var(--blue);font-weight:bold;white-space:nowrap;padding:9px 0 9px 3px}
 .sheetbody{padding:20px 22px 22px}
 .identity{align-items:flex-start;justify-content:space-between;gap:6px}
@@ -192,15 +196,15 @@ kbd{font:13px DM;background:white;border:1px solid var(--line);border-radius:5px
 .marks{position:absolute;left:8px;right:8px;top:21px}
 .marks i{position:absolute;width:3px;height:3px;border-radius:50%;background:#7a96bf}
 .ocean{position:relative;min-height:0;background:#e2eefc}
-#map,.mapworld>svg,#markers>svg{position:absolute;inset:0;width:100%;height:100%}
-.mapworld{height:180px;width:360px;background:#e2eefc}
-.mapworld svg{overflow:visible}
-.land{fill:#fff;stroke:#9cb7d8;stroke-width:.7;vector-effect:non-scaling-stroke}
+#map,#coasts,#markers{position:absolute;inset:0;width:100%;height:100%}
+#markers,#coasts{pointer-events:none}
+#atlantic{position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.13em;text-transform:uppercase;font-size:11px;color:#577ea7}
+.land{fill:#fff;stroke:#9cb7d8;stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .route{fill:none;stroke:#4872d9;stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
-.pin{position:absolute;display:flex;flex-direction:column;gap:4px;transform-origin:0 0;transform:scale(var(--inverse)) translate(-50%,-10px);white-space:nowrap;--dot:var(--blue)}
+.pin{position:absolute;display:flex;width:max-content;max-width:155px;flex-direction:column;gap:4px;transform:translate(-50%,-10px);--dot:var(--blue)}
 .pin.cuba{--dot:#00877c}
 .pin i{width:20px;height:20px;display:block;border-radius:50%;background:var(--dot);border:3px solid white;box-shadow:0 0 0 8px #2c70ec23,0 1px 5px #25426357}
-.pin b{color:#fff;background:var(--dot);font-size:13px;border-radius:7px;padding:6px 9px;box-shadow:var(--lighter)}
+.pin b{color:#fff;background:var(--dot);font-size:13px;border-radius:7px;padding:6px 9px;box-shadow:var(--lighter);transform:translateX(var(--label-shift,0px))}
 .pin:hover b,.pin[aria-pressed=true] b{background:#102242}
 .maptools{position:absolute;right:16px;bottom:16px}
 .mapfooter{justify-content:space-between;color:var(--muted);font-size:12px}
@@ -321,7 +325,7 @@ body:has(dialog[open]){overflow:hidden}
   .legend span{gap:4px}
   .line{width:16px}
   .stage .canvas{margin-inline:6px}
-  .picker select{height:38px;font-size:13px;width:173px;padding-left:34px;padding-right:24px}
+  .picker select{height:38px;font-size:13px;width:190px;padding-left:34px;padding-right:24px}
   .picker svg:first-child{left:10px}
   .picker svg:last-child{right:8px}
   .toggle button{padding-inline:11px;height:32px;font-size:13px;gap:5px}
@@ -364,12 +368,7 @@ body:has(dialog[open]){overflow:hidden}
   .zoom{margin:0}
   .legend{gap:17px;font-size:11.5px}
   .control{font-size:12.5px;padding-inline:10px}
-  .fold .avatar{margin:0 auto}
-  .small .fold .avatar{margin-bottom:2px}
-  .small .fold small{font-size:11.5px}
-  .small .node span b{font-size:15px}
-  .small .fold span b{font-size:13px}
-  .small .node:not(.fold) small{display:none}
+  .stage:not(.atlas-panel){height:clamp(459px,calc(107vw + 76px),542px)}
   .list{padding-inline:12px}
   .lookup,.guide{padding:16px}
   .sheetbody .tabs{gap:27px}
@@ -380,20 +379,21 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:400px){
   nav button svg,#meta svg,.toggle button svg{display:none}
   .toggle button{padding-inline:10px}
-  .picker select{width:162px;font-size:12.5px}
+  .picker select{width:177px;font-size:12.5px;padding-left:29px;padding-right:21px}
+  .picker svg:first-child{left:8px;width:15px}
+  .picker svg:last-child{right:6px;width:13px}
   .titlebar .tools{gap:4px}
   .branchmsg{font-size:10.5px;line-height:1.12}
   .legend{gap:10px}
   .canvas-top .control{font-size:12px;padding:0 7px;gap:4px}
-  .stage:not(.atlas-panel){height:448px}
   .mapfooter{font-size:11px}
   .bar .tools{gap:1px}
   .arbol .thumbs{margin-inline:13px}
   .tags button{font-size:12px}
 }
 @media(max-width:352px){
-  .picker select{width:152px;padding-left:22px;padding-right:14px}
-  .picker svg:first-child{width:13px;left:6px}
+  .picker select{width:152px;padding-left:9px;padding-right:16px}
+  .picker svg:first-child{display:none}
   .picker svg:last-child{width:12px;right:5px}
   .toggle button{padding-inline:7px}
   #meta{font-size:11px}

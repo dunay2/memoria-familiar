@@ -69,10 +69,10 @@ function persona(id, nombre, apellidos, genero, generacion, fecha, lugar, biogra
   archivo.personas[id] = {id, nombre, apellidos, genero, generacion, fecha, lugar, biografia,
     fotos:fotos.split(' '), fuentes:fuentes.split(' '), alias};
 }
-persona('gonzalez','Francisco','Ramos González','m',1,'1838 ?','',
+persona('gonzalez','Francisco','Ramos González','m',1,'1838 (?)','',
   'Es el primer Francisco de tres generaciones que comparten nombre. El árbol de FamilySearch lo recoge como padre de Francisco Ramos Díaz. La fecha de nacimiento sigue pendiente de comprobar.',
   'istmo cairasco laaldea','registro');
-persona('diaz','María Antonia','Díaz','f',1,'1842 ?','',
+persona('diaz','María Antonia','Díaz','f',1,'1842 (?)','',
   'La ficha de su hijo Francisco la sitúa junto a Francisco Ramos González en la primera generación de este árbol. Falta localizar su partida de bautismo para completar sus apellidos.',
   'cairasco istmo laaldea','registro');
 persona('dolores','María de los Dolores','Ramos Díaz','f',2,'1864 – 1931','',
@@ -90,16 +90,16 @@ persona('magdalena','María Magdalena','León Llarena','f',2,'Boda en 1892','ald
 persona('juan','Juan','León Llarena','m',2,'1877 o 1887 – 1961','moya',
   'El cura León impulsó la primera banda de música de La Aldea. En 1920 escribió al obispo desde Moya para pedir unos días con su familia junto al mar. El pie de su retrato indica 1877 y el texto, 1887.',
   'villa costa bahia','retrato carta banda familia','Cura León');
-persona('faustina','Faustina','Ramos León','f',3,'1912 ?','aldea',
+persona('faustina','Faustina','Ramos León','f',3,'1912 (?)','aldea',
   'La familia recuerda que Faustina nació en La Aldea de San Nicolás y que Paco, el maestro que se marchó a Cuba, era su hermano. El año 1912 procede del árbol de FamilySearch y falta cotejarlo con su partida.',
   'laaldea bahia costa valle','familia registro');
-persona('elena','Elena','Ramos León','f',3,'1896 ?','',
+persona('elena','Elena','Ramos León','f',3,'1896 (?)','',
   'La ficha de Francisco Ramos Díaz la incluye entre sus hijas. Es hermana de Marina, María del Carmen, Francisco y Faustina. Queda por contrastar el año de nacimiento.',
   'cairasco laaldea bahia','registro');
-persona('marina','Marina Edubigis','Ramos León','f',3,'1899 ?','',
+persona('marina','Marina Edubigis','Ramos León','f',3,'1899 (?)','',
   'Figura con el nombre de Marina Edubigis en la reconstrucción familiar. La partida de nacimiento permitiría comprobar tanto la fecha como la grafía de su segundo nombre.',
   'laaldea cairasco bahia','registro','Marina Eduvigis');
-persona('carmen','María del Carmen','Ramos León','f',3,'1904 ?','',
+persona('carmen','María del Carmen','Ramos León','f',3,'1904 (?)','',
   'Hija de Francisco Ramos Díaz y María Magdalena según la ficha genealógica. Su tía paterna también se llamaba María del Carmen, con los apellidos Ramos Díaz.',
   'bahia valle laaldea','registro');
 persona('paco','Francisco','Ramos León','m',3,'1891 o 1893 – 1966','aldea',

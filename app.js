@@ -66,7 +66,13 @@ function readState() {
 let state=readState(),tab='historia',pic=0,expanded=false,modeModal='';
 let album=[], currentPhoto=0, atlasPoint=null, surface=null, small=false;
 const compact=()=>matchMedia('(max-width: 899px)').matches;
-function hashFor(s) {return '#'+[s.v,s.id,s.r,s.mode,s.year,s.filter].join('/');}
+function hashFor(s) {
+  const parts=[s.v,s.id,s.r,s.mode,s.year,s.filter];
+  const defaults=['arbol','paco','general','arbol',1920,'fotos'];
+  if(s.v==='arbol')parts.length=4;
+  while(parts.length>2 && parts.at(-1)===defaults[parts.length-1])parts.pop();
+  return '#'+parts.join('/');
+}
 function updateHash(replace=false) {
   if(hashFor(state)===location.hash)return;
   history[replace?'replaceState':'pushState'](null,'',hashFor(state));
@@ -99,7 +105,8 @@ function pick(id,detail=true,fromGraph=false) {
 }
 function branch(r) {
   const def={general:'paco',diaz:'ramos',leon:'faustina',llarena:'juan',barrionuevo:'ana'};
-  const id=g.miembros(r).includes(state.id)&&(r!=='general'||overviewIds.includes(state.id)) ? state.id : def[r];
+  const keep=g.miembros(r).includes(state.id)&&(r!=='general'||overviewIds.includes(state.id)||state.mode==='lista');
+  const id=keep?state.id:r==='general'?def[g.ramaDe(state.id)]:def[r];
   if(state.r===r&&state.mode==='arbol')return surface.fit();
   change({r,id});
 }
@@ -115,6 +122,7 @@ function render() {
   document.title=(v==='arbol'?g.nombre(id):vistas[v][1])+' · Memoria familiar';
   $('#layout').className='layout '+v;
   $('#sheet').hidden=v==='archivo';
+  $('#sheet').setAttribute('aria-label',v==='arbol'?'Ficha de la persona seleccionada':'Detalle de los acontecimientos');
   $('#page-title').textContent={arbol:'Familia Ramos León',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
   $('#meta').innerHTML={
     arbol:`${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${new Set(ids.map(i=>P[i].generacion)).size} generaciones <em></em> ${icon('pin',16)} Gran Canaria y Cuba`,
@@ -144,7 +152,7 @@ function viewport(canvas,world,box,maxFit,report=()=>{}) {
     const [w,h]=size();
     tx=Math.min(w-50,Math.max(50-box.w*scale,tx));
     ty=Math.min(h-40,Math.max(40-box.h*scale,ty));
-    world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+    if(world)world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
     report(scale,tx,ty,base);
   }
   function fit() {
@@ -229,9 +237,12 @@ function renderGraph() {
 function buildGraph() {
   surface?.destroy();
   const canvas=$('#graph'),world=$('#world');
-  small=canvas.clientWidth<630;
+  small=canvas.clientWidth<548;
+  const medium=!small&&canvas.clientWidth<797;
   world.classList.toggle('small',small);
-  const a=dibujarFamilia(state.r,F,small);
+  world.classList.toggle('medium',medium);
+  world.classList.toggle('summary',state.r==='general');
+  const a=dibujarFamilia(state.r,F,small,medium);
   a.x+=8;a.y+=9;a.ancho+=16;a.alto+=18;
   const point=([x,y])=>[x+a.x,y+a.y];
   const lines=a.lineas.map(l=>{
@@ -261,7 +272,11 @@ function syncTree(){
     n.classList.toggle('on',n.dataset.person===state.id);
     n.setAttribute('aria-pressed',String(n.dataset.person===state.id));
   });
-  document.querySelectorAll('.wire').forEach(l=>l.classList.toggle('highlight',l.dataset.ids.split(' ').includes(state.id)));
+  document.querySelectorAll('.wire').forEach(l=>{
+    const active=l.dataset.ids.split(' ').includes(state.id);
+    l.classList.toggle('highlight',active);
+    if(active)l.parentNode.append(l);
+  });
 }
 function setExpanded(value) {
   expanded=value;
@@ -288,7 +303,6 @@ function renderSheet(){
   const warning=id==='paco'?'Su nieto sitúa el nacimiento en 1891. La investigación de la ULPGC recoge 1893.':p.fecha.includes('?')?'El signo de interrogación indica una fecha provisional.':'';
   const notice=id==='paco'||id==='ana'?'El testimonio familiar cita doce hijos. Se muestran las seis fichas públicas.':'';
   const bio=`<p class="bio">${p.biografia}</p>
-   ${id==='juan'?externo(refs.retrato[3],'Ver su retrato en la página 584'):''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
    ${warning?`<p class="note">${warning}</p>`:''}
    <button class="inline" data-tab="familia">Ver familia ${icon('right',15)}</button>`;
@@ -304,6 +318,7 @@ function renderSheet(){
     </button>
     <div class="thumbs">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}
     <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
+    ${id==='juan'?`<div class="portrait">${icon('book',18)} ${externo(refs.retrato[3],'Ver retrato de Juan · PDF, pág. 584')}</div>`:''}
    </div>
    <div class="sheetbody">
     <div class="identity"><h2>${g.nombre(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
@@ -382,7 +397,7 @@ function showPhoto(id){
     <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     <p>${ph.texto}</p>
     <p class="creditline">${ph.autor} · ${externo(ph.url,'Wikimedia Commons')} · ${externo(licenceUrl,ph.licencia)}</p>
-    ${linked.length?`<div class="tags">${linked.map(i=>`<button data-person="${i}">${g.nombre(i)}</button>`).join('')}</div>`:''}
+    ${linked.length?`<h3 class="subhead">Fichas relacionadas con este lugar o época</h3><div class="tags">${linked.map(i=>`<button data-person="${i}">${g.nombre(i)}</button>`).join('')}</div>`:''}
     </div>`);
   $dialog.scrollTop=0;
   $('.close').focus({preventScroll:true});
@@ -420,6 +435,22 @@ function help() {
    <p>Los años con «?» son provisionales. Las fechas alternativas conservan discrepancias entre fuentes. Las fotos de época y de lugares son imágenes de contexto.</p>
    <p>El árbol sigue en investigación. Algunas relaciones proceden del testimonio familiar o de un árbol colaborativo y están pendientes de contrastar con las partidas.</p>`);
 }
+// El mapa y los puntos comparten la misma proyección. Solo se amplía la
+// geometría de la costa. El tamaño de los rótulos se mide en píxeles de pantalla.
+let mapFrame=null;
+function positionMarkers(){
+  if(!mapFrame)return;
+  const {s,x,y,w}=mapFrame;
+  document.querySelectorAll('#markers .pin').forEach(pin=>{
+    const [,lon,lat]=places[pin.dataset.place];
+    const left=x+(lon+180)*s;
+    pin.style.left=left+'px';
+    pin.style.top=(y+(90-lat)*s)+'px';
+    const margin=Math.min(w/2,pin.offsetWidth/2+6);
+    const shift=left<0||left>w?0:Math.min(w-margin,Math.max(left,margin))-left;
+    pin.style.setProperty('--label-shift',shift+'px');
+  });
+}
 function renderAtlas() {
   const y=state.year;
   $('#actions').innerHTML=`<button class="control float" data-area="mundo">Mundo</button><button class="control float" data-area="ruta">Atlántico</button><button class="control float" data-area="isla">Gran Canaria</button>`;
@@ -428,16 +459,27 @@ function renderAtlas() {
     <div class="rangebox"><input type="range" id="year" min="1838" max="2022" value="${y}" aria-label="Año del atlas">
       <div class="marks">${fechas.map(yr=>`<i style="left:${(yr-1838)*100/184}%"></i>`).join('')}</div><span>1838</span><span>2022</span></div>
    </div>
-   <div class="ocean"><div id="map" class="canvas" tabindex="0" role="group" aria-label="Mapa de acontecimientos"><div class="world mapworld">
-    <svg viewBox="-180 -90 360 180" aria-hidden="true"><path class="land" d="${land}"/></svg>
-    <div id="markers"></div></div></div>
+   <div class="ocean"><div id="map" class="canvas" tabindex="0" role="group" aria-label="Mapa de acontecimientos">
+    <svg id="coasts" viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+      <path class="land" transform="translate(180 90)" d="${land}"/>
+      <path class="route"/>
+    </svg>
+    <span id="atlantic" aria-hidden="true">Océano Atlántico</span>
+    <div id="markers"></div></div>
     <div class="maptools">${zoomBar()}</div></div>
     <div class="mapfooter"><span>Lugares aproximados · Los arcos indican origen y destino.</span>${externo('https://www.naturalearthdata.com/','Natural Earth')}</div>
   </section>`;
-  surface=viewport($('#map'),$('.mapworld'),{w:360,h:180,limit:1300},10,(s,x,y,base)=>{
-    $('.mapworld').style.setProperty('--inverse',1/s);
+  const map=$('#map');
+  surface=viewport(map,null,{w:360,h:180,limit:1300},10,(s,x,y,base)=>{
+    const w=map.clientWidth,h=map.clientHeight;
+    mapFrame={s,x,y,w};
+    $('#coasts').setAttribute('viewBox',[-x/s,-y/s,w/s,h/s].join(' '));
+    const label=$('#atlantic');
+    label.hidden=s<4.5||s>17;
+    label.style.left=(x+132*s)+'px';
+    label.style.top=(y+62*s)+'px';
+    positionMarkers();
     $('.level').textContent=(s/base).toFixed(s/base>10?0:1)+'×';
-    $('.mapworld').classList.toggle('closeup',s>65);
   });
   const slider=$('#year');
   slider.oninput=()=>setYear(+slider.value,true);
@@ -447,7 +489,7 @@ function area(key) {
   const W=$('#map').clientWidth,H=$('#map').clientHeight;
   if(key==='mundo')surface.fit();
   if(key==='ruta')surface.reveal(132,64,0,0,true,Math.min(W/100,H/58));
-  if(key==='isla')surface.reveal(164.399,62.028,0,0,true,Math.min(W/.87,H/.65));
+  if(key==='isla')surface.reveal(164.399,62.04,0,0,true,Math.min(W/.83,H/.61));
 }
 function setYear(year,replace=false) {
   state.year=year;updateHash(replace);$('#year').value=year;atlasPoint=null;showMapYear();
@@ -464,12 +506,13 @@ function showMapYear() {
   let route='';
   if(from){
     const [a,b]=xy(from),[c,d]=xy(to);
-    route=`<svg viewBox="0 0 360 180" aria-hidden="true"><path class="route" d="M${a},${b} Q132,39 ${c},${d}"/></svg>`;
+    route=`M${a},${b} Q132,39 ${c},${d}`;
   }
-  $('#markers').innerHTML=route+[...pins].map(([key])=>{
-    const [x,y]=xy(key);
-    return `<button class="pin ${key==='habana'?'cuba':''}" style="left:${x}px;top:${y}px" data-place="${key}" aria-label="${places[key][0]}" aria-pressed="${key===atlasPoint}"><i></i><b>${places[key][0]}</b></button>`;
+  $('#coasts .route').setAttribute('d',route);
+  $('#markers').innerHTML=[...pins].map(([key])=>{
+    return `<button class="pin ${key==='habana'?'cuba':''}" data-place="${key}" aria-label="${places[key][0]}" aria-pressed="${key===atlasPoint}"><i></i><b>${places[key][0]}</b></button>`;
   }).join('');
+  positionMarkers();
   const list=atlasPoint?pins.get(atlasPoint):filtered;
   const caption=from?places[from][0]+' → '+places[to][0]:atlasPoint?places[atlasPoint][0]:'Acontecimientos';
   const empty=`<div class="sheetbody"><h2>Sin datos para ${y}</h2><p class="note">El archivo no acredita dónde estaba la familia ese año.</p></div>`;
@@ -540,7 +583,7 @@ document.addEventListener('click',e=>{
   if(d.zoomphoto)return seePhoto(d.zoomphoto);
   if(d.step)return advance(+d.step);
   if(d.filter)return change({filter:d.filter});
-  if(d.zoom==='fit')return surface.fit();
+  if(d.zoom==='fit')return state.v==='atlas'?area('ruta'):surface.fit();
   if(d.zoom)return surface.zoom(d.zoom==='in'?1.25:.8);
   if('event'in d)return selectEvent(+d.event);
   if('copy'in d)return share(b);
