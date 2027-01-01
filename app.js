@@ -62,7 +62,7 @@ const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
 function readState() {
   const [v,id,r,mode,year,filter,evento]=location.hash.slice(1).split('/');
   const s={
-    v:guard(v,cards,'arbol'),id:guard(id,allIds,'paco'),
+    v:guard(v,cards,'arbol'),id:guard(id,allIds,'paco'),raiz:'',limite:0,
     r:guard(r,Object.keys(ramas),'general'),mode:mode==='lista'?'lista':'arbol',
     year:Number.isInteger(+year)&&+year>=desde&&+year<=hasta?+year:1920,
     filter:guard(filter,['fuentes','fotos','epoca','lugar','persona','retratos','documentos','anden','originales','recortes'],'fotos'),
@@ -70,6 +70,11 @@ function readState() {
     story:v==='historias'?guard(id,stories.map(rel=>rel.id),stories[0].id):stories[0].id,
     evento:guard(evento,events.map(h=>h.clave),'')
   };
+  if(v==='ancestros'&&allIds.includes(id)){
+    const raiz=id, limite=+mode>0&&Number.isInteger(+mode)?Math.min(+mode,allIds.length):0;
+    const visible=dibujarAncestros(raiz,g,false,false,limite||Infinity).nodos.some(n=>n.id===r);
+    return {...s,v:'arbol',r:g.ramaDe(raiz),raiz,limite,mode:'arbol',id:visible?r:raiz};
+  }
   if(v==='fotos'){
     s.v='archivo';s.id='paco';
     s.filter=guard(id,['fotos','album','anden','retratos','epoca','lugar','originales','recortes'],'fotos');
@@ -91,6 +96,7 @@ let state=readState(),tab='historia',pic=0,expanded=false,modeModal='';
 let album=[], currentPhoto=0, atlasPoint=null, surface=null, small=false;
 const compact=()=>matchMedia('(max-width: 899px)').matches;
 function hashFor(s) {
+  if(s.v==='arbol'&&s.raiz)return '#ancestros/'+s.raiz+(s.limite||s.raiz!==s.id?'/'+s.id:'')+(s.limite?'/'+s.limite:'');
   if(s.v==='atlas'&&s.rutaUK)return '#londres';
   if(s.v==='archivo'&&!['documentos','fuentes','persona'].includes(s.filter)&&s.fotoTexto)return '#fotos/'+s.filter+'/'+encodeURIComponent(s.fotoTexto);
   if(s.v==='archivo'&&s.filter==='album')return '#album';
@@ -118,13 +124,15 @@ function change(next,detail=false,anterior=null) {
   const prior=state;
   if(next.v&&next.v!=='arbol')explorador.cancelar();
   state={...state,...next};
+  if(!('raiz' in next)&&(next.mode||next.r||next.v))Object.assign(state,{raiz:'',limite:0});
   if(state.v!=='atlas'||next.year!==undefined)state.rutaUK=false;
   if(state.id!==prior.id||state.v!==prior.v){tab='historia';pic=0;atlasPoint=null;}
   if(state.v!==prior.v||state.mode==='lista')expanded=false;
   updateHash();
   if(anterior)history.replaceState({anterior},'',location.hash);
   // Un clic en el dibujo conserva su escala y su posición.
-  const sameTree=state.v==='arbol'&&prior.v===state.v&&state.mode===prior.mode&&state.r===prior.r;
+  const sameTree=state.v==='arbol'&&prior.v===state.v&&state.mode===prior.mode&&state.r===prior.r&&
+    state.raiz===prior.raiz&&state.limite===prior.limite;
   if(sameTree){
     syncTree(); renderSheet();
     if(state.mode==='arbol')revealSelected();
@@ -134,6 +142,8 @@ function change(next,detail=false,anterior=null) {
   else if(!sameTree||compact())window.scrollTo(0,0);
 }
 function destinoFicha(id) {
+  if(state.raiz&&dibujarAncestros(state.raiz,g,false,false,state.limite||Infinity).nodos.some(n=>n.id===id))
+    return {v:'arbol',r:state.r,mode:'arbol',raiz:state.raiz,id};
   let r=state.r;
   if(!g.miembros(r).includes(id))r='general';
   if(r==='general'&&!overviewIds.includes(id))r=g.ramaDe(id);
@@ -161,12 +171,19 @@ function abrirRama(r,id) {
   const anterior={hash:hashFor(state),estado:history.state};
   change({r,id,mode:'arbol'},false,anterior);
 }
+function abrirAncestros(raiz,limite=0,ajuste=false){
+  const visibles=dibujarAncestros(raiz,g,false,false,limite||Infinity).nodos;
+  const id=ajuste&&visibles.some(n=>n.id===state.id)?state.id:raiz;
+  const anterior=ajuste?history.state?.anterior:{hash:hashFor(state),estado:history.state};
+  change({v:'arbol',id,raiz,limite,r:g.ramaDe(raiz),mode:'arbol'},false,anterior);
+  if(compact())$('#left').scrollIntoView({block:'start'});
+}
 function branch(r) {
   const def={familiaAna:'anaMari',familiaJose:'hermanoE',hijasDiego:"diego",musicosLeon:'padreLeon',yarena:"isabel",general:'paco',sanchez:'bibiano',rios:'hermanoE',riosMartin:'juanRios',doble:'estela',estela:'alberto',ojeda:'bibiano',abuelos:'anaMari',carmela:'marcos',vivos:'lidia',felix:'felix',navas:'marilola',ojedaR:'carmen',ventura:'marina',diaz:'ramos',leon:'faustina',llarena:'juan',primos:'juan',barrionuevo:'ana',legado:'ana'};
   const keep=g.miembros(r).includes(state.id)&&(r!=='general'||overviewIds.includes(state.id)||state.mode==='lista');
   const origen=g.ramaDe(state.id);
   const id=keep?state.id:r==='general'?(['doble','estela','barrionuevo','legado'].includes(origen)?'paco':'faustina'):def[r];
-  if(state.r===r&&state.mode==='arbol')return surface.fit();
+  if(!state.raiz&&state.r===r&&state.mode==='arbol')return surface.fit();
   if(state.v==='arbol'&&state.mode==='arbol'&&r!=='general')return abrirRama(r,id);
   change({r,id});
 }
@@ -193,9 +210,19 @@ function render() {
   }[v];
   $('#actions').innerHTML='';
   if(v==='arbol'){
+    if(state.raiz){
+      const {nodos,niveles}=dibujarAncestros(state.raiz,g,false,false,state.limite||Infinity);
+      const total=new Set(nodos.map(n=>n.id)).size-1;
+      $('#page-title').textContent='Ancestros de '+g.nombreVisible(state.raiz);
+      $('#meta').innerHTML=total?`${icon('people',16)} ${total} ${total===1?'ancestro':'ancestros'} <em></em> ${icon('layers',16)} ${niveles+1} generaciones`:'Aún no constan los padres en esta ficha.';
+    }
     $('#meta').insertAdjacentHTML('beforeend',explorador.referencia());
     $('#actions').innerHTML=explorador.controles()+`<label class="picker">${icon('filter',17)}<select id="branch" aria-label="Rama familiar">${Object.entries(ramas).map(([k,t])=>`<option value="${k}" ${k===r?'selected':''}>${t}</option>`).join('')}</select>${icon('down',15)}</label>`+
       tabs([['arbol','Árbol','tree'],['lista','Lista','list']],mode,'mode','toggle');
+    if(state.raiz){
+      $('#branch').insertAdjacentHTML('afterbegin','<option value="" disabled>Ir a una rama</option>');
+      $('#branch').value='';
+    }
     $('#branch').onchange=e=>branch(e.target.value);
     if(mode==='arbol')renderGraph();else renderList();
     renderSheet();
@@ -303,6 +330,7 @@ function zoomBar() {
   return `<div class="zoom float">${glyph('minus','Alejar','data-zoom="out"')}<button class="level" data-zoom="fit" title="Ajustar a la vista" aria-label="Ajustar a la vista">100 %</button>${glyph('plus','Acercar','data-zoom="in"')}<span></span>${glyph('focus','Restablecer vista','data-zoom="fit"')}</div>`;
 }
 function legend(){
+  if(state.raiz)return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span></div>';
   if(state.r==='felix')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span><span><i class="line cousin"></i>Tío y sobrina</span></div>';
   if(state.r==='yarena')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="line siblings"></i>Hermanas</span><span>* Por confirmar</span></div>';
   if(state.r==='musicosLeon')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="line siblings"></i>Hermanos</span><span><i class="line cousin"></i>Primos</span></div>';
@@ -311,6 +339,12 @@ function legend(){
 }
 function renderGraph() {
   const r=state.r;
+  const raiz=state.raiz, niveles=raiz?dibujarAncestros(raiz,g).niveles:0;
+  const inicio=raiz&&!history.state?.anterior?'<button class="float control" data-familia-raiz>'+icon('back')+'Familia</button>':'';
+  const nivelesVisibles=niveles?`<select id="alcance" aria-label="Generaciones de ancestros">
+    <option value="0">Todos los niveles</option>
+    ${Array.from({length:niveles-1},(_,i)=>`<option value="${i+1}" ${state.limite===i+1?'selected':''}>${['Solo padres','Hasta abuelos','Hasta bisabuelos','Hasta tatarabuelos'][i]||'Hasta el nivel '+(i+1)}</option>`).join('')}
+  </select>`:'<span class="branchmsg">Sin ascendencia conocida</span>';
   const rb=F.barrionuevo;
   const volver=history.state?.anterior?'<button class="float control" data-volver-rama>'+icon('back')+'Volver</button>':'<button data-branch="general" class="float control">'+icon('back')+'Vista general</button>';
   const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:`${rb.hijos.length} de ${rb.total} hijos · <button class="branch-link" data-branch="legado">Ver nietos</button>`,legado:'Dos líneas de descendencia · <button class="branch-link" data-branch="barrionuevo">Ver hermanos</button>'};
@@ -335,18 +369,21 @@ function renderGraph() {
   msg.hijasDiego='<button class="branch-link" data-branch="rios">José y Ana María</button>';
   msg.yarena='<button class="branch-link" data-story="cuentas">José y Luisa</button> · <button class="branch-link" data-story="javier">El colegio de Javier</button>';
   msg.llarena='León Llarena · <button class="branch-link" data-branch="primos">Ver primos</button>';
-  $('#left').innerHTML=`<section class="card stage${['leon','llarena','barrionuevo','abuelos','sanchez','doble'].includes(r)?' many-children':r==='primos'?' cousin-stage':''}">
+  $('#left').innerHTML=`<section class="card stage${raiz?' ascendencia': ['leon','llarena','barrionuevo','abuelos','sanchez','doble'].includes(r)?' many-children':r==='primos'?' cousin-stage':''}">
     <div class="canvas-top">
-      ${r==='general'?`<button class="float control" id="focus">${icon('target')}Ver entorno</button><button class="branch-link direct-family" data-branch="sanchez">Sánchez Ramos</button>`:`${volver}<span class="branchmsg">${msg[r]}</span>`}
+      ${raiz?(inicio||volver)+nivelesVisibles:r==='general'?`<button class="float control" id="focus">${icon('target')}Ver entorno</button><button class="branch-link direct-family" data-branch="sanchez">Sánchez Ramos</button>`:`${volver}<span class="branchmsg">${msg[r]}</span>`}
+      ${raiz?'':`<button class="float control ver-ancestros" data-ancestros>${icon('tree',17)}Ancestros</button>`}
       ${glyph(expanded?'collapse':'expand',expanded?'Salir de pantalla completa':'Ampliar árbol','id="expand"','float icon')}
+      ${raiz?`<span class="rotulo-raiz">Ancestros de ${g.nombreVisible(raiz)}</span>`:''}
     </div>
     <div class="canvas" id="graph" tabindex="0" role="group" aria-label="Árbol familiar. Las flechas desplazan la vista. Usa Tab para recorrer las personas."><div class="world" id="world"></div></div>
     <div class="canvas-foot">${legend()}${zoomBar()}</div>
-    ${r==='primos'?`<section class="context-panel">
+    ${!raiz&&r==='primos'?`<section class="context-panel">
     <img src="${photos.barranco.src}" alt="Barranco de La Aldea en 2012">
     <div><small class="eyebrow">La Aldea · 1909–1921</small><h2>Un párroco y un alcalde</h2><p>Juan era hermano de Magdalena. El historiador Ángel García García identifica a José como primo de Juan. Falta saber quiénes eran sus antepasados comunes.</p>
     <button class="inline" data-story="pleito">Leer la historia ${icon('right',15)}</button></div></section>`:''}</section>`;
   $('#expand').onclick=()=>setExpanded(!expanded);
+  if($('#alcance'))$('#alcance').onchange=e=>abrirAncestros(raiz,+e.target.value,true);
   if($('#focus'))$('#focus').onclick=()=>branch(state.id==='juan'?'llarena':state.id==='ana'||state.id==='paco'?'barrionuevo':g.ramaDe(state.id));
   buildGraph();
 }
@@ -358,7 +395,8 @@ function buildGraph() {
   world.classList.toggle('small',small);
   world.classList.toggle('medium',medium);
   world.classList.toggle('summary',state.r==='general');
-  const a=dibujarFamilia(state.r,F,small,medium);
+  canvas.querySelectorAll('.pan-tree').forEach(button=>button.remove());
+  const a=state.raiz?dibujarAncestros(state.raiz,g,small,medium,state.limite||Infinity):dibujarFamilia(state.r,F,small,medium);
   a.x+=8;a.y+=9;a.ancho+=16;a.alto+=18;
   const point=([x,y])=>[x+a.x,y+a.y];
   const lines=a.lineas.map(l=>{
@@ -389,17 +427,21 @@ function buildGraph() {
     const id=n.id,p=P[id];
     const style=`left:${a.x+n.x}px;top:${a.y+n.y}px;width:${n.w}px;height:${n.h}px`;
     if(n.titulo)return `<button class="node fold tone${id==='+diaz'?0:id==='+leon'?2:id==='+sanchez'?4:3}" style="${style}" data-branch="${id.slice(1)}" aria-label="Desplegar ${n.titulo} de ${n.sub}"><span class="avatar">${icon('people',19)}</span><span><b>${n.titulo}</b><small>${n.sub}</small></span>${icon('right',16)}</button>`;
-    const destino=rutas[state.r]?.[id];
+    const destino=state.raiz?'':rutas[state.r]?.[id];
     const abrir=destino?' data-rama-nodo="'+destino+'"':'';
     const nombreNodo=g.nombreVisible(id).replace('*',' (por confirmar)');
-    const descripcion=destino?' · Abrir '+ramas[destino]:'';
-    return `<button class="node" data-person="${id}"${abrir} style="${style}" aria-label="${nombreNodo}, ${p.fecha}${descripcion}" title="${nombreNodo}${descripcion}">${avatar(id)}<span><b>${p.nombreFamiliar||p.nombre}<br>${g.apellidosVisibles(id)}</b> <small>${p.fecha}</small></span>${destino?icon('right',15):''}</button>`;
+    const rol=state.raiz?(n.nivel>4?'Ascendiente · '+n.nivel+'.º nivel':n.nivel?explorador.parentesco(state.raiz,id):'Persona de partida'):'';
+    const descripcion=rol?' · '+rol:destino?' · Abrir '+ramas[destino]:'';
+    return `<button class="node" data-person="${id}"${abrir} style="${style}" aria-label="${nombreNodo}, ${p.fecha}${descripcion}" title="${nombreNodo}${descripcion}">${avatar(id)}<span><b>${p.nombreFamiliar||p.nombre}<br>${g.apellidosVisibles(id)}</b> <small>${rol||p.fecha}</small></span>${destino?icon('right',15):''}</button>`;
   }).join('');
   world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${union}${nodes}`;
   world.style.width=a.ancho+'px';world.style.height=a.alto+'px';
   const amplia=a.ancho>canvas.clientWidth*1.4;
   const foco=a.nodos.find(n=>n.id===state.id);
-  surface=viewport(canvas,world,{w:a.ancho,h:a.alto,limit:5,min:amplia ? .84 : 0,centro:foco?foco.x+a.x:a.ancho/2},small?1.12:1.24,(scale,x,y,base)=>{
+  const cerca=state.raiz&&small&&foco?a.nodos.filter(n=>n.nivel<=2):[];
+  const margen=cerca.length?Math.max(...cerca.map(n=>Math.abs(n.x-foco.x)+n.w/2)):0;
+  const escalaInicial=margen?Math.max(.67,Math.min(.9,(canvas.clientWidth-10)/(2*margen))):.84;
+  surface=viewport(canvas,world,{w:a.ancho,h:a.alto,limit:5,min:amplia?escalaInicial:0,centro:foco?foco.x+a.x:a.ancho/2},small?1.12:1.24,(scale,x,y,base)=>{
     $('.level').textContent=Math.round(100*scale/base)+' %';
   });
   if(amplia){
@@ -416,7 +458,9 @@ function revealNode(n) {if(n)surface.reveal(n.offsetLeft,n.offsetTop,n.offsetWid
 function revealSelected() {revealNode($('#graph .node.on'))}
 function syncTree(){
   explorador.sincronizar();
-  document.title=g.etiqueta(state.id)+' · Memoria familiar';
+  const boton=$('#left [data-ancestros]');
+  if(boton)boton.title='Ancestros de '+g.nombreVisible(state.id);
+  document.title=(state.raiz?'Ancestros de '+g.nombreVisible(state.raiz):g.etiqueta(state.id))+' · Memoria familiar';
   document.querySelectorAll('#left [data-person]').forEach(n=>{
     n.classList.toggle('on',n.dataset.person===state.id);
     n.setAttribute('aria-pressed',String(n.dataset.person===state.id));
@@ -903,9 +947,11 @@ document.addEventListener('click',e=>{
   if('uk' in d||'finruta' in d){atlasPoint=null;return change({v:'atlas',rutaUK:'uk' in d,id:'marcos',r:'ojeda'});}
   if(d.story)return change({v:'historias',story:d.story});
   if('indice' in d)return $('#sheet').scrollIntoView({block:'start'});
+  if('ancestros' in d)return abrirAncestros(d.ancestros||state.id);
+  if('familiaRaiz' in d)return change({r:g.ramaDe(state.raiz),id:state.raiz,mode:'arbol'});
   if(d.view)return pickFromMenu(d.view);
   if(d.mode){
-    const r=d.mode==='arbol'&&state.r==='general'&&!overviewIds.includes(state.id)?g.ramaDe(state.id):state.r;
+    const r=state.raiz||d.mode==='arbol'&&state.r==='general'&&!overviewIds.includes(state.id)?g.ramaDe(state.id):state.r;
     return change({mode:d.mode,r});
   }
   if('veralbum' in d)return change({v:'archivo',filter:'album'});

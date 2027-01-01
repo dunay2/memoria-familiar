@@ -41,6 +41,8 @@ El oficio de María Magdalena y los apodos de las dos hermanas proceden de testi
 
 [Cuando el mar cruzaba el arenal](https://dunay2.github.io/memoria-familiar/#historias/istmo) reúne el recuerdo de Papá Juan, las fotografías de Luis Ojeda Pérez y la [carta náutica de 1879](https://commons.wikimedia.org/wiki/File:Isleta_Confital_Puerto_de_la_Luz_Las_Palmas_Gran_Canaria_1879.jpg) de la Dirección de Hidrografía, BNE, detalle de Pepelopex en dominio público. El episodio de 1922 procede de la memoria de otro vecino. La [historia de Miguelito](https://dunay2.github.io/memoria-familiar/#historias/pianos) enlaza los retratos de los dos compositores de Playa de La Aldea en la guía municipal de La Marciega.
 
+**Ancestros** permite remontar las filiaciones registradas desde cualquier persona, con un selector de generaciones. En [la ascendencia de Ana](https://dunay2.github.io/memoria-familiar/#ancestros/anaHija) se puede abrir una ficha manteniendo el árbol, centrarlo en esa persona o volver a la rama anterior. En las ramas incompletas solo se dibujan las filiaciones conocidas.
+
 ## Método y publicación
 
 El archivo es una investigación en curso. Las fichas citan sus fuentes, incluidas las discrepancias. Las fechas provisionales llevan un signo de interrogación. El relato de un nieto menciona doce hijos. Los doce tienen ficha pública. Se respeta el orden del relato sin interpretarlo como un orden de nacimiento. En la generación siguiente, un acta del pleno de Gáldar documenta la relación entre Lorenza y Carlos. José Antonio aparece con la firma que usó para publicar su testimonio sobre su padre. La referencia al padre de Ana María se limita al apellido y al relato. Los datos privados y los contactos quedan fuera del repositorio.

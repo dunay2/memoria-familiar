@@ -6,6 +6,25 @@ const read = f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8');
 const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),read('cuaderno.js'),read('aldea.js'),read('sanchez.js'),read('memorias.js'),read('archivo-historico.js'),read('modelo.js'),
   '({a:archivo, g:genealogia(archivo), graph:dibujarFamilia})'].join('\n'));
 const ids = Object.keys(a.personas);
+const ancestros=vm.runInNewContext(read('modelo.js')+'\ndibujarAncestros');
+for (const raiz of ids) {
+  const conocidos=new Set([raiz]);
+  for(const persona of conocidos)for(const r of g.relaciones(persona))if(r.tipo==='padre')conocidos.add(r.id);
+  for(const [movil,mediano] of [[true,false],[false,true],[false,false]]){
+    const arbol=ancestros(raiz,g,movil,mediano);
+    assert.deepEqual(new Set(arbol.nodos.map(n=>n.id)),conocidos);
+    for (const n of arbol.nodos){
+      assert.equal(n.id===raiz,n.nivel===0);
+      assert.ok(n.x+arbol.x-n.w/2>=0&&n.x+arbol.x+n.w/2<=arbol.ancho);
+      for (const otro of arbol.nodos)if(otro!==n&&otro.nivel===n.nivel)assert.ok(Math.abs(otro.x-n.x)>n.w);
+      if(n.nivel)assert.ok(arbol.nodos.some(h=>h.nivel===n.nivel-1&&g.relaciones(n.id).some(r=>r.id===h.id&&r.tipo==='hijo')));
+    }
+  }
+}
+assert.equal(ancestros('anaHija',g).niveles,5);
+assert.equal(ancestros('anaHija',g).nodos.length,14);
+assert.deepEqual(Array.from(ancestros('anaHija',g,false,false,2).nodos,n=>n.id),['anaHija','diego','hermanoE','anaMari']);
+assert.deepEqual(Array.from(ancestros('pedroCris',g).nodos,n=>n.id),['pedroCris','cristinaIsa','javier','joseLeonP','luisaSosa']);
 assert.equal(ids.length,90);
 assert.equal(a.historias.length,59);
 assert.equal(a.hitos.length,86);

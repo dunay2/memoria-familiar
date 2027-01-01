@@ -198,6 +198,54 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   return {miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
+// Se recorre exclusivamente la filiación. Si falta un lado, se deja sin
+// dibujar y el progenitor conocido queda centrado encima de su hijo.
+function dibujarAncestros(raiz,g,compacto=false,mediano=false,limite=Infinity){
+  const w=compacto?112:mediano?151:202, h=compacto?79:mediano?81:82;
+  const paso=w+(compacto?32:mediano?39:45), fila=h+(compacto?29:mediano?35:42);
+  const padres=id=>g.relaciones(id).filter(r=>r.tipo==='padre')
+    .sort((a,b)=>Number(b.rol==='Padre')-Number(a.rol==='Padre')).map(r=>r.id);
+  function dibujar(id,nivel,ruta){
+    const nodos=[{id,x:0,y:0,nivel,w,h}], lineas=[], uniones=[];
+    const progenitores=padres(id).filter(p=>!ruta.includes(p));
+    if(nivel<limite&&progenitores.length){
+      const ramas=progenitores.map(p=>dibujar(p,nivel+1,[...ruta,p]));
+      // Aproximar las dos ramas hasta que sus contornos queden separados
+      // por un paso en el nivel donde más se acercan.
+      let distancia=paso;
+      if(ramas.length===2){
+        const [izq,der]=ramas;
+        for(const a of izq.nodos)for(const b of der.nodos){
+          if(a.nivel===b.nivel)distancia=Math.max(distancia,a.x-b.x+paso);
+        }
+      }
+      for(const [i,r] of ramas.entries()){
+        const dx=(i-(ramas.length-1)/2)*distancia;
+        for(const n of [...r.nodos,...r.uniones]){n.x+=dx;n.y-=fila}
+        for(const l of r.lineas)for(const xy of l.puntos){xy[0]+=dx;xy[1]-=fila}
+        nodos.push(...r.nodos);lineas.push(...r.lineas);uniones.push(...r.uniones);
+      }
+      const [a,b]=progenitores;
+      if(b&&g.relaciones(a).some(r=>r.id===b&&r.tipo==='pareja')){
+        lineas.push({tipo:'pareja',puntos:[[-distancia/2,-fila],[distancia/2,-fila]],ids:[a,b]});
+        uniones.push({x:0,y:-fila});
+        lineas.push({tipo:'hijo',puntos:[[0,-fila],[0,0]],ids:[a,b,id]});
+      }else{
+        for(const r of ramas){
+          const p=r.nodos[0];
+          lineas.push({tipo:'hijo',puntos:[[p.x,-fila],[p.x,-fila/2],[0,-fila/2],[0,0]],ids:[p.id,id]});
+        }
+      }
+    }
+    return {nodos,lineas,uniones};
+  }
+  const arbol=dibujar(raiz,0,[raiz]), {nodos}=arbol;
+  const niveles=Math.max(...nodos.map(n=>n.nivel));
+  const izq=Math.min(...nodos.map(n=>n.x))-w/2;
+  const der=Math.max(...nodos.map(n=>n.x))+w/2;
+  return {...arbol,niveles,ancho:der-izq,alto:niveles*fila+h,x:-izq,y:niveles*fila+h/2};
+}
+
 function dibujarFamilia(rama, familias, compacto, mediano=false) {
   const nodos=[], lineas=[], uniones=[];
   const movil=compacto&&rama==='general';

@@ -31,7 +31,7 @@ function crearExplorador(){
     if($dialog.open)$dialog.close();
     expanded=false;
     const vista=id?entorno(id):{v:'arbol',r:'general',id:overviewIds.includes(state.id)?state.id:'faustina',mode:'arbol'};
-    state={...state,...vista};
+    state={...state,...vista,raiz:'',limite:0};
     tab='historia';pic=0;
     history.pushState(null,'',hashFor(state));
     render();window.scrollTo(0,0);
@@ -54,6 +54,7 @@ function crearExplorador(){
     return `<div class="acciones-ficha">
       ${conmigo?`<button class="relacion-propia" data-ver-relacion="${yo},${id}" title="Ver el recorrido entre ambas fichas"><span>Parentesco contigo</span><strong>${relacion(yo,id).resumen}</strong>${icon('right',16)}</button>`:''}
       <button class="inline" data-desde="${id}">${icon('comparar',16)}Comparar esta ficha</button>
+      ${state.raiz===id?`<button class="inline" data-familia-raiz>${icon('tree',16)}Ver familia</button>`:`<button class="inline" data-ancestros="${id}">${icon('tree',16)}Ver ancestros</button>`}
       ${yo===id?'<button class="inline" data-identidad>Cambiar mi ficha</button>':`<button class="inline" data-soy="${id}">${icon('target',16)}Soy yo</button>`}
     </div>`;
   }
@@ -142,5 +143,5 @@ function crearExplorador(){
     return true;
   }
   return {controles,ficha,referencia,sincronizar,manejar,cancelar,buscarPar,
-    inicial:()=>yo?entorno(yo):null,activo:()=>!!seleccion};
+    inicial:()=>yo?entorno(yo):null,activo:()=>!!seleccion,parentesco:(a,b)=>relacion(a,b).resumen};
 }

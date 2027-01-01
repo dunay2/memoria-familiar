@@ -31,6 +31,31 @@
 .relacion-propia span{font-size:12px}
 .relacion-propia svg{grid-column:2;grid-row:1/3;align-self:center}
 .arbol .canvas-top:has(.elegir-dos)>:not(.elegir-dos){display:none}
+.arbol .canvas-top .ver-ancestros,#alcance{background:#e8f2ff;color:#1547bd;font-weight:700;white-space:nowrap;border:1px solid #c6ddfa}
+#alcance{border-radius:10px;font:inherit;font-weight:600;font-size:14px;padding:10px;max-width:51%}
+.arbol .canvas-top .ver-ancestros:hover{background:#d6e8ff}
+.arbol .canvas-top>button.control{flex-shrink:0}
+@media(max-width:1120px){
+  .arbol .canvas-top{gap:7px;flex-wrap:wrap}
+  .arbol .canvas-top .branchmsg,.arbol .canvas-top .direct-family{order:4;flex-basis:100%;max-width:100%;font-size:12px}
+  .arbol .canvas-top .direct-family{background:transparent;padding:0}
+  .arbol .canvas-top .branchmsg{padding-bottom:4px}
+  .arbol .canvas-top .control{font-size:13px;padding:0 10px;gap:4px}
+}
+@media(max-width:480px){
+  #alcance{font-size:12px;padding:8px 4px;max-width:48%}
+  .arbol .canvas-top .control{font-size:12px;padding:0 7px}
+}
+@media(max-width:375px){.arbol .canvas-top .control svg{display:none}}
+.rotulo-raiz{display:none}
+.stage.ascendencia .pan-tree{top:auto;bottom:15px}
+.ascendencia .canvas-top{flex-wrap:wrap}
+.ascendencia .world.small .node span b{font-size:14px}
+.ascendencia .world.small .node:not(.fold) small{display:block;font-size:11.5px;line-height:1.04}
+@media(max-width:899px){
+  body:not(.expanded) .arbol .stage.ascendencia{height:clamp(580px,92dvh,830px)}
+  .rotulo-raiz{display:block;flex-basis:100%;text-align:center;font-size:14px;font-weight:700;padding-bottom:6px}
+}
 .elegir-dos{display:flex;align-items:center;gap:10px;width:100%;font-size:13px;color:var(--muted);text-align:left}
 .elegir-dos span{flex:1;min-width:0}
 .elegir-dos b{color:var(--ink);display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
