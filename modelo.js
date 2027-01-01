@@ -113,6 +113,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
+    casaFoto:['foto de 1929','foto de la casa terminada'],maquinaColumnas:['máquina que Simeón','máquina para hacerlos'],
+    ultimaObra:['15 de marzo de 1929'],donPacoCalle:['calle Don Paco Ramos'],simeon:['hijo mayor del constructor','Pancho Evarista'],
+    laDiscusion24:['Conservatorio Falcón'],patria26:['Patria Isleña'],testimonio:['1 de noviembre de 2012'],
     linaguaVigas:['vigas del techo','madera de tea'],linaguaVideo:['grabado las entrevistas en vídeo'],
     esquelaMarcos:['esquela del 4 de septiembre de 2003','estación Cepsa'],aniversarioMarcos:['primer aniversario'],
     pesadorLloret:['Ginés Lloret Padrón'],ganadoCormeja:['lomo de Cormeja'],alumno:['El 10 de agosto de 1920','10 de agosto de 1920'],

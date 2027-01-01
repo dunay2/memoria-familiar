@@ -791,7 +791,177 @@
     const entrada=historiaDe(relatoId);
     entrada.relacionados=rutas;
   }
+  // Los originales que ha aportado Diego conservan la paginación del ejemplar digital.
+  archivo.fuentes.casaDetalle[3]=libroSimeon+'#page=130';
+  const libroCasa='Francisco Suárez Moreno · El maestro de obras Simeón Rodríguez · edición electrónica de 2003';
+  const creditoCasa='Fotógrafo sin identificar · '+libroCasa;
+  relato('casaColumnas','La última obra de Simeón, la Casa de las Columnas','Barranquillo Hondo · 1929','casa-columnas-1929 casa-columnas-fachada casa-columnas-detalle prensa-de-bloques simeon-rodriguez','faustina bibiano paco anaMari marilola','casaFoto casaDetalle rutaColumnas simeon sociedad columnasVoz ventaCasa',[
+    'En una foto de 1929 hay un hombre en el andamio. La casa aún no tiene verja. El hombre es Simeón Rodríguez Navarro y está levantando en el Barranquillo Hondo la vivienda de Antonio Rosas, que sería alcalde de La Aldea.',
+    'A Simeón y a los Ramos se les habían cruzado los caminos mucho antes, en Cuba. Cuando Pepe, el hijo mayor del constructor, llegó a La Habana, su padre lo matriculó en el colegio de Francisco Ramos León, el hermano de Faustina.',
+    'En 1928, Simeón regresó a La Aldea. Pepe se quedó en Cuba. Aquel mismo año volvieron Paco y Ana María Barrionuevo con tres hijos. En la tienda de don Basilio y en la fonda de las Narcisas, Paco, Simeón y Abel Hernández empezaron a hablar de crear una sociedad donde reunirse, leer y bailar.',
+    'A Gran Canaria llegó también una máquina que Simeón había empleado en Las Villas. Prensaba a mano el cemento en moldes. Al sacar cada bloque, una de sus caras ya tenía relieve. En la foto de la casa terminada se aprecian las hileras de bloques a los lados del pórtico.',
+    'Simeón murió el 15 de marzo de 1929, diez meses después de volver. Su hijo Francisco, a quien llamaban Pancho Rosales, siguió con el oficio en La Aldea. En Cuba lo continuó Pepe.',
+    'Años después la casa entró en la memoria de otra generación. Ana María Sánchez Ramos recuerda cómo su padre, don Juan, decidió comprarla. De la casa que levantó el padre de un alumno de Paco acabarían hablando los hijos de Faustina, la hermana del maestro.'
+  ],'Las figuras 6 y 7 del libro muestran la obra y la fachada terminada. La segunda fotografía carece de fecha. El detalle en color figura en la última lámina, página 130 del archivo digital. La familia conserva la historia de la compra y de la venta.');
+  documento('ultimaObra','casaColumnas','faustina bibiano paco','registro','La Aldea · 1928–1929','Los diez meses que siguieron al regreso de Simeón',libroCasa+' · págs. 59–60','Suárez Moreno sitúa en el Barranquillo Hondo la casa que construyó para Antonio Rosas. La nota 15 recoge el testimonio de su hija Primitiva.','https://mdc.ulpgc.es/files/original/8d92963298f39335719d0d15826b9426de29b23c.pdf#page=60');
+  documento('simeonRetrato','casaColumnas','paco faustina','foto','Cuba · 1910–1917','Simeón Rodríguez Navarro en Cuba',libroCasa+' · pág. 52 · fig. 3','Retrato del maestro de obras que construyó la Casa de las Columnas. Su hijo Pepe fue alumno de Francisco Ramos León.','https://mdc.ulpgc.es/files/original/8d92963298f39335719d0d15826b9426de29b23c.pdf#page=52');
+  documento('maquinaColumnas','casaColumnas','faustina bibiano anaMari','foto','Las Villas y La Aldea','La máquina que hacía los bloques de cemento',libroCasa+' · págs. 65 y 109 · fig. 30','La prensa manual permitía moldear la cara exterior de los bloques. Simeón la utilizó en Cuba y después en Gran Canaria.','https://mdc.ulpgc.es/files/original/8d92963298f39335719d0d15826b9426de29b23c.pdf#page=109');
+  documento('planColumnas','casaColumnas','faustina bibiano','registro','Barranquillo Hondo · patrimonio arquitectónico','La casa en el inventario del municipio','Gobierno de Canarias · Plan General supletorio de La Aldea · informe de sostenibilidad ambiental · pág. 157','El informe destaca la Casa de las Columnas en el apartado sobre la arquitectura del municipio.','https://www.gobiernodecanarias.org/planificacionterritorial/descargas/Vice_Politica_Territorial/SJAP_Urb_ORI/PGOS/00Transparencia/PGOS_Aldea/3_ISA/ISA_PGOS_LaAldea.pdf#page=165');
+  imagenPublicada('casa-columnas-1929.jpg','casaFoto','Pág. 61 · fig. 6','casaColumnas','Simeón en el andamio de la Casa de las Columnas','1929',creditoCasa,'En el Barranquillo Hondo, Simeón Rodríguez trabaja en la casa de Antonio Rosas. Es la última obra que le atribuye su biógrafo.');
+  imagenPublicada('casa-columnas-fachada.jpg','casaFoto','Pág. 61 · fig. 7','casaColumnas','La Casa de las Columnas terminada','Sin fecha',creditoCasa,'La fachada vista desde la calle, con la verja, el pórtico y las ventanas rematadas en arco.');
+  imagenPublicada('casa-columnas-detalle.jpg','casaDetalle','Lámina final · pág. 130 del PDF','casaColumnas','Las columnas y la cornisa del pórtico','Sin fecha',creditoCasa,'Detalle en color de la entrada de la casa de Antonio Rosas. La fotografía permite ver desde abajo el vuelo de la cornisa.');
+  imagenPublicada('prensa-de-bloques.jpg','maquinaColumnas','Pág. 109 · fig. 30','casaColumnas','La prensa de bloques de Simeón','Sin fecha',creditoCasa,'Máquina manual para fabricar bloques de cemento que Simeón trajo de Cuba.');
+  imagenPublicada('simeon-rodriguez.jpg','simeonRetrato','Pág. 52 · fig. 3','casaColumnas','Simeón Rodríguez Navarro','1910–1917',creditoCasa,'Retrato en Cuba del maestro de obras. Su hijo mayor estudió en el colegio de Paco.','Retrato');
+  imagenPublicada('camioneta-los-machitos.jpg','repostaje','Pág. 83 · fig. 15','disa','Pancho Rosales en Los Machitos','Principios de los años treinta',creditoCasa,'Al volante, Pancho Rosales, hijo de Simeón. Suárez Moreno identifica el surtidor junto al molino con Juan María Sánchez.');
+  historiaDe('disa').fotos.splice(1,0,'camioneta-los-machitos');
+  P.marcos.fotos.push('camioneta-los-machitos');
+  const fotografiasCasa=historiaDe('casaColumnas').fotos;
+  for(const id of ['faustina','bibiano','marilola','anaMari','paco']){
+    const p=P[id];
+    p.fotos.splice(['anaMari','marilola'].includes(id)?0:1,0,...fotografiasCasa);
+    p.fuentes=[...new Set([...p.fuentes,'casaFoto','casaDetalle','maquinaColumnas','simeonRetrato'])];
+  }
+  historiaDe('columnas').fotos=fotografiasCasa.slice(0,3);
+  historiaDe('casaColumnas').acceso='ultimaObra';
+  hito(1929,0,'La Casa de las Columnas en obras','Simeón Rodríguez aparece en el andamio de la vivienda de Antonio Rosas. Mucho después, Ana María recordaría la compra de aquella casa por su padre.','faustina bibiano anaMari','aldea','casaFoto','casa-columnas-1929','Fotografía de obra');
+  Object.assign(archivo.hitos.at(-1),{historia:'casaColumnas',otras:['ultimaObra','columnasVoz']});
+
+  // El anuncio del colegio se conserva como recorte y se abre desde el álbum.
+  const anuncio='colegio-santo-tomas-1919';
+  imagenPublicada(anuncio+'.png','diario1919','Diario de la Marina · pág. 10','reina','El colegio de Paco en la calle Reina','1 sep 1919','Diario de la Marina · La Habana · Biblioteca Virtual de Prensa Histórica','Sección de enseñanzas. El Gran Colegio Santo Tomás anuncia los veinticinco años del centro. Al pie se lee el nombre de su director, Francisco Ramos León.','Recorte');
+  archivo.fotos[anuncio].src='documentos/'+anuncio+'.png';
+  for(const id of ['paco','faustina','cronista'])P[id].fotos.splice(id==='paco'?0:2,0,anuncio);
+  const matricula=historiaDe('reina');
+  matricula.acceso='diario1919';
+  matricula.fotos.unshift(anuncio);
+  matricula.parrafos[3]='El 1 de septiembre de 1919, el día que empezaban las clases, el colegio anunciaba sus veinticinco años de vida. En el anuncio se ofrecían desde primeras letras hasta preparación para el comercio. Los alumnos podían aprender taquigrafía en dos sistemas y practicar en máquinas de escribir. Abajo, junto al teléfono A-6568, aparece el nombre del director, Francisco Ramos León.';
+  matricula.parrafos[5]='Entre los alumnos del colegio estuvo Pepe, el hijo mayor de Simeón Rodríguez Navarro. Su madre lo mandó desde La Aldea a Cuba al cuidado del albañil Pancho Evarista. Al llegar, Simeón lo matriculó en el centro de Paco. De vuelta en La Aldea, Simeón construyó la Casa de las Columnas, la que más tarde compraría la familia de Faustina.';
+  historiaDe('cuarentena').fotos.push(anuncio);
+  archivo.fuentes.diario1919[2]='Aquí se conserva el anuncio del colegio, en la parte inferior de la página de enseñanzas. El edificio de la foto superior pertenece a otro centro, el colegio San Agustín. El anuncio de Santo Tomás identifica a Francisco Ramos León al pie.';
+  archivo.documentos.find(d=>d.ref==='diario1919').nota=archivo.fuentes.diario1919[2];
+  relato('callePaco','Los tres Franciscos y la calle de don Paco','La Aldea de San Nicolás · años ochenta','epoca11 colegio-santo-tomas-1919 magisterio-aldea','paco faustina ramos gonzalez cronista ana','testimonio orquestas diario1919 registro sociedad',[
+    'En el pueblo bastaba decir don Paco Ramos. En el árbol de la familia hay tres Franciscos seguidos. Para saber a cuál le dedicaron la calle hay que escuchar a un nieto que escribió sobre su abuelo.',
+    'El primero es Francisco Ramos González. Su hijo Francisco Ramos Díaz fue maestro de escuela en Gran Canaria. En la fotografía de los docentes de La Aldea, la familia lo reconoce por el sombrero. Junto a él está su yerno Bibiano.',
+    'El tercero, Francisco Ramos León, era hermano de Faustina. En septiembre de 1919 su nombre se leía en la prensa cubana al pie del anuncio de un colegio de La Habana. Dirigía el Santo Tomás, en el número 78 de la calle Reina.',
+    'Volvió a La Aldea con Ana María Barrionuevo Roig y sus tres hijos mayores. Allí presidió La Sociedad y llegó a ser alcalde. En el programa de las fiestas de 2025, el cronista vuelve a llamarlo don Paco Ramos al hablar de las clases de música de Ana María.',
+    'El 1 de noviembre de 2012, su nieto José Antonio Ramos dejó un recuerdo al pie de un artículo sobre música. Escribió que en los años ochenta el pueblo puso el nombre de su abuelo a una calle. En las actas del Ayuntamiento se puede leer el rótulo completo, calle Don Paco Ramos.'
+  ],'El nieto identifica al homenajeado y sitúa la dedicatoria en los años ochenta. El acta de 2024 acredita el nombre de la calle. Falta localizar el acuerdo de rotulación para precisar el año.');
+  documento('donPacoCalle','callePaco','paco cronista','registro','La Aldea · 2024','La calle Don Paco Ramos en un acta del Ayuntamiento','Junta de Gobierno Local de La Aldea de San Nicolás · JGL/2024/19 · pág. 56','El nombre aparece en la identificación de una finca. El expediente trata de urbanismo y no incluye el acuerdo de denominación de la calle.','https://transparencia.laaldeasanicolas.es/storage/uploads/1729756587ACTA%20JGL%202024%2019%20%28transparencia%29.pdf#page=56');
+  const callePaco=historiaDe('callePaco');
+  callePaco.acceso='testimonio';
+  archivo.fuentes.testimonio[2]+=' En su comentario del 1 de noviembre de 2012, José Antonio Ramos identifica a su abuelo Francisco Ramos León como el homenajeado en la calle Paco Ramos.';
+  P.paco.biografia+=' Según dejó escrito su nieto José Antonio, en los años ochenta le dedicaron la calle Don Paco Ramos en La Aldea.';
+  P.cronista.biografia+=' Fue él quien dejó por escrito que la calle Don Paco Ramos llevaba el nombre de su abuelo.';
+  hito(1980,1989,'Una calle para don Paco Ramos','Su nieto José Antonio sitúa en esta década la dedicación de una calle de La Aldea a Francisco Ramos León.','paco cronista','aldea','testimonio','epoca11','Testimonio del nieto');
+  Object.assign(archivo.hitos.at(-1),{historia:'callePaco',otras:['donPacoCalle','orquestas']});
+  for(const [id,destinos] of Object.entries({
+    casaColumnas:['columnas','reina','regreso'],columnas:['casaColumnas'],callePaco:['reina','regreso','casaColumnas'],
+    regreso:['callePaco','casaColumnas'],reina:['casaColumnas','callePaco'],disa:['casaColumnas']
+  })){
+    const entrada=historiaDe(id);
+    entrada.relacionados=[...new Set([...(entrada.relacionados||[]),...destinos])];
+  }
+  documento('laDiscusion24','beneficencia','paco','registro','La Habana · 29 jul 1924','La voz de Paco en el Conservatorio Falcón','La Discusión · 29 jul 1924 · pág. 4 · Biblioteca Digital de la Universidad de Florida','La crónica de un homenaje a tres canarios presenta a Francisco Ramos León como educador y le atribuye el discurso dedicado a José Pérez Galbán. El retrato de la página corresponde a María Adams.','https://ufdcimages.uflib.ufl.edu/AA/00/09/82/08/00194/1924072901.pdf#page=4');
+  const homenajePaco='paco-conservatorio-1924';
+  imagenPublicada(homenajePaco+'.png','laDiscusion24','La Discusión · pág. 4','beneficencia','Paco toma la palabra en el Conservatorio Falcón','29 jul 1924','La Discusión · La Habana · University of Florida Digital Collections','La crónica del homenaje identifica a Francisco Ramos León como orador y al fallecido José Pérez Galbán como primer presidente de la Asociación Canaria de Beneficencia y Protección Agrícola de Cuba. El retrato de la crónica es el de María Adams.','Recorte');
+  archivo.fotos[homenajePaco].src='documentos/'+homenajePaco+'.png';
+  P.paco.fotos.splice(1,0,homenajePaco);
+  const beneficencia=historiaDe('beneficencia');
+  beneficencia.fotos.splice(1,0,homenajePaco);
+  beneficencia.parrafos.splice(2,0,'En julio de 1924, en el Conservatorio Falcón de La Habana, a Paco le tocó recordar a uno de aquellos compañeros. José Pérez Galbán, el primer presidente de la asociación, había muerto. El periódico La Discusión contó el homenaje y dejó el nombre de quien habló de él en el acto, el maestro Francisco Ramos León.');
+  beneficencia.relacionados=['callePaco','reina'];
+  callePaco.relacionados.push('beneficencia');
+  callePaco.fuentes.push('laDiscusion24');
+  callePaco.parrafos.splice(3,0,'También se leía su nombre en las crónicas de la comunidad canaria. En julio de 1924, en el Conservatorio Falcón, Paco tomó la palabra para recordar al primer presidente de la Beneficencia Canaria.');
+  P.paco.biografia+=' En 1924 pronunció en el Conservatorio Falcón de La Habana un discurso en recuerdo de José Pérez Galbán.';
+  hito(1924,0,'El discurso de Paco en el Conservatorio Falcón','La Discusión recoge el homenaje a José Pérez Galbán en el que intervino el maestro.','paco','habana','laDiscusion24',homenajePaco,'Prensa cubana');
+  archivo.hitos.at(-1).historia='beneficencia';
+  documento('impresoAntonio','antonioCharco','antonioS','registro','Registro Civil · defunción','Impreso para solicitar la certificación de Antonio','Ministerio de Justicia · modelo de solicitud de certificado de defunción','El impreso pide los nombres de los progenitores o el tomo y la página. La oficina local puede orientar la búsqueda del asiento antes de presentar la solicitud.','https://www.mjusticia.gob.es/documents/d/asset-library-280867/1292428235694-modelo_de_solicitud_de_certificado_de_defuncion');
+  documento('impresoBibiano','padresBibiano','bibiano donPedro doloresO','registro','Registro Civil · nacimiento','Impreso para solicitar el nacimiento de Bibiano','Ministerio de Justicia · modelo de solicitud de certificado de nacimiento','Para el 1 de diciembre de 1909, la familia aporta los nombres de Pedro Sánchez y María Dolores Ojeda. El modelo permite indicar el tomo y la página si se conocen.','https://www.mjusticia.gob.es/documents/d/asset-library-280867/1292428235421-modelo_de_solicitud_de_certificado_de_nacimiento_');
+  antonioCharco.consulta.enlaces.push(['impresoAntonio','Ver el impreso de defunción']);
+  servicio.consultas[0][2]+=' impresoAntonio impresoBibiano';
+  servicio.fuentes.push('impresoAntonio','impresoBibiano');
+  documento('patria26','reina','paco','registro','La Habana · marzo de 1926','Paco, director y propietario del Gran Colegio Santo Tomás','Patria Isleña · n.º 1 · marzo de 1926 · pág. 2 · Biblioteca de la Universidad de La Laguna','El anuncio identifica a Francisco Ramos León, la dirección Simón Bolívar (Reina), 78, y el teléfono A-6568. Ofrece enseñanza para internos y externos.','https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0004986380&view=hemeroteca#page=1');
+  const patria26='santo-tomas-1926';
+  imagenPublicada(patria26+'.png','patria26','Patria Isleña · pág. 2','reina','Francisco Ramos León, director y propietario','Marzo de 1926','Patria Isleña · La Habana · Biblioteca de la Universidad de La Laguna','El director aparece ahora también como propietario. Se mantienen el número de la calle y el teléfono del anuncio publicado en 1919.','Recorte');
+  archivo.fotos[patria26].src='documentos/'+patria26+'.png';
+  P.paco.fotos.splice(1,0,patria26);
+  P.paco.biografia+=' En marzo de 1926, Patria Isleña lo presentó como director y propietario del Santo Tomás.';
+  matricula.fotos.push(patria26);
+  matricula.parrafos.splice(5,0,'En marzo de 1926, el Santo Tomás volvió a anunciarse, esta vez en Patria Isleña. El 78 de Reina y el teléfono A-6568 seguían siendo los mismos. Junto al nombre de Francisco Ramos León se lee ahora «director-propietario».');
+  matricula.nota+=' En 1919 el colegio anunciaba veinticinco años de existencia y en marzo de 1926, treinta. Las dos cifras no permiten fijar el año de fundación.';
+  hito(1926,0,'Paco, director y propietario del Santo Tomás','El anuncio de Patria Isleña reúne el nombre del maestro, la dirección del colegio y el teléfono publicado en 1919.','paco','habana','patria26',patria26,'Anuncio');
+  Object.assign(archivo.hitos.at(-1),{historia:'reina',otras:['diario1919']});
+  // Cada pieza lleva su propia ficha, aunque se extrajera junto con otras de la misma página.
+  archivo.fuentes.alambique[3]=archivo.fuentes.alambique[3].replace('#page=42','#page=45');
+  archivo.fuentes.alambique[1]='Guía de La Marciega · 2024 · págs. 42–43';
+  const copiasDePublicaciones=[
+    ["charco-1900.jpg","charcoTresEpocas","El Charco antes de la pesca","Hacia 1900","FEDAC · Cabildo de Gran Canaria","Los vecinos se reúnen en la orilla de El Charco antes de que empiece la pesca. Al fondo se recorta la silueta de las montañas.","Guía de La Marciega · pág. 40"],
+    ["charco-1928.jpg","charcoTresEpocas","La pesca en El Charco","Hacia 1928","Archivo Tyldet","Los participantes recorren el agua con cañas y redes. La vista está tomada hacia el este.","Guía de La Marciega · pág. 40"],
+    ["charco-1971.jpg","charcoTresEpocas","La fiesta en la charca del parque","1971","Paco Rivero · Guía","El público rodea la charca artificial donde se celebraba la fiesta en 1971. La panorámica mira hacia el noreste.","Guía de La Marciega · pág. 40"],
+    ["cementerio-llanos-dibujo.jpg","cementerioLlanos","El antiguo cementerio de Los Llanos","1861–1929 · recreación","Francisco Suárez Moreno · La muerte en la sociedad tradicional","Reconstrucción del recinto, con el camino central, las cruces y la puerta de entrada.","La muerte en la sociedad tradicional · pág. 183"],
+    ["cementerio-llanos-1925.jpg","cementerioLlanos","Los Llanos y el antiguo cementerio","Hacia 1925–1927","Fotógrafo sin identificar · Francisco Suárez Moreno","El recinto amurallado del cementerio se distingue a la derecha, entre las parcelas de cultivo. La vista también muestra el antiguo calvario de El Barrio.","La muerte en la sociedad tradicional · pág. 183"],
+    ["destileria-san-nicolas.jpg","alambique","La Destilería San Nicolás","Publicada en 2024","Francisco Suárez Moreno","La fachada conserva los rótulos de los molinos y las cubas de fermentación. En la torre se lee Destilería San Nicolás.","Guía de La Marciega · pág. 43"],
+    ["jose-quintana-bautista.jpg","retratoBanda","José Quintana Bautista, primer director de la banda","Sin fecha","Aires de La Aldea, edición de 2021 · Fotógrafo sin identificar","José Quintana Bautista posa de pie junto a una mesa, con una mano sobre unos papeles. El pie de foto lo identifica como primer director de la banda municipal.","Pág. 15"],
+    ["tomas-fernandez-trelles.png","retratoMiguel","Tomás Fernández Trelles","Sin fecha","Guía de La Marciega a la mar, edición de 2024 · Fotógrafo sin identificar","Retrato ovalado de Tomás Fernández Trelles, a la derecha de Miguel León Martín bajo la letra de Playa de La Aldea. La guía fecha la canción en 1959.","Pág. 67"],
+    ["torre-aldea.jpeg","torreFoto","Un molino en La Aldea","Hacia 1950","Francisco Rojas (Fachico)","Una torre de piedra con aspas se alza junto a un cercado de cañas. El pie no identifica el molino.","Pág. 46"],
+    ["molino-ladera.jpeg","molinoLadera","El molino de La Ladera","Sin fecha","Francisco Rojas (Fachico)","Las aspas se alzan sobre el cuerpo de piedra del molino de Francisco Sánchez Segura y Pedro Sánchez Rodríguez.","Pág. 339"],
+    ["flintstones.jpeg","grupo","The Flintstones","Sin fecha","Autor sin identificar · Grandes éxitos","Cinco músicos posan en dos filas. El pie identifica al grupo.","Pág. 28"],
+    ["flintstones-cartel.jpeg","grupo","El anuncio de The Flintstones","Sin fecha","Autor sin identificar · Grandes éxitos","Un dibujo de un tocadiscos con patas acompaña el nombre del grupo.","Pág. 28"],
+    ["cascajos.jpeg","cascajosPlan","El acceso a Los Cascajos","2009","Gesplan","Una curva de la carretera entre dos muros, con la ladera al fondo.","Pág. 5"],
+    ["puerto-nieves.jpeg","puertoNieves","La bahía y el puerto de Las Nieves","1925–1930","Teodoro Maisch · FEDAC","Vista desde el mar de las casas del puerto de Agaete y el risco que domina la bahía.","Pág. 4"],
+    ["arrieros.jpeg","arrieros","Arrieros junto a la carretera en obras","1923–1926","Teodoro Maisch · BVPB-MECD","Los arrieros avanzan entre el Roque de Chapín y La Cruz Chiquita.","Pág. 8"],
+    ["zafra-1934.jpeg","zafra34","La zafra tomatera en el puerto de La Aldea","1934–1935","La historia de La Aldea de San Nicolás, de Francisco Suárez Moreno","Cajas, camiones y embarcaciones en el muelle durante la campaña de exportación.","Pág. 206"],
+    ["aneja-1972.jpeg","anejaFotos","La visita de Zoltan Paul Dienes","Octubre de 1972","Autor sin identificar · Hernández, Morales y Hernández","Un grupo posa al aire libre durante la visita de Dienes a Las Palmas para impartir talleres de matemáticas.","Pág. 286"],
+    ["fotopuntilla.jpeg","fotoPuntilla","La Puntilla y los quioscos de Ferreras","1973","Josip Ciganovio · Ministerio de Información y Turismo","Las barcas ocupan parte de la arena. Al fondo se ven las casetas y los quioscos de Ferreras.","Mi Playa de Las Canteras"],
+    ["fotopelayo.jpeg","fotoPelayo","El paseo y la calle Pelayo","Principios de los años setenta","Autor sin identificar · Mi Playa de Las Canteras","Un grupo se sienta junto al paseo en la esquina donde estaba el Veramar.","Mi Playa de Las Canteras"],
+    ["fotoreina.jpeg","fotoReina","El paseo frente al Reina Isabel","1976","Eva María","Dos jóvenes junto a las jardineras del paseo, con la playa al fondo.","Mi Playa de Las Canteras"],
+    ["cuevasfoto.jpeg","cuevasFoto","El rótulo de Las Cuevas","1965","Autor sin identificar · Mi Playa de Las Canteras","El cartel del bar restaurante sobresale sobre la acera, a la derecha del paseo.","Mi Playa de Las Canteras"],
+    ["nestordocente.jpeg","nestorDocente","Néstor José León Ojeda","Sin fecha","Perfil de Néstor José León Ojeda · Udemy","Retrato del profesor en su perfil docente.","Perfil de Udemy"],
+    ["estrenocicca.webp","estrenoCicca","El saludo final en el CICCA","14 de julio de 2016","Si los peces hablaran…","El elenco saluda al público desde el escenario del Teatro CICCA.","Crónica del estreno"],
+    ["cicca-1.webp","estrenoCicca","Cartel del estreno en el CICCA","14 de julio de 2016","Si los peces hablaran…","El cartel anuncia el estreno del musical en Las Palmas de Gran Canaria.","Crónica del estreno"],
+    ["cicca-2.webp","estrenoCicca","Lili Quintana y parte del elenco","14 de julio de 2016","Si los peces hablaran…","Lili Quintana posa con parte del elenco en el escenario.","Crónica del estreno"],
+    ["aneja-1976-94.jpeg","anejaFotos","Dos escenas del cursillo","Diciembre de 1976","Autor sin identificar · Hernández, Morales y Hernández","Dos imágenes en blanco y negro muestran una explicación junto a la pizarra y un retrato.","Pág. 287"],
+    ["aneja-1976-95.jpeg","anejaFotos","Una práctica de matemáticas","Diciembre de 1976","Autor sin identificar · Hernández, Morales y Hernández","Escolares y docentes forman un corro en el aula.","Pág. 287"],
+    ["aneja-1976-96.jpeg","anejaFotos","Una explicación en la pizarra","Diciembre de 1976","Autor sin identificar · Hernández, Morales y Hernández","Tres adultos junto a la pizarra, con material didáctico sobre la mesa.","Pág. 287"],
+    ["aneja-1976-97.jpeg","anejaFotos","Alumnos y docentes en el aula","Diciembre de 1976","Autor sin identificar · Hernández, Morales y Hernández","Alumnos y adultos observan una actividad en grupo junto a la pizarra.","Pág. 287"],
+    ["aneja-1976-98.jpeg","anejaFotos","Trabajo en grupo","Diciembre de 1976","Autor sin identificar · Hernández, Morales y Hernández","Los escolares trabajan alrededor de una mesa en una fotografía en blanco y negro.","Pág. 287"],
+    ["fedac0.jpeg","fedacVivos","La deshojada de las piñas","14 de junio de 2002","Arcadio Suárez · FEDAC","Un grupo deshoja piñas de millo en el interior de una choza de cañas.","Museos vivos de La Aldea"],
+    ["fedac1.jpeg","fedacVivos","El aula de los museos vivos","Sin fecha","FEDAC · Proyecto Comunitario de La Aldea","Pupitres de madera, mapas y vitrinas en una antigua aula.","Museos vivos de La Aldea"],
+    ["fedac2.jpeg","fedacVivos","La habitación con el telar","14 de junio de 2002","Arcadio Suárez · FEDAC","Un telar, un armario y una cama de hierro en una habitación de la casa.","Museos vivos de La Aldea"],
+    ["fedac3.jpeg","fedacVivos","Los aperos del campo","14 de junio de 2002","Arcadio Suárez · FEDAC","Yugos, herramientas y un trillo apoyado en la pared.","Museos vivos de La Aldea"],
+    ["fedac4.jpeg","fedacVivos","La visita de la FEDAC a La Aldea","14 de junio de 2002","Arcadio Suárez · FEDAC","Dos personas junto a un haz de cañas en el patio de los museos vivos.","Museos vivos de La Aldea"],
+    ["roger1.jpeg","barcoFoto","El Roger de Lluria en Barcelona","Hacia 1919","Postal · Colección Jaume Cifré Sánchez","Miniatura de la postal del vapor en Barcelona.","Vida Marítima"],
+    ["roger2.jpeg","barcoFoto","El vapor Roger de Lluria","Sin fecha","Jaume Cifré Sánchez","Miniatura de una fotografía del barco en Barcelona.","Vida Marítima"]
+  ];
+  for(const [fichero,ref,titulo,fecha,autor,texto,pagina] of copiasDePublicaciones){
+    const ficha=archivo.documentos.find(d=>d.ref===ref);
+    const id=fichero.split('.')[0];
+    const tipo=['nestorDocente','retratoBanda','retratoMiguel'].includes(ref)?'Retrato':['fedacVivos','cascajosPlan','alambique'].includes(ref)?'Del lugar':'De época';
+    imagenPublicada(fichero,ref,pagina,ficha.historia,titulo,fecha,autor,texto,tipo);
+    const rel=historiaDe(ficha.historia);
+    rel.fotos.push(id);
+    for(const persona of ficha.personas)P[persona].fotos.push(id);
+    if(ref==='barcoFoto')archivo.fotos[id].miniatura=true;
+    if(ref==='anejaFotos'&&pagina.includes('287'))archivo.fotos[id].paginaPdf=35;
+  }
+  archivo.fotos['zafra-1934'].otrasFuentes=['muelle34'];
+  historiaDe('muelle').fuentes.push('muelle34');
+  historiaDe('muelle').fuentes=[...new Set(historiaDe('muelle').fuentes)];
+  archivo.fotos['javier-colegio-1959'].otrasFuentes=['javierPromocion'];
+  for(const id of ['pedroO','bibiano','marcos'])P[id].fotos=[...new Set([...P[id].fotos,'zafra-1934'])];
+  P.nestor.retrato='nestordocente';
+  P.nestor.fotos=['nestordocente',...P.nestor.fotos.filter(id=>id!=='nestordocente')];
+  for(const [relatoId,fotoId] of [['antonioCharco','charco-1928'],['cuevas','cuevasfoto'],['flintstones','flintstones'],['muelle','zafra-1934']]){
+    const rel=historiaDe(relatoId);
+    rel.fotos=rel.fotos.filter(k=>k!==fotoId);
+    rel.fotos.splice(relatoId==='antonioCharco'||relatoId==='pianos'?1:0,0,fotoId);
+  }
+  Object.assign(archivo.hitos.find(h=>h.fuente==='diario1919'),{foto:anuncio,historia:'reina'});
   archivo.recortes=[
+    {fichero:patria26,ref:'patria26',foto:patria26,personas:['paco'],historia:'reina',pie:'Patria Isleña, marzo de 1926. Junto al nombre de Francisco Ramos León se lee director-propietario.'},
+    {fichero:anuncio,ref:'diario1919',foto:anuncio,personas:['paco'],historia:'reina',pie:'Anuncio del Gran Colegio Santo Tomás, dirigido por Francisco Ramos León. Diario de la Marina, 1 de septiembre de 1919.'},
+    {fichero:homenajePaco,ref:'laDiscusion24',foto:homenajePaco,personas:['paco'],historia:'beneficencia',pie:'Homenaje en el Conservatorio Falcón de La Habana. La Discusión, 29 de julio de 1924.'},
     {fichero:'bibiano-cursillos-1931',ref:'cursillos31',personas:['bibiano'],pie:'Las Noticias, 2 de noviembre de 1931. Bibiano figura con el 51, entre el 50 y el 52.'},
     {fichero:'espinos-1959',ref:'escuela59',personas:['bibiano'],pie:'Santiago Sosa Pérez, de Gáldar a la unitaria de Los Espinos. La columna central recoge el 834 de la oposición de 1957.'},
     {fichero:'aldea-escuelas-1924',ref:'espinos24',personas:['bibiano','juanRios'],pie:'En las filas 130, 131 y 132 se leen El Hoyo, Los Espinos y Tasarte. El 1 cambia de columna según se asigne la escuela a un maestro o a una maestra.'},
@@ -851,7 +1021,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['casaColumnas','callePaco','reina','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

@@ -24,7 +24,7 @@ function referenciasVisuales(a){
 }
 
 function fotosDeFuente(ref){
-  return allPhotos.filter(id=>photos[id].ref===ref);
+  return allPhotos.filter(id=>photos[id].ref===ref||photos[id].otrasFuentes?.includes(ref));
 }
 function imagenesDeFuente(ref){
   const ids=fotosDeFuente(ref);
@@ -40,20 +40,20 @@ function renderFototeca(filtro){
   const seleccion=allPhotos.filter(id=>{
     if(filtro==='fotos')return true;
     if(filtro==='album')return personales.includes(id)||!!photos[id].ref;
-    if(filtro==='anden')return archivo.anden.includes(id)||id==='cafe-agaete';
+    if(filtro==='anden')return archivo.anden.includes(id)||['cafe-agaete','arrieros','puerto-nieves'].includes(id);
     if(filtro==='retratos')return photos[id].tipo==='Retrato'||id==='magisterio-aldea'||['javierColegio','bandaFoto'].includes(photos[id].ref)||id==='carnaval-marcos';
     return photos[id].tipo===({epoca:'De época',lugar:'Del lugar'})[filtro];
   });
   const enlaces=originales.filter(d=>filtro==='originales'||!fotosDeFuente(d.ref).length&&(['fotos','album'].includes(filtro)||
     filtro==='anden'&&['anden','cartero'].includes(d.historia)||
     filtro==='retratos'&&(['javierColegio','javierPromocion','retratoBanda','bandaFoto','nestorDocente','anejaFotos','araujo'].includes(d.ref)||retratos.has(refs[d.ref][3]))));
-  const recortes=['fotos','recortes'].includes(filtro)?archivo.recortes:[];
+  const recortes=filtro==='recortes'?archivo.recortes:filtro==='fotos'?archivo.recortes.filter(c=>!c.foto):[];
   const grupos=[
     ['Imágenes del archivo',seleccion],
     ['Fotografías en publicaciones',enlaces],
     ['Recortes de documentos',recortes]
   ];
-  const acceso=filtro==='anden'?`<div class="puerta-fotos"><button class="inline" data-story="cartero">${icon('book',16)}Papá Juan y el cartero</button>
+  const acceso=filtro==='fotos'||filtro==='album'?`<div class="puerta-fotos">${['casaColumnas','reina','callePaco'].map(id=>`<button class="inline" data-story="${id}">${icon('book',16)}${stories.find(h=>h.id===id).titulo}</button>`).join('')}</div>`:filtro==='anden'?`<div class="puerta-fotos"><button class="inline" data-story="cartero">${icon('book',16)}Papá Juan y el cartero</button>
     <button class="inline" data-story="anden">${icon('book',16)}La carretera del Andén Verde</button></div>`:'';
   $('#left').innerHTML=`<section class="archive-panel fototeca">
     <div class="archiveHead">${tabs(vistas,filtro,'filter')}</div>

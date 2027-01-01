@@ -57,7 +57,7 @@ const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
 const allIds=Object.keys(P);
 const explorador=crearExplorador();
 const disponerPortada=crearPortada();
-const allPhotos=[...new Set(['orilla-aldea','carnaval-marcos','inagua-ojeda','inagua-agua','jinete-anden-1922','pastor-arenas','ermita-aldea','rayko-guiniguada','aldea-panoramica','rayko-ivan','rancho-museo','rebanos-tomates','molino-aldea','aldea-fiestas-plaza','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
+const allPhotos=[...new Set(['casa-columnas-1929','casa-columnas-fachada','casa-columnas-detalle','colegio-santo-tomas-1919','santo-tomas-1926','prensa-de-bloques','simeon-rodriguez','camioneta-los-machitos','paco-conservatorio-1924','charco-1900','charco-1928','charco-1971','orilla-aldea','carnaval-marcos','inagua-ojeda','inagua-agua','jinete-anden-1922','pastor-arenas','ermita-aldea','rayko-guiniguada','aldea-panoramica','rayko-ivan','rancho-museo','rebanos-tomates','molino-aldea','aldea-fiestas-plaza','javier-colegio-1959','javier-colegio-2024','miguel-leon-martin','museo-musica-2008','juan-leon-llarena','carnaval-cencerras','carta-isleta-1879','puntilla-1885','magisterio-aldea','cafe-agaete','puerto-habana-1921','ramos-leon-1936','vega-san-mateo','puntilla-1885','pregon2','oficios','mary','ramos-leon-1936','epoca11','ganania','playa04','vivos','jor6','balcon','epoca10','mercado','barrio','ingles8','londres','epoca11','reina','anden','epoca9','parral','madrid','barranco','ibiza','reina2','tomates','malaga','eulalia','agustin','gabinete','jara','manzana','charco','barcelona','consistorial2','malecon','teatro','iglesia',...Object.keys(photos)])];
 const fechas=[...new Set(events.map(h=>h.inicio))];
 const desde=fechas[0], hasta=Math.max(...events.map(h=>h.fin));
 const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
@@ -671,8 +671,11 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
+  const relatoPortada=({faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'callePaco',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
+  const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]):[];
+  const usaPortada=relatoPortada?stories.find(h=>h.id===relatoPortada):null;
   const code=archivo.identificadores[id];
   const otrasRamas=[
     [g.miembros('familiaAna'),'familiaAna','Ana María, José y sus descendientes'],
@@ -739,14 +742,14 @@ function renderSheet(){
   const sheet=$('#sheet');
   sheet.innerHTML=`<button class="inline return" data-backtop>${icon('back')} Volver al árbol</button>
    <div class="photohead">
-    <button class="cover ${ph.tipo==='Retrato'||ph.id==='carnaval-marcos'?'portrait-cover':''}" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
+    <button class="cover ${ph.tipo==='Retrato'||ph.tipo==='Recorte'||ph.id==='carnaval-marcos'?'portrait-cover':''}" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
       <img src="${ph.src}" alt="${ph.titulo}" fetchpriority="high">
       <span class="corner">${icon('expand',17)}</span>
       <span class="caption"><span>${icon('camera',15)} ${ph.tipo==='Retrato'?'Retrato':ph.id==='magisterio-aldea'||['carnaval-marcos','javier-colegio-2024','javier-colegio-1959','museo-musica-2008'].includes(ph.id)?'Foto documentada':'Contexto · '+ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
     </button>
     <div class="thumbs"><div class="thumbstrip">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}</div>
     <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
-    ${portrait?`<div class="portrait">${icon('book',18)} ${externo(portrait[1],portrait[0])}</div>`:''}
+    ${usaPortada?`<div class="portrait"><button class="inline" data-story="${usaPortada.id}">${icon('book',18)} ${usaPortada.titulo} ${icon('right',16)}</button></div>`:fotosPortada.length?`<div class="portrait"><button class="inline" data-zoomphoto="${fotosPortada[0]}">${icon('photo',18)} ${portrait[0]}</button></div>`:portrait?`<div class="portrait">${icon('book',18)} ${externo(portrait[1],portrait[0])}</div>`:''}
    </div>
    <div class="sheetbody">
     <div class="identity"><h2>${g.nombreVisible(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
@@ -884,6 +887,7 @@ function showPhoto(id){
   currentPhoto=album.indexOf(id);
   const licenceUrl={'CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/deed.es','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/deed.es','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/deed.es','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/deed.es','CC BY-SA 3.0 ES':'https://creativecommons.org/licenses/by-sa/3.0/es/deed.es','CC BY-NC 4.0':'https://creativecommons.org/licenses/by-nc/4.0/deed.es','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/deed.es','CC0 1.0':'https://creativecommons.org/publicdomain/zero/1.0/deed.es','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es','Dominio público':'https://creativecommons.org/publicdomain/mark/1.0/deed.es'}[ph.licencia];
   const nav=album.length>1;
+  const paginaFuente=ph.paginaPdf?ph.url.replace(/#page=\d+$/,'#page='+ph.paginaPdf):ph.url;
   openDialog('viewer',`<div class="photoframe">
     <img src="${ph.src}" alt="${ph.titulo}">
     ${closeButton}
@@ -892,7 +896,8 @@ function showPhoto(id){
     </div><div class="credits">
     <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     <p>${ph.texto}</p>
-    <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(ph.url,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>
+    <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(paginaFuente,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>
+    ${(ph.otrasFuentes||[]).map(ref=>`<p class="creditline">También en ${externo(refs[ref][3],refs[ref][1])}</p>`).join('')}
     ${ph.historia?`<button class="inline" data-story="${ph.historia}">${stories.find(r=>r.id===ph.historia).titulo} →</button>`:''}
     ${archivo.anden.includes(id)?'<button class="inline" data-story="anden">Leer sobre el Andén Verde →</button>':''}
     ${id==='cafe-agaete'?'<button class="inline" data-story="cartero">Papá Juan y el camino del cartero →</button>':''}
@@ -1258,9 +1263,9 @@ function renderStories(){
     ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
   const figure=p=>`<figure><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
-    <figcaption>${p.titulo} · ${p.fecha}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
+    <figcaption>${p.titulo} · ${p.fecha}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
   const narrar=texto=>conEnlaces(texto,r.personas,r.fuentes);
-  const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref));
+  const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto)));
   const portada=r.id==='elLasso'?muestras.shift():null;
   $('#left').innerHTML=`<article class="card reading">
     <div class="opening ${a.id==='magisterio-aldea'?'grupo-escuela':''} ${a.tipo==='Retrato'?'autograph':''}">
