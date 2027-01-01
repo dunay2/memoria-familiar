@@ -453,6 +453,9 @@ function alternarGrupo(clave,boton){
   if(!mantener){
     state.id=referencia[clave];tab='historia';pic=0;
     updateHash(true);renderSheet();
+  }else if(location.hash.includes('/abrir=')){
+    // Ya se aplicó el enlace inicial. Al recargar se respetará el cierre manual.
+    updateHash(true);
   }
   buildGraph({clave,abre,ancla,teclado:boton.matches(':focus-visible')});
   $('#status').textContent=(abre?'Se ha abierto ':'Se ha contraído ')+(ramas[clave]||'la familia de '+g.nombreVisible(referencia[clave]));
@@ -1219,7 +1222,7 @@ function renderStories(){
   const [a,b]=r.fotos.map(k=>photos[k]);
   const orden=d=>r.fuentes.includes(d.ref)?r.fuentes.indexOf(d.ref):Infinity;
   const documentos=archivo.documentos.filter(d=>d.historia===r.id).sort((a,b)=>orden(a)-orden(b));
-  const pieza=documentos[0];
+  const pieza=r.id==='juanRios'?documentos.find(d=>d.ref==='tasarte50'):documentos[0];
   const acceso=pieza?refs[pieza.ref]:null;
   document.title=r.titulo+' · Memoria familiar';
   $('#actions').innerHTML=`<button class="float control goindex" data-indice>${icon('list',16)}Índice</button>

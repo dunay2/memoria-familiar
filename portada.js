@@ -9,6 +9,7 @@ const portadas=[
   ['jinete-anden-1922','cartero','El jinete del Andén Verde','54%'],
   ['reina','reina','El colegio de Paco','46%'],
   ['epoca11','maestros','Maestros de La Aldea','55%'],
+  ['valle-tasarte','juanRios','El valle de Tasarte','60%'],
   ['playa04','oliver','Las Canteras y el Oliver','51%'],
   ['charca','pianos','Los músicos de La Aldea','54%'],
   ['ingles8','muelle','El antiguo muelle','46%'],

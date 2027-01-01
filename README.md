@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 93 fichas, 62 relatos ilustrados, 95 acontecimientos, 93 fotografías e ilustraciones y 305 referencias. La sección de documentos permite filtrar 195 piezas con enlaces al original. Los 22 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
+El archivo reúne 93 fichas, 62 relatos ilustrados, 97 acontecimientos, 94 fotografías e ilustraciones y 308 referencias. La sección de documentos permite filtrar 198 piezas con enlaces al original. Los 26 recortes de los boletines oficiales se pueden leer en las fichas y ampliar en el documento de procedencia.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -50,6 +50,8 @@ En la cabecera del árbol, diez imágenes del archivo enlazan con sus historias.
 El título del árbol sigue a la persona seleccionada. El [jinete del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden), el retrato de Miguel León Martín y las fotografías de la promoción de Javier de 1959 y 2024 se conservan en el catálogo, con el crédito y la publicación de procedencia en cada ampliación.
 
 En la vista general, los controles + y − despliegan cada grupo sin salir del árbol. La posición y el zoom se conservan al abrir otra rama. Las ramas abiertas se recuerdan en la pestaña y los enlaces copiados desde las fichas incluyen la selección. [Dos generaciones de descendientes](https://dunay2.github.io/memoria-familiar/#arbol/anaMari/general/arbol/abrir=sanchez,rios,hijasDiego,barrionuevo).
+
+[El valle de Tasarte](https://commons.wikimedia.org/wiki/File:Tasarte_as_seen_from_GC200_road_-_panoramio.jpg) y [La Aldea desde el cruce de Tasartico](https://commons.wikimedia.org/wiki/File:La_Aldea_de_San_Nicolas_seen_from_GC200_-_GC204_junction_near_Tasartico_-_panoramio.jpg) son dos fotografías de Jarek Prokop del 1 de julio de 2012, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Ilustran el [relato de Juan y Piedad](https://dunay2.github.io/memoria-familiar/#historias/juanRios). Allí se pueden cotejar las listas provisional y definitiva de la escuela de Tasartico en 1955 y su confirmación en 1959.
 
 ## Método y publicación
 

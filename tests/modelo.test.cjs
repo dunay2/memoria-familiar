@@ -35,6 +35,12 @@ assert.equal(ids.length,93);
 assert.ok(a.personas.juanRios.fuentes.includes('tasarteMemoria'));
 assert.ok(!a.personas.bibiano.fuentes.includes('tasarteMemoria'));
 assert.ok(!/Tasart/.test(a.personas.bibiano.biografia));
+assert.equal(a.personas.juanRios.fotos[0],'valle-tasarte');
+for(const ref of ['tasartico55','tasarticoJul55','tasarte57','tasartico59']){
+  assert.ok(a.recortes.some(c=>c.ref===ref&&c.personas.includes('juanRios')));
+  assert.ok(!a.personas.bibiano.fuentes.includes(ref));
+}
+assert.ok(a.documentos.every(d=>['foto','registro','voz'].includes(d.tipo)));
 for(const c of a.cotejos){
   assert.ok(c.titulo&&c.texto&&['familiar','probable','documentado','pendiente'].includes(c.estado));
   assert.ok(c.fuentes.every(k=>a.fuentes[k]&&a.historias.find(h=>h.id==='juanRios').fuentes.includes(k)));
@@ -50,11 +56,11 @@ assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,62);
-assert.equal(a.hitos.length,95);
-assert.equal(Object.keys(a.fotos).length,93);
-assert.equal(Object.keys(a.fuentes).length,305);
-assert.equal(a.documentos.length,195);
-assert.equal(a.recortes.length,22);
+assert.equal(a.hitos.length,97);
+assert.equal(Object.keys(a.fotos).length,94);
+assert.equal(Object.keys(a.fuentes).length,308);
+assert.equal(a.documentos.length,198);
+assert.equal(a.recortes.length,26);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
