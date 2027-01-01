@@ -63,7 +63,7 @@ Object.assign(archivo.fuentes,{
   regantes28:['El riego en la Hacienda de La Aldea','FENACORE · Intercuencas, n.º 5 · 2005, pp. 8–9','El apartado sobre 1928 fecha la aprobación de los estatutos y la constitución de la comunidad. Describe las tres presas y la ampliación de las tierras regadas.','https://www.serina.es/empresas/fenacore2/Boletines/PDF%20FENACORE/INTERCUENCAS-5.pdf#page=9'],
   comunidad28:['La Comunidad de Regantes de La Aldea','Comunidad de Regantes · presentación','La propia entidad sitúa su fundación en 1928 y explica la relación con el pleito de La Aldea.','https://www.gmmsoftware.com/escaparate/verpagina.cgi?idpagina=50545'],
   empaquetado:['Breve historia de La Aldea de San Nicolás (II)',revistaAldea+' · 8 abr 2006','En el párrafo sobre los primeros años treinta figura un almacén local de Pedro Sánchez. Falta su segundo apellido. El artículo ilustra los cultivos, la plaza, el puerto y el empaquetado.',historiaAldea],
-  hermanos36:['El entierro de dos hermanos Ramos León','Francisco Suárez Moreno · La muerte en la sociedad tradicional · pp. 70–71','El autor fecha el entierro el 13 de enero de 1936. En el pie de la foto superior de la página 71 constan las edades y el día anterior como fecha de muerte. El primer nombre se lee incompleto. La identificación como Ana procede de la familia.','https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=73'],
+  hermanos36:['El entierro de dos hermanos Ramos León','Francisco Suárez Moreno · La muerte en la sociedad tradicional · pp. 70–71','La fotografía superior de la página 71 identifica a Ana y Antonio Ramos León. El pie fecha su fallecimiento el 12 de enero de 1936 y el entierro al día siguiente. Tenían 17 y 28 años, respectivamente.','https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=73'],
   libro10:['Una tragedia familiar en La Plaza, 1936','Referencia bibliográfica · Anroart, 2010','La nota 24 remite a las páginas 161–163 de Accidentes, riesgos laborales y conmociones en la sociedad tradicional. El enlace lleva a la presentación del libro. Queda por consultar ese capítulo.','https://www.bienmesabe.org/noticia/2010/Septiembre/accidentes-riesgos-laborales-y-conmociones-en-la-sociedad-tradicional-una-novedosa-publicacion-en-canarias']
 });
 
@@ -79,12 +79,19 @@ persona('bibiano','Bibiano','Sánchez Ojeda','m',3,'1909 · Maestro','aldea',
 persona('pedroO','Pedro','Sánchez Ojeda','m',3,'Sin fecha','',
   'Hermano de don Juan. Su familia lo recuerda por su actividad en los primeros años del negocio familiar de exportación. Un estudio menciona el almacén de un Pedro Sánchez, sin dar el segundo apellido. Falta saber si se refiere a él, a su padre o a otra persona.',
   'epoca10 epoca9 epoca7 puerto epoca5','familiaS empaquetado','Tomates · exportación');
-persona('anaR','Ana','Ramos León','f',3,'† 1936 (?)','',
-  'Hermana de Faustina según la familia. Una fotografía de un entierro en La Aldea reúne a dos hermanos Ramos León. El pie atribuye a la menor 17 años. Queda por contrastar el nombre y la filiación con el registro de defunciones.',
-  'epoca11 iglesia plaza','familiaS hermanos36 libro10');
-persona('antonioR','Antonio','Ramos León','m',3,'† 1936 (?)','',
-  'La familia lo recuerda como hermano de Ana y de Faustina. Un estudio sobre los entierros de La Aldea identifica a un Antonio Ramos León de 28 años junto a su hermana. Se conserva la fotografía de la despedida en enero de 1936.',
-  'iglesia epoca11 plaza','familiaS hermanos36 libro10');
+originales['ramos-leon-1936']=archivo.fuentes.hermanos36[3];
+foto('ramos-leon-1936','La despedida de Ana y Antonio Ramos León','13 ene 1936',
+  'Fotógrafo sin identificar · publicada por Francisco Suárez Moreno, pág. 71',
+  'La comitiva sale de la iglesia de La Aldea. La fotografía documenta el entierro de los hermanos. La familia recuerda que Ana y Antonio eran hermanos de Faustina.',
+  'Fotografía histórica · autor sin identificar','De época');
+archivo.fotos['ramos-leon-1936'].publicacion=archivo.fuentes.hermanos36[3];
+archivo.fotos['ramos-leon-1936'].historia='despedida';
+persona('anaR','Ana','Ramos León','f',3,'† 12 ene 1936 · 17 años','aldea',
+  'Ana era hermana de Faustina y Antonio. Tenía 17 años cuando falleció el 12 de enero de 1936. Al día siguiente, la banda de música acompañó a los dos hermanos a la salida de la iglesia de La Aldea. El pie de la fotografía identifica a ambos por su nombre y apellidos.',
+  'ramos-leon-1936 iglesia plaza','familiaS hermanos36 libro10');
+persona('antonioR','Antonio','Ramos León','m',3,'† 12 ene 1936 · 28 años','aldea',
+  'Antonio era hermano de Ana y de Faustina. Murió a los 28 años el 12 de enero de 1936, el mismo día que Ana. La fotografía de la salida de la iglesia recoge la despedida de ambos hermanos al día siguiente.',
+  'ramos-leon-1936 iglesia plaza','familiaS hermanos36 libro10');
 persona('alfonsoR','Alfonso','Ramos León','m',3,'Sin fecha','',
   'El nombre de Alfonso se conserva entre los recuerdos de los hermanos de Faustina. Para completar su historia faltan una partida que recoja los nombres de sus padres y una fecha contrastada.',
   'pueblo epoca11 vertillo','familiaS');
@@ -196,11 +203,11 @@ relato('agua','El turno del agua','La Aldea · 1927–1928','parral epoca8','bib
   'Los estatutos se aprobaron el 27 de febrero de 1928 y la comunidad se constituyó el 13 de marzo. Con las presas de Caidero de la Niña, Parralillo y Siberio, las 350 fanegadas iniciales llegarían a ser unas 1.016.',
   'En la familia se recuerda que don Juan Sánchez participó en la historia de los regantes. Cuando se constituyó la comunidad tenía dieciocho años. El papel que pudo desempeñar, en aquel momento o más tarde, sigue por documentar.'
 ], 'El acta de constitución y los libros de juntas de la Comunidad y del Sindicato de Riegos podrían aclarar su papel.');
-relato('despedida','La banda despidió a dos hermanos','La Aldea · enero de 1936','iglesia epoca11','anaR antonioR faustina','hermanos36 libro10 familiaS',[
-  'El 13 de enero de 1936, la banda de música de La Aldea acompañó a dos hermanos Ramos León a la salida de la iglesia. Una fotografía de aquel entierro se conserva en un libro sobre las costumbres funerarias de Canarias.',
-  'Francisco Suárez Moreno fecha la muerte de ambos el día 12. En el pie de la foto se leen las edades, 17 y 28 años. El nombre de Antonio se distingue completo y el de la hermana aparece abreviado o incompleto. La familia recuerda a Ana y Antonio entre los hermanos de Faustina.',
-  'La fecha de enero permite separar este episodio de los recuerdos relacionados con la Guerra Civil. Para dar por cerrada la identificación de ambos hermanos hay que cotejar los nombres de los padres en las partidas.'
-], 'El enlace abre una fotografía de funeral. La nota 24 remite a otro libro del autor, páginas 161–163. La imagen y su pie no permiten atribuir responsabilidades.');
+relato('despedida','Ana y Antonio Ramos León','La Aldea · 12 y 13 de enero de 1936','ramos-leon-1936 iglesia','anaR antonioR faustina','hermanos36 libro10 familiaS',[
+  'Ana tenía 17 años y Antonio, 28. Los dos hermanos de Faustina fallecieron el 12 de enero de 1936. Al día siguiente, la banda de música de La Aldea acompañó a la familia en la despedida a la salida de la iglesia.',
+  'En la fotografía se ven las coronas y la cruz que encabezaba el cortejo. Francisco Suárez Moreno describe la ceremonia como un entierro de primera clase. Los dos ataúdes eran blancos y, según el pie de la imagen, acompañaron a los hermanos hombres y niños del pueblo.',
+  'En la familia de Faustina, el recuerdo de Ana pasó a la siguiente generación. Pensaron en darle su nombre a la primera hija, Mari Lola. Finalmente lo recibió Ana María, la cuarta de los seis hermanos Sánchez Ramos.'
+], 'La página 70 remite en su nota 24 a «Una tragedia familiar en La Plaza, 1936», en las páginas 161–163 de otro libro del autor. Queda pendiente consultar ese capítulo para conocer las circunstancias del fallecimiento.');
 archivo.historias.unshift(...archivo.historias.splice(nuevasHistorias));
 
 
@@ -215,7 +222,7 @@ hito(1928,0,'Se constituye la Comunidad de Regantes','El 13 de marzo se constitu
 hito(1930,0,'El título de don Juan','El BOE da el 3 de diciembre de 1930 como fecha del título de maestro de Bibiano, dos días después de cumplir veintiún años.','bibiano','','titulo44','epoca11','Registro oficial');
 hito(1931,0,'El aspirante número 44','La Gaceta del 15 de mayo incluye a Bibiano entre los aspirantes de Las Palmas.','bibiano','','aspirante31','pueblo','Gaceta de Madrid');
 hito(1933,1934,'El maestro de Los Espinos','Cuando la escuela mixta se desdobló, Bibiano fue el primer titular de la unitaria de niños.','bibiano','aldea','espinos','epoca11','Historia escolar');
-hito(1936,0,'Un entierro en enero','Una fotografía del 13 de enero muestra la despedida de dos hermanos Ramos León. Falta cotejar su filiación y la lectura del nombre de Ana.','anaR antonioR','aldea','hermanos36','iglesia','Identificación probable');
+hito(1936,0,'La despedida de Ana y Antonio','Ana y Antonio Ramos León fallecieron el 12 de enero y fueron enterrados al día siguiente en La Aldea.','anaR antonioR','aldea','hermanos36','ramos-leon-1936','Fotografía histórica');
 hito(1936,0,'El maestro en la Gaceta de marzo','El día 15 se publicó una relación de los maestros de Las Palmas en la que se identifica a Bibiano por sus dos apellidos.','bibiano','','gaceta36','pueblo','Gaceta de Madrid');
 hito(1940,0,'Anuncio de responsabilidades políticas','El anexo del BOE del 20 de agosto menciona al maestro nacional como vecino de San Nicolás. El anuncio solo acredita la apertura del expediente.','bibiano','aldea','expediente40','epoca11','Registro oficial');
 hito(1943,0,'Los Espinos en el BOE','El 15 de agosto el nombre de don Juan volvió a aparecer en una relación de maestros junto al de la escuela de Los Espinos.','bibiano','aldea','escuela43','pueblo','Registro oficial');

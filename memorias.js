@@ -210,28 +210,28 @@ hito(1905,0,'El molino de Los Majanos','La bibliografía atribuye su construcci�
 archivo.hitos.at(-1).otras=['molinoVoz','obraMolinos'];
 
 Object.assign(archivo.fuentes,{
-  padresRios:['Juan Ríos y Piedad Martín','Memoria familiar','Diego identifica a sus abuelos paternos y a dos de sus hijos, José y Estela Ríos Martín. Aún se desconocen los segundos apellidos de Juan y Piedad.'],
+  padresRios:['Juan Ríos Martín y Piedad Martín Sosa','Memoria familiar','Diego identifica a sus abuelos paternos y a dos de sus hijos, José y Estela Ríos Martín. Juan fue maestro de escuela.'],
   hermanosOjeda:['Lali y Juan Antonio','Memoria familiar','La familia confirma que Eulalia, conocida como Lali, y su hermano menor Juan Antonio son hijos de María del Carmen Ramos León y Pepe Ojeda. Recuerda el interés de Juan Antonio por los inventos.'],
   casasFrancisco:['Del molino a la plaza','Testimonio familiar','La familia describe a Francisco Ramos Díaz como un aventurero. Vivió en el molino, al igual que su hija Faustina, hizo una casa en la carretera y después otra cerca de la plaza. El relato atribuye a esta última un uso para mayores y luego oficinas del Ayuntamiento. Su localización exacta sigue en estudio.']
 });
-persona('juanRios','Juan','Ríos','m',3,'Rama paterna','',
-  'Padre de José y Estela Ríos Martín. Por José es abuelo de Diego y Daniel. Por Estela es abuelo de Alberto, Paco, Estelita y Piedad. Su nombre procede de la familia. Falta documentar su segundo apellido, su lugar de nacimiento y su oficio.',
+persona('juanRios','Juan','Ríos Martín','m',3,'Maestro de escuela','',
+  'Padre de José y Estela Ríos Martín. Por José es abuelo de Diego y Daniel. Por Estela es abuelo de Alberto, Paco, Estelita y Piedad. Fue maestro de escuela. Su hijo José también ejerció la enseñanza.',
   'bahia canteras','padresRios hijosRios familiaRios','Abuelo Juan Ríos');
-persona('piedadM','Piedad','Martín','f',3,'Rama paterna','',
-  'Madre de Estela y José Ríos Martín. Dos personas de la familia llevan el mismo nombre. Piedad Martín es la abuela y Piedad, hija de Estela y Alberto, es su nieta. Las partidas de José o de Estela permitirían completar los apellidos de sus padres.',
+persona('piedadM','Piedad','Martín Sosa','f',3,'Rama paterna','',
+  'Madre de Estela y José Ríos Martín. Dos personas de la familia llevan el mismo nombre. Piedad Martín Sosa es la abuela y Piedad, hija de Estela y Alberto, es su nieta. Su nieto Diego recuerda sus dos apellidos.',
   'canteras bahia','padresRios hijosRios familiaRios','Abuela Piedad');
 archivo.familias.riosMartin={titulo:'Ríos Martín',padres:['juanRios','piedadM'],hijos:['hermanoE','estela'],fuente:'padresRios'};
 archivo.hermandad=archivo.hermandad.filter(([a,b])=>!(a==='hermanoE'&&b==='estela'));
 for(const id of ['diego','daniel','hermanoE','estela',...hijosEstela]){
   archivo.personas[id].fuentes.push('padresRios');
 }
-archivo.personas.hermanoE.biografia='Hijo de Juan Ríos y Piedad Martín. '+archivo.personas.hermanoE.biografia;
-archivo.personas.estela.biografia='Hija de Juan Ríos y Piedad Martín. '+archivo.personas.estela.biografia;
-archivo.personas.piedad.biografia+=' Comparte nombre con su abuela materna, Piedad Martín.';
+archivo.personas.hermanoE.biografia='Hijo de Juan Ríos Martín y Piedad Martín Sosa. '+archivo.personas.hermanoE.biografia;
+archivo.personas.estela.biografia='Hija de Juan Ríos Martín y Piedad Martín Sosa. '+archivo.personas.estela.biografia;
+archivo.personas.piedad.biografia+=' Comparte nombre con su abuela materna, Piedad Martín Sosa.';
 const dobleHistoria=historiaDe('doble');
 dobleHistoria.personas.push('juanRios','piedadM');
 dobleHistoria.fuentes.push('padresRios');
-dobleHistoria.parrafos[1]='El primer camino pasa por los hermanos José y Estela Ríos Martín. Sus hijos comparten dos abuelos, Juan Ríos y Piedad Martín. Por esa rama son primos hermanos.';
+dobleHistoria.parrafos[1]='El primer camino pasa por los hermanos José y Estela Ríos Martín. Sus hijos comparten dos abuelos, Juan Ríos Martín y Piedad Martín Sosa. Por esa rama son primos hermanos.';
 persona('lali','Eulalia','','f',4,'Lali','',
  'Hija de Titi Carmen y Pepe Ojeda. En la familia la llaman Lali. Es la hermana mayor de Juan Antonio. Su madre y Faustina eran hermanas, de modo que Lali es prima hermana de los seis Sánchez Ramos.',
  'pueblo epoca11','hermanosOjeda familiaS seis','Lali · rama Ojeda Ramos');
@@ -255,10 +255,10 @@ archivo.personas.ramos.biografia+=' Sus descendientes lo describen como un avent
 archivo.personas.faustina.fuentes.push('casasFrancisco');
 const otrasMemorias=archivo.historias.length;
 relato('rios','Las dos Piedad de la familia','Ríos Martín · tres generaciones','paseo canteras','piedadM juanRios piedad hermanoE estela anaMari alberto diego daniel albertoH pacoH estelita','padresRios hijosRios familiaRios dobleRios',[
-  'Piedad Martín es la abuela de la rama Ríos. En la generación de sus nietos vuelve a aparecer su nombre. Piedad es una de las hijas de Estela y de Alberto Ramos Barrionuevo.',
-  'Juan Ríos y Piedad Martín son los padres de José y de Estela. De José y Ana María Sánchez Ramos descienden Diego y Daniel. Por Estela llegan los otros cuatro nietos identificados hasta ahora, Alberto, Paco, Estelita y Piedad.',
+  'Piedad Martín Sosa es la abuela de la rama Ríos. En la generación de sus nietos vuelve a aparecer su nombre. Piedad es una de las hijas de Estela y de Alberto Ramos Barrionuevo.',
+  'Juan Ríos Martín y Piedad Martín Sosa son los padres de José y de Estela. De José y Ana María Sánchez Ramos descienden Diego y Daniel. Por Estela llegan los otros cuatro nietos identificados hasta ahora, Alberto, Paco, Estelita y Piedad.',
   'Al abrir el dibujo del doble parentesco se puede seguir la rama de los Ríos por el centro. A ambos lados aparecen Faustina y Paco Ramos León, los dos hermanos de los que descienden los primos por la otra rama.'
-], 'El testimonio familiar permite enlazar estas tres generaciones. Los lugares de origen y los segundos apellidos de los abuelos siguen sin documentar. Las imágenes de Las Canteras son de contexto.');
+], 'El testimonio familiar permite enlazar estas tres generaciones. Queda por documentar el lugar de nacimiento de ambos abuelos. Las imágenes de Las Canteras son de contexto.');
 relato('lali','Titi Carmen, Lali y Juan Antonio','Rama Ojeda Ramos · recuerdos de familia','pueblo epoca11','carmen pepeO lali juanA faustina anaMari','hermanosOjeda familiaS primosOjeda seis',[
   'A la hermana de mamá Faustina la llamaban Titi Carmen. Se llamaba María del Carmen Ramos León. Ella y Pepe Ojeda fueron los padres de Eulalia y Juan Antonio.',
   'Eulalia es Lali. A Juan Antonio, el menor, le interesaban los inventos. Ese recuerdo viene de la familia y por ahora no se ha atribuido a Juan Antonio ningún invento concreto.',
@@ -269,7 +269,7 @@ archivo.historias.unshift(...archivo.historias.splice(otrasMemorias));
 Object.assign(archivo.fuentes,{
   boeJose:['José Ríos Martín en el BOE','BOE n.º 8 · 9 ene 1975 · pág. 456','En Las Palmas, primer tribunal, apartado de profesores, el número 10 corresponde a José Ríos Martín. La familia confirma que es el padre de Diego y Daniel. La orden de nombramiento empieza en la página 438.','https://www.boe.es/boe/dias/1975/01/09/pdfs/A00438-00464.pdf#page=19'],
   ordenJose:['La orden de ingreso en el cuerpo de EGB','Ministerio de Educación y Ciencia · BOE-A-1975-371','La orden de 23 de diciembre de 1974 aprueba el concurso-oposición convocado el 5 de marzo y nombra profesores a quienes aparecen en la relación adjunta.','https://www.boe.es/buscar/doc.php?id=BOE-A-1975-371'],
-  joseConfirmado:['El maestro de la rama Ríos','Testimonio familiar','Su hijo confirma que el José Ríos Martín de las oposiciones de EGB de 1974 es su padre. La filiación con Juan Ríos y Piedad Martín procede del mismo testimonio.'],
+  joseConfirmado:['El maestro de la rama Ríos','Testimonio familiar','Su hijo confirma que el José Ríos Martín de las oposiciones de EGB de 1974 es su padre. La filiación con Juan Ríos Martín y Piedad Martín Sosa procede del mismo testimonio.'],
   plazaMapa:['El centro de La Aldea a través del tiempo','Ayuntamiento de La Aldea · Memoria histórica comercial I','Plano de las calles alrededor de la plaza. Distingue el caserío antiguo, las ampliaciones de comienzos del siglo XX y el crecimiento posterior. Permite buscar referencias a la vivienda de Francisco sin asignarle una dirección.','https://laaldeasanicolas.es/wp-content/uploads/la-plaza.pdf#page=1'],
   plazaAntes:['La Plaza, El Barrio y La Palmilla','Ayuntamiento de La Aldea · Memoria histórica comercial II','El recorrido por la calle Real recoge fotografías de la época y recuerda los comercios del pueblo. Incluye la plazoleta en 1959.','https://laaldeasanicolas.es/wp-content/uploads/la-plaza2.pdf#page=1']
 });
@@ -278,13 +278,14 @@ enriquecer('faustina','epoca11 plaza','plazaMapa plazaAntes');
 enriquecer('hermanoE','paseo barrio','boeJose ordenJose joseConfirmado');
 archivo.personas.hermanoE.fecha='Maestro · EGB';
 archivo.personas.hermanoE.alias+=' · maestro · EGB';
-archivo.personas.hermanoE.biografia='Hijo de Juan Ríos y Piedad Martín y hermano de Estela. José fue maestro. Tras las oposiciones de 1974, su nombramiento como profesor de EGB apareció en el BOE de enero de 1975. Su hijo ha confirmado que el número 10 del primer tribunal de Las Palmas corresponde a su padre. Con Ana María Sánchez Ramos tuvo dos hijos, Diego y Daniel.';
+archivo.personas.hermanoE.biografia='Hijo de Juan Ríos Martín y Piedad Martín Sosa y hermano de Estela. José fue maestro. Tras las oposiciones de 1974, su nombramiento como profesor de EGB apareció en el BOE de enero de 1975. Su hijo ha confirmado que el número 10 del primer tribunal de Las Palmas corresponde a su padre. Con Ana María Sánchez Ramos tuvo dos hijos, Diego y Daniel.';
 historiaDe('molino').fuentes.push('plazaMapa','plazaAntes');
 historiaDe('rios').fuentes.push('boeJose','joseConfirmado');
 const relatosDocumentales=archivo.historias.length;
 relato('jose','José Ríos Martín, maestro de EGB','Las Palmas · 1974 y 1975','paseo epoca11','hermanoE anaMari juanRios piedadM diego daniel bibiano','boeJose ordenJose joseConfirmado padresRios hijosRios titulo42 espinos',[
   'Para encontrar a José Ríos Martín en el boletín hay que abrir la página 456, localizar Las Palmas, bajar al primer tribunal y leer el número 10 de la lista de profesores. La familia ha confirmado que es el padre de Diego y Daniel.',
   'La oposición se convocó el 5 de marzo de 1974. El 23 de diciembre se firmó la orden que aprobaba el expediente y nombraba profesores de Educación General Básica a los aspirantes incluidos en la relación. El boletín la publicó el 9 de enero de 1975.',
+  'El padre de José, Juan Ríos Martín, también fue maestro de escuela. Su madre era Piedad Martín Sosa.',
   'Por la rama de Ana María, el abuelo de Diego y Daniel también había sido maestro. Don Juan obtuvo su título el 3 de diciembre de 1930 y años después se hizo cargo de los niños de Los Espinos. Las dos ramas familiares se encuentran así en las páginas dedicadas al magisterio.'
 ], 'El documento da el tribunal y el nombramiento. Para identificar la primera escuela de José hace falta su destino. El número 10 indica la posición en esta relación.');
 archivo.historias.unshift(...archivo.historias.splice(relatosDocumentales));
@@ -519,7 +520,7 @@ archivo.fuentes.diegoCodigo=['Cómo añadir una extensión a VS Code','Diego Rí
 archivo.fuentes.diegoLabyrinth=['Labyrinth en la Game Jam Talentum','Créditos de Paula Chicote Barrios · oct 2017','La ficha del proyecto atribuye la programación a Diego Javier Ríos Sánchez y Ezequiel Abraham Alemán Quintana.','https://es.linkedin.com/in/paula-chicote-barrios-a3325381/es'];
 archivo.personas.diego.fuentes.push('diegoPerfil','diegoCodigo','diegoLabyrinth');
 archivo.personas.diego.biografia+=' En octubre de 2017 participó en la programación de Labyrinth, un juego cooperativo de la Game Jam Talentum. En Altia trabaja con datos. Su perfil recoge estudios en la Universitat Oberta de Catalunya y formación en gestión de proyectos, experiencia de usuario, Snowflake y redes neuronales. En 2024 publicó artículos sobre el uso de Apache Spark para extraer datos de tráfico de dispositivos conectados y sobre las extensiones de Visual Studio Code.';
-archivo.personas.diego.perfil='diegoPerfil';
+archivo.personas.diego.enlaces=[['diegoPerfil','Perfil profesional · LinkedIn']];
 archivo.fuentes.hijosRios[2]+=' Diego identifica a sus hijas, Ana y Julia.';
 archivo.fuentes.ramaIsabel[2]+=' Las hermanas de Isa son Cristina y Silvia. Sus hijos son Silvia de Castro León y Dani.';
 archivo.personas.diego.biografia+=' Es padre de Ana y Julia.';
@@ -567,7 +568,7 @@ persona('padreLeon','Miguel','León Martín','m',3,'Compositor','aldea',
  'Miguelito era primo de Faustina Ramos León y padre de Néstor, Lucía y Carmen. Componía música canaria. Su nieto Rayko recuerda que le enseñó a apreciar distintos géneros musicales. Tenía una horchatería donde hacía helados artesanales. La familia sitúa la heladora cerca de la iglesia y del almacén de los Ramos, a la salida del casco de La Aldea. Al parecer, la familia se mudó después a Schamann, en Las Palmas.',
  'iglesia plaza pueblo','leonFamilia horchateria familiaMusical entrevistaRayko','Miguelito León · heladora · horchatería');
 persona('nestor','Néstor','León','m',4,'Maestro y pianista','aldea',
- 'Hermano de Lucía y Carmen. En 1958 sustituyó a Bibiano Sánchez Ojeda en la escuela de La Ladera. Francisco Suárez Moreno recuerda que Néstor organizó la excursión a Las Manchas del Charco. En casa recuerdan que por la noche tocaba en el sur de Gran Canaria. Rayko cuenta que en los años setenta su padre tocó en Barcelona con un conjunto que acompañaba a Celia Cruz. Fue padre de Rayko y de una hija que estudió con Daniel.',
+ 'Hermano de Lucía y Carmen. En casa recuerdan que por la noche tocaba en el sur de Gran Canaria. Rayko cuenta que en los años setenta su padre tocó en Barcelona con un conjunto que acompañaba a Celia Cruz. Fue padre de Rayko y de una hija que estudió con Daniel.',
  'charca manchas pueblo','leonFamilia alumno pianoNestor raykoBio leonHijos horchateria familiaMusical entrevistaRayko','Don Néstor · maestro sustituto');
 persona('luciaLeon','Lucía','León','f',4,'Hermana de Néstor','',
  'Hermana de Néstor y Carmen. Su padre era primo de Faustina Ramos León. La familia recuerda que tenían una heladería.',
@@ -590,10 +591,10 @@ archivo.personas.gloriaS.biografia+=' Trabajó con Carmen León en el colegio Le
 archivo.personas.gloriaS.fuentes.push('leonFamilia','colegioLeon');
 archivo.personas.daniel.biografia+=' Su compañera de estudios Ithaysa era hija de Néstor León y hermana del pianista Rayko.';
 archivo.personas.daniel.fuentes.push('leonHijos');
-archivo.historias.find(h=>h.id==='excursion').personas.push('nestor');
-archivo.documentos.find(d=>d.ref==='alumno').personas.push('nestor');
+
+
 relato('pianos','Tres generaciones de músicos y una horchatería','La Aldea y Las Palmas · tres generaciones','charca iglesia','nestor rayko bibiano faustina padreLeon luciaLeon carmenLeon gloriaS hermanaRayko daniel','leonFamilia leonHijos alumno pianoNestor raykoBio raykoBanda colegioLeon horchateria familiaMusical entrevistaRayko',[
-  'En 1958, cuando los niños de la escuela de La Ladera se fueron de excursión al Charco, el maestro que los llevó fue Néstor León. Sustituía a Papá Juan. Años después, Francisco Suárez Moreno recordó el día en que Néstor les pidió una peseta y media para la guagua.',
+  'Francisco Suárez Moreno recordaba una excursión al Charco en 1958 con un maestro llamado Néstor León, sustituto de Papá Juan. La historia de la banda de La Aldea sitúa el nacimiento de Néstor José León Ojeda en 1946. Habría tenido unos doce años en 1958. Falta aclarar si se trata de otro maestro o si la fecha de la excursión es distinta.',
   'En casa recuerdan a Néstor como maestro de día y músico de noche en el sur. Una crónica de La Trastienda lo sitúa al piano en La Aldea. Sus hermanos eran Lucía y Carmen. El padre de los tres era Miguel León Martín, Miguelito, primo de Mamá Faustina. Juan Antonio recuerda los helados que hacía en su horchatería. Diego sitúa la heladora cerca de la iglesia y del almacén de los Ramos, a la salida del casco de La Aldea.',
   'Carmen trabajó con Gloria Sánchez Ramos en el colegio León de Las Palmas. En la generación siguiente, Ithaysa, hija de Néstor, estudió con Daniel. Su hermano Rayko, al que en casa llaman Raico, también se dedicó al piano.',
   'Rayko fundó Canaribe en 1998. Su discografía recoge la participación en Canciones de La Aldea, de Néstor José León y Óscar Valencia, en 2009. También tocó en La Golosina y en la Gran Canaria Big Band.'
@@ -714,6 +715,106 @@ relatoAlberto.personas.push(...hijosEstela);
 relatoAlberto.parrafos.unshift('De niño, Diego veía a su tío tocar distintos instrumentos. Recuerda el piano y cree que también tocaba el violín. La crónica de la Orquesta Mejías lo identifica como saxofonista y el registro de Furel documenta su faceta de compositor.');
 historiaDe('rios').fuentes.push('albertoCasa');
 historiaDe('rios').parrafos.push(trabajoOliver);
+archivo.fuentes.juanSanMateo=['Un maestro llamado Juan Ríos Martín en San Mateo','BOE · 23 de julio de 1965 · pág. 10421','El tribunal de Las Palmas recoge en segundo lugar a Juan Ríos Martín, maestro de San Mateo, entre los nombrados para las escuelas graduadas anejas a las Escuelas del Magisterio. Falta confirmar si era el abuelo de Diego.','https://www.boe.es/boe/dias/1965/07/23/pdfs/A10420-10421.pdf#page=2'];
+archivo.fuentes.juanVolante=['Otro registro de Juan Ríos Martín','BOE · 17 de junio de 1958 · lista provisional de maestros volantes','El número 24 de la lista de maestros aprobados en Las Palmas figura con fecha de nacimiento de 3 de octubre de 1934. La fecha permite distinguir esta candidatura de un maestro del mismo nombre que ya figuraba en las oposiciones de 1946.','https://www.boe.es/diario_gazeta/comun/pdf.php?do=1&p=1958%2F06%2F17%2Fpdfs%2FBOE-1958-144.pdf#page=14'];
+archivo.fuentes.juan1946=['Un Juan Ríos Martín en las oposiciones de 1946','BOE · 26 de junio de 1946 · número 986','En la relación de maestros aparece Juan Ríos Martín, del tribunal de Las Palmas, con seis años, nueve meses y veintitrés días de servicios interinos.','https://www.boe.es/gazeta/dias/1946/06/26/pdfs/BOE-1946-177.pdf#page=7'];
+archivo.personas.juanRios.fuentes.push('juanSanMateo','juanVolante','juan1946');
+archivo.personas.juanRios.biografia+=' Los boletines de Las Palmas recogen al menos dos maestros con este nombre. En 1965 aparece uno destinado en San Mateo. Falta comprobar cuál era el abuelo de Diego.';
+historiaDe('jose').fuentes.push('juanSanMateo','juanVolante','juan1946');
+historiaDe('jose').parrafos.push('En Las Palmas hubo al menos dos maestros llamados Juan Ríos Martín. Uno acumulaba más de seis años de servicios interinos en 1946. Otro, nacido en 1934, aparece en la lista de maestros volantes de 1958. El nombramiento de 1965 menciona a un maestro de San Mateo. El año de nacimiento o una escuela del abuelo ayudarían a identificarlo.');
+archivo.fuentes.javierColegio=['Javier León Sosa en la primera promoción del colegio de La Aldea','Infonortedigital · 23 de noviembre de 2024','La crónica reúne dos fotografías. En la de 1959 figura Javier León y en la de 2024 aparece el nombre Javier León Sosa. Queda por saber si era el padre de Isabel.','https://infonortedigital.com/art/178444/encuentro-setenta-anos-despues-lo-que-va-de-ayer-a-hoy'];
+archivo.personas.javier.fuentes.push('javierColegio');
+archivo.personas.javier.biografia+=' La primera promoción del colegio Sagrado Corazón de Jesús de La Aldea incluía a un Javier León Sosa. La fotografía del grupo de 1959 y la reunión de 2024 permiten comprobar esta pista. Falta confirmar su identidad y su filiación.';
+archivo.fuentes.galasLeon=['Los hermanos Miguel y Juan León Martín','Néstor José León · Artevirgo · 26 de marzo de 2011','Néstor recuerda a su tío Juan León Martín, hermano de Miguelito. Miguel dirigía la rondalla Alas del Nublo y Juan preparaba las coreografías de los bailes canarios.','https://artevirgo.blogia.com/2011/032601-las-primeras-galas-del-charco-yo-estaba-alli-.php'];
+archivo.fuentes.plazaHelados=['La horchatería de Miguelito en la plaza','Francisco Suárez Moreno · Memoria Digital de Canarias · pág. 32','El estudio sobre el comercio en Gran Canaria entre 1890 y 1970 sitúa la horchatería de Miguelito León en La Plaza de La Aldea.','https://mdc.ulpgc.es/files/original/fedf39ef9cd2320b09c3cb09a41ba41faf7f8ff1.pdf#page=32'];
+persona('juanLeonM','Juan','León Martín','m',3,'Bailes canarios','aldea',
+ 'Hermano de Miguel León Martín y tío de Néstor. En las primeras galas del Charco preparaba las coreografías del grupo de bailes canarios. Su sobrino Néstor lo recuerda entre los organizadores de aquellas fiestas.',
+ 'charco pueblo','galasLeon','Tío de Néstor');
+archivo.hermandad.push(['padreLeon','juanLeonM','galasLeon']);
+for(const id of ['nestor','luciaLeon','carmenLeon'])archivo.tios.push(['juanLeonM',id,'galasLeon']);
+archivo.personas.padreLeon.fuentes.push('galasLeon','plazaHelados');
+archivo.personas.padreLeon.biografia+=' Dirigía la rondalla Alas del Nublo. Su hermano Juan preparaba las coreografías de las galas del Charco. El estudio de Francisco Suárez Moreno sitúa la horchatería en La Plaza.';
+archivo.personas.nestor.fuentes.push('galasLeon');
+historiaDe('pianos').personas.push('juanLeonM');
+historiaDe('pianos').fuentes.push('galasLeon','plazaHelados');
+historiaDe('pianos').parrafos.push('En las galas del Charco, Miguelito dirigía la rondalla Alas del Nublo y su hermano Juan León Martín preparaba los bailes. Néstor recordó a su tío Juan en una crónica de 2011. La historia comercial de La Aldea sitúa la horchatería en La Plaza.');
+archivo.documentos.push(
+  {ref:'juan1946',tipo:'registro',lugar:'Las Palmas · 1946',nota:'Maestro con más de seis años de servicios interinos. Identidad por confirmar.',personas:['juanRios'],historia:'jose'},
+  {ref:'juanVolante',tipo:'registro',lugar:'Las Palmas · 1958',nota:'Maestro volante nacido en 1934. Identidad por confirmar.',personas:['juanRios'],historia:'jose'},
+  {ref:'juanSanMateo',tipo:'registro',lugar:'San Mateo · 1965',nota:'El BOE da el destino del maestro. Falta cotejarlo con la familia.',personas:['juanRios'],historia:'jose'},
+  {ref:'galasLeon',tipo:'voz',lugar:'La Aldea · galas del Charco',nota:'Néstor identifica a su tío Juan, hermano de Miguel.',personas:['juanLeonM','padreLeon','nestor'],historia:'pianos'},
+  {ref:'plazaHelados',tipo:'registro',lugar:'La Plaza · La Aldea',nota:'La horchatería figura en la historia del comercio insular.',personas:['padreLeon'],historia:'pianos'}
+);
+archivo.fuentes.juan1964=['Candidatos a las escuelas anejas','BOE · 21 de abril de 1964 · pág. 5027','La relación de admitidos para las escuelas anejas de Las Palmas incluye a Juan Ríos Martín. El nombramiento de 1965 menciona a un maestro de San Mateo con ese nombre.','https://www.boe.es/boe/dias/1964/04/21/pdfs/A05023-05028.pdf#page=5'];
+archivo.personas.juanRios.fuentes.push('juan1964');
+historiaDe('jose').fuentes.push('juan1964');
+archivo.documentos.push({ref:'juan1964',tipo:'registro',lugar:'Las Palmas · 1964',nota:'Lista de aspirantes a las escuelas anejas. Identificación pendiente.',personas:['juanRios'],historia:'jose'});
+archivo.personas.javier.enlaces=[['javierColegio','Fotos del colegio · 1959 y 2024, por identificar']];
+archivo.fuentes.bandaNestor=['Néstor José León Ojeda, director de la banda','Banda de Música Aires de La Aldea · 2001–2021 · pág. 37','La historia de la banda sitúa su nacimiento en La Aldea en 1946 y su etapa como director entre 2005 y 2008.','https://mdc.ulpgc.es/files/original/323f1b9c3781df69f6c1536c915ddedd3d88d72c.pdf#page=36'];
+archivo.fuentes.nestorDocente=['Néstor José León Ojeda','Udemy · perfil de docente','El profesor describe su formación en Magisterio, Música y Didáctica, así como su docencia en la Universidad de Las Palmas de Gran Canaria.','https://www.udemy.com/user/nestor13/'];
+archivo.fuentes.raykoJazz=['Rayko León Sexteto','Teatro Guiniguada · Gobierno de Canarias','La ficha del concierto sitúa el nacimiento del músico en 1976 y presenta su sexteto y su trayectoria como pianista, arreglista y compositor.','https://www3.gobiernodecanarias.org/cultura/ocio/teatroguiniguada/eventos/rayko-leon-sexteto-dia-internacional-del-jazz/'];
+archivo.fuentes.raykoPerfil=['Rayko León · perfil profesional','LinkedIn · Conservatorio Superior de Música de Las Palmas','El pianista enlaza sus espacios musicales en Instagram y YouTube desde su perfil profesional.','https://es.linkedin.com/in/rayko-le%C3%B3n-72004a293'];
+archivo.fuentes.raykoInstagram=['Rayko León en Instagram','Enlace del perfil profesional de Rayko','Cuenta musical enlazada desde el perfil profesional de Rayko.','https://www.instagram.com/raykoleonmusic/'];
+archivo.fuentes.raykoVideo=['Rayko León en YouTube','Enlace del perfil profesional de Rayko','Canal musical que figura en su perfil profesional.','https://www.youtube.com/@raykoleonmusic9055'];
+archivo.personas.nestor.apellidos='León Ojeda';
+archivo.personas.nestor.fecha='1946 · maestro y pianista';
+archivo.personas.nestor.biografia+=' Dirigió la Banda Aires de La Aldea entre 2005 y 2008. En su perfil docente recuerda su formación en Música y Magisterio y sus clases en la Universidad de Las Palmas de Gran Canaria.';
+archivo.personas.nestor.fuentes=archivo.personas.nestor.fuentes.filter(k=>k!=='alumno');
+archivo.personas.nestor.fuentes.push('bandaNestor','nestorDocente');
+archivo.personas.nestor.enlaces=[['nestorDocente','Retrato y perfil docente'],['bandaNestor','Historia de la banda · pág. 37']];
+archivo.personas.rayko.fecha='1976 · pianista y arreglista';
+archivo.personas.rayko.biografia+=' El Teatro Guiniguada documenta su trabajo como compositor al frente del Rayko León Sexteto.';
+archivo.personas.rayko.fuentes.push('raykoJazz','raykoPerfil','raykoInstagram','raykoVideo');
+archivo.personas.rayko.enlaces=[['raykoBanda','Retrato y discografía'],['raykoPerfil','LinkedIn'],['raykoInstagram','Instagram'],['raykoVideo','YouTube']];
+archivo.personas.ana.biografia+=' En 1936 fundó con los hermanos León Martín la Agrupación Musical de San Nicolás, conocida como La Estudiantina.';
+archivo.personas.ana.enlaces=[['solfeo','La Estudiantina · pág. 13']];
+archivo.personas.padreLeon.enlaces=[['galasLeon','Las primeras galas del Charco']];
+historiaDe('piano').parrafos.push('En 1936, Ana María Barrionuevo Roig y los hermanos León Martín crearon la Agrupación Musical de San Nicolás, conocida como La Estudiantina. El programa de fiestas de 2025 recuerda este encuentro entre las dos familias de músicos.');
+historiaDe('piano').fuentes.push('solfeo');
+historiaDe('pianos').fuentes.push('bandaNestor','nestorDocente','raykoJazz');
+historiaDe('pianos').parrafos.push('Néstor José León Ojeda dirigió la Banda Aires de La Aldea de 2005 a 2008. Su hijo Rayko, nacido en 1976, presentó sus composiciones con su sexteto en el Teatro Guiniguada.');
+historiaDe('excursion').fuentes.push('bandaNestor');
+historiaDe('excursion').nota='El nombre del sustituto procede del recuerdo de un alumno. La biografía de Néstor José León Ojeda sitúa su nacimiento en 1946. Queda por resolver la diferencia de fechas.';
+archivo.documentos.push(
+  {ref:'bandaNestor',tipo:'registro',lugar:'La Aldea · 2005–2008',nota:'Biografía del director y fecha de nacimiento.',personas:['nestor'],historia:'pianos'},
+  {ref:'nestorDocente',tipo:'foto',lugar:'Perfil docente · Udemy',nota:'Retrato del profesor y reseña de su trayectoria.',personas:['nestor'],historia:'pianos'},
+  {ref:'raykoJazz',tipo:'registro',lugar:'Teatro Guiniguada · Las Palmas',nota:'Programa del sexteto y biografía del pianista.',personas:['rayko'],historia:'pianos'}
+);
+archivo.fotoDeGrupo.bibiano=['Bibiano en la foto de 1936 · pág. 128',archivo.fuentes.doc49[3]];
+archivo.fotoDeGrupo.paco=['D. Ramos en la foto de 1936 · por identificar',archivo.fuentes.doc49[3]];
+archivo.fuentes.raykoRtve=['Rayko en Tenderete','RTVE · 26 de febrero de 2023','El programa presenta al pianista junto al grupo Bejeque y al cantante Sergio Cabrera.','https://www.rtve.es/play/videos/tenderete/tenderete-26-02-2023-grupo-bejeque-rayko-leon/6820674/'];
+archivo.fuentes.bandaFoto=['La banda en el Museo de la Música','Aires de La Aldea · 29 de noviembre de 2008 · pág. 42','La fotografía de la inauguración identifica a Néstor José León como director de la banda.','https://mdc.ulpgc.es/files/original/323f1b9c3781df69f6c1536c915ddedd3d88d72c.pdf#page=41'];
+archivo.personas.nestor.fuentes.push('bandaFoto');
+archivo.personas.nestor.enlaces.push(['bandaFoto','Foto de la banda · 2008']);
+archivo.personas.rayko.fuentes.push('raykoRtve');
+archivo.personas.rayko.enlaces.push(['raykoRtve','Tenderete · RTVE']);
+historiaDe('pianos').fuentes.push('bandaFoto','raykoRtve');
+archivo.documentos.push(
+  {ref:'bandaFoto',tipo:'foto',lugar:'La Aldea · noviembre de 2008',nota:'La banda en la inauguración del Museo de la Música.',personas:['nestor'],historia:'pianos'},
+  {ref:'raykoRtve',tipo:'voz',lugar:'RTVE · 2023',nota:'Rayko León en el programa Tenderete.',personas:['rayko'],historia:'pianos'}
+);
+archivo.fuentes.juanAscenso=['El número 24 de los maestros volantes','BOE · 24 de junio de 1958','La relación de ascensos identifica a Juan Ríos Martín de Las Palmas con el número 24 de los volantes de 1954. Es una pista para cotejar la lista del 17 de junio.','https://www.boe.es/diario_gazeta/comun/pdf.php?do=1&p=1958%2F06%2F24%2Fpdfs%2FBOE-1958-150.pdf#page=15'];
+archivo.fuentes.juanGarachico=['Un maestro en La Caleta de Garachico','BOE · 26 de agosto de 1959','El número 17 de Santa Cruz de Tenerife es Juan Ríos Martín. Recibió licencia para cursar segundo de Filosofía y Letras. No consta si era alguno de los maestros de Las Palmas.','https://www.boe.es/gazeta/dias/1959/08/26/pdfs/BOE-1959-204.pdf#page=9'];
+archivo.fuentes.anejaFotos=['La Escuela Aneja de Las Palmas','Universidad de La Laguna · págs. 286 y 287','Fotografías de actividades de matemáticas en 1972 y 1976. Ilustran el entorno escolar. Los pies de foto no identifican a Juan Ríos Martín.','https://wp.ull.es/fpiem/wp-content/uploads/sites/158/2023/07/11_11-hernandez-morales-hernandez-semblanza.pdf#page=34'];
+archivo.personas.juanRios.fuentes.push('juanAscenso','juanGarachico','anejaFotos');
+historiaDe('jose').fuentes.push('juanAscenso','juanGarachico','anejaFotos');
+archivo.documentos.push(
+  {ref:'juanAscenso',tipo:'registro',lugar:'Las Palmas · junio de 1958',nota:'Ascenso del maestro volante número 24.',personas:['juanRios'],historia:'jose'},
+  {ref:'juanGarachico',tipo:'registro',lugar:'Tenerife · 1959',nota:'Licencia de estudios de un maestro del mismo nombre. Identidad pendiente.',personas:['juanRios'],historia:'jose'},
+  {ref:'anejaFotos',tipo:'foto',lugar:'Las Palmas · 1972 y 1976',nota:'Fotografías de contexto de la Escuela Aneja. Juan no aparece identificado.',personas:['juanRios'],historia:'jose'}
+);
+const despedida=historiaDe('despedida');
+despedida.fuentes.push('nombresCasa');
+despedida.personas.push('anaMari','marilola');
+archivo.personas.faustina.fotos.push('ramos-leon-1936');
+archivo.personas.faustina.fuentes.push('hermanos36');
+archivo.personas.faustina.biografia+=' Sus hermanos Ana y Antonio fallecieron el 12 de enero de 1936. La banda de La Aldea acompañó su entierro al día siguiente.';
+relato('javier','Javier León en la primera promoción de La Aldea','Colegio Sagrado Corazón de Jesús · 1954–2024','pueblo plaza','javier isabel','javierColegio ramaIsabel',[
+  'En julio de 1954 abrió el colegio Sagrado Corazón de Jesús de La Aldea. Una crónica del reencuentro de su primera promoción, setenta años después, permite seguir la pista de un alumno llamado Javier León.',
+  'En la fotografía del 15 de agosto de 1959, Javier es el segundo por la izquierda de la fila superior. En la del 22 de noviembre de 2024, el pie identifica a Javier León Sosa como el penúltimo por la derecha.',
+  'Diego recuerda a Javier León como padre de Isabel. Para saber si era el alumno del colegio necesitamos confirmar su segundo apellido o reconocerlo en las fotografías. La crónica no identifica a sus padres.'
+], 'Las imágenes del colegio se consultan en la crónica original. Las vistas de La Aldea ilustran el lugar.');
+archivo.documentos.push({ref:'javierColegio',tipo:'foto',lugar:'La Aldea · 1959 y 2024',nota:'Dos fotografías de la primera promoción. Falta confirmar si el alumno era el padre de Isabel.',personas:['javier'],historia:'javier'});
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
 

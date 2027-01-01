@@ -128,3 +128,59 @@
     text-overflow: ellipsis;
   }
 }
+.arbol .sheet .perfiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.perfiles a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.node[data-rama-nodo] > svg {
+  color: var(--blue);
+  margin-left: auto;
+  border-radius: 50%;
+  background: #e8f1ff;
+  padding: 3px;
+  width: 21px;
+  height: 21px;
+}
+.node[data-rama-nodo].on > svg {
+  color: white;
+  background: #ffffff29;
+}
+.world.small .node[data-rama-nodo] > svg,
+.world.medium .node[data-rama-nodo] > svg {
+  position: absolute;
+  right: -7px;
+  top: -7px;
+  border: 1px solid #b8d2ef;
+  background: #f3f8ff;
+  color: #174da9;
+}
+.world:not(.small):not(.medium) .node[data-rama-nodo] .avatar {
+  display: none;
+}
+.pan-tree {
+  position: absolute;
+  top: 12px;
+  z-index: 3;
+  border: 1px solid #b8d2ef;
+  background: #ffffffed;
+  color: #174da9;
+  border-radius: 50%;
+  height: 36px;
+  width: 36px;
+  box-shadow: 0 2px 6px #19345620;
+}
+.pan-tree.prev { left: 10px; }
+.pan-tree.next { right: 10px; }
+.pan-tree:hover { background: #e2eeff; }
