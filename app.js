@@ -1234,6 +1234,7 @@ function trayectoriaDocente(r,narrar,muestras){
       ${r.consultas.map(([titulo,nota,fuentes])=>`<details class="documentado"><summary>${titulo}</summary><p>${nota}</p>${fuentes.split(' ').map(citation).join('')}</details>`).join('')}
     </section>
     ${etapas}
+    <button class="inline" data-story="padresBibiano">Pedro y María Dolores, los padres de Papá Juan ${icon('right',15)}</button>
     <button class="inline" data-story="sancion">La suspensión y el regreso al aula ${icon('right',15)}</button>
     <button class="inline" data-story="dolores">María Dolores intercede por su hijo ${icon('right',15)}</button>
     <button class="inline" data-story="excursion">Los recuerdos de un alumno ${icon('right',15)}</button>
@@ -1242,6 +1243,7 @@ function trayectoriaDocente(r,narrar,muestras){
 function renderStories(){
   const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
   const [a,b]=r.fotos.map(k=>photos[k]);
+  const galeria=r.fotos.slice(2).filter(id=>!r.ilustraciones?.includes(id));
   const orden=d=>r.fuentes.includes(d.ref)?r.fuentes.indexOf(d.ref):Infinity;
   const documentos=archivo.documentos.filter(d=>d.historia===r.id).sort((a,b)=>orden(a)-orden(b));
   const pieza=r.id==='juanRios'?documentos.find(d=>d.ref==='tasarte50'):r.carrera?documentos.find(d=>d.ref==='espinos24'):documentos[0];
@@ -1276,7 +1278,7 @@ function renderStories(){
       ${r.id==='juanRios'?contrasteDocumental():''}
       ${r.carrera?trayectoriaDocente(r,narrar,muestras):muestras.map(recorte).join('')}
       ${r.id==='oliver'?`<aside class="catalogue"><small>Biblioteca de Catalunya · Registro de catálogo</small><h3>Oliver Pub</h3><p>Las Palmas de Gran Canaria · Siglo XX, sin año preciso</p><p>Donación de Pilar Estrada · Àlbum Fol 48/16</p>${externo(refs.oliverBC[3],'Consultar la entrada en la página 12')}</aside>`:''}
-      ${r.fotos.length>2?`<div class="mini-collection">${r.fotos.slice(2).map(k=>figure(photos[k])).join('')}</div>`:''}
+      ${galeria.length?`<div class="mini-collection">${galeria.map(k=>figure(photos[k])).join('')}</div>`:''}
       ${[...new Set(r.personas.map(id=>archivo.fotoDeGrupo[id]))].filter(p=>p&&p[1]!==acceso?.[3]&&(r.fuentes.includes('grupo')||p===archivo.fotoDeGrupo.juanB)).map(([label,url])=>`<p class="portrait">${icon('photo',18)} ${externo(url,label)}</p>`).join('')}
       ${r.id==='istmo'?'<button class="inline" data-map="1922">Ver el contexto de 1922 en el atlas →</button>':''}
       ${r.id==='faustina'?'<button class="inline" data-story="cuarentena">El viaje interrumpido y la cuarentena →</button>':''}
@@ -1288,7 +1290,9 @@ function renderStories(){
       ${r.id==='felix'?`<button class="inline" data-branch="felix">${icon('tree',17)}Félix, Lali y los hijos de Juan</button>`:''}
       ${['vivos','felix','oliver','academia','mary','alberto'].includes(r.id)?`<button class="inline" data-veralbum>${icon('camera',17)}Abrir el álbum familiar</button>`:''}
       ${['anden','cartero'].includes(r.id)?`<button class="inline" data-veranden>${icon('camera',18)}Fotos del Andén Verde y del camino</button><button class="inline" data-story="${r.id==='anden'?'cartero':'anden'}">${icon('book',16)}${r.id==='anden'?'Papá Juan y el camino del cartero':'Cómo cambió la carretera'}</button>`:''}
-      ${r.id==='sancion'||r.id==='maestros'||r.id==='dolores'?`<button class="inline" data-story="servicios">Los documentos de Papá Juan ${icon('right',14)}</button>`:''}
+      ${r.id==='padresBibiano'?`<button class="inline" data-story="excursion">La excursión a El Charco ${icon('right',14)}</button><button class="inline" data-story="almacen">Pedro y el almacén de tomates ${icon('right',14)}</button><button class="inline" data-story="romero">La casa de María Dolores ${icon('right',14)}</button>`:''}
+      ${['dolores','excursion','almacen','molino'].includes(r.id)?`<button class="inline" data-story="padresBibiano">Los padres de Papá Juan ${icon('right',14)}</button>`:''}
+      ${['sancion','maestros','dolores','padresBibiano'].includes(r.id)?`<button class="inline" data-story="servicios">Los documentos de Papá Juan ${icon('right',14)}</button>`:''}
       ${r.id!=='juanRios'&&!r.carrera&&documentos.length>1?`<div class="story-links">${documentos.slice(1).map(d=>`<p>${externo(refs[d.ref][3],refs[d.ref][0])}</p>`).join('')}</div>`:''}
       <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.nombre(i)}${icon('right',13)}</button>`).join('')}</div></section>
       <details class="evidence"><summary>Fuentes de esta historia (${r.fuentes.length})</summary>${r.nota?`<p class="nota-documental">${narrar(r.nota)}</p>`:''}${r.fuentes.map(citation).join('')}</details>

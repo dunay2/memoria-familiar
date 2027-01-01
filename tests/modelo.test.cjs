@@ -55,11 +55,11 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,63);
+assert.equal(a.historias.length,64);
 assert.equal(a.hitos.length,103);
 assert.equal(Object.keys(a.fotos).length,103);
-assert.equal(Object.keys(a.fuentes).length,339);
-assert.equal(a.documentos.length,233);
+assert.equal(Object.keys(a.fuentes).length,344);
+assert.equal(a.documentos.length,238);
 assert.equal(a.recortes.length,35);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -251,13 +251,25 @@ for(const [titulo,nota,refs] of trayectoria.consultas){
   assert.ok(titulo&&nota);
   for(const ref of refs.split(' '))assert.ok(trayectoria.fuentes.includes(ref)&&a.fuentes[ref],ref);
 }
-for(const h of a.historias)for(const id of h.ilustraciones||[])assert.ok(h.fotos.includes(id)&&a.fotos[id]);
+for(const h of a.historias){
+  assert.equal(new Set(h.fotos).size,h.fotos.length,h.id);
+  const ilustraciones=h.ilustraciones||[];
+  assert.equal(new Set(ilustraciones).size,ilustraciones.length,h.id);
+  for(const id of ilustraciones)assert.ok(h.fotos.slice(2).includes(id)&&a.fotos[id],h.id);
+}
 for(const id of ['donPedro','doloresO']){
   const padre=g.relaciones('bibiano').find(x=>x.id===id);
   assert.equal(padre.fuente,'hermanosS');
   assert.match(a.fuentes[padre.fuente][2],/Pedro Sánchez y María Dolores Ojeda/);
   assert.ok(a.personas[id].fuentes.includes('parroquiaSanN'));
 }
+const padresDeBibiano=a.historias.find(h=>h.id==='padresBibiano');
+assert.equal(g.nombre('donPedro'),'Pedro Sánchez');
+assert.equal(g.nombre('doloresO'),'María Dolores Ojeda');
+assert.ok(padresDeBibiano.personas.includes('antonioS'));
+for(const fuente of ['alumno','molinosVecinos','archivoAPSNT','guiaZorLP','tropaLasPalmas'])assert.ok(padresDeBibiano.fuentes.includes(fuente));
+for(const frase of ['Pedro Sánchez Rodríguez','Pedro Segura Almeida'])assert.ok(!g.menciones(frase,padresDeBibiano.personas,padresDeBibiano.fuentes).some(m=>m.id));
+for(const id of ['pedroO','donPedro','bibiano','doloresO','antonioS'])assert.ok(padresDeBibiano.parrafos.some(t=>g.menciones(t,padresDeBibiano.personas,padresDeBibiano.fuentes).some(m=>m.id===id)),id);
 assert.equal(a.historias.find(h=>h.id==='cartero').fotos[0],a.anden[0]);
 assert.equal(a.personas.padreLeon.retrato,'miguel-leon-martin');
 assert.equal(a.personas.javier.fotos.slice(0,2).join(','),'javier-colegio-1959,javier-colegio-2024');

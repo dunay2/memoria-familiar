@@ -708,7 +708,7 @@ archivo.personas.pedroS.alias+=' · Pedro Sánchez Ramos';
 for(const id of ['bibiano','faustina','doloresO','donPedro','pedroO','anaR','alfonsoR']){
   archivo.personas[id].fuentes.push('nombresCasa');
 }
-archivo.personas.doloresO.biografia+=' Su hijo Juan eligió el nombre de María Dolores para su primera hija, Mari Lola.';
+archivo.personas.doloresO.biografia+=' Su hijo Bibiano, a quien llamaban don Juan, eligió el nombre de María Dolores para su primera hija, Mari Lola.';
 archivo.personas.anaR.biografia+=' La familia pensó en darle su nombre a Mari Lola y lo recuperó al nacer Ana María.';
 archivo.personas.alfonsoR.biografia+=' En casa recuerdan que su sobrino Pedro Alfonso recibió el segundo nombre en su memoria.';
 historiaMaestros.fuentes.push('nombresCasa');
