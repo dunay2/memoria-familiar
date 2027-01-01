@@ -437,10 +437,17 @@ function help() {
 }
 // El mapa y los puntos comparten la misma proyección. Solo se amplía la
 // geometría de la costa. El tamaño de los rótulos se mide en píxeles de pantalla.
-let mapFrame=null;
+let mapFrame=null, direction=null;
 function positionMarkers(){
   if(!mapFrame)return;
   const {s,x,y,w}=mapFrame;
+  const arrow=$('#crossing');
+  arrow.hidden=!direction||s<2.4;
+  if(direction){
+    arrow.style.left=(x+direction.x*s)+'px';
+    arrow.style.top=(y+direction.y*s)+'px';
+    arrow.style.transform='translate(-50%,-50%) rotate('+direction.angle+'rad)';
+  }
   document.querySelectorAll('#markers .pin').forEach(pin=>{
     const [,lon,lat]=places[pin.dataset.place];
     const left=x+(lon+180)*s;
@@ -453,7 +460,7 @@ function positionMarkers(){
 }
 function renderAtlas() {
   const y=state.year;
-  $('#actions').innerHTML=`<button class="control float" data-area="mundo">Mundo</button><button class="control float" data-area="ruta">Atlántico</button><button class="control float" data-area="isla">Gran Canaria</button>`;
+  $('#actions').innerHTML=`<button class="control float" data-area="mundo">Mundo</button><button class="control float" data-area="ruta">Atlántico</button><button class="control float" data-area="cuba">Cuba</button><button class="control float" data-area="isla">Gran Canaria</button>`;
   $('#left').innerHTML=`<section class="card stage atlas-panel">
    <div class="scrub"><div class="yearpick">${glyph('left','Año con datos anterior','data-year="-1"')}<output id="yearLabel">${y}</output>${glyph('right','Siguiente año con datos','data-year="1"')}</div>
     <div class="rangebox"><input type="range" id="year" min="1838" max="2022" value="${y}" aria-label="Año del atlas">
@@ -464,7 +471,10 @@ function renderAtlas() {
       <path class="land" transform="translate(180 90)" d="${land}"/>
       <path class="route"/>
     </svg>
-    <span id="atlantic" aria-hidden="true">Océano Atlántico</span>
+    <span class="geolabel" id="atlantic" aria-hidden="true">Océano Atlántico</span>
+    <span class="geolabel" id="gc" aria-hidden="true">Gran Canaria</span>
+    <span class="geolabel" id="cu" aria-hidden="true">Cuba</span>
+    <span id="crossing" aria-hidden="true"></span>
     <div id="markers"></div></div>
     <div class="maptools">${zoomBar()}</div></div>
     <div class="mapfooter"><span>Lugares aproximados · Los arcos indican origen y destino.</span>${externo('https://www.naturalearthdata.com/','Natural Earth')}</div>
@@ -474,10 +484,12 @@ function renderAtlas() {
     const w=map.clientWidth,h=map.clientHeight;
     mapFrame={s,x,y,w};
     $('#coasts').setAttribute('viewBox',[-x/s,-y/s,w/s,h/s].join(' '));
-    const label=$('#atlantic');
-    label.hidden=s<4.5||s>17;
-    label.style.left=(x+132*s)+'px';
-    label.style.top=(y+62*s)+'px';
+    for (const [k,u,v,min,max] of [['#atlantic',132,62,4.5,17],['#gc',164.399,62.12,560,5000],['#cu',101.9,68.27,43,330]]){
+      const label=$(k);
+      label.hidden=s<min||s>max;
+      label.style.left=(x+u*s)+'px';
+      label.style.top=(y+v*s)+'px';
+    }
     positionMarkers();
     $('.level').textContent=(s/base).toFixed(s/base>10?0:1)+'×';
   });
@@ -487,8 +499,10 @@ function renderAtlas() {
 }
 function area(key) {
   const W=$('#map').clientWidth,H=$('#map').clientHeight;
+  document.querySelectorAll('[data-area]').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.area===key)));
   if(key==='mundo')surface.fit();
   if(key==='ruta')surface.reveal(132,64,0,0,true,Math.min(W/100,H/58));
+  if(key==='cuba')surface.reveal(100.48,68.52,0,0,true,Math.min(W/13,H/6.4));
   if(key==='isla')surface.reveal(164.399,62.04,0,0,true,Math.min(W/.83,H/.61));
 }
 function setYear(year,replace=false) {
@@ -504,16 +518,18 @@ function showMapYear() {
   if(!pins.has(atlasPoint))atlasPoint=null;
   const xy=k=>[180+places[k][1],90-places[k][2]];
   let route='';
+  direction=null;
   if(from){
     const [a,b]=xy(from),[c,d]=xy(to);
     route=`M${a},${b} Q132,39 ${c},${d}`;
+    direction={x:(a+2*132+c)/4,y:(b+2*39+d)/4,angle:Math.atan2(d-b,c-a)};
   }
   $('#coasts .route').setAttribute('d',route);
   $('#markers').innerHTML=[...pins].map(([key])=>{
     return `<button class="pin ${key==='habana'?'cuba':''}" data-place="${key}" aria-label="${places[key][0]}" aria-pressed="${key===atlasPoint}"><i></i><b>${places[key][0]}</b></button>`;
   }).join('');
   positionMarkers();
-  const list=atlasPoint?pins.get(atlasPoint):filtered;
+  const list=[...(atlasPoint?pins.get(atlasPoint):filtered)].sort((a,b)=>b.inicio-a.inicio);
   const caption=from?places[from][0]+' → '+places[to][0]:atlasPoint?places[atlasPoint][0]:'Acontecimientos';
   const empty=`<div class="sheetbody"><h2>Sin datos para ${y}</h2><p class="note">El archivo no acredita dónde estaba la familia ese año.</p></div>`;
   const nearby=fechas.slice().sort((a,b)=>Math.abs(a-y)-Math.abs(b-y)).slice(0,3).sort((a,b)=>a-b);

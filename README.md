@@ -10,7 +10,7 @@ El archivo es una investigación en curso. Las fichas citan sus fuentes, incluid
 
 Las imágenes de lugar y época contextualizan las fichas. Ninguna identifica a la persona retratada. El visor enlaza cada original y su licencia en Wikimedia Commons. Las copias locales son vistas reducidas. Las imágenes de Jarek Prokop y hh oldman se distribuyen bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Las de Rvr, Gerda Arendt y Santo Kaos mantienen [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Las demás constan como de dominio público en sus fichas. Las referencias a retratos de terceros llevan a la publicación original.
 
-El atlas muestra hechos y periodos atribuidos a lugares, no residencias continuas. La proyección es equirectangular. El contorno de [Natural Earth](https://www.naturalearthdata.com/) procede de [land 110m](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) y [land 50m](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_land.geojson) para las islas Canarias, con coordenadas redondeadas. El mapa es orientativo.
+El atlas sitúa los hechos y periodos recogidos en las fuentes. Entre dos acontecimientos puede haber lagunas. La proyección es equirectangular. El contorno de [Natural Earth](https://www.naturalearthdata.com/) procede de [land 110m](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) y [GeoJSON Regions 10m](https://github.com/AshKyd/geojson-regions/tree/main/static/countries/10m) para las islas Canarias y Cuba, con coordenadas redondeadas. El mapa es orientativo.
 
 ## Desarrollo
 

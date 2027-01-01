@@ -198,7 +198,9 @@ kbd{font:13px DM;background:white;border:1px solid var(--line);border-radius:5px
 .ocean{position:relative;min-height:0;background:#e2eefc}
 #map,#coasts,#markers{position:absolute;inset:0;width:100%;height:100%}
 #markers,#coasts{pointer-events:none}
-#atlantic{position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.13em;text-transform:uppercase;font-size:11px;color:#577ea7}
+.geolabel{position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;letter-spacing:.13em;text-transform:uppercase;font-size:11px;color:#577ea7}
+#crossing{position:absolute;width:15px;height:13px;background:#325ac4;clip-path:polygon(0 0,100% 50%,0 100%,24% 50%);pointer-events:none}
+[data-area][aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
 .land{fill:#fff;stroke:#9cb7d8;stroke-width:1.3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .route{fill:none;stroke:#4872d9;stroke-width:2;stroke-dasharray:6 6;vector-effect:non-scaling-stroke}
 .pin{position:absolute;display:flex;width:max-content;max-width:155px;flex-direction:column;gap:4px;transform:translate(-50%,-10px);--dot:var(--blue)}
@@ -313,7 +315,8 @@ body:has(dialog[open]){overflow:hidden}
   nav button{padding:0 4px;min-height:42px}
   .titlebar .tools{width:100%;justify-content:space-between}
   .titlebar{gap:12px}
-  .titlebar .tools:has([data-area]){justify-content:flex-start}
+  .titlebar .tools:has([data-area]){justify-content:flex-start;gap:6px;flex-wrap:wrap}
+  .titlebar .tools [data-area]{font-size:12px;padding:0 7px}
   .arbol .sheet{display:block}
   .arbol .sheetbody{padding-top:18px}
   .thumbs,.arbol .thumbs{margin-inline:17px}
@@ -392,6 +395,8 @@ body:has(dialog[open]){overflow:hidden}
   .tags button{font-size:12px}
 }
 @media(max-width:352px){
+  .titlebar .tools:has([data-area]){gap:4px}
+  .titlebar .tools [data-area]{font-size:11.5px;padding:0 5px}
   .picker select{width:152px;padding-left:9px;padding-right:16px}
   .picker svg:first-child{display:none}
   .picker svg:last-child{width:12px;right:5px}
