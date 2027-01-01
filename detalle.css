@@ -398,3 +398,34 @@ body {
 .revisar-dato{padding:9px 13px;margin:0 0 12px;text-align:left}
 .revisar-dato:hover{text-decoration:underline}
 .fototeca .tile img[src$="carnaval-marcos.jpg"]{object-position:center 25%}
+
+.arbol .stage .node.fold[aria-expanded=true]{border:1.5px solid #236b65;color:#174e4a;background:#e6f4f0}
+.marca-nivel,.nexo{display:grid;place-items:center;min-width:24px;height:24px;border-radius:50%;font:600 19px/1 Manrope,sans-serif;background:#e1eee9;color:#15544f}
+.marca-nivel{margin-left:auto;font-style:normal}
+.arbol .stage .node.fold[aria-expanded=true] .marca-nivel,.nexo[aria-expanded=true]{background:#236b65;color:white}
+.world .nexo{position:absolute;z-index:4;pointer-events:auto;cursor:pointer;transform:translate(-50%,-50%);border:1px solid #58948c;box-shadow:0 1px 3px #102f3e19;width:30px;height:30px}
+.world .nexo:hover,.world .nexo:focus-visible{outline:2px solid #b38a4d;outline-offset:2px}
+.world:is(.medium,.small) .fold .avatar{display:none}
+.world.small .fold{padding:4px 8px;gap:3px}
+.world.small .nexo{width:26px;height:26px}
+
+.arbol .stage .node.fold{padding-right:10px;padding-left:10px}
+.arbol .stage .node.fold .marca-nivel{flex:none}
+.arbol .stage .node.fold .avatar{display:none}
+.arbol .stage .node.fold span:not(.avatar){width:auto}
+.arbol .stage .node.fold b{white-space:nowrap}
+.arbol .stage .node.fold[aria-expanded=true] small{color:#236b65}
+
+.arbol .stage .wire.sin-cotejo{stroke:#986826;stroke-dasharray:3 5}
+.arbol .stage .wire.sin-cotejo.highlight{stroke:#8d5003;stroke-width:3}
+.arbol .stage .legend .line.sin-cotejo{border-top:2px dotted #986826}
+.arbol .legend .marca-cotejo[hidden]{display:none}
+.arbol .legend{flex-wrap:wrap;row-gap:4px}
+#ficha-seleccionada{font-size:13px;white-space:nowrap;min-height:40px}
+@media(max-width:550px){
+ .arbol .canvas-top:has(#ficha-seleccionada){gap:5px;padding-inline:5px}
+ .arbol .canvas-top:has(#ficha-seleccionada) .control{padding-inline:7px;gap:4px}
+ .arbol .canvas-top:has(#ficha-seleccionada) #focus svg{display:none}
+ .arbol .stage .legend{font-size:11px;gap:5px 9px}
+ .arbol .stage .legend .line{width:17px}
+}

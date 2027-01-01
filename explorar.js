@@ -45,7 +45,7 @@ function crearExplorador(){
       if(location.hash!==origen)history.pushState(null,'',origen);
       origen='';restore();window.scrollTo(0,0);return;
     }
-    const vista=id?entorno(id):{v:'arbol',r:'general',id:overviewIds.includes(state.id)?state.id:'faustina',mode:'arbol'};
+    const vista=id?entorno(id):{v:'arbol',r:'general',id:estaVisible(state.id)?state.id:'faustina',mode:'arbol'};
     state={...state,...vista,raiz:'',limite:0};
     tab='historia';pic=0;
     history.pushState(null,'',hashFor(state));

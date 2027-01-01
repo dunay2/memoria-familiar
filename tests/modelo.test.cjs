@@ -355,4 +355,33 @@ for(const branch of ['general','familiaAna','familiaJose','hijasDiego','musicosL
     }
   }
 }
-console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · '+a.historias.length+' historias · '+Object.keys(a.fuentes).length+' fuentes · 75 distribuciones');
+// La expansión se hace sobre el mismo dibujo. Verificar todas las combinaciones
+// de filas y las ramas de los hijos para móvil, tableta y ordenador.
+const llaves=['sanchez','barrionuevo','diaz','leon','rios','navas','hijasDiego','hector','lorenza','estela'];
+for(let mascara=0;mascara<2**llaves.length;mascara++){
+  const abiertas=new Set(llaves.filter((_,i)=>mascara&(1<<i)));
+  for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
+    const arbol=graph('general',a.familias,sm,medium,abiertas);
+    const nodos=new Map(arbol.nodos.map(n=>[n.id,n]));
+    assert.equal(nodos.size,arbol.nodos.length);
+    for(const n of arbol.nodos){
+      assert.ok(n.x-n.w/2+arbol.x>=0&&n.x+n.w/2+arbol.x<=arbol.ancho);
+      assert.ok(n.y-n.h/2+arbol.y>=0&&n.y+n.h/2+arbol.y<=arbol.alto);
+      for(const m of arbol.nodos)if(n!==m&&Math.abs(n.y-m.y)<(n.h+m.h)/2){
+        assert.ok(Math.abs(n.x-m.x)>=(n.w+m.w)/2,n.id+' y '+m.id+' · '+mascara);
+      }
+    }
+    for(const k of llaves.slice(0,4))assert.ok(nodos.has('+'+k));
+    for(const k of ['sanchez','barrionuevo']){
+      const hijos=a.familias[k].hijos;
+      assert.ok(hijos.every(i=>nodos.has(i)===abiertas.has(k)));
+      if(abiertas.has(k))assert.equal(new Set(hijos.map(i=>nodos.get(i).y)).size,1);
+    }
+    assert.equal(nodos.has('carmenDiaz'),abiertas.has('diaz'));
+    assert.equal(nodos.has('antonioR'),abiertas.has('leon'));
+    assert.equal(nodos.has('anaHija'),abiertas.has('sanchez')&&abiertas.has('rios')&&abiertas.has('hijasDiego'));
+    assert.equal(nodos.has('estelita'),abiertas.has('barrionuevo')&&abiertas.has('estela'));
+    if(abiertas.has('sanchez')&&abiertas.has('barrionuevo'))assert.equal(nodos.get('teresaS').y,nodos.get('bebito').y);
+  }
+}
+console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · '+a.historias.length+' historias · '+Object.keys(a.fuentes).length+' fuentes · 75 distribuciones · 3072 combinaciones de ramas');

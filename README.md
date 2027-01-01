@@ -49,6 +49,8 @@ En la cabecera del árbol, diez imágenes del archivo enlazan con sus historias.
 
 El título del árbol sigue a la persona seleccionada. El [jinete del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden), el retrato de Miguel León Martín y las fotografías de la promoción de Javier de 1959 y 2024 se conservan en el catálogo, con el crédito y la publicación de procedencia en cada ampliación.
 
+En la vista general, los controles + y − despliegan cada grupo sin salir del árbol. La posición y el zoom se conservan al abrir otra rama. Las ramas abiertas se recuerdan en la pestaña y los enlaces copiados desde las fichas incluyen la selección. [Dos generaciones de descendientes](https://dunay2.github.io/memoria-familiar/#arbol/anaMari/general/arbol/abrir=sanchez,rios,hijasDiego,barrionuevo).
+
 ## Método y publicación
 
 El archivo es una investigación en curso. Las fichas citan sus fuentes, incluidas las discrepancias. Las fechas provisionales llevan un signo de interrogación. El relato de un nieto menciona doce hijos. Los doce tienen ficha pública. Se respeta el orden del relato sin interpretarlo como un orden de nacimiento. En la generación siguiente, un acta del pleno de Gáldar documenta la relación entre Lorenza y Carlos. José Antonio aparece con la firma que usó para publicar su testimonio sobre su padre. La referencia al padre de Ana María se limita al apellido y al relato. Los datos privados y los contactos quedan fuera del repositorio.

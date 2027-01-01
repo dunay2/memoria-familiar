@@ -269,7 +269,7 @@ function dibujarAncestros(raiz,g,compacto=false,mediano=false,limite=Infinity){
   return {...arbol,niveles,ancho:der-izq,alto:niveles*fila+h,x:-izq,y:niveles*fila+h/2};
 }
 
-function dibujarFamilia(rama, familias, compacto, mediano=false) {
+function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Set()) {
   const nodos=[], lineas=[], uniones=[];
   const movil=compacto&&rama==='general';
   const w=compacto?112:mediano?151:212, h=movil?70:compacto?81:mediano?89:84;
@@ -486,6 +486,82 @@ function dibujarFamilia(rama, familias, compacto, mediano=false) {
       // La crónica identifica al hermano de Bibiano, sin asignarle progenitores.
       nodo('antonioS',-paso,fila);
       trazo('hermano',[[-paso,fila],[0,fila]],['antonioS','bibiano']);
+    }
+  }
+  // En la vista general las ramas se extienden a ambos lados de la pareja
+  // central. Los hermanos siempre comparten la misma altura.
+  if(rama==='general'&&abiertas.size){
+    const ficha=id=>nodos.find(n=>n.id===id);
+    const posicion=ficha('faustina').x;
+    const sant=ficha('+sanchez'), barr=ficha('+barrionuevo');
+    const aporta=(id,x,y,parejaId)=>{
+      nodo(parejaId,x,y);
+      const otro=ficha(id);
+      trazo('pareja',[[otro.x,y],[x,y]],[id,parejaId]);
+      uniones.push({x:(otro.x+x)/2,y});
+    };
+    if(abiertas.has('sanchez')){
+      aporta('faustina',posicion-paso,2*fila,'bibiano');
+      sant.x-=paso/2;
+      if(!movil){
+        ficha('+leon').x-=paso;
+        const lateral=lineas.find(l=>l.ids.length===1&&l.ids[0]==='+leon');
+        for(const p of lateral.puntos.slice(1))p[0]-=paso;
+      }
+      const tronco=lineas.find(l=>l.ids.includes('+sanchez'));
+      tronco.ids.push('bibiano');
+      tronco.puntos=[[sant.x,2*fila],[sant.x,sant.y]];
+    }
+    for(const [clave,excepto,nivel] of [['diaz',['ramos'],1],['leon',['faustina','paco'],2]]){
+      if(!abiertas.has(clave))continue;
+      const grupo=ficha('+'+clave);
+      const faltan=familias[clave].hijos.filter(id=>!excepto.includes(id));
+      const izq=Math.min(...nodos.filter(n=>n.y===nivel*fila).map(n=>n.x));
+      const y=nivel*fila;
+      const tronco=familias[clave].padres.map(ficha).reduce((s,n)=>s+n.x/2,0);
+      const cruce=y-fila/2;
+      for(const [i,id] of faltan.entries()){
+        const x=izq-(faltan.length-i)*paso;
+        nodo(id,x,y);
+        trazo('hijo',[[tronco,cruce],[x,cruce],[x,y]],[id,grupo.id]);
+      }
+    }
+    // Reservar hueco para la pareja y sus descendientes solo al abrirla.
+    const siguientes={
+      marilola:['navas','navas',[]],anaMari:['rios','hermanoE',familias.rios.hijos],
+      diego:['hijasDiego','raquel',familias.hijasDiego.hijos],
+      hector:['hector','',['cronista','santiago']],lorenza:['lorenza','',['carlos']],
+      alberto:['estela','estela',familias.estela.hijos]
+    };
+    function familia(id){
+      const datos=siguientes[id];
+      if(!datos||!abiertas.has(datos[0]))return {id,ancho:1};
+      const [,par,hijos]=datos, ramas=hijos.map(familia);
+      return {id,par,ramas,ancho:Math.max(par?2:1,ramas.reduce((s,n)=>s+n.ancho,0))};
+    }
+    function colocar(subarboles,inicio,y,origen,anterior){
+      let x=inicio;
+      const cruce=(y+anterior)/2;
+      trazo('hijo',[[origen,anterior],[origen,cruce]],subarboles.map(n=>n.id));
+      for(const {id,par,ramas,ancho} of subarboles){
+        const centro=x+(ancho-1)*paso/2;
+        const px=par?centro-paso/2:centro;
+        nodo(id,px,y);
+        trazo('hijo',[[origen,cruce],[px,cruce],[px,y]],[id]);
+        if(par)aporta(id,centro+paso/2,y,par);
+        if(ramas?.length)colocar(ramas,x,y+fila,centro,y);
+        x+=ancho*paso;
+      }
+    }
+    for(const [clave,grupo] of [['sanchez',sant],['barrionuevo',barr]]){
+      if(!abiertas.has(clave))continue;
+      const descendencia=familias[clave].hijos.map(familia);
+      const ancho=descendencia.reduce((s,n)=>s+n.ancho,0);
+      const inicio=clave==='sanchez'?posicion-(ancho-1)*paso:posicion+paso;
+      colocar(descendencia,inicio,grupo.y+fila-12,grupo.x,grupo.y);
+    }
+    for(const n of nodos){
+      if(siguientes[n.id])n.despliega=siguientes[n.id][0];
     }
   }
   if(['abuelos','rios','yarena'].includes(rama)){
