@@ -1,0 +1,592 @@
+'use strict';
+const $=s=>document.querySelector(s);
+const g=genealogia(archivo);
+const {personas:P, familias:F, fotos:photos, fuentes:refs, hitos:events, lugares:places}=archivo;
+const icons={
+  tree:'M12 9v5M5 16v-2h14v2M10 3h4q1 0 1 1v4H9V4q0-1 1-1ZM2 17h6v5H2zM16 17h6v5h-6z',
+  globe:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M2.5 12h19M12 2.5c-5.8 5-5.8 14 0 19 5.8-5 5.8-14 0-19Z',
+  time:'M3 11a9 9 0 1 1 2.4 7.3M3 5.5V11h5.5M12 7v5l3 2',
+  archive:'M3 7l4-4h12l2 4v13H3zM3 8h18M10 12h4',
+  search:'M18 10.5A7.5 7.5 0 1 1 3 10.5a7.5 7.5 0 1 1 15 0Zm-2 5.5 5 5',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9.3 9a2.8 2.8 0 1 1 4.2 2.4c-1.2.7-1.5 1-1.5 2.2M12 17v.2',
+  people:'M15 20v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1M12 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0ZM16 4.5a3 3 0 0 1 0 6M22 20v-1a5 5 0 0 0-4-4.9',
+  layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4M17 3v4M3 10h18',
+  filter:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',left:'m15 6-6 6 6 6',back:'M21 12H3m7-7-7 7 7 7',
+  list:'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',
+  focus:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  expand:'M15 4h5v5M20 4l-6 6M4 15v5h5m-5 0 6-6',
+  collapse:'M20 9h-5V4m0 5 6-6M9 20v-5H4m5 0-6 6',
+  camera:'M8 6l1.5-2h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z',
+  photo:'M3 3h18v18H3zM3 17l5-5 4 4 5-6 4 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z',
+  link:'M9 15l6-6M10 8l2.5-2.5a4.25 4.25 0 1 1 6 6L16 14m-2 2-2.5 2.5a4.25 4.25 0 1 1-6-6L8 10',
+  x:'M6 6l12 12M6 18 18 6',external:'M10 5H5v14h14v-5m-6-11h8v8m0-8L11 13',
+  heart:'M12 20 4.3 12.5C-2 6 6 0 12 6.5 18 0 26 6 19.7 12.5Z',
+  book:'M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4zM12 6v14',
+  check:'m4 13 5 5L20 6',target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 1v5M12 18v5M1 12h5m12 0h5'
+};
+function icon(k,size=18) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`;
+}
+const glyph=(k,label,attr='',cls='icon')=>`<button type="button" class="${cls}" aria-label="${label}" title="${label}" ${attr}>${icon(k)}</button>`;
+const externo=(url,title)=>`<a class="external" target="_blank" rel="noopener noreferrer" href="${url}">${title} ${icon('external',15)}</a>`;
+const cards=['arbol','atlas','tiempo','archivo'];
+const vistas={arbol:['tree','Árbol'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
+const ramas={general:'Todas las ramas',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',barrionuevo:'Ramos Barrionuevo'};
+const shades={'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
+const $dialog=$('#dialog');
+const initial=(p)=>p.nombre[0]+p.apellidos[0];
+function avatar(id) {const p=P[id];return `<span class="avatar tone${shades[p.apellidos]??0}" aria-hidden="true">${initial(p)}</span>`;}
+function names(id,sub) {
+  return `${avatar(id)}<span class="rowtext"><b>${g.nombre(id)}</b>${sub?`<small>${sub}</small>`:''}</span>`;
+}
+function row(id,sub) {
+  return `<button class="personrow" data-person="${id}">${names(id,sub)}${icon('right',16)}</button>`;
+}
+const nombreFecha=h=>h.inicio===h.fin?h.inicio:h.inicio+' – '+h.fin;
+const allIds=Object.keys(P);
+const allPhotos=Object.keys(photos);
+const fechas=[...new Set(events.map(h=>h.inicio))];
+const guard=(x,options,fallback)=>options.includes(x)?x:fallback;
+function readState() {
+  const [v,id,r,mode,year,filter]=location.hash.slice(1).split('/');
+  const s={
+    v:guard(v,cards,'arbol'),id:guard(id,allIds,'paco'),
+    r:guard(r,Object.keys(ramas),'general'),mode:mode==='lista'?'lista':'arbol',
+    year:Number.isInteger(+year)&&+year>=1838&&+year<=2022?+year:1920,
+    filter:guard(filter,['fuentes','fotos','epoca','lugar','persona'],'fotos')
+  };
+  if(!g.miembros(s.r).includes(s.id))s.r='general';
+  if(s.v==='arbol'&&s.mode==='arbol'&&s.r==='general'&&!dibujarFamilia('general',F,false).nodos.some(n=>n.id===s.id))s.r=g.ramaDe(s.id);
+  return s;
+}
+let state=readState(),tab='historia',pic=0,expanded=false,modeModal='';
+let album=[], currentPhoto=0, atlasPoint=null, surface=null, small=false;
+const compact=()=>matchMedia('(max-width: 899px)').matches;
+function hashFor(s) {return '#'+[s.v,s.id,s.r,s.mode,s.year,s.filter].join('/');}
+function updateHash(replace=false) {
+  if(hashFor(state)===location.hash)return;
+  history[replace?'replaceState':'pushState'](null,'',hashFor(state));
+}
+function change(next,detail=false) {
+  if($dialog.open)$dialog.close();
+  const prior=state;
+  state={...state,...next};
+  if(state.id!==prior.id||state.v!==prior.v){tab='historia';pic=0;atlasPoint=null;}
+  if(state.v!==prior.v||state.mode==='lista')expanded=false;
+  updateHash();
+  // Un clic en el dibujo conserva su escala y su posición.
+  const sameTree=state.v==='arbol'&&prior.v===state.v&&state.mode===prior.mode&&state.r===prior.r;
+  if(sameTree){
+    syncTree(); renderSheet();
+    if(state.mode==='arbol')revealSelected();
+    else $('#list .on')?.scrollIntoView({block:'nearest'});
+  }else render();
+  if(compact()&&detail)$('#sheet').scrollIntoView({block:'start'});
+  else if(!sameTree||compact())window.scrollTo(0,0);
+}
+function pick(id,detail=true,fromGraph=false) {
+  let r=state.r;
+  if(!g.miembros(r).includes(id))r='general';
+  if(r==='general'&&!overviewIds.includes(id))r=g.ramaDe(id);
+  const mode=state.v==='arbol'?state.mode:'arbol';
+  if(mode==='lista'&&state.r==='general')r='general';
+  if(!fromGraph&&expanded) setExpanded(false);
+  change({id,v:'arbol',r,mode},detail);
+}
+function branch(r) {
+  const def={general:'paco',diaz:'ramos',leon:'faustina',llarena:'juan',barrionuevo:'ana'};
+  const id=g.miembros(r).includes(state.id)&&(r!=='general'||overviewIds.includes(state.id)) ? state.id : def[r];
+  if(state.r===r&&state.mode==='arbol')return surface.fit();
+  change({r,id});
+}
+const overviewIds=dibujarFamilia('general',F,false).nodos.filter(n=>!n.titulo).map(n=>n.id);
+function tabs(opts,active,attr,cls='tabs') {
+  return `<div class="${cls}">${opts.map(([key,label,ic])=>`<button data-${attr}="${key}" aria-pressed="${key===active}">${ic?icon(ic,17):''}${label}</button>`).join('')}</div>`;
+}
+function render() {
+  surface?.destroy(); surface=null;
+  const {v,r,mode,id}=state, ids=g.miembros(r);
+  $('#nav').innerHTML=cards.map(k=>`<button data-view="${k}" ${v===k?'aria-current="page"':''}>${icon(vistas[k][0],19)}${vistas[k][1]}</button>`).join('');
+  $('body').classList.toggle('expanded',expanded);
+  document.title=(v==='arbol'?g.nombre(id):vistas[v][1])+' · Memoria familiar';
+  $('#layout').className='layout '+v;
+  $('#sheet').hidden=v==='archivo';
+  $('#page-title').textContent={arbol:'Familia Ramos León',tiempo:'Cronología familiar',atlas:'Atlas familiar',archivo:'Archivo familiar'}[v];
+  $('#meta').innerHTML={
+    arbol:`${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${new Set(ids.map(i=>P[i].generacion)).size} generaciones <em></em> ${icon('pin',16)} Gran Canaria y Cuba`,
+    tiempo:`${icon('time',16)} ${events.length} acontecimientos <em></em> 1838 – 2022`,
+    atlas:'Los lugares y las fechas que aparecen en las fuentes familiares.',
+    archivo:`${icon('photo',16)} ${allPhotos.length} imágenes <em></em> ${icon('book',16)} ${Object.keys(refs).length} referencias`
+  }[v];
+  $('#actions').innerHTML='';
+  if(v==='arbol'){
+    $('#actions').innerHTML=`<label class="picker">${icon('filter',17)}<select id="branch" aria-label="Rama familiar">${Object.entries(ramas).map(([k,t])=>`<option value="${k}" ${k===r?'selected':''}>${t}</option>`).join('')}</select>${icon('down',15)}</label>`+
+      tabs([['arbol','Árbol','tree'],['lista','Lista','list']],mode,'mode','toggle');
+    $('#branch').onchange=e=>branch(e.target.value);
+    if(mode==='arbol')renderGraph();else renderList();
+    renderSheet();
+  }
+  if(v==='tiempo')renderTimeline();
+  if(v==='atlas')renderAtlas();
+  if(v==='archivo')renderArchive();
+}
+
+// Coordenadas en unidades de dibujo. Al cambiar de tamaño se vuelve a ajustar.
+function viewport(canvas,world,box,maxFit,report=()=>{}) {
+  const size=()=>[canvas.clientWidth,canvas.clientHeight];
+  const touches=new Map();
+  let scale=1, tx=0, ty=0, base=1, start=null, dragged=false, lastPinch=0;
+  function paint() {
+    const [w,h]=size();
+    tx=Math.min(w-50,Math.max(50-box.w*scale,tx));
+    ty=Math.min(h-40,Math.max(40-box.h*scale,ty));
+    world.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+    report(scale,tx,ty,base);
+  }
+  function fit() {
+    const [w,h]=size();
+    base=Math.min(w/box.w,h/box.h,maxFit);
+    scale=base;tx=(w-box.w*scale)/2;ty=(h-box.h*scale)/2;
+    paint();
+  }
+  function zoom(k,x=canvas.clientWidth/2,y=canvas.clientHeight/2) {
+    const next=Math.max(base*.6,Math.min(base*box.limit,scale*k));
+    tx=x-(x-tx)*next/scale;ty=y-(y-ty)*next/scale;scale=next;paint();
+  }
+  function reveal(x,y,w,h,always=false,level=scale) {
+    const [W,H]=size();
+    const cx=tx+x*scale,cy=ty+y*scale;
+    if(!always&&cx>=w*scale/2&&cy>=h*scale/2&&cx<=W-w*scale/2&&cy<=H-h*scale/2)return;
+    scale=level; tx=W/2-x*scale; ty=H/2-y*scale;paint();
+  }
+  const pos=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+  const distance=()=>{const [a,b]=touches.values();return Math.hypot(a[0]-b[0],a[1]-b[1]);};
+  canvas.onpointerdown=e=>{
+    if(e.button!==0)return;
+    touches.set(e.pointerId,pos(e));
+    if(touches.size===1){dragged=false;start=pos(e);}
+    if(touches.size===2)lastPinch=distance();
+  };
+  canvas.onpointermove=e=>{
+    const a=touches.get(e.pointerId); if(!a)return;
+    const b=pos(e);
+    if(!dragged&&touches.size===1&&Math.hypot(start[0]-b[0],start[1]-b[1])<5)return;
+    dragged=true;canvas.setPointerCapture(e.pointerId);
+    touches.set(e.pointerId,b);
+    if(touches.size===2) {
+      const [u,v]=touches.values(),d=distance();
+      if(lastPinch>1)zoom(d/lastPinch,(u[0]+v[0])/2,(u[1]+v[1])/2);
+      lastPinch=d;
+    }else{
+      tx+=b[0]-a[0];ty+=b[1]-a[1];paint();
+    }
+  };
+  function release(e) {
+    touches.delete(e.pointerId);
+    if(!touches.size)setTimeout(()=>{if(!touches.size)dragged=false},40);
+  }
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  canvas.addEventListener('click',e=>{if(dragged&&e.detail){e.stopPropagation();e.preventDefault()}},true);
+  canvas.addEventListener('wheel',e=>{
+    if(!e.ctrlKey&&!e.metaKey&&!expanded)return;
+    e.preventDefault();zoom(Math.exp(-e.deltaY*.002),...pos(e));
+  },{passive:false});
+  canvas.onkeydown=e=>{
+    const d={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]}[e.key];
+    if(d){e.preventDefault();tx+=d[0];ty+=d[1];paint()}
+    if(e.key==='+'||e.key==='=')zoom(1.2);
+    if(e.key==='-')zoom(1/1.2);
+    if(e.key==='Home')fit();
+  };
+  fit();
+  return {fit,zoom,reveal,base:()=>base,destroy(){window.removeEventListener('pointerup',release);window.removeEventListener('pointercancel',release)}};
+}
+function zoomBar() {
+  return `<div class="zoom float">${glyph('minus','Alejar','data-zoom="out"')}<button class="level" data-zoom="fit" title="Ajustar a la vista" aria-label="Ajustar a la vista">100 %</button>${glyph('plus','Acercar','data-zoom="in"')}<span></span>${glyph('focus','Restablecer vista','data-zoom="fit"')}</div>`;
+}
+function legend(){
+  return `<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">${icon('heart',14)}</i>Pareja</span><span><i class="line siblings"></i>Hermanos</span></div>`;
+}
+function renderGraph() {
+  const r=state.r;
+  const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:'12 hijos según la familia · 6 fichas públicas'};
+  $('#left').innerHTML=`<section class="card stage">
+    <div class="canvas-top">
+      ${r==='general'?`<button class="float control" id="focus">${icon('target')}Ver entorno</button>`:`<button data-branch="general" class="float control">${icon('back')}Vista general</button><span class="branchmsg">${msg[r]}</span>`}
+      ${glyph(expanded?'collapse':'expand',expanded?'Salir de pantalla completa':'Ampliar árbol','id="expand"','float icon')}
+    </div>
+    <div class="canvas" id="graph" tabindex="0" role="group" aria-label="Árbol familiar. Las flechas desplazan la vista. Usa Tab para recorrer las personas."><div class="world" id="world"></div></div>
+    <div class="canvas-foot">${legend()}${zoomBar()}</div></section>`;
+  $('#expand').onclick=()=>setExpanded(!expanded);
+  if($('#focus'))$('#focus').onclick=()=>branch(state.id==='juan'?'llarena':state.id==='ana'||state.id==='paco'?'barrionuevo':g.ramaDe(state.id));
+  buildGraph();
+}
+function buildGraph() {
+  surface?.destroy();
+  const canvas=$('#graph'),world=$('#world');
+  small=canvas.clientWidth<630;
+  world.classList.toggle('small',small);
+  const a=dibujarFamilia(state.r,F,small);
+  a.x+=8;a.y+=9;a.ancho+=16;a.alto+=18;
+  const point=([x,y])=>[x+a.x,y+a.y];
+  const lines=a.lineas.map(l=>{
+    const pts=l.puntos.map(point);
+    return `<polyline class="wire ${l.tipo}" data-ids="${l.ids.join(' ')}" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+  }).join('');
+  const union=a.uniones.map(n=>`<span class="heart" style="left:${n.x+a.x}px;top:${n.y+a.y}px">${icon('heart',small?13:15)}</span>`).join('');
+  const nodes=a.nodos.map(n=>{
+    const id=n.id,p=P[id];
+    const style=`left:${a.x+n.x}px;top:${a.y+n.y}px;width:${n.w}px;height:${n.h}px`;
+    if(n.titulo)return `<button class="node fold tone${id==='+diaz'?0:id==='+leon'?2:3}" style="${style}" data-branch="${id.slice(1)}" aria-label="Desplegar ${n.titulo} de ${n.sub}"><span class="avatar">${icon('people',19)}</span><span><b>${n.titulo}</b><small>${n.sub}</small></span>${icon('right',16)}</button>`;
+    return `<button class="node" data-person="${id}" style="${style}" aria-label="${g.nombre(id)}, ${p.fecha}">${avatar(id)}<span><b>${p.nombre}<br>${p.apellidos}</b> <small>${p.fecha}</small></span></button>`;
+  }).join('');
+  world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${union}${nodes}`;
+  world.style.width=a.ancho+'px';world.style.height=a.alto+'px';
+  surface=viewport(canvas,world,{w:a.ancho,h:a.alto,limit:4},small?1.12:1.24,(scale,x,y,base)=>{
+    $('.level').textContent=Math.round(100*scale/base)+' %';
+  });
+  world.onfocusin=e=>{if(e.target.matches('.node:focus-visible'))revealNode(e.target)};
+  syncTree();
+}
+function revealNode(n) {if(n)surface.reveal(n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight)}
+function revealSelected() {revealNode($('#graph .node.on'))}
+function syncTree(){
+  document.title=g.nombre(state.id)+' · Memoria familiar';
+  document.querySelectorAll('#left [data-person]').forEach(n=>{
+    n.classList.toggle('on',n.dataset.person===state.id);
+    n.setAttribute('aria-pressed',String(n.dataset.person===state.id));
+  });
+  document.querySelectorAll('.wire').forEach(l=>l.classList.toggle('highlight',l.dataset.ids.split(' ').includes(state.id)));
+}
+function setExpanded(value) {
+  expanded=value;
+  $('body').classList.toggle('expanded',value);
+  if($('#graph')) renderGraph();
+}
+function renderList(){
+  const ids=g.miembros(state.r);
+  $('#left').innerHTML=`<section class="card list" id="list">${[1,2,3,4].map(gen=>{
+    const entries=ids.filter(i=>P[i].generacion===gen);
+    if(!entries.length)return '';
+    return `<h3>${gen}.ª generación</h3>${entries.map(i=>row(i,P[i].fecha+(P[i].alias?' · '+P[i].alias:''))).join('')}`;
+  }).join('')}</section>`;
+  syncTree();
+}
+function citation(key) {
+  const [title,origin,description,url]=refs[key];
+  return `<article class="source"><small>${origin}</small><h3>${url?externo(url,title):title}</h3><p>${description}</p></article>`;
+}
+function renderSheet(){
+  const id=state.id,p=P[id],keys=p.fotos;
+  const ph=photos[keys[pic]||keys[0]];
+  const rels=g.relaciones(id),when=g.itinerario(id);
+  const warning=id==='paco'?'Su nieto sitúa el nacimiento en 1891. La investigación de la ULPGC recoge 1893.':p.fecha.includes('?')?'El signo de interrogación indica una fecha provisional.':'';
+  const notice=id==='paco'||id==='ana'?'El testimonio familiar cita doce hijos. Se muestran las seis fichas públicas.':'';
+  const bio=`<p class="bio">${p.biografia}</p>
+   ${id==='juan'?externo(refs.retrato[3],'Ver su retrato en la página 584'):''}
+   ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
+   ${warning?`<p class="note">${warning}</p>`:''}
+   <button class="inline" data-tab="familia">Ver familia ${icon('right',15)}</button>`;
+  const related=`${notice?`<p class="note">${notice}</p>`:''}${rels.map(x=>row(x.id,x.rol)).join('')}`;
+  const more=`${warning?`<p class="note">${warning}</p>`:''}${p.fuentes.map(citation).join('')}`;
+  const sheet=$('#sheet');
+  sheet.innerHTML=`<button class="inline return" data-backtop>${icon('back')} Volver al árbol</button>
+   <div class="photohead">
+    <button class="cover" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
+      <img src="${ph.src}" alt="${ph.titulo}" fetchpriority="high">
+      <span class="corner">${icon('expand',17)}</span>
+      <span class="caption"><span>${icon('camera',15)} ${ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
+    </button>
+    <div class="thumbs">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}
+    <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
+   </div>
+   <div class="sheetbody">
+    <div class="identity"><h2>${g.nombre(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
+    <div class="facts">${icon('calendar',15)} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
+    ${tabs([['historia','Historia'],['familia','Familia'],['fuentes','Fuentes']],tab,'tab')}
+    <div class="tabcontent">${tab==='historia'?bio:tab==='familia'?related:more}</div>
+   </div>`;
+  sheet.scrollTop=0;
+  $('#status').textContent='Ficha de '+g.nombre(id);
+}
+function eventButton(h) {
+  return `<button class="milestone" data-event="${events.indexOf(h)}"><span>${nombreFecha(h)}</span>${h.titulo}${icon('right',15)}</button>`;
+}
+
+function eventDetail(h,showMap=true) {
+  return `<article class="eventdetail">
+    <button class="cover" data-zoomphoto="${h.foto}" aria-label="Ampliar foto de contexto"><img src="${photos[h.foto].src}" alt="${photos[h.foto].titulo}"><span class="corner">${icon('expand')}</span>
+    <span class="caption"><span>${icon('camera',15)} ${photos[h.foto].tipo} · ${photos[h.foto].fecha}</span><b>${photos[h.foto].titulo}</b></span></button>
+    <div class="sheetbody">
+    <div class="eyebrow">${nombreFecha(h)} · ${h.certeza}</div><h2>${h.titulo}</h2><p class="bio">${h.texto}</p>
+    ${h.lugar&&showMap?`<button class="inline" data-map="${h.inicio}">${icon('pin',16)} ${places[h.lugar][0]} ${icon('right',14)}</button>`:''}
+    <h3 class="subhead">En el árbol</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}
+    </div></article>`;
+}
+function renderTimeline(){
+  const personal=state.filter==='persona',list=personal?g.itinerario(state.id):events;
+  $('#actions').innerHTML=tabs([['fotos','Toda la familia'],['persona',P[state.id].nombre]],personal?'persona':'fotos','filter','toggle');
+  const current=list.find(h=>h.inicio===state.year)||list.find(h=>h.inicio<=state.year&&h.fin>=state.year)||list[0];
+  $('#left').innerHTML=`<section class="list timeline card" aria-label="Acontecimientos por año">
+    ${list.map(h=>`<button data-event="${events.indexOf(h)}" class="timeitem" aria-pressed="${current===h}">
+      <time>${nombreFecha(h)}</time><i></i><img alt="" src="${photos[h.foto].src}"><span><b>${h.titulo}</b><small>${h.lugar?places[h.lugar][0]+' · ':''}${h.certeza}</small></span>${icon('right',16)}
+    </button>`).join('')||'<p class="note">Todavía no hay fechas contrastadas para esta ficha. Selecciona «Toda la familia» para consultar los demás acontecimientos.</p>'}
+  </section>`;
+  if(current){
+    $('#sheet').innerHTML='<button data-backtop class="inline return">'+icon('back')+'Volver a la cronología</button>'+eventDetail(current);
+    $('#sheet').scrollTop=0;
+    const active=$('.timeitem[aria-pressed=true]');
+    if(!compact())$('.timeline').scrollTop=active.offsetTop-155;
+  } else renderSheet();
+}
+function renderArchive(){
+  const filter=state.filter==='persona'?'fotos':state.filter;
+  $('#actions').innerHTML=tabs([['fotos','Fotos','photo'],['fuentes','Fuentes','book']],filter==='fuentes'?'fuentes':'fotos','filter','toggle');
+  if(filter==='fuentes'){
+    $('#left').innerHTML=`<section class="sourcegrid">${Object.keys(refs).map(key=>{
+      const ids=allIds.filter(i=>P[i].fuentes.includes(key));
+      return `<div class="card">${citation(key)}<div class="tags">${ids.map(i=>`<button title="${g.nombre(i)}" data-person="${i}">${g.nombre(i)}</button>`).join('')}</div></div>`;
+    }).join('')}</section>`;
+    return;
+  }
+  album=allPhotos.filter(i=>filter==='fotos'||photos[i].tipo===(filter==='epoca'?'De época':'Del lugar'));
+  $('#left').innerHTML=`<section class="archive-panel">
+    <div class="archiveHead">${tabs([['fotos','Todas'],['epoca','De época'],['lugar','Del lugar']],filter,'filter')}<p>Las imágenes muestran el entorno de la familia. En cada foto puedes consultar el original y su autoría.</p></div>
+    <div class="gallery">${album.map(i=>{
+      const p=photos[i];
+      return `<button class="card tile" data-zoomphoto="${i}"><img src="${p.src}" alt="${p.titulo}" loading="lazy"><div><small>${p.tipo} · ${p.fecha}</small><h3>${p.titulo}</h3></div>${icon('expand')}</button>`;
+    }).join('')}</div></section>`;
+}
+function openDialog(kind,content) {
+  modeModal=kind;$dialog.className=kind;$dialog.innerHTML=content;
+  if(!$dialog.open)$dialog.showModal();
+}
+const closeButton=glyph('x','Cerrar','data-close','icon close');
+function showPhoto(id){
+  const ph=photos[id];
+  const linked=allIds.filter(i=>P[i].fotos.includes(id));
+  currentPhoto=album.indexOf(id);
+  const licenceUrl={'CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/deed.es','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/deed.es','Dominio público':'https://creativecommons.org/publicdomain/mark/1.0/deed.es'}[ph.licencia];
+  const nav=album.length>1;
+  openDialog('viewer',`<div class="photoframe">
+    <img src="${ph.src}" alt="${ph.titulo}">
+    ${closeButton}
+    ${nav?`${glyph('left','Foto anterior','data-step="-1"','icon prev')}${glyph('right','Foto siguiente','data-step="1"','icon next')}
+      <span class="position">${currentPhoto+1} / ${album.length}</span>`:''}
+    </div><div class="credits">
+    <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
+    <p>${ph.texto}</p>
+    <p class="creditline">${ph.autor} · ${externo(ph.url,'Wikimedia Commons')} · ${externo(licenceUrl,ph.licencia)}</p>
+    ${linked.length?`<div class="tags">${linked.map(i=>`<button data-person="${i}">${g.nombre(i)}</button>`).join('')}</div>`:''}
+    </div>`);
+  $dialog.scrollTop=0;
+  $('.close').focus({preventScroll:true});
+}
+function seePhoto(id) {
+  if(state.v==='arbol')album=P[state.id].fotos.slice();
+  else if(state.v!=='archivo')album=allPhotos.slice();
+  if(!album.includes(id))album=[id];
+  showPhoto(id);
+}
+function advance(n) {showPhoto(album[(currentPhoto+n+album.length)%album.length])}
+function search() {
+  openDialog('lookup',`<div class="modalhead"><h2 id="modal-heading">Buscar persona</h2>${closeButton}</div>
+    <label class="searchbox">${icon('search',21)}<input id="q" type="search" placeholder="Nombre, apellido o apodo" aria-label="Nombre, apellido o apodo" autocomplete="off"></label>
+    <div id="matches" aria-live="polite"></div>`);
+  const q=$('#q');
+  function filter(){
+    const ids=g.buscar(q.value);
+    $('#matches').innerHTML=ids.map(i=>row(i,[P[i].alias,P[i].fecha].filter(Boolean).join(' · '))).join('')||'<p class="note">No hay coincidencias en las fichas públicas. Prueba con otro apellido o apodo.</p>';
+    $('#matches').scrollTop=0;
+  }
+  q.oninput=filter;filter();q.focus();
+  q.onkeydown=e=>{
+    if(e.key==='Enter'||e.key==='ArrowDown'){
+      e.preventDefault(); const top=$('#matches button');
+      if(top)e.key==='Enter'?top.click():top.focus();
+    }
+  };
+}
+function help() {
+  openDialog('guide',`<div class="modalhead"><h2 id="modal-heading">Cómo leer el árbol</h2>${closeButton}</div>
+   ${legend()}<p>Las generaciones se leen de arriba abajo. La línea que sale de una pareja reúne a sus hijos. El trazo discontinuo indica hermanos cuyos padres aún no figuran en el árbol.</p>
+   <p>Selecciona un nombre para abrir su ficha. Los grupos «2 hermanas», «3 hermanas» y «12 hijos» abren sus respectivas ramas. La lista recoge todas las fichas públicas.</p>
+   <p>Arrastra el fondo para moverte. Para acercar la vista usa los botones, dos dedos o Ctrl y la rueda. Con el teclado puedes usar las flechas, + y −. Pulsa / para buscar y Esc para volver.</p>
+   <p>Los años con «?» son provisionales. Las fechas alternativas conservan discrepancias entre fuentes. Las fotos de época y de lugares son imágenes de contexto.</p>
+   <p>El árbol sigue en investigación. Algunas relaciones proceden del testimonio familiar o de un árbol colaborativo y están pendientes de contrastar con las partidas.</p>`);
+}
+function renderAtlas() {
+  const y=state.year;
+  $('#actions').innerHTML=`<button class="control float" data-area="mundo">Mundo</button><button class="control float" data-area="ruta">Atlántico</button><button class="control float" data-area="isla">Gran Canaria</button>`;
+  $('#left').innerHTML=`<section class="card stage atlas-panel">
+   <div class="scrub"><div class="yearpick">${glyph('left','Año con datos anterior','data-year="-1"')}<output id="yearLabel">${y}</output>${glyph('right','Siguiente año con datos','data-year="1"')}</div>
+    <div class="rangebox"><input type="range" id="year" min="1838" max="2022" value="${y}" aria-label="Año del atlas">
+      <div class="marks">${fechas.map(yr=>`<i style="left:${(yr-1838)*100/184}%"></i>`).join('')}</div><span>1838</span><span>2022</span></div>
+   </div>
+   <div class="ocean"><div id="map" class="canvas" tabindex="0" role="group" aria-label="Mapa de acontecimientos"><div class="world mapworld">
+    <svg viewBox="-180 -90 360 180" aria-hidden="true"><path class="land" d="${land}"/></svg>
+    <div id="markers"></div></div></div>
+    <div class="maptools">${zoomBar()}</div></div>
+    <div class="mapfooter"><span>Lugares aproximados · Los arcos indican origen y destino.</span>${externo('https://www.naturalearthdata.com/','Natural Earth')}</div>
+  </section>`;
+  surface=viewport($('#map'),$('.mapworld'),{w:360,h:180,limit:1300},10,(s,x,y,base)=>{
+    $('.mapworld').style.setProperty('--inverse',1/s);
+    $('.level').textContent=(s/base).toFixed(s/base>10?0:1)+'×';
+    $('.mapworld').classList.toggle('closeup',s>65);
+  });
+  const slider=$('#year');
+  slider.oninput=()=>setYear(+slider.value,true);
+  showMapYear();area('ruta');
+}
+function area(key) {
+  const W=$('#map').clientWidth,H=$('#map').clientHeight;
+  if(key==='mundo')surface.fit();
+  if(key==='ruta')surface.reveal(132,64,0,0,true,Math.min(W/100,H/58));
+  if(key==='isla')surface.reveal(164.399,62.028,0,0,true,Math.min(W/.87,H/.65));
+}
+function setYear(year,replace=false) {
+  state.year=year;updateHash(replace);$('#year').value=year;atlasPoint=null;showMapYear();
+}
+function showMapYear() {
+  const y=state.year;
+  $('#yearLabel').textContent=y;
+  const filtered=g.porAnio(y),pins=g.gruposMapa(y);
+  const from=y===1915?'aldea':y===1928?'habana':null;
+  const to=y===1915?'habana':'aldea';
+  if(from&&!pins.has(from))pins.set(from,pins.get(to)||[]);
+  if(!pins.has(atlasPoint))atlasPoint=null;
+  const xy=k=>[180+places[k][1],90-places[k][2]];
+  let route='';
+  if(from){
+    const [a,b]=xy(from),[c,d]=xy(to);
+    route=`<svg viewBox="0 0 360 180" aria-hidden="true"><path class="route" d="M${a},${b} Q132,39 ${c},${d}"/></svg>`;
+  }
+  $('#markers').innerHTML=route+[...pins].map(([key])=>{
+    const [x,y]=xy(key);
+    return `<button class="pin ${key==='habana'?'cuba':''}" style="left:${x}px;top:${y}px" data-place="${key}" aria-label="${places[key][0]}" aria-pressed="${key===atlasPoint}"><i></i><b>${places[key][0]}</b></button>`;
+  }).join('');
+  const list=atlasPoint?pins.get(atlasPoint):filtered;
+  const caption=from?places[from][0]+' → '+places[to][0]:atlasPoint?places[atlasPoint][0]:'Acontecimientos';
+  const empty=`<div class="sheetbody"><h2>Sin datos para ${y}</h2><p class="note">El archivo no acredita dónde estaba la familia ese año.</p></div>`;
+  const nearby=fechas.slice().sort((a,b)=>Math.abs(a-y)-Math.abs(b-y)).slice(0,3).sort((a,b)=>a-b);
+  $('#sheet').innerHTML=`<div class="yearhead"><div class="eyebrow">${y} · ${caption}</div>
+   ${atlasPoint?'<button class="inline" data-place="">Ver todos los lugares</button>':''}
+   <div class="tags">${(filtered.length?['1915','1920','1928']:nearby).map(t=>`<button data-exact="${t}" aria-pressed="${+t===y}">${t}</button>`).join('')}</div>
+   ${filtered.length>1&&!atlasPoint?`<div class="tags">${[...pins.keys()].map(k=>`<button data-place="${k}">${places[k][0]}</button>`).join('')}</div>`:''}
+   ${filtered.length&&!pins.size?'<p>Sin ubicación precisa para el mapa.</p>':''}</div>
+   ${list.length?list.map(h=>eventDetail(h,false)).join(''):empty}`;
+  $('#sheet').scrollTop=0;
+}
+
+async function share(btn){
+  const url=location.href.split('#')[0]+hashFor(state);
+  try{
+    await navigator.clipboard.writeText(url);
+    btn.innerHTML=icon('check');$('#status').textContent='Enlace copiado';
+    const toast=document.createElement('span');toast.className='toast';toast.textContent='Enlace copiado';
+    document.body.append(toast);
+    setTimeout(()=>{toast.remove();btn.innerHTML=icon('link')},1800);
+  }catch{
+    openDialog('guide',`<div class="modalhead"><h2 id="modal-heading">Enlace a la ficha</h2>${closeButton}</div><input id="url" aria-label="Enlace a la ficha" readonly>`);
+    $('#url').value=url;$('#url').select();
+  }
+}
+function selectEvent(i) {
+  const h=events[i], same=state.v==='tiempo';
+  change({v:'tiempo',year:h.inicio,filter:same?state.filter:'fotos'},true);
+}
+function pickFromMenu(v) {
+  if(v==='arbol'&&state.r==='general'&&!overviewIds.includes(state.id))state.r=g.ramaDe(state.id);
+  if(v==='archivo'&&state.filter==='persona')state.filter='fotos';
+  change({v});
+}
+document.addEventListener('click',e=>{
+  if(e.target===$dialog){
+    const r=$dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)$dialog.close();
+    return;
+  }
+  const b=e.target.closest('button');
+  if(!b)return;
+  const d=b.dataset;
+  if('close' in d)return $dialog.close();
+  if(d.view)return pickFromMenu(d.view);
+  if(d.mode){
+    const r=d.mode==='arbol'&&state.r==='general'&&!overviewIds.includes(state.id)?g.ramaDe(state.id):state.r;
+    return change({mode:d.mode,r});
+  }
+  if(d.branch)return branch(d.branch);
+  if(d.person){
+    const fromGraph=!!b.closest('#graph');
+    if(expanded&&fromGraph)setExpanded(false);
+    return pick(d.person,true,fromGraph);
+  }
+  if(d.tab){
+    tab=d.tab;renderSheet();
+    if(compact())$('#sheet').scrollIntoView({block:'start'});
+    if(e.detail===0)$('#sheet [aria-pressed=true][data-tab]')?.focus({preventScroll:true});
+    return;
+  }
+  if(d.pic){
+    pic=+d.pic;renderSheet();
+    if(e.detail===0)$('#sheet [aria-pressed=true][data-pic]')?.focus({preventScroll:true});
+    return;
+  }
+  if(d.zoomphoto)return seePhoto(d.zoomphoto);
+  if(d.step)return advance(+d.step);
+  if(d.filter)return change({filter:d.filter});
+  if(d.zoom==='fit')return surface.fit();
+  if(d.zoom)return surface.zoom(d.zoom==='in'?1.25:.8);
+  if('event'in d)return selectEvent(+d.event);
+  if('copy'in d)return share(b);
+  if('backtop'in d)return window.scrollTo(0,0);
+  if(d.map){atlasPoint=null;return change({v:'atlas',year:+d.map});}
+  if(d.area)return area(d.area);
+  if('place'in d){atlasPoint=d.place;showMapYear();if(compact())$('#sheet').scrollIntoView({block:'start'});return;}
+  if(d.exact){setYear(+d.exact);area('ruta');return;}
+  if(d.year){
+    const i=+d.year;
+    const dest=i===1?fechas.find(y=>y>state.year):fechas.slice().reverse().find(y=>y<state.year);
+    setYear(dest??(i===1?fechas[0]:fechas.at(-1)));
+  }
+});
+document.addEventListener('keydown',e=>{
+  if($dialog.open){
+    if(modeModal==='viewer'&&['ArrowRight','ArrowLeft'].includes(e.key))advance(e.key==='ArrowRight'?1:-1);
+    if(modeModal==='lookup'&&e.target.matches('.personrow')&&['ArrowDown','ArrowUp'].includes(e.key)){
+      e.preventDefault();
+      (e.key==='ArrowDown'?e.target.nextElementSibling:(e.target.previousElementSibling||$('#q')))?.focus();
+    }
+    return;
+  }
+  if(e.key==='Escape'){
+    if(expanded)setExpanded(false);
+    else if(state.r!=='general'&&state.v==='arbol')branch('general');
+  }
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.target.matches('input,select')){e.preventDefault();search();}
+});
+function restore(){
+  state=readState();tab='historia';pic=0;expanded=false;atlasPoint=null;
+  if($dialog.open)$dialog.close();
+  render();
+}
+window.addEventListener('popstate',restore);
+let resizeTimer,previousWidth=innerWidth;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{
+    if(previousWidth===innerWidth&&compact())return;
+    previousWidth=innerWidth;
+    if($('#graph')) buildGraph();
+    if($('#map'))renderAtlas();
+  },120);
+});
+$('#search').onclick=search;
+$('#help').onclick=help;
+document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon,20));
+render();
