@@ -133,6 +133,18 @@
   });
   for(const id of F.teresaPepin.hijos)archivo.hermandad.push([id,'raquelGarcia','tresHijasTeresa','materna']);
 
+  memoria('primasRios','Las tres primas Ríos','Diego confirma los apellidos de sus hijas, Ana Ríos Quiñones y Julia Ríos Quiñones, y aporta el nombre de la hija de su hermano Daniel, Laura Ríos.');
+  ficha('lauraRios','Laura','Ríos','f',6,'Hija de Daniel','primasRios hijosRios',
+    'Laura Ríos es hija de Daniel Ríos Sánchez y sobrina de Diego Javier Ríos Sánchez. Sus primas Ana Ríos Quiñones y Julia Ríos Quiñones comparten con ella dos abuelos maestros, José Ríos Martín y Ana María Sánchez Ramos.','pueblo paseo','Laura · hija de Daniel');
+  F.hijaDaniel={titulo:'Daniel y Laura',padres:['daniel'],hijos:['lauraRios'],fuente:'primasRios'};
+  for(const id of F.hijasDiego.hijos){
+    P[id].apellidos='Ríos Quiñones';
+    P[id].biografia+=' Laura Ríos, hija de su tío Daniel, es su prima.';
+  }
+  P.daniel.biografia+=' Es padre de Laura Ríos y tío de Ana Ríos Quiñones y Julia Ríos Quiñones.';
+  P.diego.biografia+=' Su hermano Daniel tiene una hija, Laura Ríos.';
+  for(const id of ['anaHija','juliaHija','diego','daniel','raquel','anaMari','hermanoE'])apuntar(id,'primasRios');
+
   // Para recorrer los primos y tíos de las nuevas ramas conservamos primero
   // las relaciones ya atestiguadas, en especial el parentesco doble.
   archivo.fuentes.primosFamilia=['Los primos de las dos ramas','Parentesco deducido',
@@ -143,7 +155,7 @@
   const primos=new Set(archivo.primos.map(([a,b])=>clave(a,b)));
   const tios=new Set(archivo.tios.map(([a,b])=>clave(a,b)));
   const hijosDe=id=>Object.values(F).filter(f=>f.padres.includes(id)).flatMap(f=>f.hijos);
-  for(const hermanos of [F.sanchez.hijos,F.riosMartin.hijos,F.estela.hijos,F.navas.hijos,
+  for(const hermanos of [F.sanchez.hijos,F.riosMartin.hijos,F.estela.hijos,F.navas.hijos,F.rios.hijos,
     [...F.teresaPepin.hijos,...F.teresaToni.hijos]]){
     for(const padre of hermanos)for(const hijo of hijosDe(padre)){
       for(const familiar of hermanos)if(familiar!==padre){
@@ -174,11 +186,12 @@
       'A Pedro Alfonso Sánchez Ramos y a su mujer, Marina, les corresponde otra rama de los primos. Su hija se llama Olivia. Pedro y sus hermanos Mari Lola, Juan, Ana María, Gloria y Teresa son los seis hijos de Bibiano Sánchez Ojeda y Faustina Ramos León.'
     ]);
   relato('ochoRios','Los ocho hermanos Ríos','La familia de Juan y Piedad','canteras bahia',
-    'juanRios piedadM juanRioHijo hermanoE piede carmenRios estela saro manoloRios aliciaRios diego daniel alberto estelita albertoH albertoEstelita aliciaEstelita',
-    'padresRios ochoRios hijosRios familiaRios hijosEstelita',[
+    'juanRios piedadM juanRioHijo hermanoE piede carmenRios estela saro manoloRios aliciaRios diego daniel alberto estelita albertoH albertoEstelita aliciaEstelita anaMari raquel anaHija juliaHija lauraRios',
+    'padresRios ochoRios hijosRios familiaRios hijosEstelita familiaDiego primasRios',[
       'Diego recuerda a dos Juan en la familia de su padre. Uno era su abuelo, Juan Ríos Martín, maestro de escuela. El otro era su tío Juan, hermano mayor de José. También había dos Piedades. La abuela se llamaba Piedad Martín Sosa. A su hija, la tía de Diego, la llaman Piede.',
       'La lista de los ocho hermanos se completa con Carmen, Estela, Saro, Manolo y Alicia. Diego recuerda a Alicia como la hermana que falleció.',
-      'Estela se casó con el músico Alberto Ramos Barrionuevo. A su hija Estela Marina, prima de Diego y Daniel, la llaman Estelita. Ella tiene dos hijos, Alberto y Alicia. Ese Alberto comparte nombre con su abuelo y con uno de sus tíos. Alicia lo comparte con la hermana de su abuela.'
+      'Estela se casó con el músico Alberto Ramos Barrionuevo. A su hija Estela Marina, prima de Diego y Daniel, la llaman Estelita. Ella tiene dos hijos, Alberto y Alicia. Ese Alberto comparte nombre con su abuelo y con uno de sus tíos. Alicia lo comparte con la hermana de su abuela.',
+      'Por la rama de José y Ana María están las tres primas Ríos. Diego y Raquel Quiñones Pereira son los padres de Ana Ríos Quiñones y Julia Ríos Quiñones. Daniel, el hermano de Diego, es el padre de Laura Ríos. Las tres son bisnietas de Juan Ríos Martín y Piedad Martín Sosa.'
     ]);
   relato('dosGemelas','Dos generaciones de gemelas','Las hijas y las nietas de Teresa','guanarteme paseo',
     'teresaS pepin toni yurena desire raquelGarcia paula victoria ines','seis tresHijasTeresa nietasTeresa',[

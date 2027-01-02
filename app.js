@@ -39,7 +39,7 @@ const externo=(url,title)=>`<a class="external" target="_blank" rel="noopener no
 const stories=archivo.historias;
 const cards=['arbol','historias','atlas','tiempo','archivo'];
 const vistas={arbol:['tree','Árbol'],historias:['book','Historias'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
-const ramas={familiaAna:'Rama de Ana María',familiaJose:'Los ocho Ríos',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Diego y Raquel',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
+const ramas={familiaAna:'Rama de Ana María',familiaJose:'Los ocho Ríos',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
 const tiposDoc={todo:'Todos',voz:'Testimonios',registro:'Escritos',foto:'Imágenes'};
 const shades={'Quiñones Pereira':5,'Martín Sosa':5,'León Martín':1,'Ríos Sánchez':5,'Ríos Martín':5,'Ríos':5,'Martín':5,'Sánchez Ramos':4,'Sánchez Ojeda':4,'Sánchez':4,'Ojeda':4,'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
 const $dialog=$('#dialog');
@@ -515,7 +515,7 @@ function conservarEncuadre({clave,abre,ancla,teclado}){
   if(teclado)boton.focus({preventScroll:true});
   if(!abre)return;
   const primero=({diaz:'carmenDiaz',leon:'alfonsoR',sanchez:'teresaS',barrionuevo:'bebito',
-    rios:'diego',navas:'navas',hijasDiego:'anaHija',hector:'cronista',lorenza:'carlos',estela:'albertoH',
+    rios:'diego',navas:'navas',hijasDiego:'anaHija',hijaDaniel:'lauraRios',hector:'cronista',lorenza:'carlos',estela:'albertoH',
     juanRosadelia:'rosadeliaHija',pedroMarina:'olivia',gloriaPepe:'gloriaHija',familiaTeresa:'desire',
     gustavo:'aliciaNavas',yurena:'paula',desire:'ines',hijosEstelita:'albertoEstelita'})[clave];
   const destino=$('#graph [data-person="'+primero+'"]');
@@ -749,7 +749,7 @@ function renderSheet(){
     [g.miembros('familiaJose'),'familiaJose','Los ocho hermanos Ríos'],
     [[...g.miembros('musicosLeon'),'bibiano','gloriaS','daniel','anaMari'],'musicosLeon','Miguelito León y su familia'],
     [['anaMari','magdalena','juan','faustina','padreLeon'],'yarena','José, Luisa y las cuatro generaciones de Isa y Cris'],
-    [g.miembros('hijasDiego'),'hijasDiego','Diego, Raquel y sus hijas, Ana y Julia'],
+    [g.miembros('hijasDiego'),'hijasDiego','Ana, Julia y Laura, las tres primas Ríos'],
     [g.miembros('rios'),'rios','José y Ana María con Diego y Daniel'],
     [[...g.miembros('riosMartin'),...F.rios.hijos,...F.estela.hijos],'riosMartin','Juan Ríos Martín y Piedad Martín Sosa'],
     [[...g.miembros('barrionuevo'),...F.estela.hijos],'barrionuevo','Los doce Ramos Barrionuevo'],
@@ -1392,7 +1392,7 @@ function renderStories(){
       ${['doble','rios'].includes(r.id)?`<button class="inline" data-person="estela" data-doble>${icon('tree',17)}Ver los dos parentescos en el árbol</button>`:''}
       ${['pepito','carmela'].includes(r.id)?rutaInglesa():''}
       ${['leonLlarena','futbolJavier','javier','cuentas'].includes(r.id)?`<button class="inline" data-branch="primos">${icon('tree',17)}De Magdalena a Javier y a Isa</button>`:''}
-      ${({dosGemelas:['familiaTeresa'],ochoRios:['familiaJose','estela'],nombresPrimos:['navas','juanRosadelia','pedroMarina','gloriaPepe']}[r.id]||[]).map(rama=>
+      ${({dosGemelas:['familiaTeresa'],ochoRios:['familiaJose','estela','hijasDiego'],nombresPrimos:['navas','juanRosadelia','pedroMarina','gloriaPepe']}[r.id]||[]).map(rama=>
         `<button class="inline" data-branch="${rama}">${icon('tree',17)}${ramas[rama]}</button>`).join('')}
       ${r.id==='leonLlarena'?`<button class="inline" data-branch="maestrosLeon">${icon('tree',17)}Los dos maestros León Llarena</button>`:''}
       ${r.id==='vivos'?`<button class="inline" data-branch="carmela">${icon('tree',17)}Lidia, Pedrín y Loli en el árbol</button>`:''}
