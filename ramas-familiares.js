@@ -1247,6 +1247,10 @@
   archivo.historias.splice(archivo.historias.indexOf(recienteDeLaPalmilla),1);
   archivo.historias.unshift(recienteDeLaPalmilla);
 
+  const recienteBanda=historiaDe('bandaCalle');
+  archivo.historias.splice(archivo.historias.indexOf(recienteBanda),1);
+  archivo.historias.unshift(recienteBanda);
+
   // La pregunta se conserva al abrir la hoja completa desde el archivo.
   const preguntasDeArchivo={
     esquinaOjeda:'¿Era José el marido de Titi Carmen?',

@@ -76,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,112);
-assert.equal(a.hitos.length,198);
-assert.equal(Object.keys(a.fotos).length,316);
-assert.equal(Object.keys(a.fuentes).length,913);
-assert.equal(a.documentos.length,789);
-assert.equal(a.recortes.length,499);
+assert.equal(a.historias.length,113);
+assert.equal(a.hitos.length,200);
+assert.equal(Object.keys(a.fotos).length,322);
+assert.equal(Object.keys(a.fuentes).length,923);
+assert.equal(a.documentos.length,799);
+assert.equal(a.recortes.length,505);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -96,7 +96,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es','www.bienmesabe.org'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -465,6 +465,14 @@ assert.equal(textoRevisado(a.historias.find(h=>h.id==='escuelaEspinos'),5).map(m
 assert.ok(a.recortes.find(c=>c.ref==='caminoEspinos54')?.pendiente);
 assert.ok(a.recortes.find(c=>c.ref==='sixtoPino59')?.pendiente);
 assert.ok(a.recortes.find(c=>c.ref==='inspeccionTasarte52').pie.includes('sin nombres'));
+const bandaCalle=a.historias.find(h=>h.id==='bandaCalle');
+assert.equal(bandaCalle.serieFotos.fechas.join('|'),'1930–31|1934|1984|2008');
+assert.equal(bandaCalle.piezas[3].join('|'),'direccion-banda-septiembre-1959|banda-plaza-1959');
+assert.equal(a.fotos['banda-1963'].soloContexto,true);
+assert.ok(a.fuentes.bandaPlaza59[3].endsWith('35538#page=152'));
+assert.ok(a.fuentes.bandaDespues63[3].endsWith('#page=18'));
+assert.ok(a.fuentes.arreglosBanda[3].endsWith('#page=51'));
+assert.ok(!enlacesRelato('bandaCalle').some(m=>['anaMari','antonio'].includes(m.id)));
 const actaDeLaPalmilla=a.historias.find(h=>h.id==='esquinaOjeda');
 assert.equal(actaDeLaPalmilla.cotejoListas.filas.length,3);
 assert.equal(textoRevisado(actaDeLaPalmilla,0).map(m=>m.id).join('/'),'paco');

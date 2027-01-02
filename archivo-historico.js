@@ -3468,6 +3468,74 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   cuadernoEspinos.mencionesRevisadas={0:{'Gregorio León García':null},1:{Gregorio:null},2:{'Bibiano Sánchez':'bibiano','Sara Díaz':null},4:{'Francisca Blanco Ramos':null},5:{Bibiano:'bibiano',Pedro:'pedroO',Marcos:'marcos'}};
   for(const id of ['planoBibiano','padresBibiano','septiembre36','aulaTasarte','almacen'])vincularHistoria(id,[cuadernoEspinos.id]);
   vincularHistoria(cuadernoEspinos.id,['planoBibiano','septiembre36','aulaTasarte','padresBibiano','almacen']);
+
+  relato('bandaCalle','La banda que seguía tocando','La Aldea · De Ana María a los músicos de 2021',
+    'banda-1963 banda-1930 banda-1934 banda-1984 museo-musica-2008 banda-2021 obras-miguel-nestor',
+    'ana nestor padreLeon alberto','solfeo banda bandaFoto arreglosBanda bandaJunio48',[
+      'Ocho de diciembre de 1963. Unos músicos avanzan con los instrumentos bajo el brazo. Otros llevan el bombo y la caja colgados al hombro. El pie de la foto da el nombre del director, Buenaventura Araújo, a quien en La Aldea llamaban Venturita.',
+      'Para aprender solfeo, Venturita había tomado sus primeras lecciones hacia 1928 con una pianista que se había formado en La Habana. Era Ana María Barrionuevo Roig, la madre de Alberto Ramos Barrionuevo. En una fotografía de 1934, el alumno de Ana María ya dirige la banda municipal.',
+      'En junio de 1948 el Ayuntamiento había pedido al director y al concejal responsable que prepararan un reglamento para la banda. Once años después volvió a ocuparse de la dirección, esta vez para decidir si mantenía la plaza. El 4 de agosto de 1959 el Boletín Oficial del Estado publicó una resolución que pedía a los municipios clasificar varias plazas, entre ellas la de director de banda. Había que remitir el acuerdo antes del 30 de septiembre. La Aldea lo trató el día 28.',
+      'El secretario llegó al pie de la hoja justo cuando le tocaba anotar quién ocupaba la plaza. Hay que pasar la página para encontrar el nombre de Buenaventura. A continuación viene la frase que sorprende al mirar la foto de 1963. El Ayuntamiento decía que en el pueblo «no existe Banda Municipal» y, por razones económicas, daba por extinguida la plaza.',
+      '¿Qué pasó entre el acta y la fotografía? El acuerdo de 1959 habla del puesto de trabajo. Cuatro años después la cámara encontró a los músicos en la calle. Francisco Suárez Moreno describe una despedida lenta y sitúa la disolución del conjunto hacia 1968.',
+      'Uno de los niños que habían aprendido con Venturita era Antonio Sosa. Tenía nueve años cuando ensayó la marcha Triunfal. En 1981 le tocó a él enseñar solfeo en la nueva escuela municipal. Las familias compraron los instrumentos. El 20 de abril de 1984, la banda juvenil dio su primer concierto.',
+      'En 1999, cuando el pueblo quiso reunir de nuevo una banda, los promotores consultaron a Antonio Sosa y a Néstor José León Ojeda, entre otros músicos. De 2005 a 2008, Néstor dirigió Aires de La Aldea. En la lista de obras que tocaba la banda dejó dos títulos de su padre, Miguel León Martín. Néstor había adaptado los dos.',
+      'El 10 de septiembre de 2021, al llegar a la iglesia, los músicos tocaron Triunfal. Algunos la habían aprendido de niños con Antonio Sosa. Era la misma marcha que él había aprendido de Venturita, el alumno de Ana María.'
+    ]);
+  const bandaCalle=historiaDe('bandaCalle');
+  const bandaLibro='https://www.bienmesabe.org/uploads/publicaciones/libro_banda_musica/libro.pdf#page=';
+  for(const [pag,ref,tipo,titulo,nota] of [
+    [16,'bandaAntes34','foto','Dos formaciones de la banda municipal','En las fotografías de la página 16 dirigen la banda Tomás León Afonso hacia 1930 o 1931 y Buenaventura Araújo en 1934.'],
+    [18,'bandaDespues63','foto','La banda en la calle y el estreno de la juvenil','La fotografía de arriba está fechada el 8 de diciembre de 1963. La de abajo corresponde al primer concierto de la banda juvenil, con Antonio Sosa Suárez.'],
+    [21,'bandaClases81','registro','La clase de Antonio Sosa','En octubre de 1981 el Ayuntamiento contrató a Antonio Sosa. En 1982 las familias adquirieron instrumentos de viento y percusión. Al verano siguiente acudían cincuenta alumnos en dos turnos.'],
+    [29,'bandaConsulta99','registro','Los músicos a quienes se consultó en 1999','La Concejalía de Cultura y antiguos alumnos de Antonio Sosa iniciaron el proyecto con el que nacería Aires de La Aldea. El autor menciona a Néstor José León.'],
+    [37,'bandaDirige05','registro','Cuatro años de Néstor al frente de la banda','Semblanza de Néstor José León Ojeda y de su etapa como director de 2005 a 2008.'],
+    [52,'bandaMarcha21','foto','Una marcha que pasó de maestro a alumno','El pie de la fotografía de Infonorte Digital relata cómo Antonio Sosa aprendió Triunfal de José Blanco con Buenaventura Araújo hacia 1939 o 1940.']
+  ])documento(ref,'bandaCalle',pag===29||pag===37?'nestor':'ana nestor',tipo,'La Aldea de San Nicolás',titulo,
+       'Francisco Suárez Moreno · Banda de Música Aires de La Aldea, 2001–2021 · pág. '+pag,nota,bandaLibro+pag);
+  for(const [año,ref,pag,titulo,fecha,pie] of [
+    [1930,'bandaAntes34',16,'La banda de Tomás León Afonso','Hacia 1930 o 1931','En primera fila, un tambor descansa en el suelo. Los músicos posan al aire libre, casi todos con la misma gorra.'],
+    [1934,'bandaAntes34',16,'La banda de Venturita','1934','Buenaventura Araújo García dirige ya el conjunto. Esta vez los músicos posan ante una pared y apenas se ven instrumentos.'],
+    [1963,'bandaDespues63',18,'La banda municipal en la calle','8 de diciembre de 1963','La última formación de la banda municipal de La Aldea, dirigida por Buenaventura Araújo. El pie identifica al director, sin dar los nombres de los demás músicos.'],
+    [1984,'bandaDespues63',18,'El primer concierto de la banda juvenil','20 de abril de 1984','La banda infantil y juvenil de la Escuela de Música de La Aldea se presentó con Antonio Sosa Suárez al frente.'],
+    [2021,'bandaMarcha21',52,'Los músicos a la puerta de la iglesia','10 de septiembre de 2021','La banda Aires de La Aldea acompaña la procesión de San Nicolás. Al llegar a la iglesia, la banda toca Triunfal.']
+  ]){
+    const id='banda-'+año;
+    imagenPublicada(id+'.jpg',ref,'Aires de La Aldea · pág. '+pag,bandaCalle.id,titulo,fecha,
+      año===2021?'Infonorte Digital':'Fotografía sin firma en el pie · Aires de La Aldea, 2021',pie);
+    archivo.fotos[id].soloContexto=true;
+  }
+  documento('bandasNorma59','bandaCalle','ana nestor','registro','Madrid · 4 ago 1959',
+    'El plazo del 30 de septiembre','BOE n.º 185 · 4 de agosto de 1959 · pág. 10569 · norma 6.ª',
+    'La Dirección General de Administración Local pidió el 20 de julio la clasificación de las plazas. El acuerdo correspondía a cada corporación.',
+    'https://www.boe.es/gazeta/dias/1959/08/04/pdfs/BOE-1959-185.pdf#page=9');
+  const normaBanda=facsimil('norma-bandas-1959','bandasNorma59','bandaCalle','ana nestor',
+    'La norma sexta indicaba quién debía tomar el acuerdo y cuándo tenía que comunicarlo.','norma-bandas-1959-hoja');
+  const decisionBanda=paginasDeActas('bandaCalle',[
+    [35538,149,'sesion-banda-septiembre-1959','bandaFecha59','ana nestor','28 de septiembre de 1959','Una sesión a dos días de acabar el mes','Encabezamiento de la sesión extraordinaria en la que se trató la plaza de director.'],
+    [35538,151,'resolucion-banda-septiembre-1959','bandaPleno59','ana nestor','28 de septiembre de 1959','El Ayuntamiento lee la resolución','En el folio 73 el secretario anotó el número del boletín y la fecha de la disposición.'],
+    [35538,152,'banda-plaza-1959','bandaPlaza59','ana nestor','28 de septiembre de 1959','La plaza de Buenaventura Araujo García','El nombre del titular está al comienzo de la página. El Ayuntamiento alegó la falta de banda y razones económicas para extinguir la plaza.']
+  ]);
+  const renglonBanda=otroDetalle(decisionBanda.bandaPleno59,'direccion-banda-septiembre-1959','El último renglón del folio 73 queda a mitad de frase. La lectura continúa al dorso.');
+  const obrasDeMiguel=facsimil('obras-miguel-nestor','arreglosBanda','pianos','padreLeon nestor',
+    'En las dos filas del repertorio figuran el compositor Miguel León Martín y su hijo Néstor, que adaptó para banda las dos obras.','obras-miguel-nestor-hoja');
+  recorteEnAlbum(obrasDeMiguel,'pianos','Dos piezas de Miguel que adaptó Néstor','Repertorio de 2021','Aires de La Aldea · pág. 51');
+  historiaDe('pianos').piezas[15]=[obrasDeMiguel.fichero];
+  bandaCalle.acceso='bandaPlaza59';
+  bandaCalle.piezas={2:[normaBanda.fichero,decisionBanda.bandaFecha59.fichero],3:[renglonBanda.fichero,decisionBanda.bandaPlaza59.fichero],6:[obrasDeMiguel.fichero]};
+  bandaCalle.serieFotos={titulo:'Los músicos en cuatro fechas',posicion:5,
+    fechas:['1930–31','1934','1984','2008'],fotos:['banda-1930','banda-1934','banda-1984','museo-musica-2008']};
+  bandaCalle.juntoAlParrafo={7:'banda-2021'};
+  bandaCalle.mencionesRevisadas={
+    0:{'Buenaventura Araújo':null},1:{'Ana María Barrionuevo Roig':'ana','Alberto Ramos Barrionuevo':'alberto','Ana María':'ana'},
+    5:{'Antonio Sosa':null},6:{'Néstor José León Ojeda':'nestor','Miguel León Martín':'padreLeon',Néstor:'nestor','Antonio Sosa':null},
+    7:{'Ana María':'ana','Antonio Sosa':null}
+  };
+  vincularHistoria(bandaCalle.id,['piano','pianos','plazaMusica','discosLeon','fiestas']);
+  for(const id of ['piano','pianos','plazaMusica','discosLeon','fiestas','alberto'])vincularHistoria(id,[bandaCalle.id]);
+  hito(1959,0,'La plaza de Venturita','El Ayuntamiento de La Aldea decidió extinguir la plaza de director de la banda municipal. El titular había aprendido solfeo con Ana María Barrionuevo Roig.','ana','aldea','bandaPlaza59','banda-1934','Acta municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:bandaCalle.id,mes:9,dia:28,otras:['bandaPleno59','bandasNorma59','solfeo']});
+  hito(1963,0,'La banda sale a la calle','Una fotografía fechada el 8 de diciembre muestra la banda municipal bajo la dirección de Venturita, antiguo alumno de Ana María Barrionuevo.','ana','aldea','bandaDespues63','banda-1963','Fotografía de época');
+  Object.assign(archivo.hitos.at(-1),{historia:bandaCalle.id,mes:12,dia:8,otras:['bandaPlaza59','solfeo']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
