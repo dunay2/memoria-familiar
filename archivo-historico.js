@@ -2417,6 +2417,56 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   vincularHistoria('indice1919',['antesRamos','firmaRamos','leonLlarena','casaColumnas']);
   hito(1919,0,'La calle escrita en el registro','Francisco Ramos Díaz aparece junto a una casa en la calle León y Castillo en el índice de San Nicolás. Queda por identificar al titular con el maestro.','ramos','aldea','casaRegistro19','casa-leon-castillo-1919','Identificación pendiente');
   Object.assign(archivo.hitos.at(-1),{historia:'indice1919',otras:['ramosCuotas18','guiaIndice19']});
+
+  relato('edadCura','Diez años entre el texto y el retrato','Juan León Llarena · La Aldea y Moya, 1901–1933',
+    'juan-leon-llarena moya','juan magdalena','retrato carta banda retratoBanda librosMoya',[
+    'En el retrato, Juan León Llarena es todavía un cura joven. Debajo de la fotografía se lee que nació en 1877. Unas líneas más arriba, en la misma página, aparece 1887. Para distinguir las dos fechas hay que volver al día en que se ordenó sacerdote.',
+    'El primero de junio de 1901, en la iglesia del Seminario, el obispo ordenó a varios jóvenes. En la lista de los que recibieron el presbiterado está Juan León. El boletín de junio escribió Larena, con una sola ele. Al mes siguiente, en la lista de alumnos de Teología, ya dice Juan León Llarena. Detrás del nombre lleva la abreviatura de presbítero.',
+    'Con la primera fecha habría tenido 23 o 24 años. Con la segunda, 13 o 14. La ordenación da mucho más peso al año que acompaña al retrato. La partida de bautismo permitiría saber el día y los nombres de sus padres.',
+    'Aquel verano dijo su primera misa en La Aldea. Al terminar el curso siguiente aún figuraba como alumno interno de segundo de Derecho Canónico. El 18 de agosto de 1902, una real orden lo destinó a San Nicolás de la Aldea. La noticia salió en septiembre en el boletín de la diócesis.',
+    'En diciembre de 1918, La Gaceta de Tenerife anunció que Juan había recibido la colación canónica, el paso que le permitía tomar posesión de la parroquia de Moya. Desde allí, en agosto de 1920, pidió permiso al obispo para ir a la costa a tomar baños de mar y pasar unos días con su familia de La Aldea.',
+    'Quince años después de la noticia del nombramiento, el periódico volvió a nombrarlo. Esta vez lo hizo en la crónica de una boda. En Moya, el párroco Juan León Llarena bendijo la unión de Erasmita Montes de Oca y Castellano y Juan Gutiérrez Peña.',
+    'Para remontar la familia de su hermana María Magdalena hay un camino que empieza antes de que él se ordenara. En el Archivo Histórico Diocesano de Canarias están catalogados 2.272 expedientes de ingreso y becas del Seminario, repartidos en 32 cajas.',
+    'En tiempos de Juan, al pedir plaza se solía presentar una partida de bautismo o una justificación del padre o del tutor. Si su expediente conserva los nombres de los padres, se podrán comparar con los de María Magdalena, Pedro y José León Llarena.'
+  ],'El boletín de 1901 acredita la ordenación. La fecha de nacimiento más probable es la del pie de foto. Los documentos del Archivo Diocesano que se muestran aquí describen las series en las que buscar su expediente personal.');
+  const ordenacionCura=historiaDe('edadCura');
+  const fuentesCura=prensaAbierta('edadCura',[
+    ['0000297174',13,'cura-juan-ordenacion-1901','presbitero01','juan','Las Palmas · 1 jun 1901','La ordenación en la iglesia del Seminario','Boletín Oficial del Obispado de Canarias · 28 jun 1901 · pág. 160','La sección Órdenes fecha la ceremonia el día primero de ese mes. En la relación del presbiterado el impresor escribió Juan León Larena.'],
+    ['0000297200',32,'cura-juan-teologia-1901','teologia01','juan','Las Palmas · julio de 1901','Juan León Llarena, presbítero','Boletín Oficial del Obispado de Canarias · 31 jul 1901 · hoja 32','El primer nombre del año supletorio de Teología lleva al lado la abreviatura Pbro.'],
+    ['0000297456',50,'cura-juan-derecho-canonico-1902','canonico02','juan','Curso de 1901 a 1902','Los internos de Derecho Canónico','Boletín Oficial del Obispado de Canarias · 15 jun 1902 · hoja 50','En las calificaciones de segundo año figura de nuevo Juan León Llarena como presbítero.'],
+    ['0000297563',14,'cura-parroco-14','ordenCuratos02','juan','Real orden de 18 ago 1902','Los curatos vacantes','Boletín Oficial del Obispado de Canarias · 18 sep 1902 · pág. 207','El comienzo de la orden explica que se cubren parroquias vacantes de la diócesis.'],
+    ['0000297563',16,'cura-parroco-16','aldeaCura02','juan','La Aldea · agosto de 1902','El nombramiento para San Nicolás','Boletín Oficial del Obispado de Canarias · 18 sep 1902 · pág. 209','Se lee el destino junto al nombre de Juan León y Llarena. Al pie, la fecha de la orden en Madrid.'],
+    ['0003960508',1,'cura-moya-1918','curaMoya18','juan','Moya · diciembre de 1918','El destino de Moya','La Gaceta de Tenerife · 2 dic 1918 · pág. 1','Entre los nuevos párrocos, el periódico anota el nombramiento de Juan León Llarena para Moya y la colación canónica.'],
+    ['0003984271',5,'cura-moya-1933','bodaMoya33','juan','Moya · agosto de 1933','La boda que bendijo el cura León','La Gaceta de Tenerife · 9 ago 1933 · pág. 5','La crónica de la boda identifica a Juan León Llarena como párroco de Moya.']
+  ]);
+  archivo.documentos.push({ref:'retrato',historia:'edadCura',personas:['juan'],tipo:'foto',lugar:'La Aldea · retrato de juventud',nota:archivo.fuentes.retrato[2]});
+  facsimil('cura-juan-fechas','retrato','edadCura','juan','El texto sitúa el nacimiento en 1887. La leyenda del retrato imprime 1877. Ambos están en la página 584.','cura-juan-fechas-pagina');
+  const guiaDiocesana='https://dialnet.unirioja.es/descarga/libro/674313.pdf';
+  for(const [pag,ref,nom,tit,pie] of [
+    [627,'ordenesCura','ordenes-archivo-1901','Los expedientes de órdenes llegan a 1901','La serie 11.5.1 cubre desde 1630 hasta 1901. La siguiente recoge los libros de ordenados.'],
+    [629,'serieSeminario','seminario-serie-19','La serie 19.1 del Seminario','En el cuadro de clasificación, la primera serie del Seminario reúne los expedientes de ingreso y becas.'],
+    [645,'cajasSeminario','seminario-cajas','Las 32 cajas del Seminario','El catálogo describe 2.272 expedientes del periodo comprendido entre 1777 y 1942.'],
+    [646,'partidaSeminario','seminario-partidas','La partida de bautismo en el expediente de ingreso','Desde la segunda mitad del siglo XIX, la partida se podía sustituir por una justificación del padre o tutor.']
+  ]){
+    documento(ref,'edadCura','juan magdalena','registro','Archivo Histórico Diocesano de Canarias',tit,'Los archivos diocesanos de Canarias · Historia de los archivos de Canarias · pág. '+(pag+1),pie,guiaDiocesana+'#page='+pag);
+    facsimil(nom,ref,'edadCura','juan magdalena',pie,nom+'-pagina');
+  }
+  ordenacionCura.piezas={1:['cura-juan-ordenacion-1901','cura-juan-teologia-1901'],2:['cura-juan-fechas'],3:['cura-juan-derecho-canonico-1902','cura-parroco-16'],4:['cura-moya-1918'],5:['cura-moya-1933'],6:['seminario-serie-19','seminario-cajas'],7:['seminario-partidas']};
+  recorteEnAlbum(fuentesCura.presbitero01,'edadCura','La ordenación de Juan León','1 de junio de 1901','Órdenes · pág. 160');
+  ordenacionCura.acceso='presbitero01';
+  ordenacionCura.consulta={titulo:'Antes de la primera misa',texto:'El primer dato que buscar es la filiación de Juan, natural de La Aldea, ordenado el 1 de junio de 1901. El archivo clasifica su posible expediente de ingreso y el de órdenes en dos series distintas.',enlaces:[['serieSeminario','Serie 19.1 · Ingreso y becas'],['ordenesCura','Serie 11.5.1 · Órdenes sagradas']]};
+  P.juan.fecha='1877 (?) – 1961';
+  P.juan.alias+=' · Juan León Larena · Juan León y Llarena · 1887';
+  P.juan.biografia=P.juan.biografia.replace('El pie de su retrato indica 1877 y el texto, 1887.','El 1 de junio de 1901 se ordenó sacerdote. Esa fecha favorece el año 1877 del pie de su retrato frente al 1887 del texto. En 1902 recibió el nombramiento para La Aldea y en 1918 el de Moya.');
+  P.juan.enlaces=[['presbitero01','Su ordenación en 1901'],['aldeaCura02','La parroquia de La Aldea'],['curaMoya18','El nombramiento en Moya']];
+  historiaDe('leonLlarena').fuentes.push('presbitero01','teologia01','serieSeminario','partidaSeminario');
+  for(const id of ['leonLlarena','indice1919','panderos'])vincularHistoria(id,['edadCura']);
+  vincularHistoria('edadCura',['leonLlarena','indice1919','panderos','pleito']);
+  const primerOficio=archivo.hitos.find(e=>e.titulo==='La primera misa de Juan');
+  Object.assign(primerOficio,{texto:'El obispo lo ordenó sacerdote el 1 de junio en la iglesia del Seminario. Aquel verano celebró su primera misa en La Aldea.',foto:'juan-leon-llarena',historia:'edadCura',otras:['presbitero01','teologia01']});
+  Object.assign(archivo.hitos.find(e=>e.titulo==='Juan, párroco de La Aldea'),{fuente:'aldeaCura02',historia:'edadCura',otras:['retrato','ordenCuratos02','canonico02']});
+  hito(1918,0,'El cura León en Moya','El 2 de diciembre, La Gaceta de Tenerife anunció el nombramiento de Juan León Llarena para la parroquia de Moya.','juan','moya','curaMoya18','moya','Prensa');
+  Object.assign(archivo.hitos.at(-1),{historia:'edadCura',otras:['bodaMoya33','carta']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

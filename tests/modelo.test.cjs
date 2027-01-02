@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,92);
-assert.equal(a.hitos.length,164);
-assert.equal(Object.keys(a.fotos).length,215);
-assert.equal(Object.keys(a.fuentes).length,666);
-assert.equal(a.documentos.length,541);
-assert.equal(a.recortes.length,300);
+assert.equal(a.historias.length,93);
+assert.equal(a.hitos.length,165);
+assert.equal(Object.keys(a.fotos).length,216);
+assert.equal(Object.keys(a.fuentes).length,677);
+assert.equal(a.documentos.length,553);
+assert.equal(a.recortes.length,312);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -101,7 +101,7 @@ for(const c of a.recortes){
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
-  else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
+  else if(['protocolosGuia','torreRamos','ordenesCura','serieSeminario','cajasSeminario','partidaSeminario','retrato'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='correctoresEcca'){
     assert.equal(a.fuentes[c.ref][3],'https://ecca.edu.es/wp-content/uploads/2024/12/Radio-ECCA.-Centro-docente.pdf#page=115');
     assert.ok(c.pendiente);
@@ -181,6 +181,9 @@ assert.equal(g.ramaDe('rosarioMS'),'riosMartin');
 assert.equal(g.relaciones('juanLeonM').find(r=>r.id==='padreLeon').rol,'Hermano');
 assert.equal(g.nombre('padreLeon'),'Miguel León Martín');
 assert.equal(g.nombre('luciaLeon'),'Lucía León Ojeda');
+assert.equal(a.personas.juan.fecha,'1877 (?) – 1961');
+assert.match(a.historias.find(h=>h.id==='edadCura').parrafos.join(' '),/1877.*1887.*1901/);
+assert.ok(a.recortes.some(c=>c.ref==='presbitero01'&&c.completa==='ull-0000297174-p13'));
 for(const [id,ref] of [['luciaLeon','luciaMiguel63'],['nestor','nestorMiguel63'],['carmenLeon','leonFamilia']]){
   assert.equal(g.relaciones('padreLeon').find(r=>r.id===id).fuente,ref);
   assert.equal(g.relaciones(id).find(r=>r.id==='padreLeon').fuente,ref);

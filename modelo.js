@@ -314,6 +314,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(refs.includes('casaRegistro19')&&(!propia||texto.includes('índice de 1919')))
       locales({'Francisco Ramos Díaz':null,'Juan León Llarena':null,'Pedro León Llarena':null,
         'José León Martín':null,'José León Llarena':null,José:null});
+    if(refs.includes('presbitero01')&&refs.includes('aldeaCura02')){
+      locales({'Juan León Larena':'juan','Juan León':'juan','Juan León y Llarena':'juan','Juan Gutiérrez Peña':null,
+        Juan:'juan',Pedro:'pedroLL',José:'joseLL'});
+    }
     if(refs.includes('hijosGonzalez03')||refs.includes('nietosGonzalez')){
       locales({'Juan González Pérez':null,'Carmen Auyanet Padrón':null});
       if(texto.includes('Primero Pedro, después Lidia'))locales({Pedro:'pedrin',Dolores:'loli'});
