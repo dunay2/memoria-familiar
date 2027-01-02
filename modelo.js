@@ -400,7 +400,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     return puntos;
   }
-  return {miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, tituloFamilia, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
+  function identidadAbierta(h){
+    return /Identidad por (confirmar|cotejar)|Identificación (pendiente|probable)|coincidencia de nombre/i.test(h.certeza);
+  }
+  return {identidadAbierta, miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, tituloFamilia, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
 // Se recorre exclusivamente la filiación. Si falta un lado, se deja sin

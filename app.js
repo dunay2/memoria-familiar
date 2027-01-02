@@ -200,9 +200,9 @@ function pick(id,detail=true,fromGraph=false) {
   if(!fromGraph&&expanded) setExpanded(false);
   change(destino,detail,volver?{hash:hashFor(state),estado:history.state}:null);
 }
-function conEnlaces(texto,ids,fuentes,propia='') {
+function conEnlaces(texto,ids,fuentes,propia='',mostrarPersonas=true) {
   return g.menciones(texto,ids,fuentes,propia).map(({texto,id,ref})=>{
-    if(id)return `<a class="mencion" data-person="${id}" href="${hashFor(destinoFicha(id))}" title="Ver ficha de ${g.etiqueta(id)}">${texto}</a>`;
+    if(id&&mostrarPersonas)return `<a class="mencion" data-person="${id}" href="${hashFor(destinoFicha(id))}" title="Ver ficha de ${g.etiqueta(id)}">${texto}</a>`;
     if(ref){
       const corte=texto.lastIndexOf(' ')+1;
       const recorte=archivo.recortes.find(c=>c.ref===ref);
@@ -913,11 +913,11 @@ function eventDetail(h,showMap=true) {
     <button class="cover ${['Retrato','Recorte'].includes(photos[h.foto].tipo)?'portrait-cover':''}" data-zoomphoto="${h.foto}" aria-label="Ampliar imagen"><img src="${photos[h.foto].src}" alt="${photos[h.foto].titulo}"><span class="corner">${icon('expand')}</span>
     <span class="caption"><span>${icon('camera',15)} ${photos[h.foto].tipo} · ${photos[h.foto].fecha}</span><b>${photos[h.foto].titulo}</b></span></button>
     <div class="sheetbody">
-    <div class="eyebrow">${nombreFecha(h)} · ${h.certeza}</div><h2>${h.titulo}</h2><p class="bio">${conEnlaces(h.texto,h.ids,[h.fuente,...(h.otras||[])])}</p>
+    <div class="eyebrow">${nombreFecha(h)} · ${h.certeza}</div><h2>${h.titulo}</h2><p class="bio">${conEnlaces(h.texto,h.ids,[h.fuente,...(h.otras||[])],'',!g.identidadAbierta(h))}</p>
     ${h.lugar&&showMap?`<button class="inline" data-map="${h.inicio}">${icon('pin',16)} ${places[h.lugar][0]} ${icon('right',14)}</button>`:''}
     ${h.historia&&h.historia!==archivo.epocas.find(([d,f])=>h.inicio>=d&&h.inicio<=f)?.[4]?`<button class="inline" data-story="${h.historia}">${icon('book',16)}${stories.find(t=>t.id===h.historia).titulo}</button>`:''}
     ${contextoHistorico(h)}
-    <h3 class="subhead">En el árbol</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}${(h.otras||[]).map(citation).join('')}
+    <h3 class="subhead">${g.identidadAbierta(h)?'Fichas para contrastar':'En el árbol'}</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}${(h.otras||[]).map(citation).join('')}
     </div></article>`;
 }
 function renderTimeline(){
@@ -1014,6 +1014,10 @@ function fuentesAnteriores(){
     <button class="indice-antiguo" data-recorte="parroquia-aldea-series">
       <img src="documentos/parroquia-aldea-series.png" alt="">
       <span>San Nicolás de Tolentino<small>Bautismos y bodas desde 1742</small></span>${icon('expand',16)}
+    </button>
+    <button class="indice-antiguo" data-recorte="guia-cupo-marzo92">
+      <img src="documentos/guia-cupo-marzo92.png" alt="">
+      <span>El cupo militar de 1888<small>Francisco Ramos Díaz · una pista para buscar el bautismo hacia 1869</small></span>${icon('expand',16)}
     </button>
     <button class="indice-antiguo" data-recorte="ramos-firma-1880">
       <img src="documentos/ramos-firma-1880.jpg" alt="">

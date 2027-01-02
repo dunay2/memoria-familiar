@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,99);
-assert.equal(a.hitos.length,177);
-assert.equal(Object.keys(a.fotos).length,240);
-assert.equal(Object.keys(a.fuentes).length,770);
-assert.equal(a.documentos.length,646);
-assert.equal(a.recortes.length,389);
+assert.equal(a.historias.length,100);
+assert.equal(a.hitos.length,180);
+assert.equal(Object.keys(a.fotos).length,243);
+assert.equal(Object.keys(a.fuentes).length,783);
+assert.equal(a.documentos.length,659);
+assert.equal(a.recortes.length,404);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -354,6 +354,13 @@ assert.equal(ochoHermanos.tablaDeNombres.filas.find(([id])=>id==='lolaRios').sli
 assert.ok(!a.personas.carmenRios.fuentes.includes('inspectorCinco'));
 assert.ok(!enlacesRelato('abastosPaco').some(m=>['pedroO','juanLeonM'].includes(m.id)));
 assert.equal(enlacesRelato('abastosPaco').find(m=>m.id==='bebito').texto,'Bebito');
+assert.ok(a.hitos.some(h=>g.identidadAbierta(h)&&h.fuente==='guiaCupo92'));
+assert.ok(!g.identidadAbierta({certeza:'Documento'}));
+for(const [id,persona,desde] of [['javier','javier',8],['magisterioPaco','paco',1],['elenaDocente','elena',1],['vocalPedro','pedroO',0]]){
+  const h=a.historias.find(h=>h.id===id);
+  for(const frase of h.parrafos.slice(desde))
+    assert.ok(!g.menciones(frase,h.personas,h.fuentes).some(m=>m.id===persona),id+' · '+frase);
+}
 const textoRevisado=(h,n)=>g.menciones(h.parrafos[n],h.personas,h.fuentes).filter(m=>m.id);
 assert.equal(textoRevisado(ochoHermanos,6).find(m=>m.texto==='Piedad').id,'piede');
 assert.equal(textoRevisado(a.historias.find(h=>h.id==='hijosInspector'),5).find(m=>m.texto==='Rosario').id,'rosarioMS');

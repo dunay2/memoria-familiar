@@ -1858,8 +1858,9 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   // Cada recorte del libro de actas conserva su localizador y una copia de la plana.
   const recursoCanario=(n,pg)=>'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV'+String(n).padStart(30,'0')+'#page='+pg;
   function piezaMunicipal(libro,pagina,nombre,ref,historia,ids,fecha,titulo,pie,opciones={}){
-    const volumen=({35551:4,35552:5,35564:7,35565:8,35533:26,35535:27,35536:27,35537:28,35538:29,35559:15,35560:16,35561:16})[libro];
-    const archivoLocal=opciones.origen||'Archivo Municipal de La Aldea de San Nicolás · Libro de actas '+volumen+' · imagen '+pagina;
+    const volumen=({35525:1,35551:4,35552:5,35555:11,35564:7,35565:8,35533:26,35535:27,35536:27,35537:28,35538:29,35559:15,35560:16,35561:16})[libro];
+    const serie=libro===35555?'Borrador de comunicaciones del Ayuntamiento · libro ':'Libro de actas ';
+    const archivoLocal=opciones.origen||'Archivo Municipal de La Aldea de San Nicolás · '+serie+volumen+' · imagen '+pagina;
     documento(ref,historia,ids,'registro',fecha,titulo,archivoLocal,pie,recursoCanario(libro,pagina));
     const rec=recorteDeArchivo(nombre,ref,historia,ids,pie,!!opciones.pendiente);
     if(!opciones.png)rec.ext='jpg';
@@ -2802,6 +2803,77 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   vocalPedro.acceso='vocalLista153';
   for(const id of ['padresBibiano','almacen','abastosPaco'])vincularHistoria(id,['vocalPedro']);
   vincularHistoria('vocalPedro',['padresBibiano','almacen','abastosPaco','antonioCharco']);
+
+  const pistaBautismo=historiaDe('antesRamos');
+  const cupoGuia=prensaAbierta('antesRamos',[
+    ['0003088769',1,'guia-recluta-febrero92','guiaCaja92','ramos gonzalez diaz','Guía · 9 de febrero de 1892','La primera pregunta a la Caja de Recluta de Guía','Diario de Tenerife · 11 de febrero de 1892 · pág. 1','La Comisión Provincial pregunta si Francisco Ramos Díaz presta servicio en el batallón de reserva. En esta primera consulta faltan el municipio y el cupo.',true],
+    ['0003088854',1,'guia-cupo-marzo92','guiaCupo92','ramos gonzalez diaz','San Nicolás · 27 de febrero de 1892','El mozo de San Nicolás del cupo de 1888','Diario de Tenerife · 3 de marzo de 1892 · pág. 1','La segunda consulta va al jefe del batallón. Ahora el periódico identifica a Francisco Ramos Díaz por el pueblo y el cupo. Publica la pregunta, sin la respuesta.',true]
+  ]);
+  documento('quinta1885','antesRamos','ramos gonzalez diaz','registro','España · 11 de julio de 1885','Cómo se preparaba el alistamiento','Gaceta de Madrid n.º 194 · 13 de julio de 1885 · pág. 116','Los artículos 26 y 40 de la Ley de reclutamiento y reemplazo del Ejército explican a qué edad se entraba en la lista y qué municipio debía inscribir a cada mozo.','https://www.boe.es/gazeta/dias/1885/07/13/pdfs/GMD-1885-194.pdf#page=2');
+  const leyQuintas=Object.assign(recorteDeArchivo('alistamiento-1885-26','quinta1885','antesRamos','ramos gonzalez diaz','El artículo 26 incluye por regla general a quienes cumplen diecinueve años en el año de la declaración. El apartado segundo prevé la incorporación de hombres de mayor edad omitidos antes.'),{completa:'gaceta-1885-reclutamiento',formatoPagina:'jpg'});
+  otroRecorte(leyQuintas,'alistamiento-1885-40','En el artículo 40, la residencia del padre o, en su defecto, de la madre aparece por delante del lugar de nacimiento.');
+  recorteEnAlbum(cupoGuia.guiaCupo92,'antesRamos','Francisco Ramos Díaz y el cupo de 1888','3 de marzo de 1892','Diario de Tenerife · pág. 1');
+  pistaBautismo.parrafos.splice(4,0,
+    'Un jueves de febrero de 1892, el Diario de Tenerife publicó una pregunta de la Comisión Provincial. ¿Estaba Francisco Ramos Díaz prestando servicio en el batallón de reserva de Guía? El 3 de marzo volvió a publicarse la consulta. Esta vez el periódico añadió dos detalles. El mozo era de San Nicolás y pertenecía al cupo de 1888.',
+    'Con esos dos datos se puede volver al libro de bautismos. En 1888 entraban en la lista, por regla general, los que cumplían diecinueve años. La resta lleva a 1869. Si aquel joven era el maestro, buscaríamos a Francisco en el libro de ese año y después en los anteriores, porque también se alistaba a hombres que habían quedado fuera de otros sorteos.',
+    'El nombre del pueblo también tiene su historia. Antes de preguntar dónde había nacido el muchacho, el Ayuntamiento miraba dónde vivían sus padres. La lista militar podría llevarnos a la casa de la familia aunque el bautismo se hubiera celebrado en otra parroquia.');
+  pistaBautismo.piezas={4:['guia-recluta-febrero92','guia-cupo-marzo92'],6:['alistamiento-1885-26','alistamiento-1885-40']};
+  pistaBautismo.mencionesRevisadas={0:{'Francisco Ramos González':null,'Francisco Ramos Díaz':null},4:{'Francisco Ramos Díaz':null},5:{Francisco:null}};
+  P.ramos.biografia+=' Meses antes de la boda, el Diario de Tenerife publicó una consulta de la Comisión Provincial sobre un mozo de San Nicolás llamado Francisco Ramos Díaz. Pertenecía al cupo de 1888. De ser el maestro, la primera búsqueda de su bautismo sería en torno a 1869.';
+  hito(1892,0,'La pregunta al batallón de Guía','En febrero la Comisión Provincial preguntó por Francisco Ramos Díaz. En la consulta publicada el 3 de marzo figuran San Nicolás y el cupo de 1888.','ramos','aldea','guiaCupo92','guia-cupo-marzo92','Identidad por confirmar');
+  Object.assign(archivo.hitos.at(-1),{historia:'antesRamos',otras:['guiaCaja92','quinta1885']});
+
+  relato('salRamos','Veinticinco céntimos por la sal','San Nicolás · 1896 y 1897',
+    'epoca9 ramos-firma-1880','ramos gonzalez diaz','registro ramosFirma80 leonLista11',[
+      'El 10 de octubre de 1896, el secretario del Ayuntamiento de San Nicolás llamó a Francisco Ramos Díaz para leerle una orden. El Gobierno había subido el impuesto de la sal. Al pie del aviso, el hombre que acababa de escuchar la noticia firmó con una inicial entre su nombre y su apellido.',
+      'Aquel Francisco tenía un cometido preciso. Era el rematante del impuesto de consumos. Se había adjudicado el cobro y el Ayuntamiento tenía que comunicarle cuánto aumentaba el cupo del pueblo. La cuenta empezaba con veinticinco céntimos más por habitante.',
+      'En la hoja se ven las operaciones. El primer aumento sumaba 406 pesetas y 25 céntimos. La cantidad equivale a contar 1.625 personas a veinticinco céntimos cada una. A eso había que añadir un tres por ciento por trasladar el dinero.',
+      'Diez meses después volvieron a llamar a Francisco Ramos Díaz. Esta vez se trataba de un recargo de guerra. El dos por ciento y el gasto de llevar los caudales sumaban otras 53 pesetas. El 10 de agosto de 1897 quedó al pie del aviso una firma muy parecida a la del año anterior.',
+      'En el mismo libro de comunicaciones aparece otro de los nombres que conocemos en casa. El 7 de enero de 1897 se remitió al gobernador una certificación sobre los vecinos que ya habían sido concejales por elección. Entre ellos estaba Francisco Ramos González.',
+      'El 21 de febrero, en las casas consistoriales, tocaba formar un Ayuntamiento interino. El gobernador había suspendido a la corporación y designado sustitutos. De los siete concejales interinos quedaron tres para constituir el Ayuntamiento. Uno era Francisco Ramos González. Al no reunirse el número necesario, la sesión terminó sin constituirlo.',
+      'El 14 de marzo sí pudieron hacerlo. El acta enumera al primer concejal, al segundo y al tercero, Francisco Ramos González. Esta vez, al final de la hoja, se distingue su firma. En noviembre se le escribió de nuevo. Había faltado a otra convocatoria para constituir el Ayuntamiento.',
+      'En el árbol, Francisco Ramos González y Francisco Ramos Díaz son padre e hijo. En el pueblo, los documentos de esos dos años distinguen al concejal por un apellido y al encargado de consumos por otro. Las firmas permiten seguirlos por los libros del Ayuntamiento. Para reunirlos en una familia falta una partida que nombre a los dos.'
+    ]);
+  const salRamos=historiaDe('salRamos');
+  const memoriasConsumos=paginasDeActas('salRamos',[
+    [35555,63,'consumos-sal-1896','salAviso96','ramos','10 de octubre de 1896','La cuenta de la sal','El aumento del cupo de consumos por la sal se calcula por habitante, con otro 3 % para la conducción de caudales. Se ordena notificarlo al rematante Francisco Ramos Díaz.',porIdentificar],
+    [35555,64,'consumos-octubre-1896','salRecibo96','ramos','10 de octubre de 1896','La lectura y la firma','El secretario deja constancia de haber leído la providencia al rematante. Al final se lee la firma abreviada de Francisco R. Díaz.',porIdentificar],
+    [35555,61,'consumos-guerra-1897','salGuerra97','ramos','10 de agosto de 1897','El recargo de guerra','El 2 % se aplica a 2.573 pesetas. A las 51,46 pesetas de recargo se añaden 1,54 por conducción de caudales.',porIdentificar],
+    [35555,62,'consumos-agosto-1897','salRecibo97','ramos','10 de agosto de 1897','El segundo aviso','La diligencia de notificación del 10 de agosto de 1897 nombra a Francisco Ramos Díaz y conserva su firma abreviada.',porIdentificar],
+    [35555,24,'concejal-enero-1897','elegido97','gonzalez','7 de enero de 1897','Los concejales elegidos en años anteriores','Comunicación número 3 al gobernador civil sobre los vecinos que habían desempeñado el cargo por elección. El primero es Francisco Ramos González.',porIdentificar],
+    [35525,11,'interinos-lista-1897','interinos97','gonzalez','21 de febrero de 1897','La suspensión del Ayuntamiento','El acta recoge la comunicación del gobernador civil y enumera los concejales designados para sustituir a la corporación.',porIdentificar],
+    [35525,15,'interinos-tres-1897','sinNumero97','gonzalez','21 de febrero de 1897','Solo tres concejales','Francisco Ramos González es uno de los tres que quedan. El acta explica por qué no pudieron constituir el Ayuntamiento interino.',porIdentificar],
+    [35525,19,'interinos-marzo-1897','interinosMarzo97','gonzalez','14 de marzo de 1897','Otra convocatoria en las casas consistoriales','El acta recoge al margen los nombres de los concejales interinos. La primera columna comienza con los de la corporación suspendida.',porIdentificar],
+    [35525,22,'interinos-tercero-1897','terceroMarzo97','gonzalez','14 de marzo de 1897','El tercer concejal','Al comienzo de la hoja se lee el puesto de Francisco Ramos González y abajo, su firma.',porIdentificar],
+    [35555,60,'concejal-noviembre-1897','citacionNov97','gonzalez','2 de noviembre de 1897','Una convocatoria sin Francisco','El oficio número 27, dirigido a Francisco Ramos González, menciona su ausencia en el acto para el que fue citado.',porIdentificar]
+  ]);
+  const firmaMarzo97=Object.assign(recorteDeArchivo('interinos-firma-1897','terceroMarzo97','salRamos','gonzalez','Francisco Ramos González firma bajo Pedro del Pino Afonso al final del acta de marzo.',true),{completa:'acta-35525-22',formatoPagina:'jpg'});
+  enPortada(salRamos,memoriasConsumos.salRecibo96,'El rematante del impuesto de consumos','10 de octubre de 1896','Comunicaciones · imagen 64');
+  recorteEnAlbum(firmaMarzo97,'salRamos','La firma del tercer concejal','14 de marzo de 1897','Libro 1 · imagen 22');
+  salRamos.acceso='salRecibo96';
+  salRamos.piezas={2:['consumos-sal-1896'],3:['consumos-guerra-1897','consumos-agosto-1897'],4:['concejal-enero-1897'],5:['interinos-lista-1897','interinos-tres-1897'],6:['interinos-tercero-1897','interinos-firma-1897','concejal-noviembre-1897']};
+  salRamos.mencionesRevisadas={
+    0:{'Francisco Ramos Díaz':null},1:{Francisco:null},3:{'Francisco Ramos Díaz':null},
+    4:{'Francisco Ramos González':null},5:{'Francisco Ramos González':null},6:{'Francisco Ramos González':null}
+  };
+  vincularHistoria('salRamos',['firmaRamos','antesRamos','indice1919','molino']);
+  for(const id of ['firmaRamos','antesRamos','indice1919','molino'])vincularHistoria(id,['salRamos']);
+  hito(1896,1897,'La sal y el recargo de guerra','Dos notificaciones municipales a Francisco Ramos Díaz recogen el coste de la sal y el nuevo recargo de guerra.','ramos','aldea','salRecibo96','consumos-octubre-1896','Identificación pendiente');
+  Object.assign(archivo.hitos.at(-1),{historia:'salRamos',otras:['salAviso96','salGuerra97','salRecibo97']});
+  hito(1897,0,'El tercer concejal interino','En marzo, Francisco Ramos González firma al pie del acta que constituye el Ayuntamiento interino.','gonzalez','aldea','terceroMarzo97','interinos-firma-1897','Identificación pendiente');
+  Object.assign(archivo.hitos.at(-1),{historia:'salRamos',otras:['interinos97','sinNumero97','interinosMarzo97']});
+
+  // El nombre completo puede ser el de otro vecino. La ficha de la familia
+  // sigue visible entre las personas del relato, al lado de las fuentes.
+  for(const [id,nombre,primero] of [['magisterioPaco','Francisco Ramos León',1],['elenaDocente','Elena Ramos León',1],['javier','Javier León Sosa',8]]){
+    const h=historiaDe(id);
+    h.parrafos.forEach((texto,i)=>{
+      if(i>=primero&&texto.includes(nombre)){
+        h.mencionesRevisadas??={};
+        h.mencionesRevisadas[i]={[nombre]:null};
+      }
+    });
+  }
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
