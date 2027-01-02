@@ -143,6 +143,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
+    finca24:['finca 24','la número 24','«Viviano Sánchez Ojeda y hermanos»'],
+    protocolosGuia:['escribanía de Guía'],memoriasTestamentos:['dos archivadores de testamentos'],
+    parroquiaSanN:['libros parroquiales'],leonLista11:['lista de vecinos de San Nicolás de 1911'],
     notasPaco10:['Trabajos manuales'],interinoPaco11:['Marsagán'],tituloPaco13:['título de maestro de primera enseñanza elemental'],
     secretarioPaco14:['secretarios de juzgados municipales'],aspirante06:['convocatoria de julio de 1906'],
     culturaAgosto20:['Domingo León'],escuelasCuba20:['escuelas de enseñanza elemental y superior'],marti20:['paseo de Martí'],

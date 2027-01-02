@@ -473,3 +473,15 @@ body {
 .cabecera-personal{display:flex;align-items:center;gap:14px;padding:22px;background:#e8f1ec;border-bottom:1px solid #d5e0dc}
 .cabecera-personal>.avatar{width:53px;height:53px;display:grid;place-items:center;font-size:19px;color:#f8efd9;background:#123d47}
 .cabecera-personal>span:last-child{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:#23655e}
+/* El índice documental por encima de la primera pareja no es un nodo. */
+.fuentes-ascendientes{position:absolute;top:7px;transform:translateX(-50%);pointer-events:auto;
+  border:1px solid #c6b086;background:#fffaf0;color:#754c17;padding:7px 8px;gap:8px;
+  min-height:38px;line-height:1.28;font-size:14px;font-weight:650;border-radius:20px;z-index:1}
+.fuentes-ascendientes:hover,.fuentes-ascendientes:focus-visible{background:#ffefcf;border-color:#946222}
+.fuentes-ascendientes svg{flex-shrink:0}
+.anteriores .indice-antiguo{display:flex;width:100%;margin-bottom:10px;text-align:left;gap:14px;background:#f1f7f5;border:1px solid #d4e4de;border-radius:12px;padding:10px 12px;color:#143848;line-height:1.4}
+.anteriores .indice-antiguo:hover,.anteriores .indice-antiguo:focus-visible{border-color:#236b65}
+.indice-antiguo img{object-fit:cover;object-position:30% 65%;width:18%;height:64px;border:1px solid #d9e3df;background:white;border-radius:4px}
+.indice-antiguo span{flex:1}
+.indice-antiguo small{display:block;color:#465b63;margin-top:3px}
+.anteriores .inline{margin-top:12px}

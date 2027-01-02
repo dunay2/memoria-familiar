@@ -1237,6 +1237,97 @@
     'Rafael Vicente Armas Rodríguez atribuye a un Javier León Sosa su entrada en la hostelería. Su primer encargo fue preparar y colgar el anuncio de la futura construcción del hotel. El artículo no nombra a sus familiares.','https://pedrojosefrancolopez.blogspot.com/2026/03/rafael-vicente-armas-rodriguez.html');
   historiaDe('javier').parrafos.push('En otro recuerdo, esta vez en Playa del Inglés, el nombre de Javier León Sosa aparece ligado a una farola. Rafael Vicente Armas Rodríguez cuenta que un hombre de ese nombre le abrió las puertas de la hostelería. Su primer encargo fue diseñar y colgar allí un cartel que anunciaba la construcción del Hotel Escorial.');
   historiaDe('javier').nota='Los pies de foto identifican a Javier en las dos reuniones del colegio. El relato sobre el Hotel Escorial coincide en nombre y apellidos. Falta una segunda referencia para saber si era el padre de Isa.';
+
+  // Cada recorte conserva la referencia y el recorte original, incluso cuando
+  // aparece también en la galería. No se crean dos ficheros para la misma pieza.
+  function recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente=false){
+    const c={fichero,ref,historia,personas:ids.split(' '),pie,pendiente};
+    archivo.recortes.push(c);
+    return c;
+  }
+  function recorteEnAlbum(c,historia,titulo,fecha,pagina,primerPlano=[]){
+    const id=c.fichero;
+    imagenPublicada(id+'.png',c.ref,pagina,historia,titulo,fecha,archivo.fuentes[c.ref][1],c.pie,'Recorte');
+    archivo.fotos[id].src='documentos/'+id+'.png';
+    c.foto=id;
+    for(const persona of c.personas){
+      const fotos=P[persona].fotos;
+      if(!fotos.includes(id))fotos.splice(primerPlano.includes(persona)?0:fotos.length,0,id);
+    }
+    const relato=historiaDe(historia);
+    if(!relato.fotos.includes(id))relato.fotos.push(id);
+  }
+
+  // La fuente dice «Viviano». La coincidencia se conserva en el documento,
+  // sin convertir la relación de arrendamiento en un vínculo de filiación.
+  documento('finca24','padresBibiano','donPedro bibiano','registro','La Aldea · 25 ago 1959',
+    'La finca 24 de la carretera al puerto','BOE n.º 203 · Jefatura de Obras Públicas de Las Palmas · págs. 11350–11352',
+    'El anuncio de expropiaciones sitúa en una misma fila a Pedro Sánchez Rodríguez, propietario, y a «Viviano Sánchez Ojeda y hermanos», arrendatarios. La columna de superficie indica media fanegada. La relación no especifica el parentesco.',
+    'https://www.boe.es/gazeta/dias/1959/08/25/pdfs/BOE-1959-203.pdf#page=31');
+  const finca24=recorteDeArchivo('finca-24-puerto-1959','finca24','padresBibiano','donPedro bibiano',
+    'En la fila 24, Pedro Sánchez Rodríguez aparece a la izquierda. A la derecha se lee «Viviano Sánchez Ojeda y hermanos». La grafía del nombre es la del impreso.',true);
+  recorteEnAlbum(finca24,'padresBibiano','Dos apellidos en la finca 24','25 ago 1959','Pág. 11351 · finca 24',['donPedro']);
+  const casaSanchez=historiaDe('padresBibiano');
+  casaSanchez.parrafos.splice(7,0,
+    'Casi cuarenta años después del accidente de Antonio, la carretera que bajaba de La Aldea al puerto reunió dos de esos nombres en un mismo papel. Para construirla, Obras Públicas enumeró las fincas afectadas. En la número 24, una tierra de regadío de media fanegada, el propietario era Pedro Sánchez Rodríguez.',
+    'Al otro extremo de la línea, bajo la palabra «Arrendatario», se lee «Viviano Sánchez Ojeda y hermanos». Así, con dos uves. Si Viviano era el maestro Bibiano, los hermanos arrendaban una tierra de Pedro. El papel registra el arriendo y deja abierta la pregunta de si aquel hombre era su padre.');
+  casaSanchez.nota='La familia recuerda los nombres de Pedro Sánchez y María Dolores Ojeda. El segundo apellido de Pedro sigue pendiente de una partida de nacimiento o bautismo de alguno de los hijos.';
+  P.donPedro.biografia+=' En 1959 el BOE reunió a un Pedro Sánchez Rodríguez y a «Viviano Sánchez Ojeda y hermanos» en la finca 24 del camino al puerto, como propietario y arrendatarios.';
+  P.bibiano.biografia+=' En la carretera de La Aldea al puerto hay una pista sobre el nombre de su padre. El BOE de 1959 cita en la misma finca a «Viviano Sánchez Ojeda y hermanos» y a Pedro Sánchez Rodríguez.';
+  hito(1959,0,'La finca 24, camino del puerto','En la relación de Obras Públicas aparecen un Pedro Sánchez Rodríguez y «Viviano Sánchez Ojeda y hermanos». El anuncio describe un arriendo.','donPedro bibiano','aldea','finca24','finca-24-puerto-1959','Identificación pendiente');
+  archivo.hitos.at(-1).historia='padresBibiano';
+
+  relato('antesRamos','La generación anterior a los Ramos Díaz','La Aldea · 1838–1911',
+    'san-nicolas-1911-03-24-concejales ermita-aldea','gonzalez diaz dolores ramos carmenDiaz magdalena',
+    'registro leonLista11 parroquiaSanN archivoAPSNT registrosEN',
+    [
+      'Tres nombres separan a Francisco Ramos González y Francisco Ramos Díaz en una lista de vecinos de San Nicolás de 1911. Los dos están en la columna de mayores contribuyentes. En el árbol familiar ocupan dos generaciones sucesivas. El mayor figura como padre del maestro que se casó con María Magdalena León Llarena.',
+      'Del lado de María Antonia Díaz, la madre del maestro, nos falta incluso el segundo apellido. La genealogía de FamilySearch sitúa el nacimiento de Francisco Ramos González hacia 1838 y el de María Antonia hacia 1842. En la ficha de su hijo no hay partidas adjuntas.',
+      'Una de las mejores pistas la da la hermana del maestro, María de los Dolores Ramos Díaz. La misma genealogía la sitúa entre 1864 y 1931. Si la bautizaron en La Aldea, su partida podría nombrar a sus abuelos por ambas ramas. La otra hermana, María del Carmen Ramos Díaz, compartía nombre de pila con una de las hijas del maestro.',
+      'Hay otra fecha precisa en la memoria de la familia. El 18 de mayo de 1892 se habrían casado en La Aldea Francisco Ramos Díaz y María Magdalena León Llarena. El asiento de esa boda permitiría contrastar los nombres de los padres y buscar el matrimonio de la generación anterior.',
+      'Los libros parroquiales abarcan esos años. La guía de la diócesis sitúa en 1742 el comienzo de las series de bautismos y bodas de San Nicolás de Tolentino y en 1743 el de las defunciones. El cronista Francisco Suárez Moreno describe también dos archivadores de testamentos que llegan hasta 1864, justo el año atribuido a Dolores.'
+    ]);
+  const origenRamos=historiaDe('antesRamos');
+  origenRamos.acceso='parroquiaSanN';
+  origenRamos.relacionados=['callePaco','molino','leonLlarena'];
+  origenRamos.consulta={titulo:'Los padres de Francisco y María Antonia',
+    texto:'El dato que más ayudaría a dar ese salto es el nombre de los abuelos de Dolores. Las fechas orientan la búsqueda. Ninguna de las partidas se ha localizado todavía.',
+    enlaces:[['archivoAPSNT','San Nicolás de Tolentino · Archivo parroquial'],['registrosEN','La matrícula del maestro en la Escuela Normal'],['protocolosGuia','Los protocolos de la escribanía de Guía']]};
+  documento('padronesCanarias','antesRamos','gonzalez diaz dolores ramos carmenDiaz','registro','Diócesis de Canarias · 1831–1908',
+    'Padrones y censos en el archivo diocesano','Guía de los archivos de la Iglesia en España · Diócesis de Canarias · pág. 8',
+    'El inventario diocesano recoge una serie de padrones y censos de 1831 a 1908. No desglosa las localidades ni identifica a esta familia.',
+    'https://archivisticayarchivos.wordpress.com/wp-content/uploads/2012/11/dic3b3cesisdecanarias.pdf#page=8');
+  documento('memoriasTestamentos','antesRamos','gonzalez diaz dolores','registro','San Nicolás de Tolentino · 1721–1864',
+    'Los testamentos guardados en la parroquia','Francisco Suárez Moreno · La muerte en la sociedad tradicional · pág. 57, nota 1',
+    'El cronista describe 150 memorias testamentarias en los archivadores Testamentos I y II y menciona una copia de 1586. No da el nombre de los testadores en esta nota.',
+    'https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=59');
+  documento('protocolosGuia','antesRamos','gonzalez diaz dolores ramos magdalena','registro','Guía · siglo XIX',
+    'La escribanía de Guía en el siglo XIX','María Iluminada Cabrera Valenciano · Historia de los archivos de Canarias · págs. 318–319',
+    'El inventario sitúa los protocolos de José Hernández y González en 1854–1868 y los de Rafael Velázquez entre 1870 y 1900. Permite buscar escrituras de la época de Dolores y de la boda de su hermano. No consta que la familia otorgara una escritura en Guía.',
+    'https://dialnet.unirioja.es/descarga/libro/674313.pdf#page=318');
+  const indiceParroquial=archivo.documentos.find(d=>d.ref==='parroquiaSanN');
+  for(const id of ['gonzalez','diaz','dolores','ramos','carmenDiaz']){
+    indiceParroquial.personas.push(id);
+    for(const ref of ['parroquiaSanN','archivoAPSNT'])if(!P[id].fuentes.includes(ref))P[id].fuentes.push(ref);
+  }
+  recorteDeArchivo('parroquia-aldea-series','parroquiaSanN','antesRamos','gonzalez diaz dolores ramos carmenDiaz',
+    'La fila de San Nicolás de Tolentino indica 1742 para los bautismos y los matrimonios y 1743 para las defunciones. Son los años iniciales del inventario.');
+  recorteDeArchivo('guia-protocolos-319','protocolosGuia','antesRamos','gonzalez diaz dolores ramos magdalena',
+    'Últimos escribanos de la sección de Guía, entre ellos José Hernández y González y Rafael Velázquez. La tabla da los años disponibles para la consulta.');
+  recorteEnAlbum(archivo.recortes.find(c=>c.ref==='leonLista11'),'antesRamos',
+    'Los dos Franciscos en el boletín de 1911','24 mar 1911','Pág. 2 · San Nicolás',['gonzalez']);
+  for(const k of ['callePaco','molino'])historiaDe(k).relacionados=[...new Set(['antesRamos',...(historiaDe(k).relacionados||[])])];
+  P.gonzalez.biografia='Francisco Ramos González abre la serie de tres Franciscos de la familia. Junto a María Antonia Díaz figura en la genealogía de su hijo, el maestro Francisco Ramos Díaz. En 1911 el boletín oficial reunió los nombres de los dos Franciscos entre los mayores contribuyentes de San Nicolás, separados por solo tres vecinos.';
+  P.diaz.biografia='María Antonia Díaz figura como madre de María de los Dolores, Francisco y María del Carmen Ramos Díaz. Su nieta Faustina fue hija de Francisco. El segundo apellido de María Antonia podría aparecer en el bautismo de alguno de los tres hermanos.';
+  P.dolores.biografia='María de los Dolores Ramos Díaz era, según la genealogía familiar, hermana del maestro Francisco Ramos Díaz y de María del Carmen Ramos Díaz. Su año de nacimiento, 1864, es la pista más antigua de los tres hermanos para buscar los nombres de sus abuelos.';
+  P.dolores.fecha='1864 – 1931 (?)';
+  documento('torreRamos','molino','ramos','registro','El Albercón · La Aldea',
+    'La torre y la casa del molinero','El Sistema Ortega · pág. 340, nota 17',
+    'Camino de la playa, los autores sitúan un molino de Francisco Ramos a unos cien metros del grupo de tres molinos. En esa nota no figura el segundo apellido.',
+    'https://dialnet.unirioja.es/descarga/libro/739182.pdf#page=340');
+  recorteDeArchivo('molino-francisco-ramos','torreRamos','molino','ramos',
+    'Nota 17. El molino de Francisco Ramos se distinguía por su torre más estrecha arriba y por la casa del molinero, a pocos metros.',true);
+  historiaDe('molino').parrafos.splice(3,0,'Hay una indicación para quien haga ese camino hacia la playa. A la izquierda de la carretera, a unos cien metros del grupo de tres molinos de El Albercón, los autores sitúan el de un Francisco Ramos. Lo distinguen por la torre, que se estrechaba hacia arriba, y por la casa del molinero, a unos pasos de allí. En esta descripción solo anotaron el primer apellido.');
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1259,7 +1350,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

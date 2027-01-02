@@ -57,12 +57,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,75);
-assert.equal(a.hitos.length,116);
-assert.equal(Object.keys(a.fotos).length,164);
-assert.equal(Object.keys(a.fuentes).length,413);
-assert.equal(a.documentos.length,294);
-assert.equal(a.recortes.length,62);
+assert.equal(a.historias.length,76);
+assert.equal(a.hitos.length,117);
+assert.equal(Object.keys(a.fotos).length,166);
+assert.equal(Object.keys(a.fuentes).length,418);
+assert.equal(a.documentos.length,299);
+assert.equal(a.recortes.length,66);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -82,6 +82,8 @@ for(const c of a.recortes){
     assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   }else if(['leonActa10','leonLista11','leonEdicto11','joseMoya23','leonMoya27','pedroAldea27'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   else if(['joseTelde','prensaPedro'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'pandora02.bbtk.ull.es');
+  else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
+  else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');
   else if(c.ref==='cursillos31')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0000293028&view=hemeroteca#page=1');
   else assert.ok(a.fuentes[c.ref][3].startsWith('https://www.boe.es/'));
@@ -312,6 +314,13 @@ for(const id of ['donPedro','doloresO']){
 }
 const padresDeBibiano=a.historias.find(h=>h.id==='padresBibiano');
 assert.equal(g.nombre('donPedro'),'Pedro Sánchez');
+assert.ok(padresDeBibiano.fuentes.includes('finca24'));
+assert.ok(a.recortes.some(c=>c.ref==='finca24'&&c.pendiente&&c.foto));
+assert.ok(!g.menciones('Pedro Sánchez Rodríguez y Viviano Sánchez Ojeda',padresDeBibiano.personas,padresDeBibiano.fuentes).some(m=>m.id));
+for(const id of ['diaz','gonzalez']){
+  assert.ok(!g.relaciones(id).some(x=>x.tipo==='padre'));
+  assert.ok(a.historias.find(h=>h.id==='antesRamos').personas.includes(id));
+}
 assert.equal(g.nombre('doloresO'),'María Dolores Ojeda');
 assert.ok(padresDeBibiano.personas.includes('antonioS'));
 for(const fuente of ['alumno','molinosVecinos','archivoAPSNT','guiaZorLP','tropaLasPalmas'])assert.ok(padresDeBibiano.fuentes.includes(fuente));

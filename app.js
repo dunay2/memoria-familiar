@@ -533,6 +533,21 @@ function buildGraph(continuar) {
   $('#left').querySelectorAll('.pan-tree').forEach(button=>button.remove());
   const a=state.raiz?dibujarAncestros(state.raiz,g,small,medium,state.limite||Infinity):dibujarFamilia(state.r,F,small,medium,abiertas);
   a.x+=8;a.y+=9;a.ancho+=16;a.alto+=18;
+  // La consulta de fuentes ocupa su propia franja. Nunca cuenta como una
+  // persona ni cambia las distancias entre las generaciones ya desplegadas.
+  const cabeceras=a.nodos.filter(n=>['gonzalez','diaz'].includes(n.id)&&
+    !g.relaciones(n.id).some(r=>r.tipo==='padre'));
+  let anterior='';
+  if(cabeceras.length){
+    const x=a.x+cabeceras.reduce((s,n)=>s+n.x,0)/cabeceras.length;
+    const ancho=Math.min(270,a.ancho-10,x*2-10,2*(a.ancho-x)-10);
+    const corto=ancho<200;
+    const espacio=corto?62:49;
+    a.y+=espacio;a.alto+=espacio;
+    anterior=`<button data-generacion class="fuentes-ascendientes" style="left:${x}px;width:${ancho}px" aria-haspopup="dialog"
+      title="Consultar las fuentes de la generación anterior" aria-label="Generación anterior a Francisco Ramos González y María Antonia Díaz. Consultar fuentes">
+      ${icon('book',16)}${corto?'Ver fuentes':'Generación anterior'}${icon('right',14)}</button>`;
+  }
   const point=([x,y])=>[x+a.x,y+a.y];
   // Solo las filiaciones procedentes del árbol colaborativo quedan señaladas
   // como pendientes de cotejo. Los apellidos inferidos llevan su propio *.
@@ -587,7 +602,7 @@ function buildGraph(continuar) {
     const descripcion=rol?' · '+rol:destino?' · Abrir '+ramas[destino]:'';
     return `<button class="node${gemela?' gemela':''}" data-person="${id}"${abrir} style="${style}" aria-label="${nombreNodo}, ${p.fecha}${descripcion}" title="${nombreNodo}${descripcion}">${avatar(id)}<span><b>${p.nombreFamiliar||p.nombre}<br>${g.apellidosVisibles(id)}</b> <small>${rol||p.fecha}</small></span>${destino?icon('right',15):''}</button>${extra}`;
   }).join('');
-  world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${union}${nodes}`;
+  world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${anterior}${union}${nodes}`;
   world.style.width=a.ancho+'px';world.style.height=a.alto+'px';
   const amplia=a.ancho>canvas.clientWidth*(small?1.54:1.4)||state.r==='general'&&abiertas.size>0;
   const foco=a.nodos.find(n=>n.id===state.id);
@@ -615,7 +630,7 @@ function buildGraph(continuar) {
       button.onclick=()=>surface.pan((button.matches('.prev')?1:-1)*canvas.clientWidth*.68);
     }
   }
-  world.onfocusin=e=>{if(e.target.matches('.node:focus-visible,.nexo:focus-visible'))surface.asomar(e.target)};
+  world.onfocusin=e=>{if(e.target.matches('button:focus-visible'))surface.asomar(e.target)};
   syncTree();
   if(!state.raiz&&(state.r==='general'||vistasFamilia[state.r])&&abiertas.size&&compact()&&!expanded){
     const ficha=$('#ficha-seleccionada')||document.createElement('button');
@@ -738,7 +753,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'callePaco',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -955,7 +970,22 @@ function openDialog(kind,content) {
   if(!$dialog.open)$dialog.showModal();
 }
 const closeButton=glyph('x','Cerrar','data-close','icon close');
+function fuentesAnteriores(){
+  openDialog('guide anteriores',`<div class="modalhead"><h2 id="modal-heading">La generación anterior</h2>${closeButton}</div>
+    <p>¿Quiénes fueron los padres de <strong>Francisco Ramos González</strong> y de <strong>María Antonia Díaz</strong>?</p>
+    <p>Aún desconocemos sus nombres. La partida de bautismo de María de los Dolores, hija de la pareja, podría identificar a sus cuatro abuelos. La familia sitúa su nacimiento hacia 1864.</p>
+    <button class="indice-antiguo" data-recorte="parroquia-aldea-series">
+      <img src="documentos/parroquia-aldea-series.png" alt="">
+      <span>San Nicolás de Tolentino<small>Bautismos y bodas desde 1742</small></span>${icon('expand',16)}
+    </button>
+    <button class="indice-antiguo" data-recorte="san-nicolas-1911-03-24-concejales">
+      <img src="documentos/san-nicolas-1911-03-24-concejales.png" alt="">
+      <span>Los dos Franciscos<small>Boletín del 24 de marzo de 1911</small></span>${icon('expand',16)}
+    </button>
+    <button class="inline" data-story="antesRamos">${icon('book',17)}Leer la investigación ${icon('right',16)}</button>`);
+}
 function abrirRecorte(fichero){
+  const desdeAnterior=$dialog.open&&$dialog.classList.contains('anteriores');
   const c=archivo.recortes.find(x=>x.fichero===fichero);
   if(!c)return;
   const [titulo,origen,,url]=refs[c.ref];
@@ -967,7 +997,7 @@ function abrirRecorte(fichero){
     </div>
     <div class="credits">${c.pendiente?'<strong>Identificación pendiente</strong>':''}<p>${c.pie}</p>
       <p class="creditline">${externo(url,origen)}</p>
-      ${relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
+      ${desdeAnterior?`<button class="inline" data-generacion>${icon('left',16)} Volver a la generación anterior</button>`:relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
       <div class="tags">${c.personas.map(id=>`<button data-person="${id}">${g.nombre(id)}</button>`).join('')}</div>
     </div>`);
 }
@@ -1204,6 +1234,7 @@ document.addEventListener('click',e=>{
   }
   const d=b.dataset;
   if('close' in d)return $dialog.close();
+  if('generacion' in d)return fuentesAnteriores();
   if(explorador.manejar(d))return;
   if('uk' in d||'finruta' in d){atlasPoint=null;return change({v:'atlas',rutaUK:'uk' in d,id:'marcos',r:'ojeda'});}
   if(d.story)return change({v:'historias',story:d.story});
