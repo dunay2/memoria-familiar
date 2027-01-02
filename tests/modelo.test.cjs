@@ -68,8 +68,8 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,89);
 assert.equal(a.hitos.length,161);
 assert.equal(Object.keys(a.fotos).length,207);
-assert.equal(Object.keys(a.fuentes).length,632);
-assert.equal(a.documentos.length,507);
+assert.equal(Object.keys(a.fuentes).length,634);
+assert.equal(a.documentos.length,509);
 assert.equal(a.recortes.length,273);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -394,10 +394,15 @@ assert.equal(g.nombre('marcos'),'Marcos Antonio Sánchez Ojeda');
 for(const alias of ['Marcos Sánchez Ojeda','Pepe Sánchez','Marcos Antonio Sánchez Ojeda'])assert.ok(g.buscar(alias).includes('marcos'));
 assert.ok(a.personas.marcos.fuentes.includes('esquelaMarcos'));
 assert.ok(a.personas.marcos.fuentes.includes('aniversarioMarcos'));
-for(const id of ['pedrin','loli']){
-  assert.equal(a.personas[id].apellidos,'');
-  assert.equal(g.apellidosVisibles(id),'Sánchez González*');
+for(const [id,nombre,apodo,apellidos] of [['pedrin','Pedro','Pedrín','Sánchez González'],['loli','Dolores','Loli','Sánchez González'],['carmela','Carmen','Carmela','González Auyanet']]){
+  assert.equal(a.personas[id].nombre,nombre);
+  assert.ok(a.personas[id].alias.includes(apodo));
+  assert.equal(g.apellidosVisibles(id),apellidos);
+  assert.ok(a.personas[id].fuentes.includes('hijosGonzalez03'));
+  assert.ok(enlacesRelato('disa').some(m=>m.id===id));
 }
+assert.ok(!enlacesRelato('disa').some(m=>m.id==='pedroCris'||m.id==='donPedro'));
+assert.ok(!enlaces('padreC').some(m=>m.texto.startsWith('Juan')));
 assert.equal(a.personas.donPedro.apellidos,'Sánchez');
 assert.ok(a.hitos.some(h=>h.historia==='antonioCharco'&&h.ids.includes('antonioS')&&h.fuente==='alumno'));
 assert.ok(a.hitos.some(h=>h.historia==='linagua'&&h.fuente==='linaguaNota'));

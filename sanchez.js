@@ -93,10 +93,10 @@ persona('vicente','Vicente','Sánchez Ojeda','m',3,'Hermano de Juan','',
   'La familia recuerda a Vicente entre los hijos de Pedro Sánchez y María Dolores Ojeda. Era menor que don Juan y mayor que Pepito. Aún falta averiguar si nació antes o después de Pedro. De su vida en particular queda por documentar su oficio.',
   'epoca11 pueblo plaza','hermanosS');
 persona('carmela','Carmela','','f',3,'De La Isleta','palmas',
-  'Carmela era de La Isleta y estaba casada con Marcos Sánchez Ojeda, Pepito. Su padre era cambullonero. Ana María la recuerda como una mujer muy lista y aún sabe enumerar lo que traía de Londres. Entre sus cosas venían sábanas, ropa y vajilla. Falta documentar sus apellidos.',
+  'Carmela era de La Isleta y estaba casada con Marcos Sánchez Ojeda, Pepito. Su padre era cambullonero. Ana María la recuerda como una mujer muy lista y aún sabe enumerar lo que traía de Londres. Entre sus cosas venían sábanas, ropa y vajilla.',
   'barrio mercado ingles10 isleta londres','vozCarmela dosAnos pepito cambu mercadoIWM','La Isleta · Londres');
 persona('padreC','Padre de','Carmela','m',2,'Cambullonero','palmas',
-  'Del padre de Carmela conocemos el oficio y el barrio. Se dedicaba al cambullón y se hizo una casa en La Isleta. Allí vivió Ana María Sánchez Ramos una temporada. Aún falta recuperar su nombre.',
+  'Del padre de Carmela conocemos el oficio y el barrio. Se dedicaba al cambullón y se hizo una casa en La Isleta. Allí vivió Ana María Sánchez Ramos una temporada. El nombre de Juan González Pérez aparece en una posible pista familiar de 2002.',
   'ingles10 barrio ingles6 isleta','vozCarmela dosAnos cambu','Cambullón · cambuyonero · La Isleta');
 archivo.filiaciones.push(['padreC','carmela','vozCarmela']);
 archivo.familias.carmela={titulo:'Pepito y Carmela',padres:['marcos','carmela'],hijos:[],fuente:'vozCarmela'};

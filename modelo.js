@@ -309,6 +309,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(texto.includes('Estelita y Piedad'))destinos.set('Piedad','piedad');
     if(texto.includes('Alberto, Paco, Estelita y Piedad'))destinos.set('Paco','pacoH');
     if(texto.includes('hijos de Félix, el dueño'))destinos.set('Néstor León',null);
+    if(refs.includes('hijosGonzalez03')||refs.includes('nietosGonzalez')){
+      locales({'Juan González Pérez':null,'Carmen Auyanet Padrón':null});
+      if(texto.includes('Primero Pedro, después Lidia'))locales({Pedro:'pedrin',Dolores:'loli'});
+    }
     // Las formas largas tienen prioridad sobre cualquier nombre corto.
     for(const forma of ['María del Carmen Castillo Jiménez','Carmen Macías Martín','Carmen Macías','Carmen Chinea Negrín',
       'Gloria Esther Sánchez Ramos','José Antonio Cubaldo','Pedro Sánchez González','dos Pedro Sánchez',
