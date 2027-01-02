@@ -1934,6 +1934,101 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   despedida36.consulta={titulo:'El apellido de Alfonso en el archivo',texto:'La familia recuerda que el hermano de Faustina murió en la guerra. El catálogo provincial nombra a un vecino de San Nicolás en una relación de caídos. El título dice Alfonso Ramos Ramos y el código del expediente, Alfonso Ramos León. Para resolver la diferencia hay que leer los documentos que contiene.',enlaces:[['alfonsoCaidos','Ver las dos grafías en e-Speria'],['alfonsoCotejo','Comparar la segunda ficha del catálogo']]};
   historiaDe('seis').fuentes.push('prensa17','alfonsoCaidos');
   archivo.hitos.find(e=>e.titulo==='La despedida de Ana y Antonio').otras=['prensa15','gaceta15','prensa17','nota24','libro10'];
+
+  relato('circulo36','El maestro que llevaba las cuentas','La Aldea · abril y mayo de 1936',
+    'magisterio-aldea','bibiano','doc49 fotoMaestros',[
+    'En la esquina inferior derecha de una hoja escrita a máquina aparece una firma corta, B. Sánchez. Arriba, entre dos sellos y el comienzo del texto, se lee el nombre entero de quien firma. Es Bibiano Sánchez Ojeda, el maestro que en casa llamaban Papá Juan.',
+    'El domingo 24 de mayo, en San Nicolás, los fundadores del Círculo Socialista La Libertad eligieron a las siete personas que iban a dirigirlo. A Bibiano le correspondió un oficio doble, el de secretario y contador. Tenía veintiséis años.',
+    'Entre los elegidos estaba otro maestro, Cecilio Segura Bautista. En la foto de los maestros de La Aldea aparecen los dos. En la lista de aquel domingo, Cecilio era vocal y Manuel Afonso Moreno se ocuparía de la tesorería y la biblioteca.',
+    'Una de las primeras cosas que hizo Bibiano fue copiar el acuerdo del libro de actas. El miércoles 27 de mayo lo certificó con su firma. El presidente, Isidro Sosa Sánchez, dio el visto bueno y preparó una carta para enviar la certificación al gobernador civil.',
+    'Los estatutos permiten imaginar la mesa de trabajo del maestro. En un libro tenía que anotar los nombres de los socios. En otro, lo que entraba y salía de la caja. Cada tres meses le tocaba hacer balance. También debía redactar las actas y despachar la correspondencia.',
+    'En la calle Galán y García Hernández tenía su sede el Círculo. Entre las conferencias públicas y las lecturas en común figuraba, ya en el primer artículo, el propósito de abrir una escuela para los hijos de los socios.',
+    'Dos días después de firmar la certificación, Bibiano volvió a tomar la pluma. En el Ayuntamiento lo recibió Manuel Afonso Moreno, cuyo nombre figura junto al cargo de tesorero y bibliotecario en la certificación.'
+  ],'El artículo primero habla del proyecto de escuela. El expediente conserva los estatutos y la constitución del comité. No incluye una matrícula de alumnos ni un acta de apertura.');
+  const circulo36=historiaDe('circulo36');
+  const origenCirculo='Archivo Histórico Provincial de Las Palmas · Gobierno Civil · Sociedades disueltas · 000014598/9';
+  const expedienteCirculo='https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=1770dbf2adf2e0000000000000001a53';
+  documento('fichaCirculo','circulo36','bibiano','registro','San Nicolás · 1936',
+    'El expediente del Círculo Socialista La Libertad',origenCirculo,
+    'Constitución del comité y estatutos. El expediente de la serie Sociedades disueltas se conserva en el fondo del Gobierno Civil de Las Palmas.',
+    'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/1a1f9abd9a2ea0000000000000001bff');
+  for(const [pagina,id,fecha,titulo,nota] of [
+    [5,'firmaCirculo','24 y 27 de mayo de 1936','La certificación firmada por Bibiano','El acta que transcribe el maestro es del domingo 24. Su firma y el visto bueno del presidente son del miércoles 27. El nombre completo y el cargo de secretario-contador aparecen juntos.'],
+    [7,'cartaCirculo','27 de mayo de 1936','La carta que acompañaba al acta','El presidente remite al gobernador la certificación de la constitución del comité. Arriba a la izquierda aparece el membrete del Círculo.'],
+    [11,'escuelaCirculo','Estatutos · artículo 1','Una escuela para los hijos de los socios','Los estatutos prevén crear una escuela y proponen organizar conferencias, lecturas y debates.'],
+    [13,'librosCirculo','22 de abril de 1936','Los libros del secretario-contador','El artículo 11 describe las obligaciones de Bibiano. Al final de la misma página, el artículo 18 fija la sede del Círculo y debajo está la fecha de los estatutos.']
+  ])documento(id,'circulo36','bibiano','registro',fecha,titulo,origenCirculo+' · imagen '+pagina,nota,expedienteCirculo+'#page='+pagina);
+  const recortesCirculo={};
+  for(const [pagina,fichero,ref,pie] of [
+    [5,'bibiano-circulo','firmaCirculo','La elección de Bibiano Sánchez Ojeda como secretario-contador del comité.'],
+    [5,'bibiano-comite-firma','firmaCirculo','A la izquierda, el visto bueno del presidente. A la derecha, la firma de Bibiano Sánchez Ojeda.'],
+    [7,'circulo-remision','cartaCirculo','La carta de Isidro Sosa lleva la misma fecha que la certificación del maestro.'],
+    [11,'circulo-escuela','escuelaCirculo','El proyecto de escuela figura en el apartado b del primer artículo.'],
+    [13,'circulo-secretario','librosCirculo','Artículo 11. Correspondencia, actas, registro de afiliados y balances trimestrales.'],
+    [13,'circulo-sede','librosCirculo','La calle Galán y García Hernández y la fecha del 22 de abril de 1936.']
+  ])recortesCirculo[fichero]=facsimil(fichero,ref,'circulo36','bibiano',pie,'circulo-1936-p'+pagina);
+  enPortada(circulo36,recortesCirculo['bibiano-comite-firma'],'El visto bueno y la firma de Papá Juan','27 may 1936','Imagen 5');
+  recorteEnAlbum(recortesCirculo['bibiano-circulo'],'circulo36','El comité de La Libertad','24 may 1936','Imagen 5');
+  circulo36.acceso='firmaCirculo';
+  circulo36.piezas={1:['bibiano-circulo'],3:['circulo-remision'],4:['circulo-secretario'],5:['circulo-escuela','circulo-sede']};
+  hito(1936,0,'Papá Juan, secretario y contador','El 24 de mayo el Círculo Socialista La Libertad eligió a Bibiano. Tres días después certificó el acuerdo con su firma.','bibiano','aldea','firmaCirculo','bibiano-comite-firma','Documento firmado');
+  Object.assign(archivo.hitos.at(-1),{historia:'circulo36',otras:['cartaCirculo','escuelaCirculo','librosCirculo']});
+
+  relato('gestora36','Las dos firmas de julio','Casa Consistorial de San Nicolás · mayo a julio de 1936',
+    'magisterio-aldea','bibiano','doc49 fotoMaestros',[
+    'En una hoja del libro de actas, la firma de Bibiano Sánchez Ojeda queda justo debajo de la del alcalde, Cecilio Segura. En la hoja siguiente comienza el acta que los destituyó a los dos. Entre una reunión y otra pasaron cinco días.',
+    'La primera firma de Bibiano como vocal de aquella comisión está unas páginas más atrás. El 29 de mayo, a las cuatro de la tarde, se presentó en las Casas Consistoriales. Lo recibió Manuel Afonso Moreno, que aquel día hacía las veces de alcalde. El gobernador civil había firmado el nombramiento el 18.',
+    'En el folio 161 se puede seguir la hora por dos renglones. Al abrir el acta, «las diez y seis». Al darla por terminada, «las diez y siete». Justo debajo de esa última línea se ve la rúbrica de Papá Juan.',
+    'Al día siguiente, sábado 30, sus compañeros lo eligieron síndico por unanimidad. Dos de los nombres que se leen en esas páginas, los de Manuel Afonso y Bibiano, se repetían en el comité del Círculo La Libertad que acababa de constituirse en La Aldea.',
+    'El sábado 18 de julio, la sesión comenzó a las tres de la tarde. Entre los asuntos que se llevaron a la mesa estaba el reglamento de los músicos del pueblo.',
+    'El alcalde, el maestro y Nicolás Armas del Pino recibieron el encargo de estudiar los cambios y llevarlos a la primera sesión que se celebrase. La frase empieza al pie de una página y termina al volver la hoja.',
+    'El 23 de julio, a las nueve de la mañana, se abrió otra acta. Juan Álamo Sosa, en representación del Gobierno Militar, comunicó la destitución de la comisión que presidía Cecilio Segura y nombró a sus sustitutos.',
+    'El secretario puso por escrito quién estaba en la sala. Entre los salientes se lee el nombre de Bibiano Sánchez Ojeda. Unos renglones más abajo, entre los recién nombrados, el de Francisco Ramos León. Al final vuelve a aparecer la firma de Bibiano.',
+    'El 28 de julio los nuevos gestores eligieron primer teniente de alcalde a Francisco Ramos León. Así se llamaba también el hermano de Faustina, a quien en casa conocían por Paco. En esas actas no figuran los nombres de sus padres.'
+  ],'El libro 26 del Archivo Municipal de La Aldea permite leer en orden la toma de posesión, el acuerdo sobre los músicos y la sustitución de la gestora. La coincidencia con el nombre de Paco se muestra como pista en su ficha.');
+  const gestora36=historiaDe('gestora36');
+  const actasGestora={};
+  for(const [pagina,fichero,ref,fecha,titulo,pie,ids] of [
+    [167,'bibiano-posesion-1936','vocal36','29 de mayo de 1936','La toma de posesión de Bibiano Sánchez Ojeda','Folio 161. El acta empieza a las cuatro de la tarde y recoge el nombramiento de Bibiano como vocal por el gobernador civil, fechado el 18 de mayo.'],
+    [168,'gestora-mayo-1936','reunion30','30 de mayo de 1936','Los vocales de la sesión del sábado','El acta de la sesión ordinaria identifica a Manuel Afonso Moreno, Nicolás Armas del Pino, Juan Suárez Quintana y Bibiano Sánchez Ojeda.'],
+    [170,'bibiano-sindico-1936','sindico36','30 de mayo de 1936','El nuevo síndico de la comisión','Folio 164. En las últimas líneas del acuerdo, los gestores eligen síndico por unanimidad al vocal Bibiano Sánchez Ojeda.'],
+    [184,'gestora-dieciocho-1936','reunion18','18 de julio de 1936','Un sábado en la sala capitular','El acta consigna la fecha, la asistencia de Bibiano y la hora de apertura de la sesión presidida por Cecilio Segura.'],
+    [185,'bibiano-banda-1936','musicos18','18 de julio de 1936','La comisión que estudiaría el reglamento','El acuerdo comienza al pie de la hoja. La corporación designa al alcalde y a Bibiano Sánchez Ojeda. El tercer nombre queda en la página siguiente.'],
+    [186,'reglamento-banda-1936','reglamento18','18 de julio de 1936','Al volver la hoja, el nombre de Nicolás','Nicolás Armas del Pino completa la comisión. Debían presentar en la primera sesión las posibles modificaciones del reglamento de los músicos del pueblo.'],
+    [187,'gestora-cese-julio-1936','destitucion23','23 de julio de 1936','La orden de destitución','Folio 181. Juan Álamo Sosa actúa en nombre del Gobierno Militar. La corporación que presidía Cecilio Segura cesa en el acto.'],
+    [188,'gestora-dos-nombres-1936','gestores23','23 de julio de 1936','Dos nombres en el folio 182','Bibiano Sánchez Ojeda figura en la relación de los concejales salientes. Francisco Ramos León, entre los que tomaron posesión. El acta incluye a ambos entre los asistentes.','bibiano paco'],
+    [189,'gestora-firmas-1936','firma23','23 de julio de 1936','Las firmas al final de la sesión','La relación de firmas continúa en el folio 183. Arriba, a la derecha, se lee B. Sánchez.'],
+    [190,'paco-primer-teniente-1936','teniente28','28 de julio de 1936','El primer teniente de alcalde','Folio 184. El acta de la nueva gestora recoge la elección de Francisco Ramos León por mayoría de votos. Los apellidos coinciden con los del hermano de Faustina.','paco']
+  ])actasGestora[ref]=piezaMunicipal(35533,pagina,fichero,ref,'gestora36',ids||'bibiano',fecha,titulo,pie,{pendiente:ref==='teniente28'});
+  for(const [pagina,fichero,ref,pie,persona] of [
+    [167,'bibiano-firma-mayo-1936','vocal36','En la parte inferior se lee la hora de cierre y, a la derecha, la firma de Bibiano.'],
+    [186,'bibiano-firma-julio-1936','reglamento18','Las firmas del 18 de julio. A la izquierda, justo debajo de Cecilio Segura, la de Bibiano Sánchez Ojeda.'],
+    [187,'bibiano-destitucion-1936','destitucion23','La destitución de los miembros de la gestora y los primeros nombramientos.'],
+    [190,'gestora-veintiocho-1936','teniente28','La sesión del martes 28 de julio. Francisco Ramos León figura entre los concejales presentes.','paco']
+  ])actasGestora[fichero]=facsimil(fichero,ref,'gestora36',persona||'bibiano',pie,'acta-35533-'+pagina,!!persona);
+  enPortada(gestora36,actasGestora['bibiano-firma-julio-1936'],'Las firmas de Cecilio Segura y Bibiano Sánchez','18 jul 1936','Folio 180');
+  recorteEnAlbum(actasGestora.vocal36,'gestora36','La toma de posesión de Bibiano','29 may 1936','Folio 161');
+  recorteEnAlbum(actasGestora.gestores23,'gestora36','La entrega del Ayuntamiento','23 jul 1936','Folio 182');
+  gestora36.piezas={2:['bibiano-posesion-1936','bibiano-firma-mayo-1936'],3:['gestora-mayo-1936','bibiano-sindico-1936'],4:['gestora-dieciocho-1936'],5:['bibiano-banda-1936','reglamento-banda-1936'],6:['gestora-cese-julio-1936','bibiano-destitucion-1936'],7:['gestora-dos-nombres-1936','gestora-firmas-1936'],8:['gestora-veintiocho-1936','paco-primer-teniente-1936']};
+  gestora36.acceso='vocal36';
+  gestora36.fuentes.push('firmaCirculo');
+  circulo36.fuentes.push('vocal36');
+  for(const [id,rels] of [
+    ['circulo36',['gestora36','maestros','sancion']],
+    ['gestora36',['circulo36','sancion','callePaco','septiembre36']],
+    ['callePaco',['gestora36']],['sancion',['gestora36','circulo36']],
+    ['maestros',['circulo36','gestora36']],['servicios',['gestora36','circulo36']]
+  ])vincularHistoria(id,rels);
+  const recMunicipal='El 24 de mayo de 1936 lo eligieron secretario-contador del Círculo Socialista La Libertad. El 29 tomó posesión como vocal de la gestora municipal y al día siguiente lo eligieron síndico. El 18 de julio participó en el acuerdo sobre el reglamento de los músicos. El 23, el representante del Gobierno Militar destituyó a la gestora.';
+  P.bibiano.biografia=P.bibiano.biografia.replace('En mayo de 1936 entró en el Ayuntamiento como concejal.',recMunicipal);
+  for(const [titulo,nota,ref,fotoId,otras] of [
+    ['De cuatro a cinco en el Ayuntamiento','El 29 de mayo, Bibiano tomó posesión como vocal de la gestora. El 30 lo eligieron síndico.','vocal36','bibiano-posesion-1936',['reunion30','sindico36']],
+    ['El reglamento de los músicos','El 18 de julio la comisión encargó al alcalde, a Bibiano y a Nicolás Armas del Pino estudiar posibles cambios en el reglamento.','reglamento18','bibiano-firma-julio-1936',['reunion18','musicos18']],
+    ['La destitución de la gestora','El 23 de julio, por orden del Gobierno Militar, cesó la comisión de la que formaba parte Bibiano. Su firma se conserva al final del acta.','destitucion23','gestora-dos-nombres-1936',['gestores23','firma23']]
+  ]){
+    hito(1936,0,titulo,nota,'bibiano','aldea',ref,fotoId,'Acta municipal');
+    Object.assign(archivo.hitos.at(-1),{historia:'gestora36',otras});
+  }
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1956,7 +2051,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['despedida','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
+const destacados=['despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 function ordenarHitos(){
   archivo.hitos.sort((a,b)=>a.inicio-b.inicio);

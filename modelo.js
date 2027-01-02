@@ -234,6 +234,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(propia==='bebito')destinos.set('José Antonio','hector').set('María','maruca');
     if(propia==='hector')destinos.set('José Antonio','cronista');
     if(propia==='faustina')destinos.set('Ana María','anaMari').set('Gloria','gloriaS').set('Teresa','teresaS').set('Antonio','antonioR');
+    if(refs.includes('gestores23') && refs.includes('teniente28'))destinos.set('Francisco Ramos León',null);
     if(refs.includes('prensa15') && ids.includes('antonioR') && ids.includes('anaR'))
       destinos.set('María',null).set('Alfonso','alfonsoR').set('Antonio','antonioR').set('Ana','anaR');
     if(propia==='anaR')destinos.set('Antonio','antonioR').set('Ana María','anaMari');

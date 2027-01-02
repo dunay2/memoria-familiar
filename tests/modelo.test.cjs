@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,82);
-assert.equal(a.hitos.length,146);
-assert.equal(Object.keys(a.fotos).length,186);
-assert.equal(Object.keys(a.fuentes).length,526);
-assert.equal(a.documentos.length,403);
-assert.equal(a.recortes.length,161);
+assert.equal(a.historias.length,84);
+assert.equal(a.hitos.length,150);
+assert.equal(Object.keys(a.fotos).length,191);
+assert.equal(Object.keys(a.fuentes).length,541);
+assert.equal(a.documentos.length,418);
+assert.equal(a.recortes.length,181);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -87,7 +87,7 @@ for(const c of a.recortes){
     assert.equal(p.ref,c.ref);
     assert.ok(['www3.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
-    assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=dV\d+#page=\d+$/);
+    assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
     assert.match(a.fuentes[c.ref][3],/^https:\/\/veda\.bbtk\.ull\.es\/pdf\.raw\?lang=es&page=\d+&query=id%3A\d+&view=hemeroteca/);
   }else if(/^(notasPaco10|interinoPaco11|tituloPaco13|secretarioPaco14|culturaAgosto20|escuelasCuba20|culturaOctubre20|marti20|sociedadCanarias24|pilarSaavedra24|libroCanario24)$/.test(c.ref)){
@@ -241,6 +241,8 @@ function enlacesRelato(id){
   const h=a.historias.find(r=>r.id===id);
   return h.parrafos.flatMap(t=>g.menciones(t,h.personas,h.fuentes)).filter(x=>x.id);
 }
+assert.ok(!enlacesRelato('gestora36').some(m=>m.id==='paco'));
+assert.ok(!enlacesRelato('despedida').some(m=>m.texto==='María'));
 assert.equal(enlacesRelato('casaColumnas').find(m=>m.texto==='Ana María Barrionuevo').id,'ana');
 assert.ok(!enlaces('pedrin').some(m=>m.id==='donPedro'));
 assert.ok(!g.menciones('En casa había dos Pedro Sánchez, padre e hijo.',['donPedro','pedroO'],[]).some(m=>m.id));
@@ -393,6 +395,13 @@ for(const id of ['donPedro','doloresO']){
   assert.match(a.fuentes[padre.fuente][2],/Pedro Sánchez y María Dolores Ojeda/);
   assert.ok(a.personas[id].fuentes.includes('parroquiaSanN'));
 }
+const gestora=a.historias.find(h=>h.id==='gestora36');
+assert.match(gestora.parrafos[2],/diez y seis.*diez y siete/);
+assert.match(gestora.parrafos[4],/a las tres de la tarde/);
+assert.equal(gestora.piezas[5].length,2);
+assert.ok(a.personas.bibiano.fuentes.includes('firmaCirculo'));
+assert.ok(a.recortes.some(c=>c.ref==='teniente28'&&c.pendiente));
+assert.equal(a.hitos.find(e=>e.fuente==='destitucion23').historia,'gestora36');
 const padresDeBibiano=a.historias.find(h=>h.id==='padresBibiano');
 assert.equal(g.nombre('donPedro'),'Pedro Sánchez');
 assert.ok(padresDeBibiano.fuentes.includes('finca24'));
