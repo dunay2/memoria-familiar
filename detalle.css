@@ -587,9 +587,8 @@ body {
 .dos-familias footer{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
 .dos-familias footer button{font-size:14px;min-height:36px;background:transparent;flex-direction:row;align-items:center;gap:7px;border-color:transparent;padding:4px 5px}
 .dos-familias button:is(:hover,:focus-visible){background:#236b65;border-color:var(--acento)}
-.arbol .stage .lazo-isa{position:absolute;transform:translate(-50%,-50%);flex-direction:column;pointer-events:auto;background:#fff9ff;color:#613871;font-weight:700;line-height:1.2;font-size:14px;border:1px solid #ac8ebc;border-radius:13px;padding:6px;gap:2px}
-.arbol .stage .lazo-isa small{font-weight:500;font-size:11.5px}
-.arbol .stage .lazo-isa:is(:hover,:focus-visible){color:#fff;background:#613871}
+.dos-familias .pista-abuelos{font-size:14px;line-height:1.45;margin:13px 0 0;color:#e3eeee}
+.nota-isa summary{cursor:pointer;font-size:14px;margin-top:8px}
 .leyenda-primos button{color:#633b72;font-size:inherit;gap:7px}
 .leyenda-primos .line.cousin{border-color:#8d5b9e}
 .nota-isa p{margin:0}

@@ -102,9 +102,9 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,119);
 assert.equal(a.hitos.length,204);
 assert.equal(Object.keys(a.fotos).length,355);
-assert.equal(Object.keys(a.fuentes).length,980);
-assert.equal(a.documentos.length,853);
-assert.equal(a.recortes.length,552);
+assert.equal(Object.keys(a.fuentes).length,983);
+assert.equal(a.documentos.length,856);
+assert.equal(a.recortes.length,555);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -120,6 +120,11 @@ for(const c of a.recortes){
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
     assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es','www.bienmesabe.org','dialnet.unirioja.es','lpgcsostenible.laspalmasgc.es','laregenta.org'].includes(new URL(p.url).hostname));
+  }else if(c.ref==='cartasMatos23'){
+    assert.equal(a.fuentes[c.ref][3],'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/10908f0bf13250000000000000000d8c');
+    assert.equal(c.transcripcion,'documentos/ficha-matos-leon-llarena-1923.txt');
+    assert.match(require('fs').readFileSync(require('path').join(__dirname,'..',c.transcripcion),'utf8'),/LMM-008\/45/);
+    assert.ok(c.pendiente);
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -145,6 +150,8 @@ for(const c of a.recortes){
   else if(c.ref==='guiaFicheros')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=13'));
   else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
+  else if(c.ref==='herederosCapotes')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/boc/1990/096/boc-1990-096-013.pdf#page=1');
+  else if(c.ref==='dispensas1892')assert.equal(a.fuentes[c.ref][3],'https://dialnet.unirioja.es/descarga/libro/674313.pdf#page=624');
   else if(c.ref==='granillar96')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/boc/1997/001/boc-1997-001-011.pdf#page=1');
   else if(['leonorJun24','manifiestoNov24','protocolosGuia','torreRamos','ordenesCura','serieSeminario','cajasSeminario','partidaSeminario','retrato'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(['casoGuia05','antesForense29','forenseGuia29','fuentesGuia'].includes(c.ref)){
@@ -653,8 +660,8 @@ for(const id of a.familias.sanchez.hijos){
 }
 assert.equal(g.relaciones('anaMari').find(r=>r.id==='hermanoE').tipo,'pareja');
 assert.equal(g.relaciones('hermanoE').find(r=>r.id==='anaMari').tipo,'pareja');
-assert.equal(g.relaciones('anaMari').filter(p=>p.tipo==='primo').length,18);
-assert.equal(g.relaciones('anaMari').find(r=>r.id==='javier').fuente,'futbolJavier');
+assert.equal(g.relaciones('anaMari').filter(p=>p.tipo==='primo').length,17);
+assert.ok(!g.relaciones('anaMari').some(r=>r.id==='javier'));
 assert.ok(!g.relaciones('javier').some(r=>r.id==='juanS'));
 assert.equal(g.relaciones('alberto').find(p=>p.id==='anaMari').rol,'Prima');
 assert.equal(g.relaciones('estela').find(p=>p.id==='hermanoE').rol,'Hermano');
@@ -910,8 +917,11 @@ for(const branch of ['general','auyanet','familiaAna','familiaJose','familiaTere
   const items=layout.nodos;
   if(branch==='primos'){
     assert.deepEqual(new Set(items.map(n=>n.id)),new Set(g.miembros(branch)));
-    assert.deepEqual([...layout.lineas].filter(l=>l.tipo==='primo').map(l=>l.ids.join(',')).sort(),['anaMari,javier','juan,alcalde']);
-    assert.equal(layout.uniones.length,2);
+    assert.deepEqual([...layout.lineas].filter(l=>l.tipo==='primo').map(l=>l.ids.join(',')).sort(),['juan,alcalde']);
+    assert.equal(layout.uniones.length,3);
+    const isa=new Set(g.miembros('yarena'));
+    assert.ok(!layout.lineas.some(l=>l.ids.some(id=>isa.has(id))&&l.ids.some(id=>!isa.has(id))));
+    assert.ok(layout.lineas.some(l=>l.tipo==='pareja'&&l.ids.join(',')==='javier,chari'));
     assert.ok(layout.lineas.some(l=>l.tipo==='pareja'&&l.ids.join(',')==='bibiano,faustina'));
     assert.ok(!layout.lineas.some(l=>l.ids.includes('joseLeonP')&&l.ids.includes('alcalde')));
     assert.equal(new Set(items.map(n=>n.y)).size,4);

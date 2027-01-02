@@ -1187,23 +1187,20 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   ];
   // Solo el testimonio de Diego une a Javier con Ana María. La escuela y los
   // partidos explican el entorno, pero no dan el grado de parentesco.
-  archivo.fuentes.futbolJavier=['Javier, primo de Ana María, y los partidos con Juan','Testimonio de Diego Javier Ríos Sánchez',
-    'Diego recuerda que Javier León Sosa, el padre de Isa, era primo de su madre, Ana María Sánchez Ramos. Cuando era joven jugaba al fútbol con Juan Sánchez Ramos, hermano de Ana María. Diego no precisa el grado, el campo ni el equipo.'];
-  archivo.primos.push(['anaMari','javier','futbolJavier']);
-  P.anaMari.biografia+=' Entre sus primos, Diego recuerda a Javier León Sosa, el padre de Isa.';
-  P.javier.biografia+=' En casa de Diego lo recuerdan como primo de Ana María Sánchez Ramos. De joven jugaba al fútbol con Juan, el hermano mayor de Ana María.';
+  archivo.fuentes.futbolJavier=['Javier y Juan, compañeros de fútbol','Testimonio de Diego Javier Ríos Sánchez',
+    'Diego recuerda que Javier León Sosa, el padre de Isa, jugaba al fútbol de joven con Juan Sánchez Ramos, hermano de Ana María. Se desconocen el equipo y el campo.'];
+  P.javier.biografia+=' De joven jugaba al fútbol con Juan Sánchez Ramos, el hermano mayor de Ana María.';
   P.juanS.biografia+=' De joven jugaba al fútbol con Javier León Sosa, el padre de Isa.';
-  P.isabel.biografia+=' Diego recuerda que el padre de Isa y su madre, Ana María Sánchez Ramos, eran primos.';
   for(const id of ['anaMari','javier','juanS','isabel'])P[id].fuentes.push('futbolJavier');
   relato('futbolJavier','Javier y Juan, compañeros de fútbol','La Aldea · Los años del colegio',
     'javier-colegio-1959 imperio cascajosc javier-colegio-2024','javier juanS anaMari isabel magdalena faustina diego joseLeonP luisaSosa',
     'futbolJavier javierColegio javierPromocion padresJavier seis familia',[
-      'En casa de Diego, al hablar de Javier León Sosa, salen dos recuerdos. Era primo de Ana María Sánchez Ramos. Y de jovencito jugaba al fútbol con Juan Sánchez Ramos, el hermano mayor de Ana María. Al cabo de los años, Javier sería el padre de Isa.',
+      'Antes de que Diego los conociera como el padre de Isa y el tío Juan, Javier León Sosa y Juan Sánchez Ramos eran dos muchachos de La Aldea que jugaban juntos al fútbol. Juan era el hermano mayor de Ana María Sánchez Ramos.',
       'En la fotografía del 15 de agosto de 1959, Javier está de pie, el segundo por la izquierda. Acababa de terminar el bachillerato con la primera promoción del Sagrado Corazón de Jesús. Juan, nacido en 1942, tenía por entonces unos diecisiete años.',
       'En La Aldea había un llano junto a La Sociedad que servía para las clases de Educación Física y para jugar al fútbol. Francisco Suárez Moreno recordaba el gentío que acudió allí a ver al San Nicolás enfrentarse al Imperio. Era un niño y aún se acordaba del gol del empate, obra de Fefo Navarro Casas.',
       'En 1960, los domingos del llano de Los Calixtos se los repartían los Estudiantes, del colegio, y los Aparceros, con jugadores del resto del pueblo. En una foto sin fecha, los jugadores del Imperio posan en dos filas. El pie de foto solo da el nombre del equipo.',
-      'Del lado de Ana María, la rama León pasa por su madre, Faustina Ramos León, y por su abuela, María Magdalena León Llarena. Del lado de Javier están sus padres, José León del Pino y Luisa Sosa Suárez. En el árbol, la línea de primos reúne a Ana María y Javier.'
-    ],'El parentesco procede de Diego. El grado y los antepasados comunes siguen abiertos. La fotografía del Imperio carece de nombres y fecha. No tenemos identificado el equipo ni el campo de Javier y Juan.');
+      'Diego sitúa el posible parentesco entre las familias en la generación anterior a la de los dos muchachos. Lo recuerda por su abuela Faustina Ramos León, la madre de Juan y de Ana María. ¿Con quién de la familia de Isa era prima Faustina?'
+    ],'La fotografía del Imperio carece de nombres y fecha. No tenemos identificado el equipo ni el campo de Javier y Juan.');
   historiaDe('futbolJavier').relacionados=['leonLlarena','javier','cuentas'];
   historiaDe('futbolJavier').ilustraciones=['cascajosc','javier-colegio-2024'];
   documento('imperioAldea','futbolJavier','javier juanS','foto','La Aldea · sin fecha','Los jugadores del Imperio','Artevirgo · 29 de marzo de 2006',
@@ -1246,7 +1243,7 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
       'Pedro salió de La Aldea para enseñar en Mogán. En el curso de 1890 a 1891, el Ayuntamiento estaba tan endeudado que dejó de pagar al maestro. Pasaron los meses y Pedro acabó por volver a casa de sus padres en La Aldea. Años después enseñó en la escuela de La Plaza.',
       'En 1905, los dos hermanos volvieron a coincidir en una lista de nueve aspirantes a escuelas de niños en Canarias. Pedro tenía el número cuatro y José el cinco. Cerraba la relación, con el nueve, Francisco Ramos Díaz.',
       'La primera vez que encontramos juntos los nombres de Juan y José en estos documentos es en un acta de San Nicolás del 8 de mayo de 1910. Los dos figuran como interventores. Diecisiete años después basta abrir el anuario por Moya. Debajo del nombre de Juan León Llarena, el cura, se lee el de José León Llarena, el maestro. Cuatro páginas más adelante, el maestro de San Nicolás es Pedro.',
-      'En la historia de la familia, el hilo sigue por Faustina y por su hija Ana María. Diego recuerda que su madre y Javier León Sosa eran primos. Para remontar la otra rama, el nombre que nos lleva una generación más atrás es el del padre de Javier, José León del Pino.'
+      'Faustina Ramos León era hija de María Magdalena y sobrina del cura León. Diego cree que su abuela Faustina y un familiar de Isa pudieron ser primos. Falta averiguar el nombre de esa persona.'
     ],'La familia identifica a Magdalena y Juan como hermanos. El cronista identifica a José y Pedro como hermanos. Para reunir a los cuatro hace falta cotejar los nombres de sus padres. La boda de Magdalena y Francisco, situada el 18 de mayo de 1892 por la genealogía familiar, es una pista para buscarlos.');
   historiaDe('leonLlarena').relacionados=['futbolJavier','cuentas','pleito','callePaco'];
   historiaDe('leonLlarena').ilustraciones=['plaza','villa'];

@@ -112,13 +112,16 @@ for(const id of ['cristinaIsa','isabel','silviaIsa']){
   comprobar(id,'chari','Madre',id+'/chari');
 }
 comprobar('daniIsa','chari','Abuela materna','daniIsa/isabel/chari');
-comprobar('anaMari','javier','Primo','anaMari/javier');
-comprobar('javier','anaMari','Prima','javier/anaMari');
-for(const hijo of ['diego','daniel'])for(const hija of ['isabel','cristinaIsa','silviaIsa']){
-  comprobar(hijo,hija,'Hijos de primos · Grado por determinar',hijo+'/anaMari/javier/'+hija);
-  comprobar(hija,hijo,'Hijos de primos · Grado por determinar',hija+'/javier/anaMari/'+hijo);
+for(const origen of ['faustina','anaMari','diego','daniel','juanS'])for(const destino of g.miembros('yarena')){
+  for(const [x,y] of [[origen,destino],[destino,origen]]){
+    const resultado=comparar(x,y);
+    assert.equal(resultado.caminos.length,0);
+    assert.equal(resultado.resumen,'Parentesco en estudio');
+    assert.equal(resultado.pista.fuente,'ramaFaustina');
+    assert.equal(resultado.pista.referencia,'faustina');
+    assert.ok(!g.relaciones(x).some(r=>r.id===y));
+  }
 }
-assert.equal(comparar('diego','isabel').caminos[0].pasos[1].fuente,'futbolJavier');
 comprobar('joseLL','pedroLL','Hermano','joseLL/pedroLL');
 for(const a of ['pedroLL','joseLL'])for(const b of ['juan','magdalena','javier','joseLeonP']){
   assert.equal(comparar(a,b).caminos.length,0);

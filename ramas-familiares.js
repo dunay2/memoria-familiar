@@ -1724,19 +1724,19 @@
   // El testimonio identifica a los primos. Ninguna de sus cuatro líneas
   // ascendentes se usa como antepasado común sin una filiación.
   const dosCasas={
-    id:'puenteIsa',titulo:'¿Por dónde eran primos Ana María y Javier?',fecha:'De Diego a Isa · La Aldea',
+    id:'puenteIsa',titulo:'¿Quién de la familia de Isa era pariente de Faustina?',fecha:'La Aldea · Una pista en la generación de los abuelos',
     fotos:['javier-colegio-1959','jose-banco-bilbao'],juntoAlParrafo:{2:'javier-colegio-1959',4:'jose-banco-bilbao'},
-    personas:['anaMari','javier','diego','isabel','juanS','bibiano','faustina','joseLeonP','luisaSosa','magdalena','ramos','juan','alcalde','padreLeon','marina'],
+    personas:['anaMari','javier','diego','isabel','juanS','bibiano','faustina','chari','joseLeonP','luisaSosa','magdalena','ramos','juan','alcalde','padreLeon','marina'],
     fuentes:['futbolJavier','hijosRios','ramaIsabel','seis','padresJavier','madreIsa','javierColegio','contabilidad','bancoBilbao','familia','tierras','leonFamilia','magdalenaFS','bodaCanonica89','librosAldea','archivoAPSNT'],
     esquema:{titulo:'Dos ramas de La Aldea',columnas:true,portada:['diego','isabel'],
       ramas:[['Diego e Isa','diego','isabel'],['Madre y padre','anaMari','javier'],['Abuelos maternos de Diego','bibiano','faustina'],['Abuelos paternos de Isa','joseLeonP','luisaSosa']]},
     parrafos:[
-      'De joven, Javier León Sosa jugaba al fútbol con Juan Sánchez Ramos. Juan era el tío de Diego. Javier, el padre de Isa. Diego recuerda que su madre, Ana María Sánchez Ramos, y Javier eran primos. ¿En qué casa se juntan las dos familias?',
-      'A un lado están los padres de Ana María y de Juan, Bibiano Sánchez Ojeda y Faustina Ramos León. Al otro, los de Javier, José León del Pino y Luisa Sosa Suárez. El apellido León asoma una vez a cada lado. En casa de Faustina venía de su madre, María Magdalena León Llarena. En casa de Javier venía de su padre.',
-      'A Javier podemos verlo en una foto de colegio de 1959. Volvió a reunirse con sus compañeros en 2024. Entre esas dos instantáneas pasaron sesenta y cinco años. De aquellos partidos con Juan nos queda el recuerdo de Diego.',
-      'Hay otra pareja de primos en esta historia. El cura Juan León Llarena era hermano de María Magdalena. El historiador Ángel García García lo identifica como primo del alcalde José León Martín. Conviene fijarse en ese último apellido. El abuelo de Isa era José León del Pino.',
+      'Diego recuerda a su abuela Faustina Ramos León al intentar situar a la familia de Isa en el árbol. Cree que los primos eran de la generación de sus abuelos. De un lado estaba Mamá Faustina. Del otro, alguien de la familia de Isa cuyo nombre aún se nos escapa.',
+      'Faustina recibió el apellido León de su madre, María Magdalena León Llarena. Isa lo recibió de Javier León Sosa, su padre. De los cuatro abuelos de Isa conocemos por ahora a los padres de Javier, José León del Pino y Luisa Sosa Suárez. De los padres de Chari Ponte faltan los nombres.',
+      'Javier jugaba al fútbol con Juan Sánchez Ramos, tío de Diego. A Javier podemos verlo en una foto de colegio de 1959. Volvió a reunirse con sus compañeros en 2024. Entre esas dos instantáneas pasaron sesenta y cinco años. De aquellos partidos con Juan nos queda el recuerdo de Diego.',
+      'En la familia de María Magdalena hay dos primos que sí podemos nombrar. El cura Juan León Llarena era hermano de María Magdalena. El historiador Ángel García García lo identifica como primo del alcalde José León Martín. Conviene fijarse en ese último apellido. El abuelo de Isa era José León del Pino.',
       'En un libro sobre la enseñanza en La Aldea, Francisco Suárez Moreno reúne en un mismo párrafo al abuelo de Isa, que daba clases de Contabilidad, y a Marinita, que enseñaba costura. A José se le puede seguir también en las cuentas del Banco de Bilbao. En 1958 su zona de cobro abarcaba La Aldea y Mogán.',
-      'Diego recuerda a otro primo de la familia, Miguelito León Martín, el de los helados. Miguelito y Faustina eran primos. Para enlazar a Javier con alguno de ellos falta saber de qué casa venían José y Luisa.',
+      'A otro primo de Faustina, Miguelito León Martín, se le recuerda por la música y por los helados. Saber de quién eran hijos Miguelito y José León del Pino permitiría comparar las dos familias con los León Llarena. La coincidencia del apellido da una pista, pero por sí sola no identifica a la persona que buscamos.',
       'Una fecha da una primera pista. El árbol colaborativo sitúa la boda de María Magdalena León Llarena y Francisco Ramos Díaz el 18 de mayo de 1892. En un acta de la época podían quedar escritos los nombres, los dos apellidos y el pueblo de origen de cada padre y cada madre.',
       'En la otra rama buscamos los mismos cuatro nombres en los documentos de José León del Pino y Luisa Sosa Suárez. Si se conserva el nacimiento de Javier con sus cuatro abuelos, una sola inscripción podría devolverlos a la historia de Isa.'
     ],nota:'',relacionados:['futbolJavier','cuentas','leonLlarena','mesaCenso','antesRamos']
@@ -1756,12 +1756,17 @@
   dosCasas.parrafos[7]='En la otra rama, la inscripción de nacimiento de Javier podría devolver a Isa los nombres de cuatro bisabuelos. La ley de 1870 reservaba un lugar a los abuelos paternos y maternos del recién nacido, con sus apellidos, su procedencia y hasta su oficio, cuando se pudieran consignar.';
   dosCasas.parrafos.push('Otra posibilidad es el matrimonio civil. Para los dos contrayentes, la misma ley pedía datos de los padres y de los abuelos. En un acta de boda canónica podía haber menos nombres. De ahí el interés de buscar también las partidas de nacimiento de José León del Pino y de Luisa Sosa Suárez.');
   dosCasas.piezas={7:['padres-abuelos-1870'],8:['registro-boda-abuelos-1870']};
-  // Diego identifica la rama materna. Falta el ascendiente que permita
-  // definir el grado. No se convierte el testimonio en una filiación.
+  // Hipótesis entre ramas, separada de las aristas de parentesco.
+  // El recuerdo no identifica al segundo primo ni presupone que sea José.
   archivo.fuentes.ramaFaustina=[
-    'Por la familia de Faustina Ramos León','Testimonio de Diego Javier Ríos Sánchez',
-    'Diego precisa que el parentesco entre Ana María Sánchez Ramos y Javier León Sosa viene por su abuela materna, Faustina Ramos León. No identifica aún al antepasado compartido.'
+    'Una pista en la generación de los abuelos','Testimonio de Diego Javier Ríos Sánchez',
+    'Diego sitúa el vínculo por su abuela materna, Faustina Ramos León. Cree que ella y alguien de la familia de Isa, de la generación de los abuelos, pudieron ser primos. Se desconoce el nombre y el grado.'
   ];
+  archivo.pistasParentesco=[{
+    fuente:'ramaFaustina',historia:'puenteIsa',referencia:'faustina',
+    familiaA:['faustina','magdalena','juan','anaMari','juanS','diego','daniel','marilola','pedroS','gloriaS','teresaS','anaHija','juliaHija','lauraRios'],
+    familiaB:['isabel','javier','chari','joseLeonP','luisaSosa','cristinaIsa','silviaIsa','pedroCris','juliaCris','daniIsa','silviaHija']
+  }];
   for(const id of ['anaMari','javier','isabel','diego','faustina','magdalena','joseLeonP','luisaSosa']){
     archivo.personas[id].fuentes.push('ramaFaustina');
   }
@@ -1769,18 +1774,8 @@
     historiaDe(id).fuentes.push('ramaFaustina');
   }
   const ff=archivo.personas;
-  ff.anaMari.biografia+=' El parentesco venía por su madre, Faustina Ramos León.';
-  ff.javier.biografia+=' Diego sitúa el parentesco en la familia de Faustina Ramos León, la madre de los dos hermanos.';
-  ff.isabel.biografia=ff.isabel.biografia.replace('Diego recuerda que el padre de Isa y su madre, Ana María Sánchez Ramos, eran primos.', 'Javier, el padre de Isa, y Ana María Sánchez Ramos, la madre de Diego, eran primos por la rama de Faustina Ramos León, según recuerda Diego.');
-  ff.faustina.biografia=ff.faustina.biografia.replace('Se casó con Bibiano Sánchez Ojeda.', 'Por la familia de Faustina venía el parentesco que Diego recuerda entre su madre, Ana María Sánchez Ramos, y Javier León Sosa, el padre de Isa. Faustina se casó con Bibiano Sánchez Ojeda.');
-  dosCasas.titulo='Por la rama de Faustina';
-  dosCasas.fecha='Ana María y Javier · De Diego a Isa';
+  ff.faustina.biografia=ff.faustina.biografia.replace('Se casó con Bibiano Sánchez Ojeda.', 'Diego cree que su abuela pudo ser prima de alguien de la familia de Isa. Faustina se casó con Bibiano Sánchez Ojeda.');
   dosCasas.esquema.titulo='Las familias de Diego e Isa';
-  dosCasas.parrafos[0]='Cuando Diego habla de Javier León Sosa, lo recuerda jugando al fútbol con su tío Juan Sánchez Ramos. Javier, el padre de Isa, era primo de Ana María Sánchez Ramos, la madre de Diego. El parentesco venía por Mamá Faustina.';
-  dosCasas.parrafos[1]='Faustina Ramos León recibió el apellido León de su madre, María Magdalena León Llarena. En casa de Isa, ese apellido venía de su abuelo José León del Pino. Entre María Magdalena y José hay una pregunta que sigue abierta. ¿Quién era el familiar que compartían las dos casas?';
-  dosCasas.parrafos[5]='En la memoria de Diego hay otro primo bien situado. Es Miguelito León Martín, el de los helados, primo de Faustina. Para saber si el parentesco de Javier pasaba también por su casa, el dato que más ayudaría es el nombre de los padres de José León del Pino.';
-  historiaDe('futbolJavier').parrafos[6]='Diego recuerda por qué rama eran primos su madre y el padre de Isa. El parentesco venía por Faustina Ramos León, madre de Ana María y de Juan. Faustina llevaba el León de María Magdalena León Llarena. Javier lo llevaba de José León del Pino, su padre.';
-  historiaDe('leonLlarena').parrafos[5]='En casa de Diego, el parentesco entre Ana María Sánchez Ramos y Javier León Sosa se recuerda por la rama de Faustina Ramos León. Faustina era hija de María Magdalena y sobrina del cura León. En la otra rama, la de Javier, buscamos los nombres de los padres de José León del Pino y de Luisa Sosa Suárez.';
   const tituloFirma='La firma de José León Martín';
   documento('concejalFirma21','mesaCenso','alcalde','registro','La Aldea · 3 de abril de 1921',tituloFirma,
     'Archivo Municipal de La Aldea de San Nicolás · Libro 16 · pág. 396 · imagen 79',
@@ -1799,11 +1794,55 @@
   mesaIsa.mencionesRevisadas[9]={'José León Martín':'alcalde'};
   dosCasas.mencionesRevisadas={
     0:{'Mamá Faustina':'faustina'},
-    1:{'María Magdalena':'magdalena','José':'joseLeonP'},
+    1:{'María Magdalena León Llarena':'magdalena','José León del Pino':'joseLeonP'},
     2:{'Javier':'javier','Juan':'juanS'},
     3:{'José León Martín':'alcalde','José León del Pino':'joseLeonP'},
     4:{'José':'joseLeonP','Marinita':'marina'},
-    5:{'Javier':'javier','José León del Pino':'joseLeonP'},
+    5:{Miguelito:'padreLeon','José León del Pino':'joseLeonP'},
     7:{'Javier':'javier'}
   };
+  // Documentos que nombran a los León de La Aldea. El titular de la
+  // correspondencia y el propietario de Los Capotes siguen por identificar.
+  documento('cartasMatos23','edadCura','juan','registro','Gran Canaria · hacia 1923',
+    'Juan León Llarena en la correspondencia de Leopoldo Matos',
+    'Archivo Histórico Provincial de Las Palmas · Fondo Leopoldo Matos Massieu · LMM-008/45 · expediente LMM/0185',
+    'El catálogo nombra a Juan León Llarena como autor. La fecha es aproximada. El archivo describe temas personales y profesionales. El texto y la firma de las cartas no están visibles en la ficha.',
+    'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/10908f0bf13250000000000000000d8c');
+  const fichaMatos=recorteDeArchivo('ficha-matos-leon-llarena-1923','cartasMatos23','edadCura','juan',
+    'Descripción de la correspondencia. La signatura aparece al pie. Falta cotejar la identidad del autor con la del párroco de Moya.',true);
+  fichaMatos.transcripcion='documentos/ficha-matos-leon-llarena-1923.txt';
+  const vidaCura=historiaDe('edadCura');
+  vidaCura.parrafos.push('Otro rastro lleva al archivo de Leopoldo Matos Massieu. Allí se guarda correspondencia de un Juan León Llarena, fechada hacia 1923. El inventario apenas dice de qué hablaban. Si al despedirse Juan firmó como párroco o escribió desde Moya, la propia carta podría ayudarnos a reconocer al hermano de María Magdalena.');
+  vidaCura.piezas[9]=[fichaMatos.fichero];
+  vidaCura.mencionesRevisadas[9]={'Juan León Llarena':null,'Juan':null,'María Magdalena':'magdalena'};
+  const registroTierras=historiaDe('indice1919');
+  documento('herederosCapotes','indice1919','juan','registro','La Aldea · Los Capotes',
+    'Los herederos de Juan León Llarena en un lindero de Los Capotes',
+    'Boletín Oficial de Canarias · 1 de agosto de 1990 · Decreto 100/1990 de 7 de junio · arts. 1 y 2',
+    'El Ayuntamiento cedió un solar para un centro de Formación Profesional. Al naciente lindaba con tierras de Juan Ramírez García y de los herederos de Juan León Llarena. El decreto no los identifica.',
+    'https://www.gobiernodecanarias.org/boc/1990/096/boc-1990-096-013.pdf#page=1');
+  facsimil('herederos-llarena-capotes-1990','herederosCapotes','indice1919','juan',
+    'La parcela de 9.632 m² es la del Ayuntamiento. Los herederos aparecen como vecinos por el este. El acuerdo de inscripción en Guía se refiere al terreno municipal.',
+    'herederos-llarena-capotes-1990-hoja',true);
+  registroTierras.parrafos.push('Mucho tiempo después, la enseñanza volvió a cruzarse con estas tierras. En 1990 el Gobierno de Canarias aceptó un solar de 9.632 metros cuadrados que el Ayuntamiento cedía para un centro de Formación Profesional. Al terreno lo llamaban La Ahulaguilla o, más a menudo, Los Capotes. Por el naciente lindaba con las tierras de los herederos de Juan León Llarena.');
+  registroTierras.piezas[8]=['herederos-llarena-capotes-1990'];
+  registroTierras.parrafos.push('El decreto da los nombres de los vecinos del solar, pero calla los de los herederos. Tampoco dice si aquel Juan era el sacerdote. Para distinguirlo, interesa la inscripción de la finca contigua, en el lado que mira al este.');
+  registroTierras.mencionesRevisadas={...registroTierras.mencionesRevisadas,8:{'Juan León Llarena':null},9:{Juan:null}};
+  const docNovios=historiaDe('antesRamos');
+  documento('dispensas1892','antesRamos','ramos magdalena','registro','Diócesis de Canarias · 1892',
+    'Dos libros diocesanos que abarcan el año de la boda',
+    'Los archivos diocesanos de Canarias · Historia de los archivos de Canarias · pág. 625 · Secretaría de Cámara y Gobierno',
+    'El inventario incluye el libro tercero de dispensas de proclamas de 1883 a 1915 y el registro de dispensas matrimoniales de 1879 a 1920. Solo servirían si hubo una dispensa.',
+    'https://dialnet.unirioja.es/descarga/libro/674313.pdf#page=624');
+  facsimil('registros-dispensas-1892','dispensas1892','antesRamos','ramos magdalena',
+    'Los dos intervalos incluyen 1892. Este inventario describe los libros, sin enumerar a los contrayentes.','registros-dispensas-1892-hoja');
+  docNovios.parrafos[7]=docNovios.parrafos[7].replace('En la familia se recuerda el 18 de mayo de 1892','El árbol colaborativo señala el 18 de mayo de 1892');
+  docNovios.parrafos.push('Algunas bodas también dejaban huella fuera de la parroquia. Si una pareja pedía permiso para omitir las proclamas, podía figurar en un libro especial de la diócesis. El que abarca 1892 empieza en 1883 y termina en 1915. Un registro distinto, el de dispensas matrimoniales, va de 1879 a 1920. La primera búsqueda sigue siendo la del matrimonio en San Nicolás. Solo si hubo una petición de ese tipo habría otro rastro en estos libros.');
+  docNovios.piezas[9]=['registros-dispensas-1892'];
+  if(!docNovios.fuentes.includes('magdalenaFS'))docNovios.fuentes.push('magdalenaFS');
+  dosCasas.fuentes.push('dispensas1892');
+  dosCasas.piezas[6]=['registros-dispensas-1892'];
+  dosCasas.parrafos[6]+=' Si pidieron una dispensa, el archivo diocesano conserva además dos registros de aquellos años.';
+  dosCasas.relacionados.push('edadCura','indice1919');
+  for(const h of [docNovios,registroTierras,vidaCura])h.relacionados.unshift('puenteIsa');
 }

@@ -1,5 +1,5 @@
 'use strict';
-// La familia sitúa a Javier y Ana María como primos sin precisar el grado.
+// Las pistas entre familias no generan filiaciones ni parentescos calculados.
 const nivelesIsa=[['joseLeonP','luisaSosa'],['javier','chari'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
 // Una rama puede abrir varias familias sin sustituir el gráfico de origen.
 const vistasFamilia={
@@ -51,7 +51,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if (rama === 'ventura') return ['ramos','magdalena','faustina','marina','ventura'];
     if (rama === 'ojedaR') return ['ramos','magdalena','faustina','carmen','pepeO',...familias.ojedaR.hijos];
     if (rama === 'legado') return ['barrionuevoPadre','paco','ana','hector','lorenza','cronista','santiago','carlos'];
-    if (rama === 'primos') return ['ramos','magdalena','juan','alcalde','bibiano','faustina','joseLeonP','luisaSosa','juanS','anaMari','javier','diego','isabel'];
+    if (rama === 'primos') return ['ramos','magdalena','juan','alcalde','bibiano','faustina','joseLeonP','luisaSosa','juanS','anaMari','javier','chari','diego','isabel'];
     if (rama === 'maestrosLeon') return ['joseLL','pedroLL'];
     if (rama === 'llarena') return ['magdalena','juan','ramos',...familias.leon.hijos];
     return [...familias[rama].padres,...familias[rama].hijos];
@@ -725,8 +725,8 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     nodo('pedroLL',paso,0);
     trazo('hermano',[[0,0],[paso,0]],['joseLL','pedroLL']);
   } else if(rama==='primos'){
-    // Los dos enlaces de primos son testimonios independientes. No unir
-    // al alcalde con José León del Pino sin una fuente de filiación.
+    // El único par de primos identificado aquí es el del cura y el alcalde.
+    // Las dos familias quedan sin línea hasta que conozcamos el nombre.
     const izq=paso/2, der=2.5*paso;
     pareja('ramos','magdalena',izq,0);
     nodo('juan',2*paso,0);
@@ -738,11 +738,10 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     filaHijos(izq,fila,['juanS','anaMari']);
     for(const [id,x] of [['joseLeonP',der-paso/2],['luisaSosa',der+paso/2]]){
       nodo(id,x,fila);
-      trazo('hijo',[[x,fila],[x,1.5*fila],[der,1.5*fila]], [id,'javier']);
+      trazo('hijo',[[x,fila],[x,1.5*fila],[2*paso,1.5*fila]], [id,'javier']);
     }
-    nodo('javier',der,2*fila);
-    trazo('hijo',[[der,1.5*fila],[der,2*fila]],['joseLeonP','luisaSosa','javier']);
-    trazo('primo',[[paso,2*fila],[der,2*fila]],['anaMari','javier']);
+    pareja('javier','chari',der,2*fila);
+    trazo('hijo',[[2*paso,1.5*fila],[2*paso,2*fila]],['joseLeonP','luisaSosa','javier']);
     filaHijos(paso,2*fila,['diego']);
     filaHijos(der,2*fila,['isabel']);
   } else if(rama==='legado'){

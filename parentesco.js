@@ -155,11 +155,14 @@ function crearParentesco(archivo,g) {
       return {resumen:directa.rol,caminos:[camino(directa.rol,[a,b])]};
     }
     const ids=indirecto(a,b,false)||indirecto(a,b,true);
-    if(!ids)return {resumen:'No consta un vínculo documentado entre estas personas',caminos:[]};
+    if(!ids){
+      const pista=archivo.pistasParentesco?.find(p=>
+        p.familiaA.includes(a)&&p.familiaB.includes(b)||p.familiaA.includes(b)&&p.familiaB.includes(a));
+      if(pista)return {resumen:'Parentesco en estudio',caminos:[],pista};
+      return {resumen:'No consta un vínculo documentado entre estas personas',caminos:[]};
+    }
     const pareja=ids.some((id,i)=>i>0&&relacion(ids[i-1],id).tipo==='pareja');
-    const hijosDePrimos=ids.length===4&&relacion(ids[0],ids[1]).tipo==='padre'&&
-      relacion(ids[1],ids[2]).fuente==='futbolJavier'&&relacion(ids[2],ids[3]).tipo==='hijo';
-    const resumen=pareja?'Conexión por pareja':hijosDePrimos?'Hijos de primos · Grado por determinar':'Parentesco indirecto';
+    const resumen=pareja?'Conexión por pareja':'Parentesco indirecto';
     return {resumen,caminos:[camino(resumen,ids)]};
   };
 }

@@ -1,0 +1,46 @@
+Area de mención de la identidad
+	Código de Referencia: ES.05.AHPLP/LMM.AHPLP-0056//002624887
+	Título:  
+	Asunto: CORRESPONDENCIA ENTRE JUAN LEÓN LLARENA Y LEOPOLDO MATOS
+	Número de expediente: LMM/0185
+	Emplazamiento:  
+		País: España
+		Provincia:  
+		Municipio:  
+		Población: Las Palmas de Gran Canaria
+		Localización:  
+		Validado:  
+	Interesados:  
+		Principal: Si
+		Identidad: León Llarena, Juan
+		Num. Identidad:  
+		Rol: AUTOR
+		Validado: No
+	Fecha inicial: 1923-01-01 (Aproximada)
+	Fecha final: 1923-12-31 (Aproximada)
+	Nivel de Descripción: Unidad Documental Compuesta
+	Volumen y Soporte:  
+		Cantidad: 2
+		Formato:  
+		Soporte:  
+	Sistema Productor: 04
+	Signaturas:  
+		Signatura Antigua:  
+		Signatura: LMM-008/45
+		Motivo: Por Transferencia
+		Fecha Asignación: 10/10/2014
+		Fecha Modificación:  
+		Archivo: ARCHIVO HISTORICO PROVINCIAL DE LAS PALMAS
+Area de contexto
+	Productor: MATOS MASSIEU, LEOPOLDO
+	Forma de ingreso:  
+	Ingreso por: Transferencia
+	Código de transferencia: 2014/AHP_2/0008
+Area de alcance y contenido
+	Descripción Contenido: Correspondencia entre Juan León Llarena y Leopoldo Matos sobre temas profesionales y personales
+Area de condiciones de acceso y seguridad
+	Lenguas: Castellano
+Area de documentación asociada
+Area de descriptores
+	Materias: Profesional
+	Materias: Personal

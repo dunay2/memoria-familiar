@@ -109,7 +109,7 @@ function crearExplorador(){
     const a=seleccion[0];cancelar();comparar(a,id);
   }
   function comparar(a,b){
-    const {resumen,caminos}=relacion(a,b);
+    const {resumen,caminos,pista}=relacion(a,b);
     const mini=(id,otro,orden)=>{
       const p=P[id];
       return `<div class="persona-comparada">
@@ -120,10 +120,9 @@ function crearExplorador(){
     };
     const ruta=({titulo,ids,pasos})=>{
       const fuentes=[...new Set(pasos.map(p=>p.fuente).filter(k=>refs[k]))];
-      if(fuentes.includes('futbolJavier'))fuentes.push('ramaFaustina');
       return `<section class="ruta-familiar"><h3>${titulo===resumen?"Cómo se unen":titulo}</h3>
         <ol>${ids.map((id,i)=>`<li>
-          ${i?`<span>${icon('down',15)}${pasos[i-1].rol}${pasos[i-1].fuente==='futbolJavier'?' · Por Faustina, según Diego':''}</span>`:''}
+          ${i?`<span>${icon('down',15)}${pasos[i-1].rol}</span>`:''}
           <button data-person="${id}">${avatar(id)}${g.etiqueta(id)}${icon('right',15)}</button>
         </li>`).join('')}</ol>
         ${fuentes.length?`<details><summary>Fuentes de esta relación (${fuentes.length})</summary>${fuentes.map(citation).join('')}</details>`:''}</section>`;
@@ -131,8 +130,11 @@ function crearExplorador(){
     openDialog('comparativa',`<div class="modalhead"><h2 id="modal-heading">Comparar fichas</h2>${closeButton}</div>
       <div class="par-familiar">${mini(a,b,'a')}${glyph('comparar','Intercambiar personas',`data-ver-relacion="${b},${a}"`)}${mini(b,a,'b')}</div>
       <div class="conclusion-par"><small>Relación de ${g.etiqueta(b)} con ${g.etiqueta(a)}</small><h3>${resumen}</h3></div>
-      ${caminos.length?`<div class="rutas-familiares">${caminos.map(ruta).join('')}</div>`:'<p class="note">Las fichas actuales no permiten unir estas dos ramas. Compartir un apellido o un lugar no acredita un parentesco.</p>'}
-      ${caminos.some(c=>c.pasos.some(p=>p.fuente==='futbolJavier'))?'<div class="note nota-isa"><p>Diego sitúa el parentesco en la familia de <button class="inline" data-person="faustina">Faustina Ramos León</button>, madre de Ana María. Aún se desconoce el grado y quién fue el antepasado común.</p><button class="inline" data-story="puenteIsa">Las dos ramas y sus fuentes →</button></div>':''}
+      ${caminos.length?`<div class="rutas-familiares">${caminos.map(ruta).join('')}</div>`:
+        pista?`<section class="note nota-isa"><p>Diego cree que su abuela <button class="inline" data-person="${pista.referencia}">${g.etiqueta(pista.referencia)}</button> pudo ser prima de alguien de la familia de Isa. La pista apunta a la generación de los abuelos. Falta identificar a la otra persona.</p>
+        <button class="inline" data-story="${pista.historia}">Ver las dos familias y las fuentes →</button>
+        <details><summary>Testimonio familiar</summary>${citation(pista.fuente)}</details></section>`:
+        '<p class="note">Las fichas actuales no permiten unir estas dos ramas. Compartir un apellido o un lugar no acredita un parentesco.</p>'}
       ${[a,b,...caminos.flatMap(c=>c.ids)].some(id=>P[id].propuesta)?'<p class="nota-par">* Apellidos deducidos, pendientes de confirmación.</p>':''}
       <button class="inline" data-nuevo-par>${icon('comparar',17)}Comparar otras dos personas</button>`);
     $dialog.scrollTop=0;
