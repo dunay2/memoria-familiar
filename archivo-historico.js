@@ -3219,6 +3219,46 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   };
   vincularHistoria('anunciosTomate',['almacen','helados','plazaMusica','planoBibiano']);
   for(const id of ['almacen','plazaMusica','planoBibiano','helados'])vincularHistoria(id,['anunciosTomate']);
+
+  // El dato de filiación y la condición de arrendatario proceden de fondos distintos.
+  const libroPadres=historiaDe('padresBibiano');
+  const boePuerto='https://www.boe.es/gazeta/dias/1959/08/25/pdfs/BOE-1959-203.pdf#page=';
+  documento('proyectoPuerto59','padresBibiano','donPedro bibiano','registro','La Aldea · 10 de julio de 1959',
+    'Una carretera aprobada en junio de 1917','BOE n.º 203 · 25 de agosto de 1959 · pág. 11350',
+    'El anuncio de la Jefatura de Obras Públicas de Las Palmas remite a la orden de 19 de junio de 1917 y abre un plazo de quince días laborables para rectificar errores u oponerse a la ocupación.',boePuerto+'30');
+  documento('finPuerto59','padresBibiano','donPedro bibiano','registro','La Aldea · agosto de 1959',
+    'Las últimas cinco fincas y la clave de las columnas','BOE n.º 203 · 25 de agosto de 1959 · pág. 11352',
+    'La lista acaba en la finca 53. Las notas explican la cabida, la clase de finca y la parte que se iba a ocupar.',boePuerto+'32');
+  Object.assign(finca24,{completa:'puerto-tabla-1959-hoja',formatoPagina:'jpg'});
+  const avisoPuerto=facsimil('proyecto-puerto-1959','proyectoPuerto59','padresBibiano','donPedro bibiano',
+    'El proyecto era de 1917. El anuncio de expropiación está fechado en julio de 1959 y se publicó en agosto.','proyecto-puerto-1959-hoja');
+  const columnasPuerto=facsimil('puerto-tabla-1959','finca24','padresBibiano','donPedro bibiano',
+    'De izquierda a derecha se leen el número, el propietario, la clase de finca, la descripción, la cabida aproximada, la parte afectada y el arrendatario.','puerto-tabla-1959-hoja');
+  const finalPuerto=facsimil('puerto-notas-1959','finPuerto59','padresBibiano','donPedro bibiano',
+    'La nota 4 aclara el lugar de la ocupación. En la fila 24 la palabra «Derecha» se refiere a la finca.','puerto-notas-1959-hoja');
+  libroPadres.parrafos[9]='A la carretera de La Aldea a su puerto le habían dado el visto bueno el 19 de junio de 1917. Cuarenta y dos años después, el boletín anunció los terrenos que pensaba ocupar el Estado. Los vecinos disponían de quince días laborables para corregir errores o presentar objeciones. La lista se extendía a lo largo de dos páginas y reunía 53 fincas.';
+  libroPadres.parrafos[10]='En la fila 24, una tierra de regadío de media fanegada, hay que leer los dos extremos del renglón. A la izquierda está el propietario, Pedro Sánchez Rodríguez. A la derecha, en la columna de los arrendatarios, se lee «Viviano Sánchez Ojeda y hermanos». Así, con dos uves. Si Viviano era el maestro Bibiano, los hermanos arrendaban una tierra de Pedro. El papel registra el arriendo y deja abierta la pregunta de si aquel hombre era su padre.';
+  libroPadres.piezas={9:[avisoPuerto.fichero],10:[columnasPuerto.fichero,finca24.fichero,finalPuerto.fichero]};
+  const inventarioGuia='https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/FE_PUBLICA/AHPLP_REGISTRALES/HIPOTECAS_GUIA_.pdf#page=13';
+  documento('guiaFicheros','padresBibiano','donPedro doloresO','registro','Distrito de Guía · 1909–1921',
+    'Índices por personas y fincas de Guía','Archivo Histórico Provincial de Las Palmas · Inventario de la Contaduría de Hipotecas de Guía · pág. 13',
+    'Ficheros 71 y 72, D/93.1.1. Para derechos reales, libro 327 de 1909, caja 43, D/92.2.2, y libros 347 y 349 de 1920 y 1921, caja 49, D/92.2.3. Son referencias para buscar una posible transmisión de bienes.',inventarioGuia);
+  facsimil('guia-libros-tramites','guiaFicheros','padresBibiano','donPedro doloresO',
+    'Los libros de 1920 y 1921 están en la caja 49. En la página completa figuran también los ficheros de personas y fincas. El inventario describe los libros, sin identificar a los titulares.','guia-libros-tramites-hoja');
+  const registrosPuerto=[
+    ['rustica1920','1920–1921','2','Riqueza rústica y pecuaria','1e2288dd9a6720000000000000001e4e'],
+    ['urbana1939','1939','16','Riqueza urbana','1e2288deb15560000000000000001e4e'],
+    ['rustica1940','1940','18','Riqueza rústica y pecuaria','1e2288dedfb860000000000000001e4e']
+  ];
+  for(const [ref,anio,num,tipo,signatura] of registrosPuerto){
+    documento(ref,'padresBibiano','donPedro doloresO','registro','San Nicolás de Tolentino · '+anio,tipo+' de San Nicolás en '+anio,
+      'Archivo Histórico Provincial de Las Palmas · AHPLP-AMILLARAMIENTOS-033/'+num,
+      'Ficha del amillaramiento de la Delegación de Hacienda. La descripción permite localizar el libro. Los nombres de los contribuyentes se consultan en sus folios.',
+      'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/'+signatura);
+  }
+  libroPadres.consulta={titulo:'Las tierras y las casas de Pedro y Dolores',
+    texto:'Los amillaramientos eran las listas que Hacienda utilizaba para repartir los impuestos. En San Nicolás se conservan dos libros del campo y otro de las casas para los años que rodean la historia de la familia. Falta leer los folios de los contribuyentes. Si una finca cambió de manos, el índice de Guía permite buscarla también por el nombre del titular.',
+    enlaces:[...registrosPuerto.map(([ref,anio,num,tipo])=>[ref,anio+' · '+tipo+' · 033/'+num]),['guiaFicheros','Guía · Ficheros 71 y 72, por fincas y personas']]};
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

@@ -68,9 +68,9 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,106);
 assert.equal(a.hitos.length,191);
 assert.equal(Object.keys(a.fotos).length,271);
-assert.equal(Object.keys(a.fuentes).length,839);
-assert.equal(a.documentos.length,715);
-assert.equal(a.recortes.length,451);
+assert.equal(Object.keys(a.fuentes).length,845);
+assert.equal(a.documentos.length,721);
+assert.equal(a.recortes.length,455);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -99,6 +99,7 @@ for(const c of a.recortes){
   else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
   else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
+  else if(c.ref==='guiaFicheros')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=13'));
   else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(c.ref==='granillar96')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/boc/1997/001/boc-1997-001-011.pdf#page=1');
@@ -580,6 +581,8 @@ assert.equal(a.hitos.find(e=>e.fuente==='destitucion23').historia,'gestora36');
 const padresDeBibiano=a.historias.find(h=>h.id==='padresBibiano');
 assert.equal(g.nombre('donPedro'),'Pedro Sánchez');
 assert.ok(padresDeBibiano.fuentes.includes('finca24'));
+assert.equal(new Set(a.recortes.filter(r=>['finca24','proyectoPuerto59','finPuerto59'].includes(r.ref)).map(r=>r.completa)).size,3);
+assert.equal(padresDeBibiano.consulta.enlaces.length,4);
 assert.ok(a.recortes.some(c=>c.ref==='finca24'&&c.pendiente&&c.foto));
 assert.ok(!g.menciones('Pedro Sánchez Rodríguez y Viviano Sánchez Ojeda',padresDeBibiano.personas,padresDeBibiano.fuentes).some(m=>m.id));
 for(const id of ['diaz','gonzalez']){
