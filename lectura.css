@@ -387,3 +387,10 @@
 .trayectoria-docente .contraste .source h3 {font-size:1.13rem;line-height:1.31}
 .trayectoria-docente .contraste summary {padding-block: .85rem}
 .trayectoria-docente .contraste {margin-bottom:2em}
+/* El documento acompaña al párrafo en que se menciona. */
+.historias .reading .pruebas-juntas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:16px;clear:both;margin:1.35rem 0 2rem}
+.historias .reading .pruebas-juntas .recorte{margin:0;min-width:0}
+.historias .reading .pruebas-juntas .abrir-recorte{display:flex;align-items:center;min-height:145px}
+.historias .reading .pruebas-juntas .recorte img{object-fit:contain;max-height:300px}
+.historias .reading .documentos-relato{clear:both;margin:1.8rem auto}
+.arbol .bio{white-space:pre-line}

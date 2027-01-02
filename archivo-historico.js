@@ -1666,6 +1666,160 @@
   serviciosBibiano.consultas[0]=['Los padres de Bibiano','En una relación municipal del 30 de enero de 1941 los nombres de los padres son Pedro y Dolores. La partida de nacimiento o el bautismo de diciembre de 1909 podrían añadir sus apellidos y los nombres de los abuelos.','padres41 solicitudPadres41 oficioPadres41 hermanosS titulo44 registroAldea parroquiaSanN archivoDiocesano'];
   hito(1941,0,'El alcalde escribe los nombres de Pedro y Dolores','El 30 de enero, al completar la filiación de Bibiano Sánchez Ojeda, el Ayuntamiento de San Nicolás anota los nombres de sus padres.','bibiano donPedro doloresO','aldea','padres41','bibiano-filiacion-1941','Documento municipal');
   Object.assign(archivo.hitos.at(-1),{historia:'padresBibiano',otras:['oficioPadres41','solicitudPadres41','hermanosS']});
+
+  const datosTribunal=[
+    ['firma39','bibiano-junio1939',4,11,'19 de junio de 1939','Un certificado al regresar de la guerra','Folio 57. El alcalde certifica que Bibiano, natural y vecino de San Nicolás, es maestro de primera enseñanza, tiene veintinueve años y es soltero.'],
+    ['citacionBibiano','bibiano-citacion',4,3,'9 de mayo de 1940','La citación para las dos de la tarde','Folio 53. El juzgado de San Nicolás cita al maestro para el día siguiente. Al pie se ve la firma B. Sánchez.'],
+    ['declaraBibiano','bibiano-declaracion',4,5,'10 de mayo de 1940','Don Juan y Bibiano en dos renglones','Folio 54. Al tomarle declaración el escribiente empieza por Don Juan y corrige a Bibiano Sánchez Ojeda. El maestro, de treinta años, casado, natural y vecino de San Nicolás, declara que en mayo de 1936 era interino y fue nombrado concejal.'],
+    ['firmaBibiano','bibiano-firma',4,6,'10 de mayo de 1940','La firma de Papá Juan','Folio 54 vuelto. El maestro ratifica su declaración y firma B. Sánchez.'],
+    ['casado40','bibiano-mayo1940',4,17,'Mayo de 1940','Su nombre en la declaración jurada','Folio 60. La declaración jurada vuelve a dar su edad, su estado civil de casado y su profesión de maestro. En el campo del domicilio se lee Los Espinos.'],
+    ['sanidadBibiano','bibiano-sanidad',4,9,'10 de agosto de 1937 – 24 de mayo de 1939','El cabo de la Compañía de Sanidad','Folio 56. Copia cotejada del certificado expedido en Córcoles, Guadalajara. Cita el embarque en el Puerto de Las Palmas y el servicio de Bibiano en la Compañía Mixta de Sanidad Militar de la 54.ª División.'],
+    ['arucas40','bibiano-arucas',4,53,'11 de junio de 1940','Un mes de detención en Arucas según el informe','Folio 76. El informe de la Guardia Civil se refiere a un mes de detención sin dar fechas. La acusación que recoge sobre los alumnos fue negada por el maestro. El Tribunal Nacional la consideró no probada en noviembre de 1941.'],
+    ['fallo216','bibiano-sentencia-216',1,83,'14 de junio de 1941','La sentencia 216 de Las Palmas','El Tribunal Regional impuso a Bibiano cinco años de inhabilitación para la enseñanza, tres años y un día para cargos de mando y confianza y una multa de veinticinco pesetas. La imagen recoge la cabecera. La primera página del recurso reproduce las penas.'],
+    ['recursoJuan','bibiano-recurso',1,87,'27 de junio de 1941','Bibiano recurre la sentencia','En el escrito de alzada explica que recibió la notificación el 21 de junio. Reproduce el fallo y detalla las dificultades del viaje desde La Aldea a la capital.'],
+    ['repuesto41','bibiano-escuela',1,88,'Junio de 1941','De nuevo en la escuela pública de Los Espinos','En la segunda página del recurso, Bibiano afirma que ya está repuesto en su puesto de maestro. Niega que asistiera con los niños a un mitin y pide que se revoque la condena.'],
+    ['firmaRecurso41','bibiano-fecha-recurso',1,89,'27 y 28 de junio de 1941','La fecha del escrito y la de su copia','La solicitud de absolución está fechada en Las Palmas el 27 de junio de 1941. La copia del expediente se expidió un día después.'],
+    ['visitaEspinos','bibiano-inspeccion',1,91,'9 de mayo de 1941','Un voto de gracias en el libro de visitas','El notario testimonia el 27 de junio el informe de la inspección de la escuela de niños de Los Espinos. Después del nombre del inspector aparece F. Ramos y el sello del Consejo Local de Primera Enseñanza. Las iniciales no identifican por sí solas a Francisco Ramos Díaz.'],
+    ['oficioMadrid41','bibiano-oficio-madrid',2,26,'13 de agosto de 1941','Madrid pide que se compruebe la acusación','El Tribunal Nacional pide averiguar si existía un atestado de la Guardia Civil sobre la supuesta asistencia de los escolares a un mitin y, en su caso, que se lo remitan.'],
+    ['sentencia316','bibiano-sentencia-316',2,38,'28 de noviembre de 1941','La salvedad de la sentencia 316','En el texto mecanografiado se añadió la palabra «no» sobre la línea. El tribunal dio por no probado que el maestro hubiera llevado a los niños a un mitin. El razonamiento de la parte inferior de la página lo reitera.'],
+    ['fallo316','bibiano-fallo-316',2,39,'28 de noviembre de 1941','Ocho años de inhabilitación para la enseñanza','El Tribunal Nacional desestimó el recurso y fijó la inhabilitación docente en ocho años. Al comienzo de esta página se lee la motivación del tribunal. La certificación es del 29 de noviembre.'],
+    ['multa42','bibiano-25-pesetas',2,41,'Marzo de 1942','La carta de pago de veinticinco pesetas','La diligencia consigna que se presentó la carta de pago del ingreso de Bibiano. Permite seguir el pago de la multa, sin fechar su regreso a la escuela.']
+  ];
+  const asignacionesTribunal={};
+  function citasDeExpediente(historia,claves){
+    for(const k of claves.split(' ')){
+      const [ref,id,tomo,pag,fecha,titulo,nota]=datosTribunal.find(f=>f[0]===k);
+      const origen='AHPLP · rollo 215/1940 · imagen '+pag+' del tomo '+tomo;
+      documento(ref,historia,'bibiano','registro',fecha,titulo,origen,nota,rollo215(tomo,pag));
+      const entera=k==='fallo216'?'':'tribunal-215-t'+tomo+'-p'+pag;
+      asignacionesTribunal[k]=facsimil(id,ref,historia,'bibiano',nota,entera);
+    }
+  }
+
+  relato('firmaJuan','El día que el escribiente puso «don Juan»','San Nicolás · 1937–1940',
+    'magisterio-aldea aldea-panoramica','bibiano faustina doloresO','tribunal215 padres41 vozJuan espinos',[
+      'En casa lo llamaban Papá Juan. Para los niños de Los Espinos era don Juan Sánchez. También el escribiente del juzgado, al anotar su comparecencia el 10 de mayo de 1940, empezó por poner «Don Juan». Se le acabó el renglón y, al pasar al siguiente, corrigió el nombre. Allí quedó escrito Bibiano Sánchez Ojeda.',
+      'La víspera le habían entregado una citación para presentarse a las dos de la tarde. Bibiano tenía treinta años y estaba casado. Cuando le preguntaron por la primavera de 1936, explicó que en mayo, siendo maestro interino del pueblo, lo nombraron concejal.',
+      'Entre aquel nombramiento y la tarde del juzgado había pasado la guerra. El 10 de agosto de 1937 Bibiano embarcó en el Puerto de Las Palmas. El certificado que guardó y presentó después lleva la firma de un médico de la Compañía Mixta de Sanidad Militar de la 54.ª División. Bibiano sirvió como cabo.',
+      'En la hoja se suceden Teruel, Aragón, el puente de Balaguer, el Segre, Cataluña y el centro de la Península. El recorrido termina en Córcoles, un pueblo de Guadalajara. Allí, el 24 de mayo de 1939, le extendieron el certificado el día que lo licenciaron.',
+      'Veintiséis días después, en San Nicolás, el alcalde lo describió como maestro de veintinueve años y soltero. En mayo de 1940 consta dos veces como casado, en la declaración ante el juez y en un formulario que señala Los Espinos como su domicilio. En casa conocemos el nombre de su mujer, Faustina Ramos León. En esos papeles no lo escribieron.',
+      'Al pie de la citación y de la declaración se repite una firma breve. Entre los nombres de los funcionarios se reconoce la inicial B y el apellido Sánchez.'
+    ]);
+  citasDeExpediente('firmaJuan','declaraBibiano citacionBibiano firmaBibiano sanidadBibiano firma39 casado40 arucas40');
+  const nombreDeJuan=historiaDe('firmaJuan');
+  nombreDeJuan.acceso='declaraBibiano';
+  nombreDeJuan.fuentes.push('sentencia316');
+  enPortada(nombreDeJuan,asignacionesTribunal.declaraBibiano,'Don Juan, corregido a Bibiano Sánchez Ojeda','10 may 1940','Folio 54');
+  nombreDeJuan.fotos.splice(nombreDeJuan.fotos.indexOf('aldea-panoramica'),1);
+  nombreDeJuan.juntoAlParrafo={2:'magisterio-aldea'};
+  nombreDeJuan.piezas={1:['bibiano-citacion'],3:['bibiano-sanidad'],4:['bibiano-junio1939','bibiano-mayo1940'],5:['bibiano-firma']};
+  nombreDeJuan.consulta={titulo:'¿Cuándo se casaron Bibiano y Faustina?',texto:'Si ambos estados civiles estaban al día, la boda se celebró entre el 19 de junio de 1939 y el 10 de mayo de 1940. Es una pista para localizar el acta de matrimonio.',enlaces:[['firma39','El certificado de junio de 1939'],['declaraBibiano','La declaración de mayo de 1940']]};
+  P.faustina.fuentes.push('firma39','declaraBibiano','casado40');
+  P.faustina.biografia+=' Un certificado de junio de 1939 describe a Bibiano como soltero. En mayo de 1940 ya figura como casado. Son las dos fechas que orientan la búsqueda de su boda.';
+  const madreDelMaestro=historiaDe('dolores');
+  madreDelMaestro.parrafos.splice(2,0,'El nombre de otra ciudad aparece en el expediente de su hijo. En junio de 1940 la Guardia Civil de San Nicolás informó de que Bibiano había pasado un mes detenido en Arucas. No indicó las fechas. De Gáldar habla la familia y de Arucas, aquel informe.');
+  madreDelMaestro.fuentes.push('arucas40','sentencia316');
+  vincularHistoria('dolores',['firmaJuan','padresBibiano','sancion']);
+  vincularHistoria('firmaJuan',['padresBibiano','dolores','sancion','servicios']);
+  vincularHistoria('padresBibiano',['firmaJuan','sancion']);
+
+  const fallo=historiaDe('sancion');
+  fallo.titulo='Tres días para defenderse';
+  fallo.fecha='Los Espinos y Madrid · 1940–1943';
+  fallo.nota='El expediente personal de Magisterio, con los oficios de cese y posesión, permitiría reconstruir cuánto tiempo estuvo separado del aula. En la copia del recurso, el maestro dice que ya había vuelto en junio de 1941.';
+  fallo.parrafos=[
+    'Tres días. Era el tiempo que tenía Bibiano Sánchez Ojeda para ir de La Aldea a Las Palmas, examinar los papeles de su causa y tomar notas. Disponía de otras cuarenta y ocho horas para escribir su defensa. En el recurso que firmó en junio de 1941 contó lo que significaba entonces ese viaje. Durante mucho tiempo la única comunicación regular con la capital había sido por mar.',
+    'Un mes antes, el 9 de mayo, un inspector había entrado en su clase de Los Espinos. Al terminar la visita dejó en el libro de la escuela un voto de gracias por los resultados del curso. Bibiano llevó aquel libro al notario. Gracias a la copia, entre los papeles del tribunal aún se pueden leer las palabras del inspector.',
+    'El 14 de junio de 1941 el Tribunal Regional de Responsabilidades Políticas de Las Palmas dictó la sentencia 216. Para el maestro de Los Espinos fueron veinticinco pesetas de multa, tres años y un día sin poder ocupar cargos de mando y confianza y cinco años de inhabilitación para enseñar. Se lo notificaron el día 21.',
+    'En su recurso del 27 de junio, Bibiano escribió que ya estaba de nuevo al frente de la escuela. Negó haber llevado a los niños a un mitin y pidió que lo absolvieran. Hacia el final del escrito habló de lo que suponían para su casa cinco años sin dar clase. Le angustiaba, escribió, «que se me prive del pan de mis hijos».',
+    'En agosto el Tribunal Nacional pidió que se buscara el atestado. En la sentencia que llegó de Madrid hay una palabra diminuta escrita entre dos líneas. Ese «no» cambia el sentido de la frase. El tribunal dio por no probado que el maestro llevara a los escolares a un mitin.',
+    'Aun así, el 28 de noviembre de 1941 desestimó el recurso. Al pasar la hoja se lee la razón que adujo para apartarlo de la enseñanza, su «presunta ideología». En el fallo de la sentencia 316 la inhabilitación docente pasó de cinco a ocho años. En marzo del año siguiente quedó registrado el pago de las veinticinco pesetas.',
+    'La cifra de dos años que también aparece en la historia de Bibiano viene de otro expediente. En abril de 1940, durante la depuración del magisterio, la Administración había dictado su propia orden. La ley de entonces permitía tramitar por separado la depuración de los funcionarios y las responsabilidades políticas.',
+    'En agosto de 1943 el nombre de Bibiano volvió a aparecer en el boletín, con Los Espinos como escuela de origen y de destino. El concurso se había convocado en abril de 1941, pero en mayo de 1942 aún no se había abierto el plazo. Quienes tenían autorización para reingresar y ocupaban una escuela provisional durante ese plazo estaban obligados a concursar.',
+    'La lista se hizo definitiva en diciembre de 1943, con rectificaciones. El boletín deja una pregunta abierta. ¿Qué ocurrió entre la sentencia de Madrid y aquella adjudicación en Los Espinos? En 1954 Bibiano ascendió a la quinta categoría del escalafón. El cronista sitúa su cambio de destino en 1958. En septiembre de 1961 una lista de ascensos lo sitúa en Las Palmas como reingresado.'
+  ];
+  citasDeExpediente('sancion','recursoJuan visitaEspinos fallo216 repuesto41 firmaRecurso41 oficioMadrid41 sentencia316 fallo316 multa42');
+  facsimil('bibiano-pan','repuesto41','sancion','bibiano','La referencia a sus hijos cierra uno de los argumentos con los que Bibiano pide que se revoque la condena.','tribunal-215-t1-p88');
+  facsimil('bibiano-razon-316','fallo316','sancion','bibiano','Al dorso, el Tribunal Nacional explica por qué mantuvo la inhabilitación a pesar de que la acusación sobre los escolares no quedó probada.','tribunal-215-t2-p39');
+  fallo.acceso='recursoJuan';
+  fallo.fotos=[];
+  enPortada(fallo,asignacionesTribunal.recursoJuan,'El recurso del maestro de La Aldea','27 jun 1941','Tomo 1 · imagen 87');
+  recorteEnAlbum(asignacionesTribunal.visitaEspinos,'sancion','El inspector visita la escuela de Bibiano','9 may 1941','Tomo 1 · imagen 91');
+  recorteEnAlbum(asignacionesTribunal.fallo316,'sancion','La sentencia de Madrid','28 nov 1941','Tomo 2 · imagen 39');
+  fallo.juntoAlParrafo={2:'bibiano-inspeccion'};
+  fallo.piezas={2:['bibiano-sentencia-216'],3:['bibiano-pan'],4:['bibiano-sentencia-316'],5:['bibiano-razon-316','bibiano-fallo-316']};
+  fallo.piezas[7]=['magisterio-plazo-1942','magisterio-reingreso-1942'];
+  fallo.fuentes.push('tribunal215','arucas40');
+  documento('separacion39','sancion','bibiano','registro','13 de febrero de 1939',
+    'Dos procedimientos para un mismo funcionario','BOE n.º 44 · 13 de febrero de 1939 · pág. 846 · artículo 86',
+    'El artículo 86 de la Ley de Responsabilidades Políticas de 9 de febrero de 1939 establece que las sanciones de esta jurisdicción eran independientes de las impuestas por la depuración administrativa.',
+    'https://www.boe.es/gazeta/dias/1939/02/13/pdfs/BOE-1939-44.pdf#page=24');
+  documento('inicioConcurso41','sancion','bibiano','registro','2 de abril de 1941',
+    'La fecha de convocatoria del concurso','BOE n.º 94 · 4 de abril de 1941 · pág. 2237',
+    'El concurso de traslados se convocó antes de las sentencias de junio y noviembre de 1941. El apartado segundo recoge los requisitos generales. No fija cuándo presentó Bibiano su solicitud.',
+    'https://www.boe.es/gazeta/dias/1941/04/04/pdfs/BOE-1941-94.pdf#page=7');
+  documento('concurso43','sancion','bibiano','registro','30 de julio de 1943',
+    'El turno voluntario de 1943','BOE n.º 211 · 30 de julio de 1943 · pág. 7377',
+    'Al publicar el turno voluntario provisional, la Dirección General cita la convocatoria de abril de 1941. Para las reclamaciones se abría un plazo de quince días.',
+    'https://www.boe.es/gazeta/dias/1943/07/30/pdfs/BOE-1943-211.pdf#page=21');
+  documento('definitivas43','sancion','bibiano','registro','4 de diciembre de 1943',
+    'Las listas se hacen definitivas','BOE n.º 343 · 9 de diciembre de 1943 · pág. 11769',
+    'La orden incluye la relación del 15 de agosto en la que figura Bibiano. Eleva las listas a definitivas con rectificaciones y da un plazo general para tomar posesión. El texto no es un acta de incorporación individual.',
+    'https://www.boe.es/gazeta/dias/1943/12/09/pdfs/BOE-1943-343.pdf#page=7');
+  vincularHistoria('sancion',['firmaJuan','servicios','padresBibiano','dolores']);
+  vincularHistoria('servicios',['sancion','firmaJuan','padresBibiano','aulaTasarte']);
+  vincularHistoria('septiembre36',['sancion','firmaJuan']);
+  archivo.fuentes.doc49[2]='El pie de la fotografía de 1936 da cinco años de inhabilitación, la pena que impuso el Tribunal Regional en junio de 1941. El Tribunal Nacional la elevó a ocho años en noviembre. La depuración del magisterio siguió un procedimiento distinto.';
+  archivo.documentos.filter(d=>d.ref==='doc49').forEach(d=>d.nota=archivo.fuentes.doc49[2]);
+  const nuevasCitas='sanidadBibiano declaraBibiano casado40 visitaEspinos repuesto41 recursoJuan sentencia316 fallo316 multa42 separacion39 inicioConcurso41 concurso43 definitivas43'.split(' ');
+  serviciosBibiano.fuentes=[...new Set([...serviciosBibiano.fuentes,...nuevasCitas])];
+  serviciosBibiano.consultas[serviciosBibiano.consultas.findIndex(c=>c[0]==='Dos procedimientos distintos')]=['La depuración y el tribunal','La orden de abril de 1940 inhabilitaba al maestro por dos años. En las sentencias de responsabilidades políticas, la de Las Palmas fijó cinco en junio de 1941 y la de Madrid elevó la pena a ocho en noviembre. En su recurso de junio el propio Bibiano escribió que había vuelto a Los Espinos.','depura separacion39 recursoJuan repuesto41 sentencia316 fallo316 tribunal215'];
+  const fechasServicio=serviciosBibiano.carrera;
+  fechasServicio.splice(fechasServicio.findIndex(e=>e[0]==='1940'),0,
+    ['1937–1939','De Las Palmas a Córcoles','Bibiano embarcó el 10 de agosto de 1937. Su certificado de Sanidad Militar está fechado en Guadalajara el día en que lo licenciaron, el 24 de mayo de 1939.','sanidadBibiano']);
+  fechasServicio.splice(fechasServicio.findIndex(e=>e[0]==='1943'),1,
+    ['Mayo y junio de 1941','El libro de visitas','El 9 de mayo el inspector reconoció el trabajo de Bibiano en Los Espinos. En junio, el maestro hizo certificar esa anotación ante notario para incluirla en su defensa.','visitaEspinos'],
+    ['Noviembre de 1941','Una palabra entre las líneas','La sentencia 316 declara que no se probó la acusación de llevar a los alumnos a un mitin. El Tribunal Nacional desestimó el recurso de Bibiano y elevó a ocho años la inhabilitación docente.','sentencia316 fallo316'],
+    ['1943','La misma escuela en dos columnas','La convocatoria data de abril de 1941. En la lista de agosto de 1943 Los Espinos era tanto la escuela de procedencia de Bibiano como su destino provisional. La puntuación total fue de 4,91082. El 4 de diciembre se elevaron las listas a definitivas con rectificaciones.','escuela43 definitivas43']);
+  serviciosBibiano.parrafos[1]=serviciosBibiano.parrafos[1].replace('Pedro Sánchez y María Dolores Ojeda son los padres que recuerda la familia.','El 30 de enero de 1941, el alcalde de San Nicolás remitió los nombres de sus padres. Eran Pedro y Dolores.');
+
+  documento('defensa39','sancion','bibiano','registro','13 de febrero de 1939',
+    'El plazo que tenía para leer el expediente','BOE n.º 44 · 13 de febrero de 1939 · págs. 838–839 · arts. 55.d y 56',
+    'La ley daba tres días para examinar los autos en la secretaría y cuarenta y ocho horas para la defensa escrita. El recurso de alzada contra una condena era un trámite posterior.',
+    'https://www.boe.es/gazeta/dias/1939/02/13/pdfs/BOE-1939-44.pdf#page=16');
+  documento('plazo42','sancion','bibiano','registro','5 de mayo de 1942',
+    'Las escuelas que quedaban vacantes','BOE n.º 125 · 5 de mayo de 1942 · pág. 3196',
+    'La circular de 25 de abril dispone que el plazo para concursar empiece después de publicar las rectificaciones a las vacantes. En mayo de 1942 aún no había empezado ese plazo.',
+    'https://www.boe.es/gazeta/dias/1942/05/05/pdfs/BOE-1942-125.pdf#page=14');
+  documento('reingreso42','sancion','bibiano','registro','2 de julio de 1942',
+    'Quién tenía obligación de concursar','BOE n.º 183 · 2 de julio de 1942 · pág. 4756',
+    'El apartado quinto de la orden de 6 de mayo obligaba a concursar a los maestros autorizados a reingresar si regentaban escuela provisional durante el plazo de solicitud. La orden no da nombres.',
+    'https://www.boe.es/gazeta/dias/1942/07/02/pdfs/BOE-1942-183.pdf#page=18');
+  facsimil('magisterio-plazo-1942','plazo42','sancion','bibiano','La convocatoria de 1941 seguía pendiente de las rectificaciones de vacantes en mayo de 1942.');
+  facsimil('magisterio-reingreso-1942','reingreso42','sancion','bibiano','La regla para quienes volvían a dar clase en una escuela provisional.');
+  facsimil('bibiano-definitivas-1943','definitivas43','sancion','bibiano','La orden de 4 de diciembre de 1943 incluye las adjudicaciones del 15 de agosto entre las que pasan a ser definitivas con rectificaciones.');
+  recorteEnAlbum(asignacionesTribunal.sanidadBibiano,'firmaJuan','Certificado de la Compañía de Sanidad','24 may 1939','Tomo 4 · imagen 9');
+  const perfilBibiano=[
+    'En casa lo llamaban Papá Juan y en La Aldea, don Juan. Bibiano Sánchez Ojeda nació el 1 de diciembre de 1909. Era el hijo mayor de Pedro Sánchez y María Dolores Ojeda. El alcalde anotó los nombres de sus padres, Pedro y Dolores, en una relación de enero de 1941. En un anuncio de 1959, Pedro Sánchez Rodríguez aparece como propietario de una finca arrendada a «Viviano Sánchez Ojeda y hermanos». Falta saber si el propietario era su padre.',
+    'Su hermano pequeño Antonio Sánchez murió en El Charco en agosto de 1920, según Francisco Suárez Moreno. Bibiano ayudaba a los menores de la casa. A Pepito le propuso abrir una gasolinera en La Aldea.',
+    'El título de maestro de Bibiano lleva fecha de 3 de diciembre de 1930. Fue el primer titular de la escuela de niños de Los Espinos. Diego lo reconoce a la derecha de la foto de los maestros, al lado de Francisco Ramos Díaz, su suegro. Los nombres de los dos maestros aparecen seguidos en la Gaceta de septiembre de 1936.',
+    'En mayo de 1936 entró en el Ayuntamiento como concejal. La familia recuerda su compromiso socialista y republicano, la detención y la intervención de su madre. Entre agosto de 1937 y mayo de 1939 sirvió como cabo de Sanidad Militar.',
+    'El 9 de mayo de 1941 el inspector dejó escrito un voto de gracias en el libro de visitas de la escuela. En junio, Bibiano presentó una copia al recurrir la sentencia que le impedía enseñar durante cinco años. En noviembre el Tribunal Nacional elevó la pena a ocho. En el concurso publicado en 1943, Los Espinos figura dos veces junto a su nombre. En 1954 ascendió a la quinta categoría del Magisterio.',
+    'Con Faustina Ramos León tuvo seis hijos. Su hija Ana María recuerda que iba al almacén a gestionar los tomates y que pasaba muchos días en casa de su madre. Después de la represión tuvo que pasar a un segundo plano en el negocio de la exportación.',
+    'En casa se recuerda que Papá Juan acompañaba al cartero a pie por la montaña hasta Agaete. A Diego le contaba que el istmo de Guanarteme era un arenal. Cuando el mar lo cubría, La Isleta quedaba separada. Las crónicas de Las Canteras recogen otros recuerdos de aquellas mareas.',
+    'La familia sitúa su muerte en Las Palmas hacia 1992. En 2011 el Ayuntamiento de La Aldea dio el nombre de Maestro don Bibiano Sánchez Ojeda a una vía perpendicular a la Subida de Carmita Díaz. En el callejero se lee calle Bibiano Sánchez Ojeda.'
+  ];
+  P.bibiano.biografia=perfilBibiano.join('\n\n');
+  for(const [a,b,titulo,cuerpo,ref,imagen,historia,otras] of [
+    [1937,1939,'El certificado de Córcoles','El 10 de agosto de 1937 Bibiano embarcó en Las Palmas. El certificado de Sanidad Militar sitúa su licenciamiento en Córcoles, Guadalajara, el 24 de mayo de 1939.','sanidadBibiano','bibiano-sanidad','firmaJuan',[]],
+    [1940,0,'Don Juan en el juzgado','En San Nicolás, el 10 de mayo, el escribiente corrigió el nombre de don Juan al tomar declaración a Bibiano Sánchez Ojeda.','declaraBibiano','bibiano-declaracion','firmaJuan',['citacionBibiano','firmaBibiano']],
+    [1941,0,'Un voto de gracias en Los Espinos','En la visita del 9 de mayo, la inspección reconoció la labor de Bibiano. El maestro llevó al notario el libro que guardaba aquel informe.','visitaEspinos','bibiano-inspeccion','sancion',[]],
+    [1941,0,'El recurso de Bibiano','El 27 de junio Bibiano impugnó la sentencia 216 del Tribunal Regional. En su escrito explicó cómo la distancia a Las Palmas había dificultado su defensa.','recursoJuan','bibiano-recurso','sancion',['fallo216','repuesto41','firmaRecurso41']],
+    [1941,0,'La sentencia 316','El 28 de noviembre el Tribunal Nacional desestimó el recurso. Dio por no probado el episodio del mitin y elevó a ocho años la inhabilitación para enseñar.','fallo316','bibiano-fallo-316','sancion',['sentencia316','oficioMadrid41']]
+  ]){
+    hito(a,b,titulo,cuerpo,'bibiano','aldea',ref,imagen,'Documento de archivo');
+    Object.assign(archivo.hitos.at(-1),{historia,otras});
+  }
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1688,7 +1842,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

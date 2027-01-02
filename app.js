@@ -789,7 +789,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({juanRios:'aulaTasarte',elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'padresBibiano',donPedro:'padresBibiano',doloresO:'padresBibiano',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({juanRios:'aulaTasarte',elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'sancion',donPedro:'padresBibiano',doloresO:'padresBibiano',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -1428,7 +1428,8 @@ function renderStories(){
   const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
   const [a,b]=r.fotos.map(k=>photos[k]);
   const contiguas=Object.values(r.juntoAlParrafo||{});
-  const galeria=r.fotos.slice(2).filter(id=>!r.ilustraciones?.includes(id)&&!contiguas.includes(id));
+  const recortesDelTexto=Object.values(r.piezas||{}).flat();
+  const galeria=r.fotos.slice(2).filter(id=>!r.ilustraciones?.includes(id)&&!contiguas.includes(id)&&!recortesDelTexto.includes(id));
   const orden=d=>r.fuentes.includes(d.ref)?r.fuentes.indexOf(d.ref):Infinity;
   const documentos=archivo.documentos.filter(d=>d.historia===r.id).sort((a,b)=>orden(a)-orden(b));
   const pieza=r.id==='juanRios'?documentos.find(d=>d.ref==='tasarte50'):r.carrera?documentos.find(d=>d.ref==='espinos24'):documentos[0];
@@ -1445,7 +1446,16 @@ function renderStories(){
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
     <figcaption>${p.titulo} · ${p.fecha}${paginaGuardada(p.id)}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
   const narrar=texto=>conEnlaces(texto,r.personas,r.fuentes);
-  const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto)));
+  const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto))&&!recortesDelTexto.includes(c.fichero));
+  const copiaLocal=r.fichaDocumento||archivo.recortes.find(c=>refs[c.ref]===acceso)?.fichero;
+  const pieDeArchivo=i=>{
+    const piezas=r.piezas?.[i]||[];
+    if(!piezas.length)return '';
+    const html=piezas.map(id=>recorte(archivo.recortes.find(c=>c.fichero===id))).join('');
+    return piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html;
+  };
+  const cuaderno=()=>muestras.length<=3?muestras.map(recorte).join(''):
+    `<details class="evidence documentos-relato"><summary>Más documentos para leer aquí (${muestras.length})</summary>${muestras.map(recorte).join('')}</details>`;
   const portada=r.id==='elLasso'?muestras.shift():null;
   $('#left').innerHTML=`<article class="card reading">
     <div class="opening ${a?.id==='magisterio-aldea'?'grupo-escuela':''} ${a?.tipo==='Retrato'?'autograph':''}">
@@ -1454,21 +1464,21 @@ function renderStories(){
         <small class="eyebrow">${r.fecha}</small><h2>${r.titulo}</h2>
         <p>${narrar(r.parrafos[0])}</p>
         <div class="tags">${(r.esquema?.portada||r.personas.slice(0,3)).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.etiqueta(i)}</button>`).join('')}</div>
-        ${acceso?`<div class="doc-access">${icon(!r.acceso&&pieza?.tipo==='foto'?'photo':'book',17)} ${r.fichaDocumento?`<button class="inline" data-recorte="${r.fichaDocumento}">${acceso[0]}</button>`:externo(acceso[3],acceso[0])}</div>`:''}
+        ${acceso?`<div class="doc-access">${icon(!r.acceso&&pieza?.tipo==='foto'?'photo':'book',17)} ${copiaLocal?`<button class="inline" data-recorte="${copiaLocal}">${acceso[0]}</button>`:externo(acceso[3],acceso[0])}</div>`:''}
       </div>
     </div>
     <div class="narration">
-      <p>${narrar(r.parrafos[1])}</p>
+      <p>${narrar(r.parrafos[1])}</p>${pieDeArchivo(1)}
       ${r.fichaDocumento?lecturaFolio():b&&!contiguas.includes(b.id)?`<div class="sidephoto">${figure(b)}</div>`: ''}
       ${r.parrafos.slice(2).map((p,i)=>{
         const id=r.juntoAlParrafo?.[i+2];
-        return (id?`<div class="sidephoto integrada">${figure(photos[id])}</div>`:'')+`<p>${narrar(p)}</p>`;
+        return (id?`<div class="sidephoto integrada">${figure(photos[id])}</div>`:'')+`<p>${narrar(p)}</p>`+pieDeArchivo(i+2);
       }).join('')}
       ${r.ilustraciones?`<div class="ilustraciones-relato">${r.ilustraciones.map(id=>figure(photos[id])).join('')}</div>`:''}
       ${r.id==='juanRios'?contrasteDocumental():''}
       ${r.consulta?`<aside class="catalogue"><small>Investigación en curso</small><h3>${r.consulta.titulo}</h3>
         <p>${r.consulta.texto}</p>${r.consulta.enlaces.map(([ref,etiqueta])=>`<p>${externo(refs[ref][3],etiqueta)}</p>`).join('')}</aside>`:''}
-      ${r.carrera?trayectoriaDocente(r,narrar,muestras):muestras.map(recorte).join('')}
+      ${r.carrera?trayectoriaDocente(r,narrar,muestras):cuaderno()}
       ${r.id==='oliver'?`<aside class="catalogue"><small>Biblioteca de Catalunya · Registro de catálogo</small><h3>Oliver Pub</h3><p>Las Palmas de Gran Canaria · Siglo XX, sin año preciso</p><p>Donación de Pilar Estrada · Àlbum Fol 48/16</p>${externo(refs.oliverBC[3],'Consultar la entrada en la página 12')}</aside>`:''}
       ${galeria.length?`<div class="mini-collection">${galeria.map(k=>figure(photos[k])).join('')}</div>`:''}
       ${[...new Set(r.personas.map(id=>archivo.fotoDeGrupo[id]))].filter(p=>p&&p[1]!==acceso?.[3]&&(r.fuentes.includes('grupo')||p===archivo.fotoDeGrupo.juanB)).map(([label,url])=>`<p class="portrait">${icon('photo',18)} ${externo(url,label)}</p>`).join('')}

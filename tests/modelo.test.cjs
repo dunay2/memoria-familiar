@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,80);
-assert.equal(a.hitos.length,130);
-assert.equal(Object.keys(a.fotos).length,177);
-assert.equal(Object.keys(a.fuentes).length,466);
-assert.equal(a.documentos.length,344);
-assert.equal(a.recortes.length,105);
+assert.equal(a.historias.length,81);
+assert.equal(a.hitos.length,135);
+assert.equal(Object.keys(a.fotos).length,182);
+assert.equal(Object.keys(a.fuentes).length,489);
+assert.equal(a.documentos.length,367);
+assert.equal(a.recortes.length,126);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -108,6 +108,22 @@ for(const c of a.recortes){
   if(c.historia)assert.ok(a.historias.find(h=>h.id===c.historia)?.fuentes.includes(c.ref),c.ref);
 }
 for(const ref of ['notasPaco10','interinoPaco11','tituloPaco13','secretarioPaco14'])assert.ok(a.recortes.find(c=>c.ref===ref)?.pendiente);
+// Las piezas insertadas en el texto deben tener un original local y una fuente.
+for(const h of a.historias){
+  const intercaladas=Object.values(h.piezas||{}).flat();
+  assert.equal(new Set(intercaladas).size,intercaladas.length,h.id);
+  for(const [i,ids] of Object.entries(h.piezas||{})){
+    assert.ok(Number(i)>0&&h.parrafos[i],h.id+' '+i);
+    for(const id of ids){
+      const c=a.recortes.find(x=>x.fichero===id);
+      assert.ok(c&&h.fuentes.includes(c.ref),h.id+' '+id);
+    }
+  }
+}
+assert.match(a.fuentes.sentencia316[3],/34869#page=38$/);
+assert.match(a.historias.find(h=>h.id==='sancion').parrafos.join(' '),/de cinco a ocho/);
+assert.match(a.fuentes.firma39[2],/soltero/);
+assert.match(a.fuentes.declaraBibiano[2],/casado/);
 const trayectoria=a.historias.find(h=>h.id==='servicios');
 for(const [fecha,titulo,relato,refs] of trayectoria.carrera){
   assert.ok(fecha&&titulo&&relato);

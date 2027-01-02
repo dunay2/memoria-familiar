@@ -313,5 +313,5 @@
   rios.parrafos[1]=rios.parrafos[1].replace('tuvieron a José y a Estela.', 'tuvieron ocho hijos. Dos de ellos, José y Estela, unen las dos ramas de esta historia.');
   rios.parrafos[2]=rios.parrafos[2].replace('Los seis primos','Estos seis primos');
   rios.fuentes.push('ochoRios');
-  archivo.historias.unshift(...archivo.historias.splice(-3));
+  archivo.historias.splice(3,0,...archivo.historias.splice(-3));
 }
