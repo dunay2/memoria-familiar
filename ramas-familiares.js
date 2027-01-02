@@ -671,4 +671,30 @@
   vincularHistoria('dosRosarios',['ochoRios','hijosInspector','juanRios']);
   archivo.historias.unshift(archivo.historias.pop());
   ordenarHitos();
+  // Contexto de dos recuerdos de los Ríos. En ambas búsquedas distinguimos
+  // el dato de época de los nombres que permiten reconocer a la familia.
+  documento('ieeCanarias','ochoRios','carmenRios lolaRios','registro','Canarias y Reino Unido · 1962–1980',
+    'La ruta de Canarias al Reino Unido','Historia del Instituto Español de Emigración · Ministerio de Trabajo e Inmigración · pág. 228 del PDF',
+    'El 28,49 % corresponde a la procedencia canaria entre todas las salidas al Reino Unido asistidas por el Instituto entre 1962 y 1980. La cifra de dos mujeres de cada tres personas se refiere a España en 1962, para ese mismo destino.',
+    'https://www.inclusion.gob.es/documents/1638089/2111888/Historia%2Bdel%2BIEE.pdf/ed9e0cdf-a168-5485-a66f-b6638469657e?t=1677678629419#page=228');
+  ocho.parrafos[3]='En 1962, de cada tres personas que se marchaban de España al Reino Unido con ayuda del Instituto Español de Emigración, dos eran mujeres. Las agencias inglesas ofrecían contratos en España. Otros viajeros se apoyaban en amigos o parientes que ya vivían allí.';
+  ocho.parrafos.splice(4,0,'Las islas tenían mucho peso en aquella ruta. Entre 1962 y 1980, de cada cien personas que viajaron al Reino Unido a través del Instituto, veintiocho procedían de Canarias. Había trabajo en los hospitales de Surrey, en los hoteles de la costa sur de Inglaterra y en las fábricas de Birmingham, Leicester y Nottingham.');
+  const indInglaterra=archivo.cotejos.find(c=>c.titulo==='Carmen y Lola en Inglaterra');
+  indInglaterra.fuentes.push('ieeCanarias','esquelaJuan00','piede2019');
+  ocho.consulta={titulo:'¿Qué rastro dejó el viaje?',texto:'En la página de la esquela de Juan, a continuación de los hijos, se leen varios apellidos ingleses. Para saber quién viajó, cuándo y adónde, falta una carta, un contrato o un registro con el nombre de alguna de las hermanas.',enlaces:[['esquelaJuan00','La despedida de Juan en 2001'],['ieeCanarias','Las cifras del Instituto Español de Emigración'],['mujeresInglaterra','Los viajes por otros medios']]};
+  juan.consulta={titulo:'El nombre de Andrés junto a los Ríos',texto:'El texto que conserva el índice de Canarias 7 pasa de los hijos y sus parejas a un hermano llamado Andrés Ríos Rubio. Su segundo apellido difiere del de Juan. Para situarlo en el árbol hay que cotejar la columna impresa y buscar los nombres de sus padres.',enlaces:[['esquelaJuan00','Canarias 7 del 3 de enero de 2001, página 75']]};
+  const plazaArucas=prensaAbierta('escuelasRios',[
+    ['0004465612',6,'santidad-vacante-detalle','santidadMarzo52','juanRios','Arucas · 31 de marzo de 1952','La unitaria número 2 de Santidad','Escuela Azul · 31 de marzo de 1952 · pág. 6','En la lista de escuelas vacantes se indica el número de la unitaria. El destino de julio menciona el pueblo sin indicar ese número.',true]
+  ]);
+  otroRecorte(plazaArucas.santidadMarzo52,'santidad-vacante-1952','En el apartado de maestros de Las Palmas, el nombre de Santidad queda entre San Francisco de Paula y Soo.');
+  documento('santidadAlta51','escuelasRios','juanRios','registro','Arucas · julio de 1951','Dos escuelas en Santidad Alta','BOE · 19 de julio de 1951 · pág. 3429','La orden de 16 de julio crea una unitaria de niños y reserva la escuela mixta que ya existía para las niñas. El nombre de la localidad aparece aquí como Santidad Alta.','https://www.boe.es/gazeta/dias/1951/07/19/pdfs/BOE-1951-200.pdf#page=41');
+  documento('correctoresEcca','escuelasRios','juanRios juanRioHijo','registro','Las Palmas · Radio ECCA','Los primeros maestros correctores','Radio ECCA. Centro Docente · 1976 · Cálido apoyo para el alumno · pág. 115 del PDF','La lista de los nueve primeros maestros correctores termina con don Juan Ríos. Falta el segundo apellido. Para entonces podían enseñar tanto el padre como el hijo.','https://ecca.edu.es/wp-content/uploads/2024/12/Radio-ECCA.-Centro-docente.pdf#page=115');
+  for(const [ref,nombre,pag,ids] of [['santidadAlta51','santidad-alta-1951','santidad-alta-1951-orden','juanRios'],['correctoresEcca','ecca-correctores-1976','ecca-inicio-1976','juanRios juanRioHijo']]){
+    Object.assign(recorteDeArchivo(nombre,ref,'escuelasRios',ids,archivo.fuentes[ref][2],true),{completa:pag,formatoPagina:'jpg'});
+  }
+  recorridoRios.parrafos.splice(4,0,'En julio de 1951, los niños y las niñas de Santidad Alta, en Arucas, compartían escuela. Una orden creó una clase para los niños y dejó la antigua para las niñas. En marzo del año siguiente, entre las vacantes de maestros, aparece la unitaria número 2 de Santidad. Podría ser la plaza de la noticia de julio, que omite el número.');
+  recorridoRios.parrafos.push('Años después, la radio entró en las casas para dar clase. En Las Palmas, un grupo de maestros se reunía cada semana con los alumnos que seguían las lecciones por las ondas. Al cumplir once años, Radio ECCA publicó los nombres de los nueve primeros maestros correctores. El último es don Juan Ríos. Esta vez, con el hijo ya adulto y también maestro, la edad deja abiertas las dos posibilidades.');
+  recorridoRios.piezas={...recorridoRios.piezas,4:['santidad-alta-1951','santidad-vacante-detalle'],5:recorridoRios.piezas[4],6:recorridoRios.piezas[5],8:['ecca-correctores-1976']};
+  archivo.cotejos.find(c=>c.titulo==='De El Molledo a Santidad').fuentes.push('santidadMarzo52','santidadAlta51');
+  juan.fuentes.push('santidadMarzo52','santidadAlta51','correctoresEcca','ieeCanarias','piede2019');
 }

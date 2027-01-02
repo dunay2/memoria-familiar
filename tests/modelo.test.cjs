@@ -68,9 +68,9 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,89);
 assert.equal(a.hitos.length,161);
 assert.equal(Object.keys(a.fotos).length,207);
-assert.equal(Object.keys(a.fuentes).length,634);
-assert.equal(a.documentos.length,509);
-assert.equal(a.recortes.length,273);
+assert.equal(Object.keys(a.fuentes).length,638);
+assert.equal(a.documentos.length,513);
+assert.equal(a.recortes.length,277);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -101,6 +101,10 @@ for(const c of a.recortes){
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
+  else if(c.ref==='correctoresEcca'){
+    assert.equal(a.fuentes[c.ref][3],'https://ecca.edu.es/wp-content/uploads/2024/12/Radio-ECCA.-Centro-docente.pdf#page=115');
+    assert.ok(c.pendiente);
+  }
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');
   else if(c.ref==='cursillos31')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0000293028&view=hemeroteca#page=1');
   else assert.ok(a.fuentes[c.ref][3].startsWith('https://www.boe.es/'));
