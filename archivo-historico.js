@@ -1825,6 +1825,54 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
     hito(a,b,titulo,cuerpo,'bibiano','aldea',ref,imagen,'Documento de archivo');
     Object.assign(archivo.hitos.at(-1),{historia,otras});
   }
+
+  // Cada recorte del libro de actas conserva su localizador y una copia de la plana.
+  const recursoCanario=(n,pg)=>'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV'+String(n).padStart(30,'0')+'#page='+pg;
+  function piezaMunicipal(libro,pagina,nombre,ref,historia,ids,fecha,titulo,pie,opciones={}){
+    const volumen=({35533:26,35535:27,35538:29,35559:15,35560:16,35561:16})[libro];
+    const archivoLocal=opciones.origen||'Archivo Municipal de La Aldea de San Nicolás · Libro de actas '+volumen+' · imagen '+pagina;
+    documento(ref,historia,ids,'registro',fecha,titulo,archivoLocal,pie,recursoCanario(libro,pagina));
+    const rec=recorteDeArchivo(nombre,ref,historia,ids,pie,!!opciones.pendiente);
+    if(!opciones.png)rec.ext='jpg';
+    rec.completa='acta-'+libro+'-'+pagina;
+    rec.formatoPagina='jpg';
+    return rec;
+  }
+  const actasEscuela=[
+    [35561,2,'escuelas-inspeccion-1919','tasarteOficio19','6 de agosto de 1919','La carta de la Inspección','En la página 319 se da lectura a la comunicación de la Inspección de Primera Enseñanza sobre la necesidad de abrir escuelas en el municipio.'],
+    [35561,3,'escuelas-peticion-1919','tasartePeticion19','6 de agosto de 1919','Tres escuelas para los pagos de La Aldea','En la página 320 se pide una escuela mixta para Tasarte, otra para El Hoyo y Tocodomán y una tercera para Los Espinos.'],
+    [35561,42,'escuelas-insistencia-1920','tasarteRecuerdo20','2 de mayo de 1920','El acuerdo de agosto seguía sin respuesta','El pleno vuelve a tratar las tres escuelas mixtas y recuerda su petición del 6 de agosto del año anterior.'],
+    [35561,43,'escuelas-otro-oficio-1920','tasarteRepite20','2 de mayo de 1920','Se vuelve a escribir al gobernador','El acuerdo, en la página 360, pide que se insista en la creación de las escuelas. Los Espinos y Tasarte aparecen en la misma petición.'],
+    [35535,98,'tasarte-maestras-1940','tasarteMaestras40','14 de agosto de 1940','Los niños que tenían que dejar la escuela','La Junta de Primera Enseñanza pidió el día 12 que siguieran maestras al frente de las aulas mixtas. El escrito explica por qué las niñas podían asistir durante más años.'],
+    [35535,99,'tasarte-acuerdo-1940','tasarteAcuerdo40','14 de agosto de 1940','El pleno hizo suya la petición','Los gestores votaron por unanimidad que se enviase el acuerdo sobre las maestras a la Dirección General de Primera Enseñanza.'],
+    [35538,21,'tasarte-playa-1957','playaTasarte57','16 de agosto de 1957','Un solar en la playa','El Ayuntamiento aceptó la cesión gratuita de un solar de 480 metros cuadrados en la Playa de Tasarte para un aula mixta y vivienda.'],
+    [35538,22,'tasarte-terreno-1957','playaEntrega57','16 de agosto de 1957','Una escuela y una vivienda para el maestro','El Ayuntamiento acordó ofrecer el terreno al Estado. La escuela proyectada estaba junto a la playa, en un lugar distinto de la unitaria del interior.']
+  ];
+  for(const [libro,pagina,nombre,ref,fecha,titulo,pie] of actasEscuela){
+    const escuelaOriginal=libro===35561,ids=escuelaOriginal?'juanRios bibiano':'juanRios';
+    piezaMunicipal(libro,pagina,nombre,ref,'aulaTasarte',ids,fecha,titulo,pie,{png:escuelaOriginal});
+    if(escuelaOriginal)serviciosBibiano.fuentes.push(ref);
+    historiaDe('juanRios').fuentes.push(ref);
+  }
+  escuelaTasarte.fecha='Tasarte y Tasartico · 1919–1959';
+  escuelaTasarte.parrafos.splice(2,0,
+    'Mucho antes de aquella fotografía, en agosto de 1919, llegó al Ayuntamiento una carta de la Inspección. Los concejales pidieron tres escuelas para la gente que vivía lejos del casco. Una para Tasarte, otra para El Hoyo y Tocodomán, la tercera para Los Espinos.',
+    'Pasó el verano, pasó el invierno y no llegaba la respuesta. El 2 de mayo de 1920 los concejales volvieron a pedirlas. En el libro de actas aún se puede seguir la petición de una página a la siguiente.');
+  escuelaTasarte.parrafos.splice(7,0,
+    'En agosto de 1940 los vecinos pidieron que las aulas mixtas siguieran a cargo de maestras. Contaban que solían asistir más niñas. Muchos niños tenían que dejar la escuela antes de tiempo porque hacían falta en casa. Las niñas, en cambio, podían seguir hasta la edad reglamentaria. El Ayuntamiento recogió la explicación y apoyó la petición.',
+    'Años después, en la playa de Tasarte, un vecino ofreció un solar de 480 metros cuadrados. En él cabrían una escuela y la casa del maestro. El 16 de agosto de 1957 los concejales aceptaron la cesión y acordaron ofrecer el terreno al Estado. En los papeles de las escuelas del valle hay que distinguir también la playa del pueblo situado barranco arriba.');
+  escuelaTasarte.juntoAlParrafo={4:'tasarte-segundo',6:'tasarte-miguel-santiago'};
+  escuelaTasarte.piezas={2:['escuelas-peticion-1919'],3:['escuelas-insistencia-1920','escuelas-otro-oficio-1920'],7:['tasarte-maestras-1940'],8:['tasarte-playa-1957','tasarte-terreno-1957']};
+  escuelaTasarte.acceso='tasartePeticion19';
+  serviciosBibiano.carrera.unshift(['1919–1920','Antes de que hubiera escuela','En agosto de 1919 y de nuevo en mayo de 1920 el Ayuntamiento pidió que se crease una escuela mixta para Los Espinos. La misma solicitud incluía Tasarte y El Hoyo con Tocodomán.','tasartePeticion19 tasarteRepite20']);
+  for(const [anio,titulo,nota,ref,fotoId,otras] of [
+    [1919,'Un aula para cada pago','El 6 de agosto el Ayuntamiento solicitó tres escuelas mixtas para Tasarte, El Hoyo y Tocodomán y Los Espinos. La petición se repitió en mayo de 1920.','tasartePeticion19','tasarte-escuela-mixta',['tasarteOficio19','tasarteRecuerdo20','tasarteRepite20']],
+    [1940,'Las familias piden maestras','La Junta de Primera Enseñanza explicó al Ayuntamiento por qué las niñas permanecían más años en la escuela que los niños. El pleno apoyó su petición el 14 de agosto.','tasarteMaestras40','tasarte-segundo',['tasarteAcuerdo40']],
+    [1957,'Un aula cerca de la playa','Un vecino cedió al municipio 480 metros cuadrados para que se pudiera construir una escuela y vivienda en la Playa de Tasarte.','playaTasarte57','valle-tasarte',['playaEntrega57']]
+  ]){
+    hito(anio,0,titulo,nota,anio===1919?'juanRios bibiano':'juanRios','aldea',ref,fotoId,'Historia de la escuela');
+    Object.assign(archivo.hitos.at(-1),{historia:'aulaTasarte',otras});
+  }
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

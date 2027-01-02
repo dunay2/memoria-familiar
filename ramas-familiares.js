@@ -404,4 +404,54 @@
   }
   ordenarHitos();
   archivo.historias.unshift(archivo.historias.pop());
+
+  const registrosRios=[
+    ['volantes52','2 de enero de 1952','Cómo se elegía a un maestro volante','BOE n.º 2 · pág. 12 · artículos 2, 5 y 6','Se reservan plazas para hijos o huérfanos del Magisterio. Los maestros volantes cubrían ausencias de titulares y enseñaban a leer y escribir en las campañas de alfabetización.','https://www.boe.es/gazeta/dias/1952/01/02/pdfs/BOE-1952-2.pdf#page=4'],
+    ['solicitud54','10 de diciembre de 1954','Los dos documentos que acompañaban a la solicitud','BOE n.º 344 · pág. 8148 · apartado 3.º, letras b y m','La convocatoria exigía partida de nacimiento del Registro Civil y certificación de la condición de hijo o huérfano del Magisterio para acceder al turno reservado.','https://www.boe.es/gazeta/dias/1954/12/10/pdfs/BOE-1954-344.pdf#page=8'],
+    ['traslado54','10 de diciembre de 1954','Adónde se enviaban los expedientes','BOE n.º 344 · pág. 8149 · apartado 15','Se diferencian las plazas de hijos o huérfanos del Magisterio. Las normas disponen el envío al Ministerio de los expedientes y ejercicios de quienes figuran en la propuesta.','https://www.boe.es/gazeta/dias/1954/12/10/pdfs/BOE-1954-344.pdf#page=9'],
+    ['recibo55','10 de octubre de 1955','El Ministerio recibe los expedientes','BOE n.º 283 · pág. 6126 · orden de 30 de septiembre','La resolución que precede a la publicación de los resultados deja constancia de la remisión de los expedientes. No identifica qué carpetas se conservan hoy.','https://www.boe.es/gazeta/dias/1955/10/10/pdfs/BOE-1955-283.pdf#page=6'],
+    ['alumnosULPGC','Escuela Normal · 1853–1989','Los expedientes de la Escuela Normal','Archivo de la ULPGC · ES 35017 AULPGC / EN-3-3.5','Serie de expedientes de alumnado de la Escuela Normal. La descripción de conjunto no acredita que ninguno de los dos Juan estudiara allí.','https://archivo.ulpgc.es/index.php/en-3-5'],
+    ['fichasULPGC','Escuela Normal · alumnado','Las fichas de estudiantes','Archivo de la ULPGC · EN-3-3.1','Las fichas de alumnado se describen por separado de las de personal y pueden ayudar a distinguir dos generaciones.','https://archivo.ulpgc.es/index.php/en-3-1'],
+    ['licencia59','5 de junio de 1959','Requisitos para estudiar con licencia','BOE n.º 134 · págs. 8053–8054','La convocatoria de licencias de clase B exigía más de un año de servicios efectivos en propiedad al frente de una escuela nacional y una hoja de servicios certificada.','https://www.boe.es/gazeta/dias/1959/06/05/pdfs/BOE-1959-134.pdf#page=5'],
+    ['excombatienteRios','Las Palmas · catálogo del AHPLP','Otro expediente con el mismo nombre','Archivo Histórico Provincial de Las Palmas · 000016156/96','El catálogo describe un expediente de excombatiente bajo el nombre de Juan Ríos Martín. Sin lugar de nacimiento, parentesco ni profesión que lo identifiquen, esta entrada queda fuera de las biografías.','https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/1b8e958ec05b70000000000000001c8c']
+  ];
+  for(const [ref,fecha,titulo,origen,nota,url] of registrosRios){
+    const ficha=ref==='excombatienteRios'?'':ref==='licencia59'?'juanRios':'juanRios juanRioHijo';
+    documento(ref,'juanRios',ficha,'registro',fecha,titulo,origen,nota,url);
+  }
+  for(const [id,ref,pie] of [
+    ['volantes-1952-articulo-2','volantes52','El artículo 2 reserva plazas de maestros volantes para hijos o huérfanos del Magisterio.'],
+    ['volantes-1952-articulos-5-6','volantes52','A los volantes se les encargaban sustituciones y tareas de alfabetización.'],
+    ['volantes-1954-solicitud','solicitud54','La letra b menciona la partida de nacimiento expedida por el Registro Civil.'],
+    ['volantes-1954-filiacion','solicitud54','La letra m indica quién podía certificar que el aspirante era hijo del Magisterio.'],
+    ['volantes-1954-traslado-expedientes','traslado54','El procedimiento previsto para los expedientes y ejercicios de los opositores.'],
+    ['volantes-1955-traslado-ministerio','recibo55','La orden de 1955 confirma el envío de los expedientes al Ministerio.'],
+    ['licencia-1959-clase-b','licencia59','Entre los requisitos de la clase B se exigía más de un año en propiedad al frente de una escuela nacional.'],
+    ['licencia-1959-hoja-servicios','licencia59','El apartado 11 exige una hoja de servicios certificada por la Delegación Administrativa.'],
+    ['licencia-1959-caleta','juanGarachico','Un Juan Ríos Martín figura en La Caleta de Garachico con licencia para cursar segundo de Filosofía y Letras. No consta su filiación.']
+  ])recorteDeArchivo(id,ref,'juanRios',ref==='juanGarachico'||ref==='licencia59'?'juanRios':'juanRios juanRioHijo',pie,ref==='juanGarachico');
+  juan.parrafos.splice(15,0,
+    'Hay una forma de buscar al padre en los papeles del hijo. Para entrar en el turno de hijos del Magisterio había que acompañar la solicitud con una partida de nacimiento y una certificación. La oficina que la expedía debía conocer al progenitor que daba clase o había dado clase allí por última vez.',
+    'En 1955 el Ministerio dejó constancia de que se habían remitido los expedientes de los opositores. Si aún se conserva el del cuarto maestro volante de Las Palmas, la partida y la certificación podrían aclarar qué escuela atendía su padre. En la lista de 1958 la plaza definitiva aún no se leía. La escuela provisional la asignaba la comisión provincial.',
+    'En agosto de 1959 un maestro de La Caleta de Garachico pidió tiempo para cursar segundo de Filosofía y Letras. Se llamaba Juan Ríos Martín. Para obtener esa licencia había que acreditar más de un año al frente de una escuela en propiedad. En su expediente debía ir también una hoja de servicios.');
+  Object.assign(juan.piezas,{15:['volantes-1954-solicitud','volantes-1954-filiacion'],16:['volantes-1955-traslado-ministerio'],17:['licencia-1959-caleta']});
+  archivo.cotejos.splice(2,0,{
+    estado:'pendiente',titulo:'La partida de nacimiento del aspirante',
+    texto:'Los requisitos y el envío de expedientes están documentados. Falta localizar el expediente individual de la convocatoria de 1954 para saber si conserva la partida y la certificación. En el caso de Juan Antonio sería posible comprobar la fecha de 1934 y los nombres de sus padres.',
+    fuentes:['solicitud54','traslado54','recibo55','juan55','alumnosULPGC','fichasULPGC']
+  });
+  const cotejoSanMateo=archivo.cotejos.find(c=>c.titulo==='Garachico y San Mateo');
+  cotejoSanMateo.fuentes.unshift('licencia59');
+  cotejoSanMateo.texto='La solicitud de licencia de 1959 y la convocatoria de la escuela aneja de 1964 debían incluir sendas hojas de servicios. Podrían corresponder a maestros diferentes. El inventario de personal de la Escuela Normal abarca 1965.';
+  juan.acceso='solicitud54';
+
+  documento('cursoInspeccion72',dosIslas.id,'juanRioHijo','registro','5 de octubre de 1972','Los cursos de experiencia en la escuela','BOE · 5 de octubre de 1972 · pág. 17753 · apartado II',
+    'La convocatoria de Inspección exigía experiencia al frente de una escuela durante dos cursos escolares como mínimo. No especifica los centros en que trabajó Juan Antonio.','https://www.boe.es/boe/dias/1972/10/05/pdfs/A17753-17754.pdf#page=1');
+  documento('pruebasInspector74',dosIslas.id,'juanRioHijo','registro','26 de junio de 1974','El número 45 de las pruebas de Inspección','BOE · 26 de junio de 1974 · págs. 13187–13188',
+    'La lista de aprobados en las oposiciones a Inspección ordena los nombres por la puntuación obtenida. Juan Antonio Ríos Martín figura en el puesto 45 con 23,17 puntos.','https://www.boe.es/boe/dias/1974/06/26/pdfs/A13187-13188.pdf#page=2');
+  recorteDeArchivo('inspector-1972-experiencia','cursoInspeccion72',dosIslas.id,'juanRioHijo','El apartado II de la convocatoria distingue los requisitos de admisión por titulaciones.');
+  recorteDeArchivo('inspector-1974-pruebas','pruebasInspector74',dosIslas.id,'juanRioHijo','El encabezamiento de la lista de aprobados en las pruebas para acceder a la Inspección de Enseñanza Primaria.');
+  recorteDeArchivo('inspector-1974-nota','pruebasInspector74',dosIslas.id,'juanRioHijo','La fila 45 de junio de 1974. El nombre y el número son los mismos que en el nombramiento y su corrección de septiembre.');
+  dosIslas.parrafos[1]+=' Ya había ocupado el mismo puesto en la relación de aprobados de junio. Junto al nombre de Juan Antonio se leían los 23,17 puntos que obtuvo en las pruebas.';
+  dosIslas.piezas[1].unshift('inspector-1974-nota');
 }
