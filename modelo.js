@@ -240,6 +240,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       destinos.set('Francisco Ramírez González',null);
       if(!texto.includes('En el árbol,'))destinos.set('Francisco Ramos González',null);
     }
+    if(refs.includes('cajaPaco41')&&!propia)
+      locales({'Juan León Martín':null,'Francisco Ramos Barrionuevo':null,'Pedro Sánchez Ojeda':null,
+        'Gregorio León García':null,Juan:null,Bebito:'bebito','don Paco':'paco','Ana María':'ana'});
+    if(refs.includes('donPacoCalle')&&texto.includes('dos vecinos llamados'))
+      locales({'Francisco Ramos González':null,'Francisco Ramos Díaz':null});
     if(refs.includes('colegioEscuela54'))locales({'Juan J. Sosa Suárez':null,'Juan Sosa Suárez':null,'Francisco León Herrera':null,'Carmen Afonso Armas':null,'Federico Rodríguez Gil':null});
     if(refs.includes('gestores23') && refs.includes('teniente28'))destinos.set('Francisco Ramos León',null);
     if(refs.includes('bibianoTenerife45')&&/alcalde|comisión|embalses/i.test(texto))

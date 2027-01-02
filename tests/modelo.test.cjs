@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,95);
-assert.equal(a.hitos.length,171);
-assert.equal(Object.keys(a.fotos).length,221);
-assert.equal(Object.keys(a.fuentes).length,705);
-assert.equal(a.documentos.length,581);
-assert.equal(a.recortes.length,344);
+assert.equal(a.historias.length,97);
+assert.equal(a.hitos.length,176);
+assert.equal(Object.keys(a.fotos).length,232);
+assert.equal(Object.keys(a.fuentes).length,728);
+assert.equal(a.documentos.length,604);
+assert.equal(a.recortes.length,364);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }

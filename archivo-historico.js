@@ -2574,6 +2574,123 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   Object.assign(archivo.hitos.at(-1),{historia:becas.id,otras:['colegioDistancia54','javierPromocion']});
   hito(1958,0,'Los profesores piden clases de Magisterio','Cuatro docentes del Sagrado Corazón propusieron ampliar los estudios. El 7 de marzo se acordó estudiar su financiación.','javier','aldea','colegioClaustro58','colegio-claustro-1958','Contexto escolar');
   Object.assign(archivo.hitos.at(-1),{historia:becas.id,otras:['colegioMagisterio58','cursoMagisterio58']});
+
+  // El programa municipal identifica al alcalde a través de su esposa. Los
+  // asientos de otros gestores solo traen sus nombres y mantienen su reserva.
+  relato('abastosPaco','Las cuentas de don Paco','San Nicolás y Las Palmas · 1941–1944',
+    'juan-alcalde-la-aldea-1947','paco ana pedroO bebito','orquestas testimonio pozos47',[
+    'En la caja del Ayuntamiento había setenta y siete pesetas con treinta y cinco céntimos. Las contaron el 24 de febrero de 1941, el día en que Francisco Ramos León volvió a tomar posesión de la Alcaldía de San Nicolás. Antes de hacerse cargo de la administración, pidió la lista de quienes debían dinero al Ayuntamiento y de aquellos a quienes el Ayuntamiento debía pagar.',
+    'En casa lo llamaban don Paco. El cronista Francisco Suárez Moreno identifica al alcalde por el nombre de su mujer, Ana María Barrionuevo Roig, la profesora de música que había venido de La Habana. El libro de actas conserva el pequeño arqueo del día de su regreso al Ayuntamiento.',
+    'En junio se constituyó la comisión gestora. Juan León Martín fue elegido primer teniente de alcalde. Entre los vocales se lee Pedro Sánchez Ojeda, el nombre y los dos apellidos del hermano de Bibiano. En el margen del acta de julio de 1943 vuelven a aparecer los tres.',
+    'Ese verano les tocó organizar los seguros sociales de los trabajadores del campo. El 4 de julio la comisión nombró para ese trabajo a Francisco Ramos Barrionuevo, que ya había sido corresponsal local de la Obra Sindical de Previsión Social. En la familia de don Paco y Ana María había un Francisco Ramos Barrionuevo, Bebito. La página menciona el oficio del corresponsal y guarda silencio sobre quiénes eran sus padres.',
+    'Tres meses después, el 3 de octubre, el alcalde pidió que la gratificación se abonara a Gregorio León García. Era quien se había hecho cargo del trabajo. El acuerdo de julio y el de octubre cuentan dos momentos distintos de una misma historia.',
+    'Aquel día se discutió también qué hacer con los jornaleros que se habían quedado sin trabajo en la carretera. A propuesta de Juan León Martín, se encomendó al alcalde que viajase a Santa Cruz de Tenerife para exponer la situación al capitán general. Al pie del acuerdo se ven las dos firmas.',
+    'El verano siguiente fue Juan León Martín quien presidió la sesión del 2 de julio como alcalde accidental. Llevaba preparadas las cuentas de los viajes de don Paco a Las Palmas. Desde marzo de 1941 el alcalde se ocupaba también de los abastos del pueblo.',
+    'Quince o veinte días de cada mes los pasaba en la capital. Tenía que conseguir la mercancía y hacerla llegar a La Aldea. Los mayoristas pedían dinero por adelantado. Don Paco negociaba el crédito para poder retirar los pedidos pagando en el acto alrededor de la mitad.',
+    'Juan León Martín hizo la cuenta de los treinta y cuatro meses que iban de marzo de 1941 a diciembre de 1943. Calculó 550 pesetas al mes por viajes y estancia. Salían 18.700 pesetas. Descontó las 4.925 que don Paco había recibido en distintos pagos. Quedaban 13.775 pesetas que el delegado había adelantado de su bolsillo.',
+    'La corporación aceptó la propuesta por unanimidad. En el libro quedó escrita la cantidad que se reconocía a don Paco. La última hoja lleva la firma de Juan León Martín, el mismo que tres años antes había sido elegido primer teniente de alcalde.'
+  ]);
+  const abastos=historiaDe('abastosPaco');
+  const fondosPaco=paginasDeActas('abastosPaco',[
+    [35535,123,'paco-reintegro-1941','reintegroPaco41','paco','San Nicolás · 24 feb 1941','El regreso de Francisco Ramos León a la Alcaldía','El 24 de febrero el primer teniente de alcalde vuelve a la Alcaldía. Pide que le indiquen el estado de la administración.'],
+    [35535,124,'paco-caja-1941','cajaPaco41','paco','San Nicolás · 24 feb 1941','El dinero de la caja','Al hacer el recuento constan 77 pesetas y 35 céntimos en efectivo. El alcalde entrante figura con el nombre de Francisco Ramos León.'],
+    [35535,137,'paco-gestora-1941','gestoraPaco41','paco pedroO','San Nicolás · 8 jun 1941','Francisco Ramos León y la nueva gestora','En la relación de los gestores se lee Pedro Sánchez Ojeda. El acta da el cargo y los apellidos, pero omite su filiación.',porIdentificar],
+    [35535,138,'paco-teniente-1941','tenientePaco41','paco','San Nicolás · 8 jun 1941','Juan León Martín, primer teniente de alcalde','La nueva comisión eligió por unanimidad al teniente de alcalde y al síndico.'],
+    [35535,252,'paco-pedro-sanchez-1943','julioPaco43','paco pedroO','San Nicolás · 4 jul 1943','Tres nombres al margen de la sesión de julio','Francisco Ramos León preside la comisión. Juan León Martín encabeza a los gestores y Pedro Sánchez Ojeda cierra la lista.',porIdentificar],
+    [35535,254,'ramos-prevision-1943','ramosSeguro43','paco bebito','San Nicolás · 4 jul 1943','El corresponsal de la Obra Sindical de Previsión Social','Figura el nombre completo de Francisco Ramos Barrionuevo. La similitud con el nombre del hijo de don Paco abre una pregunta sobre la ocupación de Bebito.',porIdentificar],
+    [35535,267,'paco-octubre-1943','octubrePaco43','paco pedroO','San Nicolás · 3 oct 1943','La sesión del 3 de octubre','Francisco Ramos León preside la sesión. La nómina de gestores vuelve a incluir a Juan León Martín y Pedro Sánchez Ojeda.',porIdentificar],
+    [35535,268,'ramos-relevo-1943','relevoSeguro43','paco bebito','San Nicolás · 3 oct 1943','Quién se hizo cargo de los seguros agrícolas','El alcalde recuerda el nombramiento de julio de Francisco Ramos Barrionuevo para el régimen especial de seguros sociales en la agricultura.',porIdentificar],
+    [35535,269,'paco-falta-trabajo-1943','carreteraParada43','paco','San Nicolás · 3 oct 1943','La carretera se queda sin trabajo','El gestor Juan León Martín expone la situación de los obreros ante la paralización de los trabajos de la carretera.'],
+    [35535,270,'paco-santa-cruz-1943','viajePaco43','paco','San Nicolás · 3 oct 1943','Una audiencia en Santa Cruz de Tenerife','El pleno encarga a Francisco Ramos León solicitar la intervención del capitán general. El acuerdo incluye otras necesidades, entre ellas un embalse.'],
+    [35535,315,'abastos-titular-1944','abastosJulio44','paco','San Nicolás · 2 jul 1944','Una sesión presidida por Juan León Martín','El alcalde accidental abre la sesión del domingo 2 de julio de 1944.'],
+    [35535,316,'abastos-quince-dias-1944','abastosCapital44','paco','San Nicolás · 2 jul 1944','Entre quince y veinte días en Las Palmas','El delegado compraba los artículos, organizaba el envío y negociaba el crédito de los mayoristas. El acuerdo explica por qué las estancias eran tan largas.'],
+    [35535,317,'abastos-meses-1944','abastosMeses44','paco','San Nicolás · 2 jul 1944','Treinta y cuatro meses de gestión','Francisco Ramos León ejerció como delegado sin remuneración. Aquí se delimita el periodo que se liquida, de marzo de 1941 a diciembre de 1943.'],
+    [35535,318,'abastos-cuentas-1944','abastosCuentas44','paco','San Nicolás · 2 jul 1944','La cuenta de las 13.775 pesetas','El acta propone una compensación de 550 pesetas al mes. A las 18.700 pesetas resultantes se restan 4.925 ya entregadas.'],
+    [35535,319,'abastos-votacion-1944','abastosAcuerdo44','paco','San Nicolás · 2 jul 1944','Se aprueba el reintegro','Los vocales respaldan por unanimidad la propuesta de compensar los gastos del delegado de Abastecimientos. El acta documenta el acuerdo de pago.'],
+    [35535,320,'abastos-votos-1944','abastosFirma44','paco','San Nicolás · 2 jul 1944','El cierre de la sesión','La decisión pasa a votación y, al terminar la sesión, firman el alcalde accidental y los vocales.']
+  ]);
+  otroDetalle(fondosPaco.relevoSeguro43,'ramos-gratificacion-1943','La gratificación se propone para Gregorio León García, que había asumido el trabajo.');
+  otroDetalle(fondosPaco.viajePaco43,'paco-firmas-1943','A la derecha, la firma de Juan León Martín junto a la rúbrica del alcalde.');
+  enPortada(abastos,fondosPaco.cajaPaco41,'El dinero que encontró don Paco en la caja','24 de febrero de 1941','Folio 118');
+  recorteEnAlbum(fondosPaco.abastosCuentas44,abastos.id,'Las cuentas de los abastos','2 de julio de 1944','Folio 312');
+  abastos.acceso='abastosCapital44';
+  abastos.juntoAlParrafo={2:'juan-alcalde-la-aldea-1947'};
+  abastos.piezas={1:['paco-reintegro-1941'],2:['paco-gestora-1941','paco-teniente-1941'],3:['paco-pedro-sanchez-1943','ramos-prevision-1943'],4:['paco-octubre-1943','ramos-relevo-1943','ramos-gratificacion-1943'],5:['paco-falta-trabajo-1943','paco-santa-cruz-1943','paco-firmas-1943'],6:['abastos-titular-1944'],7:['abastos-quince-dias-1944'],8:['abastos-meses-1944','abastos-cuentas-1944'],9:['abastos-votacion-1944','abastos-votos-1944']};
+  P.paco.biografia+=' Desde marzo de 1941 se ocupó de abastecer a La Aldea. El Ayuntamiento dejó escrito que pasaba entre quince y veinte días al mes en Las Palmas para comprar la mercancía y organizar su envío.';
+  const donPacoCalle=historiaDe('callePaco');
+  donPacoCalle.parrafos[5]='Volvió a La Aldea con Ana María Barrionuevo Roig y sus tres hijos mayores. Allí presidió La Sociedad. En el programa de las fiestas de 2025, el cronista identifica al alcalde don Paco Ramos como marido de la profesora de música Ana María Barrionuevo Roig. Las actas de 1941 y 1944 dan el nombre completo del alcalde, Francisco Ramos León.';
+  donPacoCalle.fuentes.push('reintegroPaco41','abastosMeses44');
+  for(const id of ['callePaco','gestora36','planoBibiano','regreso'])vincularHistoria(id,[abastos.id]);
+  vincularHistoria(abastos.id,['callePaco','gestora36','planoBibiano','regreso']);
+  for(const [anio,tit,pie,ref,otras,fotoId] of [
+    [1941,'El arqueo de don Paco','El 24 de febrero, al volver a la Alcaldía, Francisco Ramos León recibió 77,35 pesetas en efectivo.','cajaPaco41',['reintegroPaco41','orquestas'],'paco-caja-1941'],
+    [1943,'Los jornaleros de la carretera','El 3 de octubre se pidió al alcalde que viajase a Tenerife para explicar la situación de los obreros de la carretera.','viajePaco43',['carreteraParada43','octubrePaco43'],'epoca11'],
+    [1944,'Los viajes del delegado de Abastecimientos','El Ayuntamiento acordó compensar los gastos de los viajes de don Paco a Las Palmas entre 1941 y 1943.','abastosCuentas44',['abastosCapital44','abastosAcuerdo44'],'abastos-cuentas-1944']
+  ]){
+    hito(anio,0,tit,pie,'paco','aldea',ref,fotoId,'Documento');
+    Object.assign(archivo.hitos.at(-1),{historia:abastos.id,otras});
+  }
+
+  relato('camionTasarte','El camión que llegó por mar','De La Aldea a Mogán · 1925–1957',
+    'dodge-tasarte-1950 veneguera-platanos-1925 veneguera-camioneta-1930 camino-juncal-linagua veneguera-barco tasartico-1954 tasarte-cruz-1954 guy-veneguera',
+    'paco juanRios','tasarteMemoria orquestas',[
+    'En la matrícula se lee GC-3020. Un perro se ha sentado delante del radiador. A su lado, cinco personas posan con el Dodge de Juan Julián Ramírez. El primer vehículo que llegó a Tasarte, en 1950, tuvo que desembarcar en una playa de piedras.',
+    'Un cuarto de siglo antes, en Veneguera, un fotógrafo se había acercado hasta la misma orilla. Unos hombres caminaban dentro del agua con las cajas de plátanos al hombro. Esperaba una lancha. El barco en el que iba a viajar la fruta no podía acercarse tanto a tierra.',
+    'En los valles había vehículos mucho antes de que estuvieran unidos por carretera. El álbum de David J. Leacock guarda una camioneta en Veneguera hacia 1930. Para ir de un valle a otro por tierra se seguían usando los caminos de herradura.',
+    'Por mar viajaban también las cosechas de Tasarte y Tasartico. Son los dos nombres que recuerda Diego al hablar de las escuelas donde pudo enseñar su abuelo paterno, Juan Ríos Martín. En los papeles de la época, la escuela del pueblo de Tasarte y el solar para construir otra en la playa aparecen en expedientes distintos.',
+    'La Comunidad de Veneguera tenía su propio barco, el Veneguera. La motonave sacaba los productos del valle y hacía viajes comerciales entre Canarias y la costa de África. En tierra, las obras de la carretera se acercaban a su fin.',
+    'El jueves 30 de septiembre de 1954, a las tres de la tarde, la comitiva salió del cruce de La Ladera. Con el gobernador civil y el presidente del Cabildo iba Francisco Ramos León, el alcalde de La Aldea y hermano de Faustina. Se inauguraba el tramo de la C-810 que llegaba hasta Mogán.',
+    'Al pasar por la degollada de Tasartico, los vecinos salieron a pedir un enlace que bajara hasta sus casas. Los de Tasarte se habían preparado. En La Era Grande tendieron una cinta que obligó a los coches a detenerse. La nueva carretera pasaba por lo alto y a ellos les faltaba la bajada.',
+    'En la fotografía de la degollada de Tasarte todavía se ve la cruz junto al paso. Allí descansaban los cortejos fúnebres. Los enlaces con los valles se abrieron en los años siguientes, entre 1955 y 1957, con pendientes fuertes y curvas muy cerradas.',
+    'El camión número 23 de la flota de Quintana y Veneguera ocupaba casi todo el ancho de la pista. En la última foto está vencido sobre un costado. Entre los hombres que han acudido a ayudar y la caja del camión apenas queda sitio para pasar.'
+  ]);
+  const camion=historiaDe('camionTasarte');
+  const revistaCarretera='Francisco Suárez Moreno y Claudio Moreno Medina · El Pajar, n.º 37 · diciembre de 2023 · pág. ';
+  const carreteraBase='https://veda.bbtk.ull.es/pdf.raw?lang=es&page=';
+  for(const [pagina,ref,tit,pie,lugar] of [
+    [164,'carrIntroduccion','Cómo se comunicaban los tres valles','Introducción al estudio de la C-810. La primera fotografía muestra una camioneta en Veneguera hacia 1930.','Veneguera'],
+    [165,'carrJuncal','Un camino de herradura en Linagua','La imagen del camino de El Juncal permite apreciar la anchura del paso y el trabajo de la piedra.','Linagua'],
+    [168,'carrMar','De la playa a la cubierta','Las dos fotografías muestran formas de embarcar la cosecha de Veneguera con unos veinticinco años de diferencia.','Veneguera'],
+    [171,'carrCruces','Las dos degolladas en 1954','Las fotos 9 y 10 permiten distinguir los cruces de Tasartico y Tasarte. Los autores explican cuándo se abrieron los ramales de acceso a los núcleos del interior.','Tasartico y Tasarte'],
+    [172,'carrCamiones','El Dodge de Juan Julián Ramírez y el camión de Veneguera','El pie de la foto 11 identifica el vehículo por la matrícula, da el nombre del propietario y fecha la llegada a Tasarte en 1950. La imagen 12 muestra un accidente en la carretera.','Tasarte y Veneguera']
+  ])documento(ref,camion.id,'paco juanRios','foto',lugar,tit,revistaCarretera+pagina+' · Hemeroteca ULL',pie,carreteraBase+pagina+'&query=id%3A0005998359&view=hemeroteca');
+  const fotosCamino=[
+    ['veneguera-camioneta-1930','carrIntroduccion','164 · fig. 1','Una camioneta en Veneguera','Hacia 1930','Álbum de David J. Leacock','Un grupo posa junto a la camioneta. Todavía faltaban más de veinte años para la apertura de la carretera entre La Aldea y Mogán.'],
+    ['camino-juncal-linagua','carrJuncal','165 · fig. 2','De El Juncal a La Aldea por Linagua','Sin fecha','Archivo de Francisco Suárez Moreno y Claudio Moreno Medina','El camino por Pajonales y Linagua salva un desnivel entre rocas con tramos empedrados.','Del lugar'],
+    ['veneguera-platanos-1925','carrMar','168 · fig. 5','Los huacales de plátanos, a hombros','Hacia 1925','Álbum de Charles Fenoulhet · familia Rodríguez Mendoza','Desde la costa de Veneguera, los hombres llevan las cajas hasta la lancha. La lancha acercaba la carga al barco que esperaba mar adentro.'],
+    ['veneguera-barco','carrMar','168 · fig. 6','La motonave Veneguera','Hacia 1950–1955','Archivo del Ayuntamiento de Mogán','El barco de 65 toneladas de la Comunidad de Veneguera transportaba la producción agrícola del valle.'],
+    ['tasartico-1954','carrCruces','171 · fig. 9','El cartel de la degollada de Tasartico','1954','Archivo de Fotografía Histórica de Canarias · FEDAC','En este cruce coincidían sendas de pastores, peatones y trabajadores del monte. En la fotografía se distingue el cartel de la degollada.'],
+    ['tasarte-cruz-1954','carrCruces','171 · fig. 10','La cruz de la degollada de Tasarte','1954','Archivo de Fotografía Histórica de Canarias · FEDAC','El camino de Tasarte y el que subía al pinar se encontraban aquí. Al borde de la nueva carretera quedó la cruz donde descansaban los cortejos.'],
+    ['dodge-tasarte-1950','carrCamiones','172 · fig. 11','El Dodge de Juan Julián Ramírez','1950','Archivo de la familia Ramírez · Tasarte','La familia Ramírez conservó esta fotografía del GC-3020. El pie de la revista cuenta que el primer vehículo de Tasarte llegó por la playa.'],
+    ['guy-veneguera','carrCamiones','172 · fig. 12','El camión número 23 en la C-810','Sin fecha','Archivo del autor · El Pajar','El camión de la marca Guy, de la flota de Quintana y Veneguera, quedó inclinado sobre la cuneta.']
+  ];
+  for(const [id,ref,pag,tit,fecha,autor,nota,tipo] of fotosCamino)
+    imagenPublicada(id+'.jpg',ref,'Pág. '+pag,camion.id,tit,fecha,autor,nota,tipo);
+  camion.juntoAlParrafo={2:'veneguera-camioneta-1930',3:'camino-juncal-linagua',4:'veneguera-barco',6:'tasartico-1954',7:'tasarte-cruz-1954',8:'guy-veneguera'};
+  const inauguracion=prensaAbierta(camion.id,[
+    ['0005998359',170,'paco-mogan-1954','carrPaco54','paco juanRios','La Ladera · 30 sep 1954','Don Paco en el cruce de La Ladera',revistaCarretera+'170','Los autores identifican al alcalde Francisco Ramos León en la inauguración. En la columna siguiente cuentan cómo los vecinos de Tasarte detuvieron a la comitiva.']
+  ]);
+  camion.acceso='carrCamiones';
+  camion.piezas={5:['paco-mogan-1954']};
+  recorteEnAlbum(inauguracion.carrPaco54,camion.id,'La salida de La Ladera','30 de septiembre de 1954','El Pajar · pág. 170');
+  historiaDe('aulaTasarte').fuentes.push('carrCruces','carrCamiones');
+  camion.fuentes.push('dosAulas52','playaTasarte57');
+  donPacoCalle.fuentes.push('carrPaco54');
+  for(const id of ['tasartico-1954','tasarte-cruz-1954','dodge-tasarte-1950'])P.juanRios.fotos.push(id);
+  P.paco.fotos.push(...fotosCamino.map(([id])=>id));
+  P.paco.biografia+=' El 30 de septiembre de 1954 acompañó a la comitiva que inauguró la carretera de La Aldea a Mogán desde el cruce de La Ladera.';
+  for(const id of ['aulaTasarte','callePaco','abastosPaco','cartero','linagua'])vincularHistoria(id,[camion.id]);
+  vincularHistoria(camion.id,['callePaco','abastosPaco','aulaTasarte','cartero','linagua']);
+  hito(1950,0,'El primer vehículo de Tasarte','El Dodge de Juan Julián Ramírez llegó por mar. La imagen del camión se conserva en el álbum de la familia Ramírez.','juanRios','aldea','carrCamiones','dodge-tasarte-1950','Contexto histórico');
+  Object.assign(archivo.hitos.at(-1),{historia:camion.id,otras:['carrMar']});
+  hito(1954,0,'Don Paco y la carretera a Mogán','El alcalde salió de La Ladera con la comitiva. En Tasartico y en Tasarte los vecinos pidieron abrir las bajadas a los pueblos.','paco','aldea','carrPaco54','tasartico-1954','Documento');
+  Object.assign(archivo.hitos.at(-1),{historia:camion.id,otras:['carrCruces','orquestas']});
+
+  const cuervoPaco=prensaAbierta('callePaco',[
+    ['0005995130',120,'paco-cuervo-zamora','cuervoPaco','paco','Guguy · tradición oral','El cuervo de Zamora y el alcalde','Alumnado del IES San Nicolás de Tolentino · Siete historias de antes · El Pajar, n.º 11 · marzo de 2002 · pág. 120','Carmen Ramos contó la leyenda al alumnado de segundo de ESO. En su relato llama alcalde a don Paco Ramos y sitúa el episodio a comienzos del siglo XX, sin precisar el año.',true]
+  ]);
+  donPacoCalle.parrafos.push('Hay un don Paco Ramos que también se cuela en los cuentos de Los Espinos. Carmen Ramos contó a los escolares del instituto que, en Guguy, un cuervo custodiaba el dinero de un inglés. Un día salieron varios vecinos, con el alcalde entre ellos, dispuestos a acabar con el animal. El día estaba en calma hasta que un remolino levantó las aulagas. Volvieron todos a La Aldea sin disparar un tiro. Así quedó la leyenda en la revista que la publicó en 2002.');
+  donPacoCalle.piezas={[donPacoCalle.parrafos.length-1]:[cuervoPaco.cuervoPaco.fichero]};
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
