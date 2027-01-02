@@ -8,6 +8,17 @@ const {a,g,graph} = vm.runInNewContext([read('data.js'),read('historias.js'),rea
 const ids = Object.keys(a.personas);
 const portadas=vm.runInNewContext(read('portada.js')+'\nportadas');
 assert.equal(new Set(portadas.map(p=>p[0])).size,portadas.length);
+const rotar=vm.runInNewContext(read('portada.js')+'\nportadasPara');
+for(const [id,foto] of Object.entries({
+  carmenAP:'bahia',carmenRios:'cheltenham-lansdown-1961',lolaRios:'gloucester-docks-1973',
+  juanRios:'valle-tasarte',bibiano:'magisterio-aldea',carmela:'cambulloneros-puerto-luz',
+  faustina:'casa-columnas-fachada',juanS:'imperio',javier:'javier-colegio-1959'
+})){
+  const carrusel=rotar(id,a.historias);
+  assert.equal(carrusel[0][0],foto,id);
+  assert.deepEqual(new Set(carrusel.map(c=>c[0])),new Set(portadas.map(c=>c[0])));
+}
+assert.equal(rotar('carmenAP',a.historias)[0][0],'bahia');
 for(const [foto,relato,pie] of portadas){
   assert.ok(a.fotos[foto]&&pie);
   assert.ok(a.historias.find(h=>h.id===relato)?.fotos.includes(foto),foto+' → '+relato);

@@ -186,7 +186,7 @@ function change(next,detail=false,anterior=null) {
     else $('#list .on')?.scrollIntoView({block:'nearest'});
   }else render();
   if(compact()&&detail)$('#sheet').scrollIntoView({block:'start'});
-  else if(!sameTree||(compact()&&!nivelesRama(state.r).size))window.scrollTo(0,0);
+  else if(!sameTree)window.scrollTo(0,0);
 }
 function destinoFicha(id) {
   if(state.raiz&&dibujarAncestros(state.raiz,g,false,false,state.limite||Infinity).nodos.some(n=>n.id===id))
@@ -269,7 +269,7 @@ function render() {
   }[v];
   $('#recientes').hidden=v!=='arbol';
   if(v==='arbol')historiasParaFicha(id);
-  disponerPortada(v==='arbol');
+  if(v!=='arbol')disponerPortada(false);
   $('#actions').innerHTML='';
   if(v==='arbol'){
     if(state.raiz){
@@ -638,9 +638,10 @@ function buildGraph(continuar) {
   }
   world.onfocusin=e=>{if(e.target.matches('button:focus-visible'))surface.asomar(e.target)};
   syncTree();
-  if(!state.raiz&&(state.r==='general'||vistasFamilia[state.r])&&abiertas.size&&compact()&&!expanded){
+  if(compact()&&!expanded){
     const ficha=$('#ficha-seleccionada')||document.createElement('button');
     ficha.id='ficha-seleccionada';ficha.className='inline';ficha.textContent='Ver ficha';
+    ficha.setAttribute('aria-label','Ver ficha de '+g.nombreVisible(state.id));
     ficha.onclick=()=>$('#sheet').scrollIntoView({block:'start'});
     if(!ficha.isConnected)($('#focus')||$('.arbol .canvas-top>button')).after(ficha);
   }else $('#ficha-seleccionada')?.remove();
@@ -668,6 +669,7 @@ function historiasParaFicha(id){
     <div class="seleccion-recientes">${seleccion.map(storyButton).join('')}</div>`;
 }
 function syncTree(){
+  disponerPortada(true,state.id);
   historiasParaFicha(state.id);
   const titulo=$('#page-title');
   const familia=g.tituloFamilia(state.id);
@@ -1376,7 +1378,9 @@ document.addEventListener('click',e=>{
   if(d.branch)return branch(d.branch);
   if(d.person){
     const fromGraph=!!b.closest('#graph');
-    if(fromGraph&&(expanded||nivelesRama(state.r).size))return pick(d.person,false,true);
+    // Un toque selecciona sin salir del gráfico. Para leer, usar Ver ficha
+    // o tocar de nuevo a la persona seleccionada.
+    if(fromGraph)return pick(d.person,!expanded&&state.id===d.person,true);
     return pick(d.person,true,fromGraph);
   }
   if(d.tab){

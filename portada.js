@@ -19,12 +19,44 @@ const portadas=[
   ['playa04','oliver','Las Canteras y el Oliver','51%'],
   ['charca','pianos','Los músicos de La Aldea','54%'],
   ['ingles8','muelle','El antiguo muelle','46%'],
-  ['javier-colegio-1959','javier','La primera promoción, 1959','34%']
+  ['javier-colegio-1959','javier','La primera promoción, 1959','34%'],
+  ['banda-1963','bandaCalle','La banda, 1963','48%'],
+  ['calle-juan-rejon','isletaCarmen','Guaguas en La Isleta','68%'],
+  ['bahia','isletaCarmen','Puerto de La Luz, 1920','49%'],
+  ['isleta-obras-1920','callesIsleta','La Isleta, 1920–1925','45%'],
+  ['cheltenham-lansdown-1961','pistasInglesas','Cheltenham, 1961','55%'],
+  ['gloucester-docks-1973','pistasInglesas','Gloucester, 1973','51%'],
+  ['oxford-street-1966','ochoRios','Londres, 1966','55%'],
+  ['pendennis-castle','salidasInglaterra','El Pendennis Castle','50%'],
+  ['cambulloneros-puerto-luz','carmela','El cambullón','60%'],
+  ['imperio','futbolJavier','El equipo Imperio','43%'],
+  ['moya','leonLlarena','La iglesia de Moya','45%'],
+  ['carnaval-cencerras','carnaval','El carnaval en La Aldea','47%'],
+  ['rama-banda-1959','subidaRama','La Rama, hacia 1959','50%'],
+  ['dodge-tasarte-1950','camionTasarte','Tasarte, 1950','46%']
 ];
+
+// El primer enlace de cada visita tiene relación con la ficha. Las demás
+// fotos de esos relatos se recorren antes de saltar al resto de la colección.
+function portadasPara(id,relatos){
+  const destacadas={
+    bibiano:'magisterio-aldea',faustina:'casa-columnas-fachada',paco:'epoca11',ramos:'magisterio-aldea',
+    juanRios:'valle-tasarte',piedadM:'oxford-street-1966',juanRioHijo:'oxford-street-1966',
+    piede:'cheltenham-lansdown-1961',carmenRios:'cheltenham-lansdown-1961',lolaRios:'gloucester-docks-1973',
+    diego:'istmo',hermanoE:'oxford-street-1966',alberto:'playa04',ana:'banda-1963',nestor:'banda-1963',
+    javier:'javier-colegio-1959',juanS:'imperio',marcos:'carnaval-cencerras',
+    carmela:'cambulloneros-puerto-luz',padreC:'cambulloneros-puerto-luz',asuncionPR:'calle-juan-rejon',
+    carmenAP:'bahia',andresAM:'bahia'
+  };
+  const temas=new Set(relatos.filter(h=>h.personas.includes(id)).map(h=>h.id));
+  const peso=([foto,h])=>temas.has(h)?(foto===destacadas[id]?0:1):2;
+  return portadas.slice().sort((a,b)=>peso(a)-peso(b));
+}
 
 function crearPortada(){
   const clave='memoria-familiar.pausa';
   const movimiento=matchMedia('(prefers-reduced-motion: reduce)');
+  let recorrido=portadas, persona;
   let pausada=movimiento.matches, posicion=0, temporizador, anterior, fotoActual;
   try{pausada ||= sessionStorage.getItem(clave)==='1'}catch{}
   const contenedor=document.createElement('section');
@@ -53,7 +85,7 @@ function crearPortada(){
   function mostrar(paso=0,manual=false){
     clearTimeout(temporizador);
     posicion=(posicion+paso+portadas.length)%portadas.length;
-    const [foto,relato,pie,encuadre]=portadas[posicion];
+    const [foto,relato,pie,encuadre]=recorrido[posicion];
     const titulo=stories.find(r=>r.id===relato).titulo;
     const nueva=new Image();
     fotoActual=nueva;
@@ -107,9 +139,17 @@ function crearPortada(){
   const dialogo=document.querySelector('dialog');
   new MutationObserver(programar).observe(dialogo,{attributes:true,attributeFilter:['open']});
   estadoPausa();
-  return function disponer(activa){
+  return function disponer(activa,id){
     if(!activa){contenedor.remove();clearTimeout(temporizador);return}
     if(!contenedor.isConnected)document.getElementById('actions').before(contenedor);
+    if(persona!==id){
+      const nuevo=portadasPara(id,stories);
+      const conservar=fotoActual&&recorrido[posicion][0]===nuevo[0][0];
+      persona=id;
+      recorrido=nuevo;
+      posicion=0;
+      if(!conservar){mostrar();return}
+    }
     if(!fotoActual)mostrar();else programar();
   };
 }

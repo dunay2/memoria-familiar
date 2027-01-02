@@ -47,7 +47,7 @@ El oficio de María Magdalena y los apodos de las dos hermanas proceden de testi
 
 [Diego y Raquel](https://dunay2.github.io/memoria-familiar/#arbol/raquel/hijasDiego) aparecen junto a sus dos hijas por confirmación de Diego. El botón de cierre junto a la identidad recupera la vista anterior a la selección. Los relatos reúnen las notas documentales en su apartado de fuentes.
 
-En la cabecera del árbol, diez imágenes del archivo enlazan con sus historias. El carrusel cambia cada nueve segundos. Se detiene al leer una foto con el puntero o el teclado, al abrir un diálogo o al salir de la pestaña. También se puede pausar manualmente y empieza en pausa si el dispositivo pide reducir el movimiento.
+En la cabecera del árbol, la primera imagen da prioridad a un relato relacionado con la persona elegida. Por ejemplo, [Lola](https://dunay2.github.io/memoria-familiar/#arbol/lolaRios/riosMartin) abre los muelles de Gloucester y [Carmen](https://dunay2.github.io/memoria-familiar/#arbol/carmenRios/riosMartin) el tren de Cheltenham. Ambas fotografías ilustran [las tres pistas inglesas](https://dunay2.github.io/memoria-familiar/#historias/pistasInglesas). El carrusel cambia cada nueve segundos. Se detiene al leer una foto con el puntero o el teclado, al abrir un diálogo o al salir de la pestaña. También se puede pausar manualmente y empieza en pausa si el dispositivo pide reducir el movimiento.
 
 El título del árbol sigue a la persona seleccionada. El [jinete del Andén Verde](https://dunay2.github.io/memoria-familiar/#anden), el retrato de Miguel León Martín y las fotografías de la promoción de Javier de 1959 y 2024 se conservan en el catálogo, con el crédito y la publicación de procedencia en cada ampliación.
 
@@ -68,6 +68,10 @@ Los recortes se pueden leer en la propia web, con un control de tamaño y acceso
 ## Buscar en las historias
 
 El índice busca por nombres, apodos, lugares, fechas, pies de foto y fuentes. Da prioridad a las palabras que aparecen juntas en un mismo pasaje. Se puede combinar [Lola con Inglaterra](https://dunay2.github.io/memoria-familiar/#historias/pistasInglesas/Lola%20Inglaterra) o [Tasarte con 1952](https://dunay2.github.io/memoria-familiar/#historias/aulaTasarte/Tasarte%201952).
+
+En móvil, toca un nombre para seleccionarlo sin salir del árbol. Usa **Ver ficha** o vuelve a tocarlo para leer la biografía. Los botones de rama abren y cierran cada grupo por separado.
+
+[Los Auyanet Padrón](https://dunay2.github.io/memoria-familiar/#arbol/carmenAP/auyanet) forman una rama en estudio. El padrón de 1920 documenta un matrimonio y nueve hijos. [Las dos Asunciones y la guagua](https://dunay2.github.io/memoria-familiar/#historias/isletaCarmen) permite cotejar sus nombres con el padrón anterior y la prensa. Se conserva aparte la posible conexión con Carmen González Auyanet.
 
 En el móvil, **Índice** abre la búsqueda. Intro lleva al primer resultado. Al abrir un relato de la selección, las flechas recorren solo esos resultados. El enlace conserva la consulta. Con Escape en el campo o el botón de borrar se recupera el índice completo.
 
