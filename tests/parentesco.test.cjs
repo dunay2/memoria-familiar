@@ -114,7 +114,10 @@ for(const id of ['cristinaIsa','isabel','silviaIsa']){
 comprobar('daniIsa','chari','Abuela materna','daniIsa/isabel/chari');
 comprobar('anaMari','javier','Primo','anaMari/javier');
 comprobar('javier','anaMari','Prima','javier/anaMari');
-comprobar('diego','isabel','Parentesco indirecto','diego/anaMari/javier/isabel');
+for(const hijo of ['diego','daniel'])for(const hija of ['isabel','cristinaIsa','silviaIsa']){
+  comprobar(hijo,hija,'Hijos de primos · Grado por determinar',hijo+'/anaMari/javier/'+hija);
+  comprobar(hija,hijo,'Hijos de primos · Grado por determinar',hija+'/javier/anaMari/'+hijo);
+}
 assert.equal(comparar('diego','isabel').caminos[0].pasos[1].fuente,'futbolJavier');
 comprobar('joseLL','pedroLL','Hermano','joseLL/pedroLL');
 for(const a of ['pedroLL','joseLL'])for(const b of ['juan','magdalena','javier','joseLeonP']){

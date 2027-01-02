@@ -1721,4 +1721,39 @@
     pistasGB.fotos.push(id);
   }
   pistasGB.serieFotos={titulo:'En las calles de las dos ciudades',posicion:7,fechas:['Abril de 1971','1972','1976'],fotos:vistasGlos.map(v=>v[0])};
+  // El testimonio identifica a los primos. Ninguna de sus cuatro líneas
+  // ascendentes se usa como antepasado común sin una filiación.
+  const dosCasas={
+    id:'puenteIsa',titulo:'¿Por dónde eran primos Ana María y Javier?',fecha:'De Diego a Isa · La Aldea',
+    fotos:['javier-colegio-1959','jose-banco-bilbao'],juntoAlParrafo:{2:'javier-colegio-1959',4:'jose-banco-bilbao'},
+    personas:['anaMari','javier','diego','isabel','juanS','bibiano','faustina','joseLeonP','luisaSosa','magdalena','ramos','juan','alcalde','padreLeon','marina'],
+    fuentes:['futbolJavier','hijosRios','ramaIsabel','seis','padresJavier','madreIsa','javierColegio','contabilidad','bancoBilbao','familia','tierras','leonFamilia','magdalenaFS','bodaCanonica89','librosAldea','archivoAPSNT'],
+    esquema:{titulo:'Dos ramas de La Aldea',columnas:true,portada:['diego','isabel'],
+      ramas:[['Diego e Isa','diego','isabel'],['Madre y padre','anaMari','javier'],['Abuelos maternos de Diego','bibiano','faustina'],['Abuelos paternos de Isa','joseLeonP','luisaSosa']]},
+    parrafos:[
+      'De joven, Javier León Sosa jugaba al fútbol con Juan Sánchez Ramos. Juan era el tío de Diego. Javier, el padre de Isa. Diego recuerda que su madre, Ana María Sánchez Ramos, y Javier eran primos. ¿En qué casa se juntan las dos familias?',
+      'A un lado están los padres de Ana María y de Juan, Bibiano Sánchez Ojeda y Faustina Ramos León. Al otro, los de Javier, José León del Pino y Luisa Sosa Suárez. El apellido León asoma una vez a cada lado. En casa de Faustina venía de su madre, María Magdalena León Llarena. En casa de Javier venía de su padre.',
+      'A Javier podemos verlo en una foto de colegio de 1959. Volvió a reunirse con sus compañeros en 2024. Entre esas dos instantáneas pasaron sesenta y cinco años. De aquellos partidos con Juan nos queda el recuerdo de Diego.',
+      'Hay otra pareja de primos en esta historia. El cura Juan León Llarena era hermano de María Magdalena. El historiador Ángel García García lo identifica como primo del alcalde José León Martín. Conviene fijarse en ese último apellido. El abuelo de Isa era José León del Pino.',
+      'En un libro sobre la enseñanza en La Aldea, Francisco Suárez Moreno reúne en un mismo párrafo al abuelo de Isa, que daba clases de Contabilidad, y a Marinita, que enseñaba costura. A José se le puede seguir también en las cuentas del Banco de Bilbao. En 1958 su zona de cobro abarcaba La Aldea y Mogán.',
+      'Diego recuerda a otro primo de la familia, Miguelito León Martín, el de los helados. Miguelito y Faustina eran primos. Para enlazar a Javier con alguno de ellos falta saber de qué casa venían José y Luisa.',
+      'Una fecha da una primera pista. El árbol colaborativo sitúa la boda de María Magdalena León Llarena y Francisco Ramos Díaz el 18 de mayo de 1892. En un acta de la época podían quedar escritos los nombres, los dos apellidos y el pueblo de origen de cada padre y cada madre.',
+      'En la otra rama buscamos los mismos cuatro nombres en los documentos de José León del Pino y Luisa Sosa Suárez. Si se conserva el nacimiento de Javier con sus cuatro abuelos, una sola inscripción podría devolverlos a la historia de Isa.'
+    ],nota:'',relacionados:['futbolJavier','cuentas','leonLlarena','mesaCenso','antesRamos']
+  };
+  archivo.historias.unshift(dosCasas);
+  for(const id of ['javier','futbolJavier','cuentas','leonLlarena','mesaCenso']){
+    const h=archivo.historias.find(r=>r.id===id);
+    h.relacionados=['puenteIsa',...(h.relacionados||[])];
+  }
+  dosCasas.fuentes.push('asiento70');
+  dosCasas.acceso='asiento70';
+  documento('abuelosBoda70',dosCasas.id,'','registro','España · 1870','Dos generaciones en el registro de un matrimonio',
+    'Ley provisional de Registro Civil · Gaceta de Madrid, 20 de junio de 1870 · art. 67.2',
+    'Para el matrimonio civil se preveían también los datos de los padres y de los abuelos si eran legalmente conocidos. El contenido de un acta de boda canónica podía ser distinto.',
+    'https://www.boe.es/gazeta/dias/1870/06/20/pdfs/GMD-1870-171.pdf#page=2');
+  facsimil('registro-boda-abuelos-1870','abuelosBoda70',dosCasas.id,'',archivo.fuentes.abuelosBoda70[2],'padres-fallecido-1870-hoja');
+  dosCasas.parrafos[7]='En la otra rama, la inscripción de nacimiento de Javier podría devolver a Isa los nombres de cuatro bisabuelos. La ley de 1870 reservaba un lugar a los abuelos paternos y maternos del recién nacido, con sus apellidos, su procedencia y hasta su oficio, cuando se pudieran consignar.';
+  dosCasas.parrafos.push('Otra posibilidad es el matrimonio civil. Para los dos contrayentes, la misma ley pedía datos de los padres y de los abuelos. En un acta de boda canónica podía haber menos nombres. De ahí el interés de buscar también las partidas de nacimiento de José León del Pino y de Luisa Sosa Suárez.');
+  dosCasas.piezas={7:['padres-abuelos-1870'],8:['registro-boda-abuelos-1870']};
 }

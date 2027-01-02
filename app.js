@@ -39,7 +39,7 @@ const externo=(url,title)=>`<a class="external" target="_blank" rel="noopener no
 const stories=archivo.historias;
 const cards=['arbol','historias','atlas','tiempo','archivo'];
 const vistas={arbol:['tree','Árbol'],historias:['book','Historias'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
-const ramas={auyanet:'Padrón · La Isleta, 1920',familiaAna:'Rama de Ana María',familiaJose:'Los Ríos Martín',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
+const ramas={auyanet:'Padrón · La Isleta, 1920',familiaAna:'Rama de Ana María',familiaJose:'Los Ríos Martín',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'Ana María y Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
 const tiposDoc={todo:'Todos',voz:'Testimonios',registro:'Escritos',foto:'Imágenes'};
 const shades={'Quiñones Pereira':5,'Martín Sosa':5,'León Martín':1,'Ríos Sánchez':5,'Ríos Martín':5,'Ríos':5,'Martín':5,'Sánchez Ramos':4,'Sánchez Ojeda':4,'Sánchez':4,'Ojeda':4,'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
 const $dialog=$('#dialog');
@@ -455,7 +455,8 @@ function legend(){
   if(['riosMartin','familiaJose'].includes(state.r))return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span><span><i class="line cousin"></i>Tía y sobrino</span><span>* Por confirmar</span></div>';
   if(state.r==='felix')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span><span><i class="line cousin"></i>Tío y sobrina</span></div>';
   if(state.r==='yarena')return `<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">${icon('heart',14)}</i>Matrimonio</span><span>* Apellido por confirmar</span></div>`;
-  if(['musicosLeon','primos'].includes(state.r))return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="line siblings"></i>Hermanos</span><span><i class="line cousin"></i>Primos</span></div>';
+  if(state.r==='primos')return '<div class="legend leyenda-primos"><span><i class="line"></i>Filiación</span><span><i class="couple">♥</i>Pareja</span><span><i class="line siblings"></i>Hermanos</span><button data-source-cousins data-story="puenteIsa"><i class="line cousin"></i>Primos · Ver fuentes</button></div>';
+  if(state.r==='musicosLeon')return '<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="line siblings"></i>Hermanos</span><span><i class="line cousin"></i>Primos</span></div>';
   if(state.r==='maestrosLeon')return '<div class="legend"><span><i class="line siblings"></i>Hermanos</span></div>';
   return `<div class="legend"><span><i class="line"></i>Filiación</span><span><i class="couple">${icon('heart',14)}</i>Pareja</span><span><i class="line siblings"></i>Hermanos</span>${(state.r==='general'?dibujarFamilia('general',F,false,false,abiertas).nodos.map(n=>n.id):integrantes(state.r)).some(id=>P[id]?.propuesta)?'<span>* Por confirmar</span>':''}</div>`;
 }
@@ -487,12 +488,13 @@ function renderGraph() {
   msg.ventura='<button class="branch-link" data-branch="leon">Hermanos de Marina</button>';
   msg.ojedaR='<button class="branch-link" data-branch="leon">Hermanos de Carmen</button>';
   msg.leon='<button class="branch-link" data-branch="ojedaR">Titi Carmen y Pepe</button>';
-  msg.primos='<button class="branch-link" data-branch="llarena">Ver a los Ramos León</button>';
+  const verIsa='<button class="branch-link" data-branch="primos">El vínculo entre Diego e Isa</button>';
   msg.musicosLeon='<button class="branch-link" data-story="pianos">La horchatería y los músicos</button>';
   msg.hijasDiego='<button class="branch-link" data-branch="rios">José y Ana María</button>';
-  msg.yarena='<button class="branch-link" data-story="cuentas">José y Luisa</button> · <button class="branch-link" data-story="javier">El colegio de Javier</button>';
-  msg.llarena='<button class="branch-link" data-branch="primos">De Magdalena a Javier</button>';
-  msg.primos='<button class="branch-link" data-story="futbolJavier">Javier y Juan, compañeros de fútbol</button>';
+  msg.yarena=verIsa;
+  msg.llarena=verIsa;
+  for(const rama of ['hijasDiego','familiaAna','sanchez'])msg[rama]+=' · '+verIsa;
+  msg.primos='<button class="branch-link" data-story="puenteIsa">¿Por dónde eran primos Ana María y Javier?</button>';
   msg.auyanet='<button class="branch-link" data-story="isletaCarmen">Archivo · El posible vínculo con Carmela</button>';
   msg.maestrosLeon='<button class="branch-link" data-story="leonLlarena">Los documentos de los hermanos</button>';
   $('#left').innerHTML=encabezadoPista()+`<section class="card stage${raiz?' ascendencia': ['leon','llarena','barrionuevo','abuelos','sanchez','doble','auyanet'].includes(r)?' many-children':r==='maestrosLeon'?' cousin-stage':''}">
@@ -604,8 +606,8 @@ function buildGraph(continuar) {
     barrionuevo:{alberto:'estela',hector:'legado',lorenza:'legado',paco:'leon'},
     leon:{faustina:'sanchez',paco:'barrionuevo',carmen:'ojedaR',marina:'ventura'},
     llarena:{faustina:'sanchez',paco:'barrionuevo',carmen:'ojedaR',marina:'ventura',juan:'primos'},
-    primos:{juan:'llarena',magdalena:'llarena',faustina:'leon',javier:'yarena',isabel:'yarena',joseLeonP:'yarena',luisaSosa:'yarena',anaMari:'familiaAna',juanS:'sanchez',diego:'hijasDiego'},
-    yarena:{javier:'primos'},
+    primos:{ramos:'diaz',bibiano:'sanchez',juan:'llarena',magdalena:'llarena',faustina:'leon',javier:'yarena',isabel:'yarena',joseLeonP:'yarena',luisaSosa:'yarena',anaMari:'familiaAna',juanS:'sanchez',diego:'hijasDiego'},
+    yarena:{javier:'primos',isabel:'primos'},
     ojeda:{bibiano:'sanchez',marcos:'carmela'},
     carmela:{lidia:'vivos',marcos:'ojeda'},
     ojedaR:{faustina:'sanchez',lali:'felix'},
@@ -629,7 +631,13 @@ function buildGraph(continuar) {
     const descripcion=rol?' · '+rol:destino?' · Abrir '+ramas[destino]:'';
     return `<button class="node${gemela?' gemela':''}" data-person="${id}"${abrir} style="${style}" aria-label="${nombreNodo}, ${p.fecha}${descripcion}" title="${nombreNodo}${descripcion}">${avatar(id)}<span><b>${p.nombreFamiliar||p.nombre}<br>${g.apellidosVisibles(id)}</b> <small>${rol||p.fecha}</small></span>${destino?icon('right',15):''}</button>${extra}`;
   }).join('');
-  world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${anterior}${union}${nodes}`;
+  // Solo la línea recordada por Diego lleva el acceso a su testimonio.
+  const primos=!state.raiz&&state.r==='primos'&&a.lineas.find(l=>l.tipo==='primo'&&l.ids.includes('javier'));
+  const enlace=primos?primos.puntos.map(point):null;
+  const lazo=enlace?`<button class="lazo-isa" data-ver-relacion="anaMari,javier"
+    aria-label="Primos según Diego. Ver la relación de Ana María y Javier" title="Primos según Diego · Grado desconocido"
+    style="left:${(enlace[0][0]+enlace[1][0])/2}px;top:${enlace[0][1]}px">Primos<small>Según Diego</small></button>`:'';
+  world.innerHTML=`<svg width="${a.ancho}" height="${a.alto}" aria-hidden="true" class="wires">${lines}</svg>${anterior}${union}${lazo}${nodes}`;
   world.style.width=a.ancho+'px';world.style.height=a.alto+'px';
   const amplia=a.ancho>canvas.clientWidth*(small?1.54:1.4)||state.r==='general'&&abiertas.size>0;
   const foco=a.nodos.find(n=>n.id===state.id);
@@ -854,7 +862,7 @@ function renderSheet(){
     ...['navas','juanRosadelia','pedroMarina','gloriaPepe','familiaTeresa'].map(r=>[g.miembros(r).filter(id=>!F.sanchez.padres.includes(id)),r,ramas[r]]),
     [[...g.miembros('doble'),'ana','bibiano'],'doble','Ver el doble parentesco'],
     [[...g.miembros('estela'),'ana','paco','hermanoE'],'estela','Alberto, Estela y sus hijos'],
-    [g.miembros('primos'),'primos','De Magdalena a Javier y a Isa'],
+    [g.miembros('primos'),'primos','El vínculo entre Diego e Isa'],
     [['juan','magdalena','javier','anaMari','alcalde'],'maestrosLeon','José y Pedro, los dos maestros León Llarena'],
     [['carmela','padreC','marcos'],'auyanet','Padrón de La Isleta · Posible familia de Carmela'],
     [g.miembros('auyanet'),'carmela','Carmela y Pepito · Volver a la familia'],
@@ -898,7 +906,7 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const avisoFecha=p.ramaEnEstudio?'<button class="revisar-dato" data-story="isletaCarmen">Archivo · Posible familia de Carmela, esposa de Pepito</button>':id==='juanRioHijo'?'<button class="revisar-dato verificado" data-recorte="juan-antonio-1974-gomera-hierro">Inspector de enseñanza · BOE de 1974</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
+  const avisoFecha=p.ramaEnEstudio?'<button class="revisar-dato" data-story="isletaCarmen">Archivo · Posible familia de Carmela, esposa de Pepito</button>':id==='juanRioHijo'?'<button class="revisar-dato verificado" data-recorte="juan-antonio-1974-gomera-hierro">Inspector de enseñanza · BOE de 1974</button>':['javier','anaMari','isabel','diego'].includes(id)?'<button class="revisar-dato" data-story="puenteIsa">Ana María y Javier · Primos según la familia. Ver los dos linajes</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
   const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${['bibiano','donPedro','doloresO'].includes(id)?lecturaFolio(true):''}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
@@ -1496,6 +1504,18 @@ function miniEsquema(r){
 }
 function esquemaRelato(r){
   const {titulo,ramas}=r.esquema;
+  if(r.esquema.columnas){
+    const ficha=id=>`<button data-person="${id}" title="Ver ficha de ${g.etiqueta(id)}">
+      <b>${P[id].nombreFamiliar||P[id].nombre}</b><small>${g.apellidosVisibles(id)}</small></button>`;
+    return `<section class="esquema-relato dos-familias" aria-label="${titulo}">
+      <h3>${icon('tree',18)} ${titulo}</h3>
+      <div>${[0,1].map(i=>`<section>${ficha(ramas[0][i+1])}
+        <h4>${i?'Padre de Isa':'Madre de Diego'}</h4>${ficha(ramas[1][i+1])}
+        <h4>${i?'Abuelos paternos':'Abuelos maternos'}</h4>${ramas[i+2].slice(1).map(ficha).join('')}</section>`).join('')}</div>
+      <footer><button data-branch="primos">${icon('tree',15)} Ver en el árbol</button>
+        <button data-ver-relacion="diego,isabel">${icon('comparar',15)} Comparar</button></footer>
+    </section>`;
+  }
   return `<section class="esquema-relato" aria-label="${titulo}">
     <h3>${icon('tree',18)} ${titulo}</h3>
     ${ramas.map(([rotulo,...ids])=>`<div class="vinculo-relato">
@@ -1707,7 +1727,7 @@ function renderStories(){
       ${r.id==='doce'?`<button class="inline" data-person="ana" data-doce>${icon('tree',17)}Los doce en el árbol</button>`:''}
       ${['doble','rios'].includes(r.id)?`<button class="inline" data-person="estela" data-doble>${icon('tree',17)}Ver los dos parentescos en el árbol</button>`:''}
       ${['pepito','carmela'].includes(r.id)?rutaInglesa():''}
-      ${['leonLlarena','futbolJavier','javier','cuentas'].includes(r.id)?`<button class="inline" data-branch="primos">${icon('tree',17)}De Magdalena a Javier y a Isa</button>`:''}
+      ${['puenteIsa','leonLlarena','futbolJavier','javier','cuentas'].includes(r.id)?`<button class="inline" data-branch="primos">${icon('tree',17)}Ver juntas las familias de Diego e Isa</button>`:''}
       ${({hijosInspector:['familiaJose'],dosGemelas:['familiaTeresa'],ochoRios:['familiaJose','estela','hijasDiego'],nombresPrimos:['navas','juanRosadelia','pedroMarina','gloriaPepe']}[r.id]||[]).map(rama=>
         `<button class="inline" data-branch="${rama}">${icon('tree',17)}${ramas[rama]}</button>`).join('')}
       ${['isletaCarmen','carmela'].includes(r.id)?`<button class="inline" data-branch="auyanet">${icon('tree',17)}Padrón de La Isleta · Posible familia de Carmela</button>`:''}

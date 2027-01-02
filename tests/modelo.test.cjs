@@ -99,12 +99,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,118);
+assert.equal(a.historias.length,119);
 assert.equal(a.hitos.length,204);
 assert.equal(Object.keys(a.fotos).length,355);
-assert.equal(Object.keys(a.fuentes).length,977);
-assert.equal(a.documentos.length,851);
-assert.equal(a.recortes.length,549);
+assert.equal(Object.keys(a.fuentes).length,978);
+assert.equal(a.documentos.length,852);
+assert.equal(a.recortes.length,550);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -529,6 +529,9 @@ assert.ok(textoRevisado(ramaGlos,2).some(m=>m.id==='piede'));
 const lasCuentas=a.historias.find(h=>h.id==='cuentas');
 assert.equal(textoRevisado(lasCuentas,1).filter(m=>m.texto.startsWith('Silvia')).map(m=>m.id).join('/'),'silviaIsa/silviaHija');
 assert.equal(textoRevisado(lasCuentas,6).map(m=>m.id).join('/'),'joseLeonP');
+const puenteIsa=a.historias.find(h=>h.id==='puenteIsa');
+assert.deepEqual(Array.from(puenteIsa.esquema.ramas,r=>r.slice(1).join(',')),['diego,isabel','anaMari,javier','bibiano,faustina','joseLeonP,luisaSosa']);
+for(const ref of ['futbolJavier','seis','padresJavier','tierras','asiento70'])assert.ok(puenteIsa.fuentes.includes(ref));
 const juanYJavier=a.historias.find(h=>h.id==='futbolJavier');
 assert.equal(textoRevisado(juanYJavier,1).map(m=>m.id).join('/'),'javier/juanS');
 assert.equal(juanYJavier.serieFotos.fotos.join('/'),'feria-calixtos-1954/imperio/cascajosc');
@@ -907,7 +910,10 @@ for(const branch of ['general','auyanet','familiaAna','familiaJose','familiaTere
   const items=layout.nodos;
   if(branch==='primos'){
     assert.deepEqual(new Set(items.map(n=>n.id)),new Set(g.miembros(branch)));
-    assert.ok(layout.lineas.some(l=>l.tipo==='primo'&&l.ids.join(',')==='anaMari,javier'));
+    assert.deepEqual([...layout.lineas].filter(l=>l.tipo==='primo').map(l=>l.ids.join(',')).sort(),['anaMari,javier','juan,alcalde']);
+    assert.equal(layout.uniones.length,2);
+    assert.ok(layout.lineas.some(l=>l.tipo==='pareja'&&l.ids.join(',')==='bibiano,faustina'));
+    assert.ok(!layout.lineas.some(l=>l.ids.includes('joseLeonP')&&l.ids.includes('alcalde')));
     assert.equal(new Set(items.map(n=>n.y)).size,4);
     assert.ok(!items.some(n=>['joseLL','pedroLL'].includes(n.id)));
   }

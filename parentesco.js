@@ -157,7 +157,9 @@ function crearParentesco(archivo,g) {
     const ids=indirecto(a,b,false)||indirecto(a,b,true);
     if(!ids)return {resumen:'No consta un vínculo documentado entre estas personas',caminos:[]};
     const pareja=ids.some((id,i)=>i>0&&relacion(ids[i-1],id).tipo==='pareja');
-    const resumen=pareja?'Conexión por pareja':'Parentesco indirecto';
+    const hijosDePrimos=ids.length===4&&relacion(ids[0],ids[1]).tipo==='padre'&&
+      relacion(ids[1],ids[2]).fuente==='futbolJavier'&&relacion(ids[2],ids[3]).tipo==='hijo';
+    const resumen=pareja?'Conexión por pareja':hijosDePrimos?'Hijos de primos · Grado por determinar':'Parentesco indirecto';
     return {resumen,caminos:[camino(resumen,ids)]};
   };
 }

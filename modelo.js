@@ -51,7 +51,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if (rama === 'ventura') return ['ramos','magdalena','faustina','marina','ventura'];
     if (rama === 'ojedaR') return ['ramos','magdalena','faustina','carmen','pepeO',...familias.ojedaR.hijos];
     if (rama === 'legado') return ['barrionuevoPadre','paco','ana','hector','lorenza','cronista','santiago','carlos'];
-    if (rama === 'primos') return ['magdalena','juan','alcalde','faustina','joseLeonP','luisaSosa','juanS','anaMari','javier','diego','isabel'];
+    if (rama === 'primos') return ['ramos','magdalena','juan','alcalde','bibiano','faustina','joseLeonP','luisaSosa','juanS','anaMari','javier','diego','isabel'];
     if (rama === 'maestrosLeon') return ['joseLL','pedroLL'];
     if (rama === 'llarena') return ['magdalena','juan','ramos',...familias.leon.hijos];
     return [...familias[rama].padres,...familias[rama].hijos];
@@ -727,14 +727,14 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
   } else if(rama==='primos'){
     // Los dos enlaces de primos son testimonios independientes. No unir
     // al alcalde con José León del Pino sin una fuente de filiación.
-    const izq=paso/2, der=2*paso;
-    nodo('magdalena',izq,0);
-    nodo('juan',izq+paso,0);
-    nodo('alcalde',izq+2*paso,0);
-    trazo('hermano',[[izq,0],[izq+paso,0]],['juan','magdalena']);
-    trazo('primo',[[izq+paso,0],[izq+2*paso,0]],['juan','alcalde']);
-    nodo('faustina',izq,fila);
-    trazo('hijo',[[izq,0],[izq,fila]],['magdalena','faustina']);
+    const izq=paso/2, der=2.5*paso;
+    pareja('ramos','magdalena',izq,0);
+    nodo('juan',2*paso,0);
+    nodo('alcalde',3*paso,0);
+    trazo('hermano',[[paso,0],[2*paso,0]],['juan','magdalena']);
+    trazo('primo',[[2*paso,0],[3*paso,0]],['juan','alcalde']);
+    pareja('bibiano','faustina',izq,fila);
+    hijos(izq,0,[['faustina',paso]]);
     filaHijos(izq,fila,['juanS','anaMari']);
     for(const [id,x] of [['joseLeonP',der-paso/2],['luisaSosa',der+paso/2]]){
       nodo(id,x,fila);
