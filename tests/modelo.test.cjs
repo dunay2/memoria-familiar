@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,86);
-assert.equal(a.hitos.length,154);
-assert.equal(Object.keys(a.fotos).length,193);
-assert.equal(Object.keys(a.fuentes).length,560);
-assert.equal(a.documentos.length,435);
-assert.equal(a.recortes.length,201);
+assert.equal(a.historias.length,87);
+assert.equal(a.hitos.length,155);
+assert.equal(Object.keys(a.fotos).length,196);
+assert.equal(Object.keys(a.fuentes).length,579);
+assert.equal(a.documentos.length,454);
+assert.equal(a.recortes.length,215);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -98,7 +98,7 @@ for(const c of a.recortes){
   else if(c.ref==='islasFelix')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.ull.es');
   else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
   else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
-  else if(['titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
+  else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');

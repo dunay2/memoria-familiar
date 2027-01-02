@@ -550,4 +550,81 @@
   Object.assign(archivo.hitos.at(-1),{historia:'hijosInspector',otras:['inspectorElDia']});
   archivo.historias.splice(1,0,archivo.historias.pop());
   ordenarHitos();
+
+  documento('emigracionBritanica','ochoRios','carmenRios lolaRios','registro','Gran Bretaña · años cincuenta a ochenta',
+    'Una generación de emigrantes en el Reino Unido','Consejería de Trabajo, Migraciones y Seguridad Social · Reino Unido',
+    'La Consejería distingue la corriente de emigración económica que comenzó en los años cincuenta de la del exilio y de las salidas posteriores al ingreso de España en la Comunidad Europea.','https://www.mites.gob.es/mundo/consejerias/reinoUnido/es/ciudadania-espanola/index.html');
+  documento('mujeresInglaterra','ochoRios','carmenRios lolaRios','registro','Gran Bretaña · 1962 y 1968',
+    'Las mujeres en la emigración española a Gran Bretaña','A. Cortés, B. Moncó y D. Betrisey · Movilidad transnacional de jóvenes españoles y latinoamericanos · págs. 4–5',
+    'Las autoras recogen estimaciones de Monferrer y describen cómo llegaban a Gran Bretaña familias, estudiantes y personas que viajaban por trabajo. Las cifras se refieren al conjunto de la emigración.','https://www.fad.es/wp-content/uploads/2019/11/Resumen-Ay_Investigacin_Movilidad.pdf#page=5');
+  ocho.parrafos[2]='A Diego le suena que Carmen y Lola emigraron a Inglaterra. De aquel posible viaje aún no sabe el año ni en qué ciudad habrían vivido.';
+  ocho.parrafos.splice(3,0,'En los años sesenta, algunos españoles llegaban a Inglaterra con la ayuda de amigos o parientes que se habían instalado allí antes. También había agencias que contrataban en España para trabajar en Londres. Un estudio de la Universidad Complutense calcula que en 1968 vivían en Gran Bretaña unas 80.000 personas de origen español. Una de cada cuatro era mujer.');
+  archivo.cotejos.push({estado:'pendiente',titulo:'Carmen y Lola en Inglaterra',texto:'Diego las recuerda como dos hermanas distintas. Las esquelas permiten reconocer a Lola como Dolores. La pista de Inglaterra procede de la familia y aún no hay fechas ni documentos de viaje.',fuentes:['hermanasRios','inglaterraRios','inspectorElDia','hijosInspector','mujeresInglaterra']});
+  documento('vocalInspector80','inspectorFilologia','juanRioHijo','registro','Santa Cruz de Tenerife · junio de 1980',
+    'Juan Antonio, primer vocal del tribunal','BOE · 13 de junio de 1980 · pág. 13138',
+    'El tribunal único del turno restringido de Santa Cruz de Tenerife incluye como primer vocal a Juan Antonio Ríos Martín, inspector técnico de Educación General Básica.',
+    'https://www.boe.es/boe/dias/1980/06/13/pdfs/A13122-13147.pdf#page=17');
+  recorteDeArchivo('juan-antonio-vocal-1980','vocalInspector80','inspectorFilologia','juanRioHijo','Primer vocal del tribunal del turno restringido. Le precede la presidenta, Matilde García García.');
+  dosIslas.piezas[3].splice(1,0,'juan-antonio-vocal-1980');
+  documento('charlaInspector','inspectorFilologia','juanRioHijo','registro','La Gomera · mayo de 1980',
+    'Una conferencia sobre Radio ECCA','Diario de Avisos · 15 de mayo de 1980 · pág. 12 · Hemeroteca ULL',
+    'El anuncio del XV aniversario de Radio ECCA identifica al conferenciante como Juan Antonio Ríos Martín, inspector de zona de EGB de La Gomera y El Hierro.',hemerotecaULL('0005687137'));
+  for(const [dia,id,motivo] of [[6,'0004832197','una nueva concepción de la educación'],[13,'0004832544','una educación democrática'],[21,'0004832884','Los profesores piden claridad']]){
+    documento('firmaInspector'+dia,'inspectorFilologia','juanRioHijo','registro','Tenerife · agosto de 1987',
+      dia===21?motivo:'Una firma en la página de opinión del día '+dia,'Diario de Avisos · '+dia+' de agosto de 1987 · pág. 3 · Hemeroteca ULL',
+      'En el fragmento del índice se lee «'+motivo+'» junto al nombre de Juan Antonio Ríos Martín. La coincidencia del nombre y del tema es una pista de autoría.',hemerotecaULL(id));
+  }
+  dosIslas.parrafos[3]+=' Entre ambas convocatorias, en 1980, fue primer vocal de otro tribunal. En mayo de aquel año, el Diario de Avisos anunció una conferencia suya en La Gomera por los quince años de Radio ECCA.';
+  dosIslas.parrafos.push('En agosto de 1987, el nombre de Juan Antonio Ríos Martín se repite tres veces en la página 3 del Diario de Avisos. Las tres veces se escribe sobre enseñanza. El día 21, junto a la firma, se lee «Los profesores piden claridad».');
+  dosIslas.nota=[dosIslas.nota,prensaRios,'Los fragmentos de 1987 no incluyen el cargo del firmante.'].filter(Boolean).join(' ');
+  P.juanRioHijo.biografia+='\n\nEn 1980, Radio ECCA cumplía quince años. El Diario de Avisos anunció una conferencia de Juan Antonio en La Gomera. El periódico lo presentaba como inspector de la zona de La Gomera y El Hierro.';
+  hito(1980,0,'Los quince años de Radio ECCA','El 15 de mayo, el Diario de Avisos anunció una conferencia del inspector Juan Antonio Ríos Martín en La Gomera.','juanRioHijo','','charlaInspector','juan-antonio-1974-gomera-hierro','Anuncio de prensa');
+  archivo.hitos.at(-1).historia='inspectorFilologia';
+
+  relato('escuelasRios','De El Molledo a Santidad','La Palma, Tenerife y Gran Canaria · 1935–1952',
+    'canteras','juanRios juanRioHijo piedadM hermanoE','esquelaJuan00 inspector74 juan1946 juanOct46 tasarteMemoria juanSanMateo',[
+      'Una línea de periódico une dos escuelas de islas distintas. Empieza en El Molledo, en Icod, y acaba en Santidad, en Arucas. Entre los dos pueblos, el periódico pone una coma. Delante, el nombre del maestro, Juan Ríos Martín.',
+      'Para Diego es un nombre por partida doble. Así se llamaba su abuelo, el marido de Piedad Martín Sosa. Así llamaban también al hijo mayor de los dos, Juan Antonio Ríos Martín. ¿A cuál de ellos le correspondía aquella escuela?',
+      'La primera pista está en dos diarios de Tenerife del 27 de diciembre de 1935. Una semana antes había quedado libre, por jubilación, la escuela número 1 de Los Llanos. La junta que se reunió el día 26 nombró a un Juan Ríos Martín para cubrirla como interino. Juan Antonio tenía un año. Su padre, unos veinticinco.',
+      'En el verano de 1948, Escuela Azul publicó los destinos definitivos de un concurso. Justo después de la escuela de La Caleta, en Los Silos, se lee el nombre de Juan Ríos Martín. Le adjudicaban la unitaria de El Molledo. Los niños de distintas edades aprendían allí con un solo maestro.',
+      'En julio de 1952, la lista de traslados une las dos escuelas. El Molledo aparece ahora como punto de partida. Para leer el destino hay que salvar una errata de imprenta. El periódico escribió «Santidod». En una relación de escuelas de Arucas publicada cuatro años antes se lee «Santidad».',
+      'A finales de agosto, la misma revista anunció que los nombramientos de la provincia quedaban firmes y dio las fechas del cambio de escuela. En septiembre ya se leía otro nombre junto a El Molledo, el de Antonio Álvarez Morín.',
+      'Cuando se publicó la primera lista de El Molledo, Juan Antonio tenía trece años. Tenía diecisiete en la del traslado. Diego recuerda que su abuelo pudo haber enseñado en Tasarte o en Tasartico. ¿Guardará alguna de esas escuelas un nombramiento donde figuren también los destinos anteriores?'
+    ],'El periódico de 1952 permite seguir al maestro de El Molledo hasta la adjudicación de Santidad. El nombramiento de Los Llanos y el de Sobrefoz son pistas separadas. Para identificar al abuelo de Diego falta cotejar su fecha de nacimiento o su filiación con una hoja de servicios.');
+  const recorridoRios=historiaDe('escuelasRios');
+  const destinosRios=prensaAbierta('escuelasRios',[
+    ['0004240536',3,'juan-llanos-vacante','vacanteLlanos35','juanRios','Los Llanos · 20 de diciembre de 1935','La plaza del número 1','La Prensa · 20 de diciembre de 1935 · pág. 3','La jubilación del titular deja vacante la escuela unitaria de niños número 1 de Los Llanos.'],
+    ['0004791627',3,'juan-llanos-1935','interinoLlanos35','juanRios','Los Llanos · 26 de diciembre de 1935','Una interinidad en la escuela número 1','La Prensa · 27 de diciembre de 1935 · pág. 3','La junta reunida la víspera nombra para Los Llanos a un maestro que se llama Juan Ríos Martín.',true],
+    ['0003991360',2,'juan-gaceta-1935','gacetaLlanos35','juanRios','Tenerife · 27 de diciembre de 1935','El mismo nombramiento en la Gaceta','Gaceta de Tenerife · 27 de diciembre de 1935 · pág. 2','Otra noticia del mismo acuerdo de la junta de autoridades. El nombre aparece al final de la relación de maestros.',true],
+    ['0004464751',2,'juan-molledo-1948','molledo48','juanRios','Icod · julio de 1948','La unitaria de El Molledo','Escuela Azul · 20 de agosto de 1948 · pág. 2','La relación definitiva incluye a Juan Ríos Martín. En el encabezado figura la orden de 29 de julio.',true],
+    ['0004464643',8,'santidad-plaza-1948','plazaSantidad48','juanRios','Arucas · 1948','Cómo se escribía el nombre de la escuela','Escuela Azul · 20 de abril de 1948 · pág. 8','La lista de la provincia de Las Palmas recoge «Santidad, unitaria, (Arucas)». Es una referencia al lugar.'],
+    ['0004465648',5,'arucas-turno-1952','turnoSantidad52','juanRios','Tenerife · julio de 1952','Los plazos del concurso','Escuela Azul · 31 de julio de 1952 · pág. 5','La lista distingue entre consortes y turno voluntario. Las adjudicaciones admitían reclamaciones durante quince días.'],
+    ['0004465648',6,'juan-arucas-1952','arucas52','juanRios','De Icod a Arucas · julio de 1952','Dos islas en un renglón','Escuela Azul · 31 de julio de 1952 · pág. 6','La relación da el nombre, la escuela de procedencia en Icod y el destino en Arucas. El topónimo de destino aparece impreso como «Santidod».',true],
+    ['0004465666',6,'arucas-cese-1952','ceseSantidad52','juanRios','Tenerife · agosto de 1952','El último día en la escuela de origen','Escuela Azul · 31 de agosto de 1952 · pág. 6','Sin alteraciones en los nombramientos de la provincia. Cese el 31 de agosto y posesión entre el 1 y el 15 de septiembre, con efectos del día 1.'],
+    ['0004465675',6,'molledo-relevo-1952','relevoMolledo52','juanRios','Icod · septiembre de 1952','El siguiente nombre en El Molledo','Escuela Azul · septiembre de 1952 · pág. 6','En el número 10 de esta nueva relación aparece Antonio Álvarez Morín para la unitaria de El Molledo.']
+  ]);
+  otroRecorte(destinosRios.molledo48,'molledo-concurso-1948','Encabezado de la relación definitiva. La orden del 29 de julio apareció en el Boletín del Ministerio el 4 de agosto.');
+  for(const [pag,ref,clase,nota] of [
+    [5,'concurso48','bases','En el apartado octavo se exigen tres años de servicio en propiedad para el turno voluntario, con una excepción que continúa en la hoja siguiente.'],
+    [6,'excepcion48','propiedad','A 31 de diciembre de 1947 bastaba un año a quienes concursaban desde su primer destino en propiedad.']
+  ]){
+    documento(ref,'escuelasRios','juanRios','registro','Concurso general de 1948',pag===5?'El turno voluntario de 1948':'La excepción del primer destino','BOE · 17 de febrero de 1948 · apartado 8.º',nota,'https://www.boe.es/gazeta/dias/1948/02/17/pdfs/BOE-1948-48.pdf#page='+pag);
+    recorteDeArchivo('traslado-1948-'+clase,ref,'escuelasRios','juanRios',nota);
+  }
+  documento('aneja94','juanRios','juanRios','registro','Las Palmas · 16 de mayo de 1994','La Aneja de Las Palmas cambia de nombre','Boletín Oficial de Canarias · 13 de junio de 1994 · n.º 72 · pág. 3820','Giner de los Ríos fue la nueva denominación de la Aneja de Prácticas de Formación del Profesorado de EGB de Las Palmas. Sirve para localizar el centro citado en la investigación de 1965.','https://www.gobiernodecanarias.org/boc/1994/072/boc-1994-072-043.pdf');
+  recorteDeArchivo('aneja-cambio-1994','aneja94','juanRios','juanRios','La orden de 1994 da a la Aneja el nombre de Giner de los Ríos.');
+  enPortada(recorridoRios,destinosRios.arucas52,'De una isla a otra','31 de julio de 1952','Pág. 6');
+  recorteEnAlbum(destinosRios.interinoLlanos35,'escuelasRios','El interino de Los Llanos','27 de diciembre de 1935','Pág. 3');
+  recorteEnAlbum(destinosRios.molledo48,'escuelasRios','La escuela de El Molledo','20 de agosto de 1948','Pág. 2');
+  recorridoRios.fotos=recorridoRios.fotos.filter(f=>f!=='canteras');
+  recorridoRios.piezas={2:['juan-llanos-vacante','juan-llanos-1935','juan-gaceta-1935'],3:['molledo-concurso-1948','juan-molledo-1948'],4:['arucas-turno-1952','santidad-plaza-1948'],5:['arucas-cese-1952','molledo-relevo-1952']};
+  recorridoRios.acceso='arucas52';
+  recorridoRios.juntoAlParrafo={};
+  archivo.cotejos.push({estado:'pendiente',titulo:'De El Molledo a Santidad',texto:'El nombramiento de 1948 y el traslado de 1952 se pueden enlazar por el nombre y la escuela de origen. El hijo mayor tenía trece años en 1948. No consta la edad del maestro ni una filiación que permita asignar las plazas a su padre.',fuentes:['molledo48','arucas52','relevoMolledo52','inspector74','esquelaJuan00']});
+  juan.parrafos.push('En la prensa escolar, un traslado permite seguir el nombre de Juan Ríos Martín desde El Molledo, en Tenerife, hasta Santidad, en Gran Canaria. Juan Antonio tenía trece años cuando se adjudicó la primera plaza. La edad de su padre sí encaja, aunque falta su hoja de servicios.');
+  juan.fuentes.push('arucas52','molledo48','interinoLlanos35','hermanasRios','inglaterraRios','mujeresInglaterra','relevoMolledo52');
+  for(const id of ['juanRios','aulaTasarte','ochoRios','inspectorFilologia'])vincularHistoria(id,['escuelasRios']);
+  vincularHistoria('escuelasRios',['juanRios','aulaTasarte','inspectorFilologia','ochoRios']);
+  archivo.historias.unshift(archivo.historias.pop());
+  ordenarHitos();
 }

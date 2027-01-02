@@ -43,6 +43,24 @@ function facsimil(fichero,ref,historia,ids,pie,completa='',pendiente=false){
   return c;
 }
 
+// Las cabeceras de la ULL numeran sus hojas por ejemplar. Una misma hoja
+// puede contener varias noticias, o varias partes de una sola noticia.
+function prensaAbierta(historia,registros){
+  const piezas={};
+  for(const [ejemplar,pag,fichero,ref,ids,lugar,titulo,edicion,pie,pendiente=false] of registros){
+    const url='https://veda.bbtk.ull.es/pdf.raw?lang=es&page='+pag+'&query=id%3A'+ejemplar+'&view=hemeroteca';
+    documento(ref,historia,ids,'registro',lugar,titulo,edicion+' · Hemeroteca ULL',pie,url);
+    piezas[ref]=Object.assign(recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente),
+      {completa:'ull-'+ejemplar+'-p'+pag,formatoPagina:'jpg'});
+  }
+  return piezas;
+}
+
+function otroRecorte(c,nombre,pie){
+  return Object.assign(recorteDeArchivo(nombre,c.ref,c.historia,c.personas.join(' '),pie,c.pendiente),
+    {completa:c.completa,formatoPagina:c.formatoPagina});
+}
+
 function vincularHistoria(id,otros){
   const h=historiaDe(id);
   h.relacionados=[...new Set([...otros,...(h.relacionados||[])])];
