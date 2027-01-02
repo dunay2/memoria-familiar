@@ -68,9 +68,9 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,97);
 assert.equal(a.hitos.length,176);
 assert.equal(Object.keys(a.fotos).length,232);
-assert.equal(Object.keys(a.fuentes).length,728);
-assert.equal(a.documentos.length,604);
-assert.equal(a.recortes.length,364);
+assert.equal(Object.keys(a.fuentes).length,743);
+assert.equal(a.documentos.length,619);
+assert.equal(a.recortes.length,368);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -138,6 +138,22 @@ for(const h of a.historias){
         assert.ok(valor&&pieza&&pieza.historia===h.id&&pieza.completa);
         assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
       }
+    }
+  }
+  if(h.tablaDeNombres){
+    const t=h.tablaDeNombres;
+    assert.ok(h.parrafos[t.posicion]&&t.titulo&&t.nota);
+    assert.ok(t.cabeceras.every(([nombre,fuente])=>nombre&&h.fuentes.includes(fuente)&&a.fuentes[fuente][3]));
+    for(const [id,apodo,...variantes] of t.filas){
+      assert.ok(h.personas.includes(id)&&apodo&&variantes.every(Boolean));
+      assert.equal(variantes.length,t.cabeceras.length);
+    }
+  }
+  for(const [i,reglas] of Object.entries(h.mencionesRevisadas||{})){
+    const texto=h.parrafos[i];
+    for(const [nombre,ficha] of Object.entries(reglas)){
+      assert.ok(texto?.includes(nombre),h.id+' '+i+' '+nombre);
+      if(ficha!==null)assert.ok(a.personas[ficha]);
     }
   }
   const intercaladas=Object.values(h.piezas||{}).flat();
@@ -314,6 +330,15 @@ assert.equal(enlaces('juanRioHijo').find(m=>m.texto==='Juan Ríos Martín').id,'
 const ochoHermanos=a.historias.find(h=>h.id==='ochoRios');
 assert.ok(!/ocho hermanos|los ocho ríos|sus ocho hijos/i.test([ochoHermanos.titulo,ochoHermanos.parrafos.join(' '),a.personas.juanRios.biografia,a.personas.piedadM.biografia].join(' ')));
 assert.equal(a.familias.riosMartin.hijos.length,9);
+assert.equal(ochoHermanos.tablaDeNombres.filas.length,6);
+assert.equal(ochoHermanos.tablaDeNombres.filas.find(([id])=>id==='lolaRios').slice(2).join('/'),'Lola/Dolores');
+assert.ok(!a.personas.carmenRios.fuentes.includes('inspectorCinco'));
+assert.ok(!enlacesRelato('abastosPaco').some(m=>['pedroO','juanLeonM'].includes(m.id)));
+assert.equal(enlacesRelato('abastosPaco').find(m=>m.id==='bebito').texto,'Bebito');
+const textoRevisado=(h,n)=>g.menciones(h.parrafos[n],h.personas,h.fuentes).filter(m=>m.id);
+assert.equal(textoRevisado(ochoHermanos,6).find(m=>m.texto==='Piedad').id,'piede');
+assert.equal(textoRevisado(a.historias.find(h=>h.id==='hijosInspector'),5).find(m=>m.texto==='Rosario').id,'rosarioMS');
+for(const i of [4,5,6])assert.equal(textoRevisado(a.historias.find(h=>h.id==='dosRosarios'),i).length,0);
 assert.ok(a.familias.riosMartin.hijos.includes('aliciaRios'));
 assert.equal(g.nombre('lolaRios'),'Dolores Ríos Martín');
 for(const [ficha,fuente] of [['carmenRios','cheltenham68'],['lolaRios','gloucester71']]){

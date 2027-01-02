@@ -747,4 +747,98 @@
   for(const id of ['ochoRios','juanRios','dosRosarios'])vincularHistoria(id,['pistasInglesas']);
   vincularHistoria('pistasInglesas',['ochoRios','juanRios','dosRosarios']);
   archivo.historias.unshift(archivo.historias.pop());
+
+  // Dos listas nominales de 2004. El Día del 5 y del 12 pertenecen a la
+  // misma cabecera. Los otros nombres de hermanos los conserva la familia.
+  const refInspector5='inspectorCinco';
+  documento(refInspector5,'hijosInspector','juanRioHijo piede lolaRios estela saro manoloRios hermanoE '+idsDeJuan.join(' '),
+    'registro','Tenerife · 5 may 2004','Los seis nombres que siguen al de Bioko',
+    'El Día · 5 de mayo de 2004 · pág. 65 · Hemeroteca ULL',
+    'En los fragmentos se distinguen los ocho hijos y una segunda lista de seis hermanos. En ella figuran Piedad, Lola, Estela, Saro, Manolo y Pepe. El nombre con k al final de la primera lista y los demás hijos coinciden con la edición de Canarias 7 del día 13.',
+    hemerotecaULL('0003373147'));
+  for(const h of [juan,ocho,rosarios,pistasGB])h.fuentes.push(refInspector5);
+  primosJuan.parrafos[3]='Ocho días antes, en El Día del 5 de mayo, la relación de hijos también terminaba en Bioko. A continuación venían seis hermanos de Juan Antonio. En esa segunda lista reaparecen los nombres de casa. Rosario es Saro. A José, el padre de Diego, lo llaman Pepe. Y a Piedad Ríos Martín, Piede.';
+  ocho.parrafos[6]='El 5 de mayo de 2004, en la esquela de Juan Antonio, El Día nombró a Lola, como la llaman sus sobrinos. Ocho días más tarde, Canarias 7 escribió Dolores Ríos Martín. Las dos listas empiezan de forma distinta. En la primera va delante Piedad. En la segunda, Dolores.';
+  ocho.tablaDeNombres={
+    posicion:6,titulo:'Una familia en dos periódicos',
+    cabeceras:[['El Día · 5 de mayo','inspectorCinco'],['Canarias 7 · 13 de mayo','hijosInspector']],
+    filas:[['piede','Piede','Piedad','Piedad'],['lolaRios','Lola','Lola','Dolores'],['estela','Estela','Estela','Estela'],['saro','Saro','Saro','Rosario'],['manoloRios','Manolo','Manolo','Manuel'],['hermanoE','Pepe','Pepe','José']],
+    nota:'Las filas siguen el orden de El Día. Carmen y Alicia tienen su propia ficha por lo que recuerda Diego. Sus nombres no aparecen entre los seis hermanos que se leen en estos dos avisos.'
+  };
+  const fuentesCondado='https://www.gloucestershire.gov.uk/media/iz0czynb/gloucestershire-newspapers-ie-handlist-pe-update-2024-05-16.pdf';
+  for(const [ref,id,distrito,tit,origen,nota,url] of [
+    ['distritoChelt','carmenRios','Cheltenham','El distrito civil de Cheltenham','UKBMD · Cheltenham Registration District','El nombre impreso en el índice también abarca localidades cercanas. Identifica el distrito donde se inscribió el enlace.','https://www.ukbmd.org.uk/reg/districts/cheltenham.html'],
+    ['distritoGlos','lolaRios','Gloucester','Gloucester C. en el índice de 1971','UKBMD · Gloucester City Registration District','Gloucester City fue un distrito civil de registro entre 1937 y 1974. La abreviatura del índice corresponde a ese distrito.','https://www.ukbmd.org.uk/reg/districts/gloucester%20city.html'],
+    ['partidaGlos','carmenRios lolaRios','Gloucestershire','La profesión del padre en los certificados','Gloucestershire Archives · Civil certificates · pág. 1','Los certificados de matrimonio del periodo recogían el nombre y la profesión del padre de cada contrayente y los nombres de los testigos.','https://www.gloucestershire.gov.uk/media/0ubdo0h3/24-civil-certificates.pdf#page=1'],
+    ['echoGlos','carmenRios','Cheltenham','Dónde se conserva la prensa de Cheltenham en 1968','Gloucestershire Archives · Gloucestershire Newspapers · pág. 12','El inventario incluye la colección del Gloucestershire Echo. La ficha describe la colección y su soporte. No se ha localizado un anuncio familiar.',fuentesCondado+'#page=12'],
+    ['citizenGlos','lolaRios','Gloucester','La prensa de Gloucester en 1971','Gloucestershire Archives · Gloucestershire Newspapers · pág. 17','El inventario registra el Citizen en microfilme entre 1876 y 2004. El anuncio de una boda concreta sigue por localizar.',fuentesCondado+'#page=17']
+  ])documento(ref,'pistasInglesas',id,'registro',distrito,tit,origen,nota,url);
+  pistasGB.parrafos[1]='Cheltenham y Gloucester están a unos kilómetros de distancia, en el oeste de Inglaterra. En los índices de matrimonios de esos dos distritos los apellidos de la esquela vuelven a aparecer junto a nombres españoles. Las dos inscripciones están separadas por poco más de tres años.';
+  pistasGB.parrafos[5]='En la esquela de Las Palmas a los dos hombres los llaman Toni. Para saber si las novias eran las hermanas de José, los certificados ingleses ofrecen una pista muy concreta. Si se trata de la familia de Diego, en la casilla del padre de la novia buscaríamos el nombre de Juan Ríos Martín y, en la del oficio, la palabra inglesa teacher.';
+  pistasGB.parrafos.push('También quedaron dos colecciones de prensa local. En Cheltenham se leía el Gloucestershire Echo. En Gloucester salía el Citizen. Los dos se conservan en microfilme para los años de las inscripciones.');
+  pistasGB.consulta={titulo:'Dos páginas del registro civil inglés',texto:'El índice indica el trimestre y el distrito de inscripción. La dirección que pudiera figurar en la partida podía ser temporal. Las páginas de FreeBMD se consultan con el botón Find.',enlaces:[['paginaHoyle','Cheltenham · enero a marzo de 1968 · 7B, pág. 919'],['paginaClutterbuck','Gloucester City · abril a junio de 1971 · 7b, pág. 1140'],['partidaGlos','Los datos de los padres y de los testigos'],['certificadoGRO','Cómo leer un certificado inglés']]};
+  indInglaterra.fuentes.push(refInspector5,'partidaGlos');
+  juan.fuentes.push('partidaGlos');
+  for(const id of ['piede','lolaRios','estela','saro','manoloRios','hermanoE']){
+    if(!primosJuan.personas.includes(id))primosJuan.personas.push(id);
+  }
+  vincularHistoria('hijosInspector',['ochoRios','dosRosarios']);
+
+  const indiceMartin=[
+    ['0000437392','carmenBatista00','4 abr 2000',73,'Carmen Martín Naranjo, viuda de Manuel Batista Socorro','Uno de los avisos de abril identifica como marido de Carmen al antiguo subdirector regional del Banco Hispano Americano.'],
+    ['0000523429','mercedesSantana02','15 jul 2002',56,'Los sobrinos de Mercedes Santana Rodríguez','El aviso reúne los nombres de tres hermanas y los de José y Juan Martín Santana entre los sobrinos.'],
+    ['0000523680','mercedesSantana18','18 jul 2002',64,'Las hermanas Santana Rodríguez','Dolores, Antonia y Matilde vuelven a figurar como hermanas de Mercedes en el segundo aviso.'],
+    ['0001030397','antoniaSantana06','6 jul 2017',58,'La viuda de Juan Martín Sosa','El texto reúne la mención de viuda de Juan Martín Sosa con los nombres de cuatro hermanas de apellidos Santana Rodríguez.'],
+    ['0001030874','antoniaSantana12','12 jul 2017',75,'El nombre y los apellidos del marido de Antonia','El segundo aviso enlaza expresamente el nombre de Antonia Santana Rodríguez con el de su marido, Juan Martín Sosa.']
+  ];
+  for(const [ej,ref,dia,pg,tit,pie] of indiceMartin)
+    documento(ref,'dosRosarios','piedadM rosarioMS','registro','Gran Canaria · '+dia,tit,'Canarias 7 · '+dia+' · pág. '+pg+' · Hemeroteca ULL',pie,hemerotecaULL(ej));
+  prensaAbierta('dosRosarios',[
+    ['0005805913',8,'batista-banco-1971','batista71','piedadM rosarioMS','Las Palmas · marzo de 1971','Un nombramiento en el Banco Hispano Americano','Canarias Gráfica · marzo de 1971 · n.º 104 · pág. 8','La revista recoge la toma de posesión de Manuel Batista Socorro. El nombre y el puesto coinciden con los que acompañan al nombre de Carmen Martín Naranjo en la esquela de abril de 2000.']
+  ]);
+  rosarios.parrafos.splice(4,1,
+    'En marzo de 2000 los periódicos llamaron a Rosario de otra manera. En el aviso por Carmen Martín Naranjo, su hermana aparece como Saruca Martín Sosa. El del 4 de abril dice que Carmen era viuda de Manuel Batista Socorro. Casi treinta años antes, Canarias Gráfica había anunciado su toma de posesión como subdirector regional del Banco Hispano Americano.',
+    'En la esquela de febrero de 1997 hay otro nombre que permite seguir leyendo hacia atrás. Junto a Juan Ríos Martín, entre los cuñados de María Dolores, figura Antonia Santana Rodríguez. Veinte años después, al despedirse de Antonia, los suyos recordaron que era viuda de Juan Martín Sosa.',
+    'Antonia y Rosario Martín Sosa aparecen juntas en enero de 2002 entre las tías de Octavio Martín Santana. En julio, en los avisos por Mercedes Santana Rodríguez, los hermanos de Octavio, José y Juan, vuelven a figurar como sobrinos. Y Antonia es una de las hermanas de Mercedes.');
+  rosarios.piezas={4:['batista-banco-1971']};
+  rosarios.consulta={titulo:'Dos sobrinos y una pregunta sobre Piedad',texto:'Una Rosario Martín Sosa era tía de Juan Antonio Ríos Martín. Otra mención de ese nombre corresponde a una tía de Octavio Martín Santana. La partida de matrimonio de Piedad o las de nacimiento de las dos mujeres permitirían comparar los nombres de sus padres.',enlaces:[['hijosInspector','Los Ríos Martín en mayo de 2004'],['tiaRosarioEnero7','Los Martín Santana en enero de 2002'],['martin26','Los cuñados de María Dolores en 1997'],['antoniaSantana12','La familia de Antonia en 2017']]};
+  const cotejoRosario=archivo.cotejos.find(c=>c.titulo==='La tía del inspector');
+  cotejoRosario.texto='La esquela del inspector distingue a su hermana Rosario Ríos Martín de su tía Rosario Martín Sosa. El nombre de la tía reaparece en los avisos por Octavio Martín Santana. Los nombres de los cuñados de María Dolores Martín Sosa acercan las dos familias. Falta comparar la filiación de Piedad y Rosario.';
+  for(const ref of ['tiaRosarioEnero7','antoniaSantana12','mercedesSantana02']){
+    if(!juan.fuentes.includes(ref))juan.fuentes.push(ref);
+    cotejoRosario.fuentes.push(ref);
+  }
+
+  const normasArucas=[
+    ['santidadPlan50','arucas-orden-1950','orden-escolar-1950','9 abr 1950','1533','La propuesta de arreglo escolar de Las Palmas','La orden de 22 de marzo de 1950 modifica la distribución de escuelas en la provincia. La lista de localidades continúa al dorso.','https://www.boe.es/gazeta/dias/1950/04/09/pdfs/BOE-1950-99.pdf#page=9'],
+    ['santidadEscuela50','arucas-escuelas-1950','orden-escolar-1950-arucas','9 abr 1950','1534','Una nueva unitaria en Santidad Alta','En la lista de Arucas, Santidad Alta figura con Castillejos, Puerto y Visvique. Se preveía crear una unitaria de niños y transformar en aula de niñas la mixta existente.','https://www.boe.es/gazeta/dias/1950/04/09/pdfs/BOE-1950-99.pdf#page=10'],
+    ['santidadUnidades75','arucas-unidades-1975','orden-escolar-1975-arucas','23 jun 1975','13649','Las ocho aulas del Colegio Nacional Santidad','Al constituirse el colegio mixto se integraron las cuatro unidades de niños y las cuatro de niñas de la localidad. En el renglón anterior al nombre del colegio se imprimió Santidán.','https://www.boe.es/boe/dias/1975/06/23/pdfs/A13648-13653.pdf#page=2']
+  ];
+  for(const [ref,nombre,entera,dia,pag,tit,pie,url] of normasArucas){
+    documento(ref,'escuelasRios','juanRios','registro','Arucas · '+dia,tit,'BOE · '+dia+' · pág. '+pag,pie,url);
+    Object.assign(recorteDeArchivo(nombre,ref,'escuelasRios','juanRios',pie),{completa:entera,formatoPagina:'jpg'});
+    juan.fuentes.push(ref);
+  }
+  recorridoRios.parrafos[4]='En marzo de 1950, en los planes de escuelas de Arucas, figuraba la mixta de Santidad Alta. El 16 de julio de 1951 la creación de otra escuela se hizo definitiva. Los niños irían a la nueva y las niñas seguirían en la antigua. En marzo del año siguiente, entre las vacantes de maestros, aparece la unitaria número 2 de Santidad.';
+  recorridoRios.parrafos[5]+=' La noticia no da el número de la escuela.';
+  recorridoRios.piezas[4]=['arucas-orden-1950','arucas-escuelas-1950','santidad-alta-1951','santidad-vacante-detalle'];
+  recorridoRios.parrafos.push('En 1975, Santidad ya tenía cuatro aulas de niños y cuatro de niñas. El Ministerio las reunió en un colegio mixto. En el mismo párrafo del boletín se lee Santidán al indicar la localidad y Santidad al dar el nombre del colegio.');
+  recorridoRios.piezas[recorridoRios.parrafos.length-1]=['arucas-unidades-1975'];
+  archivo.cotejos.find(c=>c.titulo==='De El Molledo a Santidad').fuentes.push('santidadEscuela50');
+
+  ocho.mencionesRevisadas={6:{Piedad:'piede',Dolores:'lolaRios'}};
+  primosJuan.mencionesRevisadas={
+    3:{Piedad:'piede',Rosario:'saro',Pepe:'hermanoE'},
+    5:{Rosario:'rosarioMS'}
+  };
+  rosarios.mencionesRevisadas={
+    4:{Rosario:null,'Carmen Martín Naranjo':null,Carmen:null,'Manuel Batista Socorro':null},
+    5:{'Juan Ríos Martín':null,'María Dolores':null,'Juan Martín Sosa':null},
+    6:{'Rosario Martín Sosa':null,'José y Juan':null,'Octavio Martín Santana':null}
+  };
+  pistasGB.mencionesRevisadas={5:{'Juan Ríos Martín':'juanRios'}};
+  historiaDe('abastosPaco').mencionesRevisadas={
+    2:{'Pedro Sánchez Ojeda':null,'Juan León Martín':null},
+    3:{'Francisco Ramos Barrionuevo':null,Bebito:'bebito'}
+  };
 }

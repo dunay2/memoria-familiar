@@ -422,3 +422,25 @@
   position:static; height:auto; width:100%; max-height:380px; object-fit:contain;
 }
 .historias .opening .storypic:has([src$="oxford-street-1966.jpg"]) {aspect-ratio:1024/697}
+.historias .nombres-prensa {
+  clear:both; margin:1.75rem 0 2.4rem; padding:clamp(14px,3cqi,26px);
+  background:#f7f5ef; border-block:1px solid #dcd5c7;
+}
+.nombres-prensa h3 {margin:0 0 .85rem;font-size:clamp(22px,3cqi,31px);line-height:1.2}
+.nombres-prensa table {width:100%;table-layout:fixed;border-collapse:collapse;line-height:1.4;font-size:clamp(.89rem,1.9cqi,1rem)}
+.nombres-prensa :is(td,th) {text-align:left;vertical-align:middle;border-bottom:1px solid #d8dace;padding:2px 6px;overflow-wrap:anywhere}
+.nombres-prensa thead th {font-size:.87rem;font-weight:650;vertical-align:bottom;padding-bottom:.5rem}
+.nombres-prensa thead th:last-child {width:27%;color:#704c1c}
+.nombres-prensa .external:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.nombres-prensa .external {display:inline-block;white-space:normal;color:#185752;font-weight:580;line-height:1.55}
+.nombres-prensa .external::first-line {font-weight:750}
+.nombres-prensa .external svg {height:13px;width:13px;vertical-align:-2px}
+.nombres-prensa .mencion {display:inline-flex;align-items:center;min-height:44px;gap:4px;text-decoration:none;color:#155b55}
+.nombres-prensa .mencion svg {flex:none}
+.nombres-prensa .mencion:hover {text-decoration:underline}
+.nombres-prensa p {font-size:.94rem;line-height:1.55;margin:.9rem 0 0}
+@media (max-width:470px) {
+  .nombres-prensa :is(td,th) {padding-inline:1px}
+  .nombres-prensa thead th {font-size:.8rem}
+  .nombres-prensa thead th:last-child {width:29%}
+}

@@ -1451,6 +1451,21 @@ function contrasteDocumental(){
     ${archivo.cotejos.map(c=>`<details class="${c.estado}"><summary><span>${rotulos[c.estado]}</span>${c.titulo}</summary>
       <p>${c.texto}</p>${c.fuentes.map(k=>citation(k)).join('')}</details>`).join('')}</section>`;
 }
+function tablaDeNombres({titulo,cabeceras,filas,nota}){
+  return `<section class="nombres-prensa">
+    <h3>${titulo}</h3>
+    <table aria-label="${titulo}">
+      <thead><tr>${cabeceras.map(([t,ref])=>`<th scope="col">${externo(refs[ref][3],t.replace(' · ','<br>'))}</th>`).join('')}
+        <th scope="col">En casa</th></tr></thead>
+      <tbody>${filas.map(([id,apodo,...nombres])=>`<tr>
+        ${nombres.map(n=>`<td>${n}</td>`).join('')}
+        <th scope="row"><a class="mencion" data-person="${id}" href="${hashFor(destinoFicha(id))}"
+          aria-label="${apodo}, ver ficha de ${g.etiqueta(id)}">${apodo} ${icon('right',14)}</a></th>
+      </tr>`).join('')}</tbody>
+    </table>
+    <p>${nota}</p>
+  </section>`;
+}
 function cotejoListas({titulo,ayuda,nombres,filas}){
   return `<section class="serie-boletin">
     <h3>${titulo}</h3>
@@ -1511,7 +1526,8 @@ function renderStories(){
   const copiaLocal=r.fichaDocumento||archivo.recortes.find(c=>refs[c.ref]===acceso)?.fichero;
   const pieDeArchivo=i=>{
     const piezas=r.piezas?.[i]||[];
-    const cuadro=r.cotejoListas?.posicion===i?cotejoListas(r.cotejoListas):'';
+    const cuadro=r.cotejoListas?.posicion===i?cotejoListas(r.cotejoListas):
+      r.tablaDeNombres?.posicion===i?tablaDeNombres(r.tablaDeNombres):'';
     const html=piezas.map(id=>recorte(archivo.recortes.find(c=>c.fichero===id))).join('');
     return (piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html)+cuadro;
   };

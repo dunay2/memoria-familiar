@@ -32,7 +32,7 @@ const despliegues={
 };
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
-function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[]}) {
+function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[], historias=[]}) {
   const todas = Object.keys(personas);
   const ordenar = (a,b) => personas[a].generacion - personas[b].generacion ||
     personas[a].apellidos.localeCompare(personas[b].apellidos, 'es') ||
@@ -196,7 +196,12 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     tesisNestor:['tesis doctoral'],salseros:['Salseros de La Aldea'],hectorPasodoble:['No te olvido, mi España'],
     campillo:['estreno de Campillo','pasodoble Campillo'],elenaGaceta:['Gaceta de 1932'],elenaPlantilla:['BOE de 1942']
   };
+  // Las decisiones editoriales se acotan al párrafo de esa historia.
+  // null conserva el nombre en el texto sin atribuirlo a una ficha.
+  const revisiones=new WeakMap(historias.filter(h=>h.mencionesRevisadas).map(h=>
+    [h.fuentes,new Map(Object.entries(h.mencionesRevisadas).map(([i,reglas])=>[h.parrafos[i],reglas]))]));
   function menciones(texto,ids,refs,propia='') {
+    const revisadas=!propia&&revisiones.get(refs)?.get(texto);
     const destinos=new Map(nombresTexto);
     const familiaIsa=ids.some(id=>miembros('yarena').includes(id));
     // El relato de los maestros también menciona a Javier. La presencia de
@@ -333,6 +338,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       'Gloria Esther Sánchez Ramos','José Antonio Cubaldo','Pedro Sánchez González','dos Pedro Sánchez',
       'Juan Alamo Sosa','Juan Álamo Sosa'])
       if(!destinos.has(forma))destinos.set(forma,null);
+    if(revisadas)locales(revisadas);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){
       for(const forma of textosFuentes[ref]||[])documentos.set(forma,ref);
@@ -368,6 +374,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         if(antes.endsWith('Se casó con ')||antes.endsWith('Juan Sánchez Ramos y '))id='rosadelia';
         if(/(?:dos hijos, |se llama )$/.test(antes))id='rosadeliaHija';
       }
+      if(revisadas&&Object.hasOwn(revisadas,forma))id=revisadas[forma];
       // Si sigue otro apellido, un nombre parcial no identifica a la persona.
       // Así «Cristina Moreno Umpiérrez» no hereda la ficha de Cristina León.
       if(id&&/^\s+\p{Lu}[\p{Ll}\p{M}]{1,}(?!\p{L})/u.test(despues))continue;
