@@ -260,7 +260,7 @@ function render() {
     arbol:metaArbol(r,mode,ids),
     tiempo:`${icon('time',16)} ${events.length} acontecimientos <em></em> ${desde} – ${hasta}`,
     atlas:'Los lugares y las fechas que aparecen en las fuentes familiares.',
-    historias:`${icon('book',16)} ${stories.length} relatos <em></em> Canarias, Cuba y Londres`,
+    historias:`${icon('book',16)} ${stories.length} relatos <em></em> Canarias, Cuba e Inglaterra`,
     archivo:`${icon('photo',16)} ${allPhotos.length} imágenes <em></em> ${icon('book',16)} ${Object.keys(refs).length} referencias`
   }[v];
   $('#recientes').hidden=v!=='arbol';
@@ -1455,12 +1455,12 @@ function contrasteDocumental(){
     ${archivo.cotejos.map(c=>`<details class="${c.estado}"><summary><span>${rotulos[c.estado]}</span>${c.titulo}</summary>
       <p>${c.texto}</p>${c.fuentes.map(k=>citation(k)).join('')}</details>`).join('')}</section>`;
 }
-function tablaDeNombres({titulo,cabeceras,filas,nota}){
+function tablaDeNombres({titulo,cabeceras,filas,nota,columnaFicha='En casa'}){
   return `<section class="nombres-prensa">
     <h3>${titulo}</h3>
     <table aria-label="${titulo}">
       <thead><tr>${cabeceras.map(([t,ref])=>`<th scope="col">${externo(refs[ref][3],t.replace(' · ','<br>'))}</th>`).join('')}
-        <th scope="col">En casa</th></tr></thead>
+        <th scope="col">${columnaFicha}</th></tr></thead>
       <tbody>${filas.map(([id,apodo,...nombres])=>`<tr>
         ${nombres.map(n=>`<td>${n}</td>`).join('')}
         <th scope="row"><a class="mencion" data-person="${id}" href="${hashFor(destinoFicha(id))}"
