@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,94);
-assert.equal(a.hitos.length,169);
-assert.equal(Object.keys(a.fotos).length,219);
-assert.equal(Object.keys(a.fuentes).length,692);
-assert.equal(a.documentos.length,568);
-assert.equal(a.recortes.length,331);
+assert.equal(a.historias.length,95);
+assert.equal(a.hitos.length,171);
+assert.equal(Object.keys(a.fotos).length,221);
+assert.equal(Object.keys(a.fuentes).length,705);
+assert.equal(a.documentos.length,581);
+assert.equal(a.recortes.length,344);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -360,7 +360,7 @@ assert.equal(enlaces('isabel').find(m=>m.texto==='Silvia de Castro León').id,'s
 assert.equal(enlaces('silviaHija').find(m=>m.id==='silviaIsa').texto,'Silvia');
 assert.ok(!g.menciones('El sustituto era don Néstor León.',['nestor'],[]).some(m=>m.id==='nestor'));
 assert.ok(enlaces('alberto').some(m=>m.ref==='ojosAlberto'));
-assert.deepEqual([...g.itinerario('javier')].map(h=>h.inicio),[1959,1960,2024]);
+assert.deepEqual([...g.itinerario('javier')].map(h=>h.inicio),[1954,1958,1959,1960,2024]);
 for(const id of ids){
   const partes=enlaces(id);
   assert.equal(partes.map(m=>m.texto).join(''),a.personas[id].biografia);

@@ -2531,6 +2531,49 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
     hito(y,0,tit,pie,id,lugar,ref,fotoId,'Documento');
     Object.assign(archivo.hitos.at(-1),{historia:'relevoLeon',otras});
   }
+
+  relato('becasAldea','Seis becas para estudiar en La Aldea','La primera promoción de Javier · 1954–1962',
+    'javier-colegio-1959 javier-colegio-2024','javier','javierColegio javierPromocion viajeExamen',[
+    'En la fila de atrás de la foto de agosto de 1959, el segundo por la izquierda es Javier León Sosa. Los muchachos acababan de terminar el Bachillerato. Cinco años antes, el Ayuntamiento había echado cuentas de lo que costaba mandar a un hijo a estudiar a Las Palmas.',
+    'El 18 de junio de 1954, en sesión extraordinaria, se habló del viaje y de la pensión. Muchas familias podían pagar unas clases en el pueblo, pero el alojamiento en la capital quedaba fuera de su alcance. La propuesta era abrir un colegio de Bachillerato y Comercio en régimen de enseñanza libre. Lo dirigiría el licenciado Juan J. Sosa Suárez.',
+    'Para preparatorio y primer curso se fijaron cien pesetas al mes. A las cuotas había que sumar la matrícula y los libros. El Ayuntamiento creaba seis becas de mil pesetas cada una, cuatro para niños y dos para niñas. Había que presentarse a un examen y renovar la ayuda cada año. El acta da el número de plazas. Los nombres de los becarios no figuran en ella.',
+    'Aquel septiembre, el director tuvo otro cometido durante las fiestas. Con Francisco León Herrera y Federico Rodríguez Gil formó el jurado del concurso de fotografía. El Ayuntamiento quiso quedarse con las imágenes que obtuvieran el primer premio para guardarlas en su archivo.',
+    'El curso siguiente empezó con un contratiempo. El 1 de septiembre de 1955, por falta de dinero, el pleno suspendió las cantidades que abonaba a la academia para las becas. El 6 de octubre volvió a hacer números. Al pie del acta, después de dar la sesión por terminada, el secretario añadió una partida de doce mil pesetas para el año siguiente.',
+    'El 5 de abril de 1956 el Ayuntamiento acordó entregar a la Academia Sagrado Corazón de Jesús tres mil pesetas, la cuarta parte de la subvención anual. El pago correspondía al primer trimestre.',
+    'En marzo de 1958 cuatro profesores llevaron otra petición al Ayuntamiento. Los primeros alumnos se acercaban al final del Bachillerato y querían que se pudiera estudiar Magisterio en el pueblo. Una de las firmas era la de Carmen Afonso Armas, la profesora que recordaba las salidas a las cinco de la mañana para llegar a los exámenes. El pleno encargó a Hacienda que buscara sitio para la ampliación en el presupuesto de 1959.',
+    'El curso 1958–1959 trajo diez alumnos de Magisterio, según el recuento de Francisco Suárez Moreno. En el Ayuntamiento había dos salas separadas por un patio. Cuando faltaba sitio, daban la clase al aire libre. Al otro lado de las paredes, los funcionarios protestaban por el ruido.',
+    'En 1962, una nueva memoria sobre las cuentas del colegio llegó a la comisión municipal. La firmaba Francisco León Herrera como director administrativo. Habían pasado ocho años desde que compartió con el primer director aquel jurado de fotografía.'
+  ]);
+  const becas=historiaDe('becasAldea');
+  const libroColegio='https://mdc.ulpgc.es/files/original/93ab10e57acb40e53ec9c63d7a4bea1f44e43537.pdf#page=';
+  documento('cursoMagisterio58','becasAldea','javier','registro','La Aldea · 1958–1959','Diez alumnos de Magisterio y un patio de colegio','Francisco Suárez Moreno · El Colegio Libre Adoptado · 2004 · pág. 71','El autor sitúa los primeros estudios de Magisterio en el curso 1958–1959. Describe las dos salas del Ayuntamiento, el patio y las quejas por el bullicio.',libroColegio+'68');
+  documento('profesColegio60','becasAldea','javier','registro','La Aldea · 7 sep 1960','Los cuatro profesores de La Palmilla','Francisco Suárez Moreno · El Colegio Libre Adoptado · 2004 · págs. 172–173','El apéndice transcribe los nombres y los dos apellidos de los cuatro profesores que en 1960 ofrecieron el colegio al Ayuntamiento.',libroColegio+'169');
+  const colegioActas=paginasDeActas('becasAldea',[
+    [35537,223,'colegio-distancia-1954','colegioDistancia54','javier','La Aldea · 18 jun 1954','El coste de vivir lejos de casa','Sesión extraordinaria del 18 de junio. La exposición de motivos detalla las dificultades de estudiar fuera de La Aldea.'],
+    [35537,224,'colegio-director-1954','colegioEscuela54','javier','La Aldea · 18 jun 1954','La enseñanza libre y el director','El colegio municipal ofrecería estudios de Bachillerato y Comercio. El segundo punto nombra director al licenciado Juan J. Sosa Suárez.'],
+    [35537,225,'colegio-votacion-1954','colegioVotacion54','javier','La Aldea · 18 jun 1954','La matrícula y los libros','La relación de gastos continúa en el folio 110. El pleno aprueba por unanimidad la propuesta.'],
+    [35537,256,'colegio-fotos-1954','colegioFotos54','javier','La Aldea · 6 sep 1954','El jurado de las fotografías de las fiestas','El acuerdo nombra a Juan J. Sosa Suárez, Francisco León Herrera y Federico Rodríguez Gil. Las fotos del primer premio quedarían en el Ayuntamiento.'],
+    [35537,314,'colegio-suspension-1955','colegioSuspende55','javier','La Aldea · 1 sep 1955','Se suspende el dinero para las becas','El pleno acuerda suspender las aportaciones a la academia de Juan Sosa Suárez para becas de enseñanza media. Quedaba por hablar de los gastos de profesorado y limpieza.'],
+    [35537,321,'colegio-presupuesto-1955','colegioPresupuesto55','javier','La Aldea · 6 oct 1955','Una nota al final del acta','El secretario añadió el acuerdo de consignar doce mil pesetas en el presupuesto de 1956 para la academia.'],
+    [35537,322,'colegio-presupuesto-fin-1955','colegioPartida55','javier','La Aldea · 6 oct 1955','El destino de la subvención','La nota termina al dorso. La corporación se reservaba el modo de disponer de la subvención.'],
+    [35537,356,'colegio-pago-1956','colegioPago56','javier','La Aldea · 5 abr 1956','Tres mil pesetas para el primer trimestre','El Ayuntamiento acordó abonar la cuarta parte de la subvención anual a la Academia Sagrado Corazón de Jesús.'],
+    [35538,64,'colegio-claustro-1958','colegioClaustro58','javier','La Aldea · 7 mar 1958','Una carta de cuatro profesores','El escrito del 22 de enero lo firman Federico Rodríguez Gil, Francisco León Herrera, María Castellano Saavedra y Carmen Afonso Armas.'],
+    [35538,65,'colegio-magisterio-1958','colegioMagisterio58','javier','La Aldea · 7 mar 1958','Una propuesta para estudiar Magisterio','Se encargó a la comisión de Hacienda estudiar la posibilidad de elevar la subvención en 1959. El acuerdo se refiere a la financiación de la propuesta.'],
+    [35538,320,'colegio-1962','colegioMemoria62','javier','La Aldea · 7 sep 1962','Las cuentas del colegio en 1962','En una memoria sobre la situación del colegio, Francisco León Herrera figura como director administrativo del Sagrado Corazón de Jesús.']
+  ]);
+  const seisBecas=otroDetalle(colegioActas.colegioEscuela54,'colegio-becas-1954','Seis becas renovables de mil pesetas cada una. Cuatro se reservaban a niños y dos a niñas. El acuerdo no dice quién las obtuvo.');
+  otroDetalle(colegioActas.colegioEscuela54,'colegio-precio-1954','Había que alcanzar al menos la calificación de notable. Debajo se fija la mensualidad de preparatorio y primer curso en cien pesetas.');
+  becas.piezas={1:['colegio-distancia-1954','colegio-director-1954'],2:['colegio-becas-1954','colegio-precio-1954','colegio-votacion-1954'],3:['colegio-fotos-1954'],4:['colegio-suspension-1955','colegio-presupuesto-1955','colegio-presupuesto-fin-1955'],5:['colegio-pago-1956'],6:['colegio-claustro-1958','colegio-magisterio-1958'],8:['colegio-1962']};
+  becas.acceso='colegioEscuela54';
+  recorteEnAlbum(seisBecas,becas.id,'El acuerdo de las seis becas','18 de junio de 1954','Punto cuarto · libro 28');
+  recorteEnAlbum(colegioActas.colegioClaustro58,becas.id,'Los profesores que pidieron ampliar los estudios','7 de marzo de 1958','Libro 29 · imagen 64');
+  vincularHistoria('javier',['becasAldea']);
+  vincularHistoria('becasAldea',['javier','planoBibiano','aulaTasarte']);
+  historiaDe('javier').fuentes.push('colegioDistancia54','colegioEscuela54','colegioMagisterio58');
+  hito(1954,0,'Seis becas para el nuevo colegio','El Ayuntamiento proyectó una academia de enseñanza libre. En la primera promoción estudió Javier León Sosa.','javier','aldea','colegioEscuela54','colegio-becas-1954','Contexto escolar');
+  Object.assign(archivo.hitos.at(-1),{historia:becas.id,otras:['colegioDistancia54','javierPromocion']});
+  hito(1958,0,'Los profesores piden clases de Magisterio','Cuatro docentes del Sagrado Corazón propusieron ampliar los estudios. El 7 de marzo se acordó estudiar su financiación.','javier','aldea','colegioClaustro58','colegio-claustro-1958','Contexto escolar');
+  Object.assign(archivo.hitos.at(-1),{historia:becas.id,otras:['colegioMagisterio58','cursoMagisterio58']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
