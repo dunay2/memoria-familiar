@@ -76,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,108);
-assert.equal(a.hitos.length,193);
-assert.equal(Object.keys(a.fotos).length,281);
-assert.equal(Object.keys(a.fuentes).length,872);
-assert.equal(a.documentos.length,748);
-assert.equal(a.recortes.length,470);
+assert.equal(a.historias.length,110);
+assert.equal(a.hitos.length,195);
+assert.equal(Object.keys(a.fotos).length,298);
+assert.equal(Object.keys(a.fuentes).length,884);
+assert.equal(a.documentos.length,760);
+assert.equal(a.recortes.length,474);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -96,7 +96,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -441,6 +441,18 @@ assert.deepEqual(Array.from(ramaGlos.tablaDeNombres.filas,f=>f[0]),['piede','car
 assert.ok(ramaGlos.fuentes.includes('piedadAlan19')&&ramaGlos.fuentes.includes('yernosJuan'));
 assert.ok(!textoRevisado(ramaGlos,8).some(m=>m.id==='piede'||m.id==='piedadM'));
 assert.ok(textoRevisado(ramaGlos,2).some(m=>m.id==='piede'));
+const garajeDelAbuelo=a.historias.find(h=>h.id==='garajeBibiano');
+assert.equal(textoRevisado(garajeDelAbuelo,1).map(m=>m.id).join('/'),'paco/faustina/bibiano');
+assert.equal(textoRevisado(garajeDelAbuelo,3).length,0);
+assert.ok(a.hitos.some(h=>h.historia===garajeDelAbuelo.id&&h.ids.join('/')==='bibiano/paco'&&h.inicio===1950));
+const ramaDeLaPlaza=a.historias.find(h=>h.id==='subidaRama');
+for(const i of [1,2])assert.equal(textoRevisado(ramaDeLaPlaza,i).length,0);
+assert.equal(textoRevisado(ramaDeLaPlaza,3).map(m=>m.id).join('/'),'marina/carmen/faustina/ventura/pepeO/lali/felix');
+assert.equal(textoRevisado(a.historias.find(h=>h.id==='edadCura'),8).map(m=>m.id).join('/'),'magdalena');
+for(const foto of ramaDeLaPlaza.fotos.filter(k=>k.startsWith('rama-'))){
+  assert.ok(a.fotos[foto].soloContexto);
+  assert.ok(!Object.values(a.personas).some(p=>p.fotos.includes(foto)));
+}
 assert.equal(a.recortes.find(c=>c.ref==='grsi66').personas.join(','),'piede');
 for(const [ref,id,lugar,anio] of [['grsi66','piede','cheltenham',1966],['grsi68','carmenRios','cheltenham',1968],['grsi71','lolaRios','gloucester',1971]]){
   assert.equal(g.gruposMapa(anio).get(lugar).length,1);
@@ -718,11 +730,17 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org','www.redalyc.org',
-      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk'].includes(new URL(p.url).hostname));
+      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk','transparencia.villademoya.es'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));
-  assert.ok(ids.some(i=>a.personas[i].fotos.includes(k)));
+  if(p.soloContexto){
+    const historia=a.historias.find(h=>h.id===p.historia);
+    assert.ok(historia?.personas.length&&historia.fotos.includes(k)&&historia.fuentes.includes(p.ref),k);
+    assert.equal(p.tipo,'De época');
+    assert.ok(!ids.some(i=>a.personas[i].fotos.includes(k)),k);
+    assert.ok(a.documentos.some(d=>d.tipo==='foto'&&d.ref===p.ref&&d.historia===p.historia),k);
+  }else assert.ok(ids.some(i=>a.personas[i].fotos.includes(k)));
 }
 const imagenes=vm.runInNewContext(read('fototeca.js')+'\nreferenciasVisuales(a)',{a});
 for(const d of a.documentos.filter(d=>d.tipo==='foto'))assert.ok(imagenes.some(x=>a.fuentes[x.ref][3]===a.fuentes[d.ref][3]));
@@ -750,6 +768,7 @@ for(const [desde,hasta,titulo,explicacion,historia,ref] of a.epocas){
 for(const h of a.hitos) {
   assert.equal(a.epocas.filter(([d,f])=>h.inicio>=d&&h.inicio<=f).length,1);
   assert.ok(h.inicio<=h.fin&&h.ids.every(i=>ids.includes(i)));
+  if(!h.ids.length)assert.ok(h.certeza==='Contexto histórico'&&h.historia&&a.fotos[h.foto].soloContexto);
   assert.ok(a.fuentes[h.fuente]&&a.fotos[h.foto]&&(!h.lugar||a.lugares[h.lugar]));
 }
 assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['aldea','habana','moya','tenerife']);

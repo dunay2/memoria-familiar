@@ -917,7 +917,7 @@ function eventDetail(h,showMap=true) {
     ${h.lugar&&showMap?`<button class="inline" data-map="${h.inicio}">${icon('pin',16)} ${places[h.lugar][0]} ${icon('right',14)}</button>`:''}
     ${h.historia&&h.historia!==archivo.epocas.find(([d,f])=>h.inicio>=d&&h.inicio<=f)?.[4]?`<button class="inline" data-story="${h.historia}">${icon('book',16)}${stories.find(t=>t.id===h.historia).titulo}</button>`:''}
     ${contextoHistorico(h)}
-    <h3 class="subhead">${g.identidadAbierta(h)?'Fichas para contrastar':'En el árbol'}</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}${(h.otras||[]).map(citation).join('')}
+    <h3 class="subhead">${!h.ids.length?'Fuentes del acontecimiento':g.identidadAbierta(h)?'Fichas para contrastar':'En el árbol'}</h3>${h.ids.map(i=>row(i)).join('')}${citation(h.fuente)}${(h.otras||[]).map(citation).join('')}
     </div></article>`;
 }
 function renderTimeline(){
@@ -1105,7 +1105,7 @@ function showPhoto(id){
     ${nav?`${glyph('left','Foto anterior','data-step="-1"','icon prev')}${glyph('right','Foto siguiente','data-step="1"','icon next')}
       <span class="position">${currentPhoto+1} / ${album.length}</span>`:''}
     </div><div class="credits">
-    <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
+    <small>${ph.soloContexto?'Contexto histórico':ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     ${estadoIdentificacion(ph)}<p>${ph.texto}</p>
     ${ph.tipo==='Recorte'?`<button class="inline" data-recorte="${id}">${icon('expand',16)} Leer el recorte a mayor tamaño</button>${paginaGuardada(id)}`:''}
     <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(paginaFuente,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>

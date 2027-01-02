@@ -3259,6 +3259,30 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   libroPadres.consulta={titulo:'Las tierras y las casas de Pedro y Dolores',
     texto:'Los amillaramientos eran las listas que Hacienda utilizaba para repartir los impuestos. En San Nicolás se conservan dos libros del campo y otro de las casas para los años que rodean la historia de la familia. Falta leer los folios de los contribuyentes. Si una finca cambió de manos, el índice de Guía permite buscarla también por el nombre del titular.',
     enlaces:[...registrosPuerto.map(([ref,anio,num,tipo])=>[ref,anio+' · '+tipo+' · 033/'+num]),['guiaFicheros','Guía · Ficheros 71 y 72, por fincas y personas']]};
+
+  relato('garajeBibiano','El garaje de Papá Juan','De San Nicolás a la Playa · 17 de diciembre de 1950',
+    'garaje-bibiano-1950 preside-paco-diciembre-1950 finca-24-puerto-1959','bibiano paco faustina','testimonio casaAldea orquestas finca24',[
+      'En el margen izquierdo de una página del libro de actas de La Aldea caben tres líneas de letra menuda. El secretario anotó en ellas el nombre de Bibiano Sánchez Ojeda y el asunto que llevaba al Ayuntamiento aquel domingo. Papá Juan quería construir un garaje.',
+      'A las once de la mañana se había abierto la sesión en las casas consistoriales. En el primer renglón de la lista, bajo la palabra «Alcalde», aparece Francisco Ramos León. Era Paco, hermano de Faustina y cuñado de Bibiano.',
+      'Tres páginas más adelante se lee dónde iba a estar el garaje. Si uno salía de San Nicolás camino de la Playa, había que llegar al kilómetro dos. Los concejales examinaron el proyecto y los planos que había presentado Bibiano y le dieron permiso para empezar. A la una de la tarde terminó la sesión.',
+      'Nueve años después, en la relación de terrenos que se iban a expropiar para la carretera al puerto, aparece «Viviano Sánchez Ojeda y hermanos». La finca 24 era de regadío. El número de la finca y el kilómetro de la carretera son dos referencias distintas. Para saber en qué parcela se levantaría el garaje y si llegó a construirse, la mejor pista son aquellos planos.'
+    ]);
+  const historiaGaraje=historiaDe('garajeBibiano');
+  const sesionGaraje=paginasDeActas(historiaGaraje.id,[
+    [35537,22,'garaje-bibiano-1950','garaje50','bibiano','17 de diciembre de 1950','Los planos del garaje de Bibiano Sánchez Ojeda','Folio 8 vuelto. Entre el proyecto y la autorización para empezar las obras, el secretario anotó el emplazamiento en el kilómetro segundo de la carretera de San Nicolás a la Playa.'],
+    [35537,19,'preside-paco-diciembre-1950','alcaldeGaraje50','paco','17 de diciembre de 1950','Francisco Ramos León abre la sesión','Folio 7 recto. El libro nombra dos veces al alcalde, en la lista de la izquierda y en el encabezamiento de la sesión ordinaria en segunda convocatoria.'],
+    [35537,23,'firmas-garaje-1950','cierreGaraje50','paco','17 de diciembre de 1950','El sello de la Alcaldía y las firmas del pleno','Folio 9 recto. La sesión terminó a la una de la tarde. Bajo el último renglón quedaron el sello municipal y las rúbricas.']
+  ]);
+  enPortada(historiaGaraje,sesionGaraje.garaje50,'El permiso para el garaje de Bibiano','17 dic 1950','Libro 28 · folio 8 vuelto');
+  recorteEnAlbum(sesionGaraje.alcaldeGaraje50,historiaGaraje.id,'El alcalde en la cabecera del acta','17 dic 1950','Libro 28 · folio 7 recto');
+  historiaGaraje.acceso='garaje50';
+  historiaGaraje.piezas={1:['preside-paco-diciembre-1950'],2:['firmas-garaje-1950'],3:['finca-24-puerto-1959']};
+  historiaGaraje.mencionesRevisadas={0:{'Papá Juan':'bibiano'},1:{Paco:'paco',Faustina:'faustina',Bibiano:'bibiano'},3:{'Viviano Sánchez Ojeda':null}};
+  for(const id of ['padresBibiano','planoBibiano','callePaco','abastosPaco'])vincularHistoria(id,[historiaGaraje.id]);
+  vincularHistoria(historiaGaraje.id,['padresBibiano','planoBibiano','callePaco','abastosPaco']);
+  P.bibiano.biografia=P.bibiano.biografia.replace('En 1954 ascendió','En diciembre de 1950 el Ayuntamiento de La Aldea le aprobó los planos de un garaje en el kilómetro dos de la carretera de la Playa. En 1954 ascendió');
+  hito(1950,0,'El garaje de Papá Juan','El 17 de diciembre, en un pleno presidido por Francisco Ramos León, el Ayuntamiento autorizó a Bibiano Sánchez Ojeda a iniciar las obras de un garaje en la carretera de la Playa.','bibiano paco','aldea','garaje50','garaje-bibiano-1950','Acta municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:historiaGaraje.id,mes:12,dia:17,otras:['alcaldeGaraje50','cierreGaraje50']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

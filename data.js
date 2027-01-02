@@ -129,7 +129,7 @@ persona('lorenza','Lorenza','Ramos Barrionuevo','f',4,'Falleció en 2022','galda
 
 // Fecha puntual o periodo. Un lugar vacío no se traslada al mapa.
 function hito(inicio, fin, titulo, texto, ids, lugar, fuente, foto, certeza='Publicación') {
-  archivo.hitos.push({inicio,fin:fin || inicio,titulo,texto,ids:ids.split(' '),lugar,fuente,foto,certeza});
+  archivo.hitos.push({inicio,fin:fin || inicio,titulo,texto,ids:ids.split(' ').filter(Boolean),lugar,fuente,foto,certeza});
 }
 hito(1838,0,'El primer Francisco','El año que se atribuye a Francisco Ramos González abre la cronología. Aún falta su partida.','gonzalez','','registro','istmo','Por verificar');
 hito(1842,0,'María Antonia Díaz','La fecha procede de una genealogía colaborativa. No consta aquí el municipio de nacimiento.','diaz','','registro','cairasco','Por verificar');

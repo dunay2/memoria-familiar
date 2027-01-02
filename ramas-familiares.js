@@ -1149,4 +1149,96 @@
   (padres1909.mencionesRevisadas||={})[padres1909.parrafos.length-1]={'María Dolores':'doloresO',Pedro:'donPedro',Bibiano:'bibiano'};
   (muerte1920.mencionesRevisadas||={})[muerte1920.parrafos.length-1]={Antonio:'antonioS',Bibiano:'bibiano'};
   (antes1892.mencionesRevisadas||={})[7]={'Francisco Ramos Díaz':'ramos','María Magdalena León Llarena':'magdalena','María Antonia Díaz':'diaz',Magdalena:'magdalena'};
+
+  // Las fotografías de La Rama proceden de las láminas del congreso.
+  const subir='subidaRama', bandaDelPueblo=historiaDe('fiestas');
+  const revistaRama='https://dialnet.unirioja.es/descarga/articulo/9045907.pdf#page=';
+  const creditoRama='Francisco Suárez Moreno · Actas del III Congreso Internacional de la Bajada de la Virgen · 2023 · tomo II';
+  relato(subir,'Cuando cerraban los bares de La Plaza','La Aldea · La Subida de la Rama',
+    'rama-banda-1959 rama-iglesia-1962 rama-subida-jerez-2005 rama-plano rama-portador-1975 rama-luci-2005 rama-reparacion-2022',
+    'juan felix pepeO','primerasGalas banda marinita memoriaPlaza',[
+      'Al terminar las fiestas de San Nicolás, los dueños de los bares de La Plaza por fin podían cerrar y salir a divertirse. Las papagüevas esperaban en el barranquillo Hondo a que las llevaran al Ayuntamiento. Un grupo de amigos decidió sacarlas otra vez. Tocaba subir la Rama.',
+      'En 2004, Francisco Valencia del Pino atribuyó la ocurrencia a Paco Ventura. Calculaba que sería 1950 o 1951. Por la Montañeta y Los Cardones se oyeron el clarinete de Alfonso Rodríguez y los platillos de Ofito. Al oscurecer encendieron teas.',
+      'La conversación empezó en La Rambla. En el recuerdo de Francisco aparecen también Pepe Ojeda y Félix Ojeda. Tres nombres que se repiten en la familia.',
+      'Titi Marina y Titi Carmen eran hermanas de Faustina. Paco Ventura era el marido de la primera y Pepe Ojeda, el de la segunda. Y un tío de Lali se llamaba Félix. ¿Serían los mismos que salieron de fiesta aquella noche?',
+      'La Bajada era mucho más antigua. En septiembre de 1907 la banda que había impulsado Juan León Llarena ya salía a la calle con los gigantones. Con el tiempo, el camino desde Los Llanos hasta La Plaza se alargó unos 865 metros hasta el barranquillo Hondo. Allí donde acababa la Bajada empezó la Subida.',
+      'Antonio Sosa Suárez recordaba otra salida, la del año en que volvió de Brasil, hacia 1965. Esta vez sonó también su saxofón. Hubo años en que nadie organizó la vuelta. En los ochenta la Subida encontró un sitio fijo al final de las fiestas.',
+      'En el taller, Aarón Martín García se inclina sobre la cara del Moro con un pincel en la mano. La foto es de 2022. En la misma página aparecen los trabajos de Juan Antonio Godoy Delgado, que empezó en 1990 con las fiestas de Tasarte.'
+    ],'Las entrevistas con Francisco Valencia del Pino y Antonio Sosa Suárez se hicieron el 26 de julio de 2004. La primera fotografía que se muestra aquí es de hacia 1959.');
+  const subirH=historiaDe(subir);
+  subirH.personas.push('carmen','lali','marina','ventura','faustina');
+  subirH.mencionesRevisadas={
+    1:{'Paco Ventura':null,'Francisco Valencia del Pino':null,'Alfonso Rodríguez':null,Ofito:null},
+    2:{'Pepe Ojeda':null,'Félix Ojeda':null,Francisco:null},
+    3:{'Paco Ventura':'ventura','Pepe Ojeda':'pepeO',Félix:'felix','Titi Marina':'marina','Titi Carmen':'carmen',Lali:'lali',Faustina:'faustina'},
+    4:{'Juan León Llarena':'juan'},5:{'Antonio Sosa Suárez':null},
+    6:{'Aarón Martín García':null,'Juan Antonio Godoy Delgado':null}};
+  subirH.acceso='primerasGalas';
+  const origenRama=[
+    [8,'ramaAvisos','El sermón de 1901 y los gigantones de 1907','El cronista reproduce los anuncios que publicó el Diario de Las Palmas el 2 de septiembre de 1901 y el 4 de septiembre de 1907.'],
+    [12,'ramaAntigua','Con la banda hacia Los Llanos','Dos fotografías de La Aldea hacia 1959 y 1962. El autor propone que la segunda sea una Subida.'],
+    [16,'ramaMapa','La Plaza, el barranquillo Hondo y los portadores','El plano distingue el recorrido antiguo, de unos 1.100 metros, de los 865 metros añadidos hacia 1950. Encima aparecen dos portadores y el monumento.'],
+    [18,'ramaSaxo','Dos recuerdos de la Subida y una foto en Jerez','Al final del relato de Francisco Valencia del Pino sigue el de Antonio Sosa Suárez. La fotografía es de 2005.'],
+    [21,'ramaCuatro','El taller municipal hacia 2015','Aarón Martín García fotografió cuatro figuras. El texto distingue las de fabricación local de la adquirida en Zaragoza.'],
+    [22,'ramaPicos','El almacén de Los Picos en 2005','Una vista de la salida y dos detalles muestran las figuras de Víctor Valencia y Juan Antonio Santana.'],
+    [23,'ramaArtesanos','Artesanos de La Aldea y Tasarte','En la parte superior se ve a Aarón Martín García reparando una figura en 2022. Debajo hay dos obras de Juan Antonio Godoy Delgado.'],
+    [25,'ramaTasarte','Una cabeza de gomaespuma en Tasarte','El cronista sitúa en 1990 el primer trabajo de Juan Antonio Godoy Delgado para las fiestas del barrio.']
+  ];
+  for(const [pag,ref,tit,pie] of origenRama)
+    documento(ref,subir,pag===8?'juan':'',pag===8||pag===25?'registro':'foto','La Aldea · La Rama',tit,creditoRama+' · pág. '+(578+pag),pie,revistaRama+pag);
+  const albumRama=[
+    [12,'rama-banda-1959','El camino hacia Los Llanos','Hacia 1959','La comitiva y la banda van a buscar la rama. Suárez Moreno identifica media docena de figuras procedentes de El Ingenio, en Barcelona.'],
+    [12,'rama-iglesia-1962','Papagüevas junto a la iglesia','Hacia 1962','Los niños se acercan a la comitiva. El cronista cree que la escena podría corresponder a una Subida de la Rama.'],
+    [16,'rama-portador-1975','Mateo Cabrera Castellano bajo la figura','Hacia 1975','El armazón se apoya en los hombros y deja un hueco delante de la cara del portador.'],
+    [16,'rama-luci-2005','Luci Valencia Castellano','2005','Una de las portadoras de las papagüevas de La Aldea.'],
+    [16,'rama-monumento','El monumento junto al almacén de la Casa Nueva','Sin fecha','Junto al almacén de la Casa Nueva, en el barranquillo Hondo, se levanta el monumento que señala el final de la Bajada.'],
+    [16,'rama-plano','De Los Llanos al barranquillo Hondo','Publicado en 2023','El tramo más antiguo enlazaba Los Llanos con La Plaza. Hacia 1950 la Bajada se prolongó hasta Jerez por la calle Doctor Fleming.'],
+    [18,'rama-subida-jerez-2005','La Subida a su paso por Jerez','2005','Al fondo se distingue el almacén de la Casa Nueva. En este lugar empieza la Subida y acaba la Bajada.'],
+    [21,'rama-taller-2015','Cuatro figuras en el taller municipal','Hacia 2015','Tres de las piezas se hicieron en La Aldea. La cuarta, conocida en el pueblo como el Moro, llegó de un taller de Zaragoza.','Aarón Martín García'],
+    [22,'rama-los-picos-2005','La Bajada junto al almacén de Los Picos','2005','La comitiva se reúne en Los Llanos. El pie de la imagen atribuye las figuras nuevas a Víctor Valencia y Juan Antonio Santana.'],
+    [22,'rama-los-picos-detalle-2005','A hombros, entre las banderas','2005','Una de las fotografías de detalle de la salida que recoge el cronista en la página 600.'],
+    [22,'rama-los-picos-figuras-2005','Una chistera en la Bajada','2005','Otra vista de las papagüevas que acompañaron a la comitiva en 2005.'],
+    [23,'rama-reparacion-2022','Aarón Martín García retoca el rostro del Moro','2022','Con un pincel en la mano, el artesano repasa la frente de la figura. El cronista fecha la reparación en 2022.'],
+    [23,'rama-tasarte-flores','Una figura de Tasarte con vestido de flores','Sin fecha','La primera de las dos papagüevas que el cronista atribuye a Juan Antonio Godoy Delgado, vecino de Tasarte.'],
+    [23,'rama-tasarte-musica','Otra figura de Tasarte desfila con los músicos','Sin fecha','Una de las papagüevas de Juan Antonio Godoy Delgado, con la banda al fondo.']
+  ];
+  for(const [pag,k,titulo,fecha,pie,fotografo] of albumRama){
+    const ref=origenRama.find(x=>x[0]===pag)[1];
+    imagenPublicada(k+'.jpg',ref,'F. Suárez Moreno · pág. '+(578+pag),subir,titulo,fecha,fotografo|| (pag===16&&k==='rama-plano'?'Plano publicado por Francisco Suárez Moreno':'Fotografía sin firma en el pie'),pie);
+    archivo.fotos[k].soloContexto=true;
+    if(!subirH.fotos.includes(k))subirH.fotos.push(k);
+  }
+  subirH.juntoAlParrafo={2:'rama-iglesia-1962',4:'rama-plano',5:'rama-subida-jerez-2005'};
+  subirH.serieFotos={titulo:'Quienes llevan y cuidan las figuras',posicion:6,
+    fotos:['rama-portador-1975','rama-luci-2005','rama-reparacion-2022'],fechas:['Hacia 1975','2005','2022']};
+  bandaDelPueblo.fuentes.push('ramaAvisos','ramaAntigua','ramaPicos');
+  bandaDelPueblo.fotos.push('rama-banda-1959','rama-iglesia-1962','rama-los-picos-2005');
+  bandaDelPueblo.serieFotos={titulo:'La fiesta en las calles de La Aldea',posicion:4,
+    fotos:['rama-banda-1959','rama-iglesia-1962','rama-los-picos-2005'],fechas:['Hacia 1959','Hacia 1962','2005']};
+  bandaDelPueblo.parrafos[4]='Cuando se acababa la fiesta quedaban aún las ganas de tocar. En una entrevista de 2004, Francisco Valencia del Pino contó cómo un grupo de amigos volvió a sacar las papagüevas. Aquel viaje en sentido contrario se conoce en La Aldea como la Subida de la Rama.';
+  bandaDelPueblo.parrafos[1]+=' El programa de septiembre de aquel año anunciaba para el día 9 un recorrido de la banda a las seis de la mañana y la Bajada con los gigantones a las nueve.';
+  (bandaDelPueblo.mencionesRevisadas||={})[4]={'Francisco Valencia del Pino':null};
+  vincularHistoria(subir,['fiestas','academia','felix','lali','plazaMusica']);
+  for(const h of ['fiestas','academia','felix','lali','plazaMusica'])vincularHistoria(h,[subir]);
+  archivo.historias.splice(3,0,archivo.historias.pop());
+  const hBanda07=archivo.hitos.find(e=>e.inicio===1907&&e.fuente==='banda');
+  Object.assign(hBanda07,{historia:'fiestas',otras:['ramaAvisos'],foto:'juan-leon-llarena'});
+  hito(1959,0,'La comitiva que iba a buscar la rama','En una foto de hacia 1959, la banda y las papagüevas avanzan por la calle principal hacia Los Llanos.','','aldea','ramaAntigua','rama-banda-1959','Contexto histórico');
+  Object.assign(archivo.hitos.at(-1),{historia:subir,otras:['ramaMapa','ramaSaxo']});
+  ordenarHitos();
+
+  const viaTrujillo=historiaDe('edadCura');
+  documento('calleTrujillo',viaTrujillo.id,'juan','registro','Trujillo · Villa de Moya','La calle Párroco Juan León en Trujillo',
+    'Ayuntamiento de la Villa de Moya · Plan municipal de accesibilidad · Plan de accesibilidad en el urbanismo · pág. 52',
+    'El sector 3 menciona Párroco Juan León en el primer tramo junto a Las Acacias y Juan XXIII. Falta el segundo apellido. Para saber a quién se dedicó la calle habría que localizar el acuerdo de rotulación.',
+    'https://transparencia.villademoya.es/storage/uploads/172078892020210225_PLAN%20MUNICIPAL%20DE%20ACCESIBILIDAD%20DE%20MOYA.pdf#page=58');
+  const calleMoya=facsimil('moya-calle-parroco-juan-leon','calleTrujillo',viaTrujillo.id,'juan','El plano de trabajo del Ayuntamiento nombra la calle Párroco Juan León en el barrio de Trujillo. La relación con Juan León Llarena sigue abierta.','moya-calle-parroco-juan-leon-hoja',true);
+  recorteEnAlbum(calleMoya,viaTrujillo.id,'Calle Párroco Juan León en Trujillo','Villa de Moya','Plan municipal · pág. 52');
+  viaTrujillo.parrafos.push('En Trujillo, un barrio de Moya, hay una calle Párroco Juan León. El Ayuntamiento la sitúa en el mismo tramo que Las Acacias y Juan XXIII. En el callejero, el nombre se detiene justo antes de Llarena. El acuerdo municipal que dio nombre a la calle podría decirnos si recuerda al hermano de Magdalena.');
+  viaTrujillo.piezas[viaTrujillo.parrafos.length-1]=[calleMoya.fichero];
+  (viaTrujillo.mencionesRevisadas||={})[viaTrujillo.parrafos.length-1]={'Juan León':null,'Juan XXIII':null,Magdalena:'magdalena'};
+
+  const recienteDelPleno=historiaDe('garajeBibiano');
+  archivo.historias.splice(archivo.historias.indexOf(recienteDelPleno),1);
+  archivo.historias.unshift(recienteDelPleno);
 }
