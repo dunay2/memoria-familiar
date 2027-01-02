@@ -102,9 +102,9 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,119);
 assert.equal(a.hitos.length,204);
 assert.equal(Object.keys(a.fotos).length,355);
-assert.equal(Object.keys(a.fuentes).length,978);
-assert.equal(a.documentos.length,852);
-assert.equal(a.recortes.length,550);
+assert.equal(Object.keys(a.fuentes).length,980);
+assert.equal(a.documentos.length,853);
+assert.equal(a.recortes.length,552);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -531,7 +531,7 @@ assert.equal(textoRevisado(lasCuentas,1).filter(m=>m.texto.startsWith('Silvia'))
 assert.equal(textoRevisado(lasCuentas,6).map(m=>m.id).join('/'),'joseLeonP');
 const puenteIsa=a.historias.find(h=>h.id==='puenteIsa');
 assert.deepEqual(Array.from(puenteIsa.esquema.ramas,r=>r.slice(1).join(',')),['diego,isabel','anaMari,javier','bibiano,faustina','joseLeonP,luisaSosa']);
-for(const ref of ['futbolJavier','seis','padresJavier','tierras','asiento70'])assert.ok(puenteIsa.fuentes.includes(ref));
+for(const ref of ['futbolJavier','seis','padresJavier','tierras','asiento70','ramaFaustina'])assert.ok(puenteIsa.fuentes.includes(ref));
 const juanYJavier=a.historias.find(h=>h.id==='futbolJavier');
 assert.equal(textoRevisado(juanYJavier,1).map(m=>m.id).join('/'),'javier/juanS');
 assert.equal(juanYJavier.serieFotos.fotos.join('/'),'feria-calixtos-1954/imperio/cascajosc');

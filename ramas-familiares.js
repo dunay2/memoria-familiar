@@ -1756,4 +1756,54 @@
   dosCasas.parrafos[7]='En la otra rama, la inscripción de nacimiento de Javier podría devolver a Isa los nombres de cuatro bisabuelos. La ley de 1870 reservaba un lugar a los abuelos paternos y maternos del recién nacido, con sus apellidos, su procedencia y hasta su oficio, cuando se pudieran consignar.';
   dosCasas.parrafos.push('Otra posibilidad es el matrimonio civil. Para los dos contrayentes, la misma ley pedía datos de los padres y de los abuelos. En un acta de boda canónica podía haber menos nombres. De ahí el interés de buscar también las partidas de nacimiento de José León del Pino y de Luisa Sosa Suárez.');
   dosCasas.piezas={7:['padres-abuelos-1870'],8:['registro-boda-abuelos-1870']};
+  // Diego identifica la rama materna. Falta el ascendiente que permita
+  // definir el grado. No se convierte el testimonio en una filiación.
+  archivo.fuentes.ramaFaustina=[
+    'Por la familia de Faustina Ramos León','Testimonio de Diego Javier Ríos Sánchez',
+    'Diego precisa que el parentesco entre Ana María Sánchez Ramos y Javier León Sosa viene por su abuela materna, Faustina Ramos León. No identifica aún al antepasado compartido.'
+  ];
+  for(const id of ['anaMari','javier','isabel','diego','faustina','magdalena','joseLeonP','luisaSosa']){
+    archivo.personas[id].fuentes.push('ramaFaustina');
+  }
+  for(const id of ['puenteIsa','cuentas','futbolJavier','leonLlarena','mesaCenso','javier']){
+    historiaDe(id).fuentes.push('ramaFaustina');
+  }
+  const ff=archivo.personas;
+  ff.anaMari.biografia+=' El parentesco venía por su madre, Faustina Ramos León.';
+  ff.javier.biografia+=' Diego sitúa el parentesco en la familia de Faustina Ramos León, la madre de los dos hermanos.';
+  ff.isabel.biografia=ff.isabel.biografia.replace('Diego recuerda que el padre de Isa y su madre, Ana María Sánchez Ramos, eran primos.', 'Javier, el padre de Isa, y Ana María Sánchez Ramos, la madre de Diego, eran primos por la rama de Faustina Ramos León, según recuerda Diego.');
+  ff.faustina.biografia=ff.faustina.biografia.replace('Se casó con Bibiano Sánchez Ojeda.', 'Por la familia de Faustina venía el parentesco que Diego recuerda entre su madre, Ana María Sánchez Ramos, y Javier León Sosa, el padre de Isa. Faustina se casó con Bibiano Sánchez Ojeda.');
+  dosCasas.titulo='Por la rama de Faustina';
+  dosCasas.fecha='Ana María y Javier · De Diego a Isa';
+  dosCasas.esquema.titulo='Las familias de Diego e Isa';
+  dosCasas.parrafos[0]='Cuando Diego habla de Javier León Sosa, lo recuerda jugando al fútbol con su tío Juan Sánchez Ramos. Javier, el padre de Isa, era primo de Ana María Sánchez Ramos, la madre de Diego. El parentesco venía por Mamá Faustina.';
+  dosCasas.parrafos[1]='Faustina Ramos León recibió el apellido León de su madre, María Magdalena León Llarena. En casa de Isa, ese apellido venía de su abuelo José León del Pino. Entre María Magdalena y José hay una pregunta que sigue abierta. ¿Quién era el familiar que compartían las dos casas?';
+  dosCasas.parrafos[5]='En la memoria de Diego hay otro primo bien situado. Es Miguelito León Martín, el de los helados, primo de Faustina. Para saber si el parentesco de Javier pasaba también por su casa, el dato que más ayudaría es el nombre de los padres de José León del Pino.';
+  historiaDe('futbolJavier').parrafos[6]='Diego recuerda por qué rama eran primos su madre y el padre de Isa. El parentesco venía por Faustina Ramos León, madre de Ana María y de Juan. Faustina llevaba el León de María Magdalena León Llarena. Javier lo llevaba de José León del Pino, su padre.';
+  historiaDe('leonLlarena').parrafos[5]='En casa de Diego, el parentesco entre Ana María Sánchez Ramos y Javier León Sosa se recuerda por la rama de Faustina Ramos León. Faustina era hija de María Magdalena y sobrina del cura León. En la otra rama, la de Javier, buscamos los nombres de los padres de José León del Pino y de Luisa Sosa Suárez.';
+  const tituloFirma='La firma de José León Martín';
+  documento('concejalFirma21','mesaCenso','alcalde','registro','La Aldea · 3 de abril de 1921',tituloFirma,
+    'Archivo Municipal de La Aldea de San Nicolás · Libro 16 · pág. 396 · imagen 79',
+    'En el cierre del acta aparece el nombre del concejal. El segundo apellido se distingue tanto en la designación de la página 395 como en la firma de la 396.',
+    'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV000000000000000000000000035561#page=79');
+  facsimil('concejal-jose-leon-1921','pinoInterino21','mesaCenso','alcalde','El Ayuntamiento designó al concejal José León Martín para llevar a Las Palmas a los mozos de aquel año. Página 395.','acta-35561-78');
+  facsimil('firma-jose-leon-martin-1921','concejalFirma21','mesaCenso','alcalde','En la parte inferior izquierda del grupo de firmas se lee José León Martín. Página 396.','acta-35561-79');
+  const recFirma=['concejal-jose-leon-1921','firma-jose-leon-martin-1921'];
+  const mesaIsa=historiaDe('mesaCenso');
+  mesaIsa.parrafos.splice(9,0,'En aquella misma sesión del 3 de abril, José León Martín recibió otro encargo. Le tocaba acompañar a los mozos de la quinta hasta Las Palmas. El secretario escribió el nombre del concejal al recoger el acuerdo. Al volver la hoja, se puede leer de nuevo en su propia firma, abajo a la izquierda.');
+  mesaIsa.piezas[9]=recFirma;
+  dosCasas.fuentes.push('pinoInterino21','concejalFirma21');
+  dosCasas.piezas[3]=recFirma;
+  dosCasas.parrafos[3]+=' En abril de 1921, cuando el Ayuntamiento eligió a un concejal para acompañar a los mozos de la quinta, el nombre de José León Martín quedó en dos páginas seguidas. En la segunda se conserva su firma.';
+  mesaIsa.mencionesRevisadas[10]=mesaIsa.mencionesRevisadas[9];
+  mesaIsa.mencionesRevisadas[9]={'José León Martín':'alcalde'};
+  dosCasas.mencionesRevisadas={
+    0:{'Mamá Faustina':'faustina'},
+    1:{'María Magdalena':'magdalena','José':'joseLeonP'},
+    2:{'Javier':'javier','Juan':'juanS'},
+    3:{'José León Martín':'alcalde','José León del Pino':'joseLeonP'},
+    4:{'José':'joseLeonP','Marinita':'marina'},
+    5:{'Javier':'javier','José León del Pino':'joseLeonP'},
+    7:{'Javier':'javier'}
+  };
 }

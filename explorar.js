@@ -120,9 +120,10 @@ function crearExplorador(){
     };
     const ruta=({titulo,ids,pasos})=>{
       const fuentes=[...new Set(pasos.map(p=>p.fuente).filter(k=>refs[k]))];
+      if(fuentes.includes('futbolJavier'))fuentes.push('ramaFaustina');
       return `<section class="ruta-familiar"><h3>${titulo===resumen?"Cómo se unen":titulo}</h3>
         <ol>${ids.map((id,i)=>`<li>
-          ${i?`<span>${icon('down',15)}${pasos[i-1].rol}${pasos[i-1].fuente==='futbolJavier'?' · Testimonio de Diego':''}</span>`:''}
+          ${i?`<span>${icon('down',15)}${pasos[i-1].rol}${pasos[i-1].fuente==='futbolJavier'?' · Por Faustina, según Diego':''}</span>`:''}
           <button data-person="${id}">${avatar(id)}${g.etiqueta(id)}${icon('right',15)}</button>
         </li>`).join('')}</ol>
         ${fuentes.length?`<details><summary>Fuentes de esta relación (${fuentes.length})</summary>${fuentes.map(citation).join('')}</details>`:''}</section>`;
@@ -131,7 +132,7 @@ function crearExplorador(){
       <div class="par-familiar">${mini(a,b,'a')}${glyph('comparar','Intercambiar personas',`data-ver-relacion="${b},${a}"`)}${mini(b,a,'b')}</div>
       <div class="conclusion-par"><small>Relación de ${g.etiqueta(b)} con ${g.etiqueta(a)}</small><h3>${resumen}</h3></div>
       ${caminos.length?`<div class="rutas-familiares">${caminos.map(ruta).join('')}</div>`:'<p class="note">Las fichas actuales no permiten unir estas dos ramas. Compartir un apellido o un lugar no acredita un parentesco.</p>'}
-      ${caminos.some(c=>c.pasos.some(p=>p.fuente==='futbolJavier'))?'<div class="note nota-isa"><p>Diego recuerda a Javier y Ana María como primos. Aún se desconoce el grado y quién fue su antepasado común.</p><button class="inline" data-story="puenteIsa">Las dos ramas y sus fuentes →</button></div>':''}
+      ${caminos.some(c=>c.pasos.some(p=>p.fuente==='futbolJavier'))?'<div class="note nota-isa"><p>Diego sitúa el parentesco en la familia de <button class="inline" data-person="faustina">Faustina Ramos León</button>, madre de Ana María. Aún se desconoce el grado y quién fue el antepasado común.</p><button class="inline" data-story="puenteIsa">Las dos ramas y sus fuentes →</button></div>':''}
       ${[a,b,...caminos.flatMap(c=>c.ids)].some(id=>P[id].propuesta)?'<p class="nota-par">* Apellidos deducidos, pendientes de confirmación.</p>':''}
       <button class="inline" data-nuevo-par>${icon('comparar',17)}Comparar otras dos personas</button>`);
     $dialog.scrollTop=0;

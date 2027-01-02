@@ -602,3 +602,7 @@ body {
  .dos-familias footer{gap:4px;justify-content:space-between}
  .dos-familias footer button{font-size:13px}
 }
+.arbol #graph .node.via-faustina:not(.on):not(.mi-nodo):not(.primera-ficha),.dos-familias .rama-faustina:not(:hover,:focus-visible){background:#fff3d4;border-color:#ad7630;color:#603a0e;box-shadow:0 0 0 2px #d3a25d75}
+.arbol .stage .node.via-faustina:not(.on) small,.dos-familias .rama-faustina:not(:hover,:focus-visible) small{color:#69420f}
+.arbol .stage .node.via-faustina.on{outline:3px solid #e8b966}
+.nota-isa p button.inline{display:inline;padding:0;margin:0;font:inherit;color:#195e56;text-decoration:underline;text-underline-offset:3px}
