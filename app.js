@@ -752,7 +752,7 @@ function rutaRecorte(c,entera=false){
   return new URL('documentos/'+(entera&&c.completa?c.completa:c.fichero)+'.'+((entera&&c.formatoPagina)||c.ext||'png'),carpetaWeb);
 }
 function recorte(c){
-  const {fichero,ref,pie,pendiente}=c;
+  const {fichero,ref,pie}=c;
   const [,origen,,url]=refs[ref];
   const src=rutaRecorte(c);
   return `<figure class="recorte">
@@ -760,7 +760,7 @@ function recorte(c){
       <img src="${src}" loading="lazy" alt="${pie}">
       <span class="corner">${icon('expand',16)}</span>
     </button>
-    <figcaption>${pendiente?'<strong>Identificación pendiente</strong>':''}${pie}
+    <figcaption>${c.pendiente?'<strong>Por cotejar</strong>':''}${pie}
       ${paginaGuardada(fichero)} ${externo(url,origen)}
     </figcaption>
   </figure>`;
@@ -980,7 +980,7 @@ function renderDocuments(){
       return `<article class="card docitem ${d.tipo}">
         <div class="doclabel">${icon(d.tipo==='foto'?'photo':d.tipo==='voz'?'people':'book',17)}${labels[d.tipo]}<span>${d.lugar}</span></div>
         <h2><a href="${url}" rel="noopener noreferrer" target="_blank">${title}</a></h2>${imagenesDeFuente(d.ref)}<p>${d.nota}</p><small>${origin}</small>
-        ${archivo.recortes.filter(c=>c.ref===d.ref&&!c.foto).map(c=>`<button class="abrir-recorte doc-recorte" data-recorte="${c.fichero}"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${rutaRecorte(c)}"><span class="corner">${icon('expand',16)}</span></button>`).join('')}
+        ${archivo.recortes.filter(c=>c.ref===d.ref&&!c.foto).map(c=>`<button class="abrir-recorte doc-recorte" data-recorte="${c.fichero}"><img loading="lazy" alt="${c.pendiente?(c.pregunta||'Identificación pendiente.')+' ':''}${c.pie}" src="${rutaRecorte(c)}"><span class="corner">${icon('expand',16)}</span></button>`).join('')}
         <div class="tags">${d.personas.map(id=>`<button data-person="${id}">${g.etiqueta(id)}</button>`).join('')}</div>
         <div class="doclinks">${externo(url,'Ver original')}<button class="inline" data-story="${d.historia}">Leer historia ${icon('right',14)}</button></div>
       </article>`;
@@ -1079,7 +1079,7 @@ function abrirRecorte(fichero,entera=false){
     <div class="lienzo-recorte" tabindex="0" aria-label="${entera?'Página completa':'Recorte'} de ${origen}">
       <button data-tamano-recorte aria-pressed="false" aria-label="Ampliar esta zona del documento"><img draggable="false" src="${src}" alt="${c.pie}"></button>
     </div>
-    <div class="credits">${c.pendiente?'<strong>Identificación pendiente</strong>':''}<p>${c.pie}</p>
+    <div class="credits">${preguntaDeIdentidad(c)}<p>${c.pie}</p>
       ${paginaGuardada(c.fichero,entera)}
       <p class="creditline">${externo(url,origen)}</p>
       ${desdeAnterior?`<button class="inline" data-generacion>${icon('left',16)} Volver a la generación anterior</button>`:relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
@@ -1088,9 +1088,12 @@ function abrirRecorte(fichero,entera=false){
   $dialog.scrollTop=0;
   $dialog.querySelector('.close')?.focus({preventScroll:true});
 }
+function preguntaDeIdentidad(c,enFoto=false){
+  if(!c?.pendiente)return '';
+  return `<strong${enFoto?' class="autor-pendiente"':''}>${c.pregunta||'Identificación pendiente'}</strong>`;
+}
 function estadoIdentificacion(p){
-  return p.tipo==='Recorte'&&archivo.recortes.some(c=>c.fichero===p.id&&c.pendiente)
-    ?'<strong class="autor-pendiente">Identificación pendiente</strong>':'';
+  return p.tipo==='Recorte'?preguntaDeIdentidad(archivo.recortes.find(c=>c.fichero===p.id),true):'';
 }
 function showPhoto(id){
   const ph=photos[id];
@@ -1476,7 +1479,7 @@ function tablaDeNombres({titulo,cabeceras,filas,nota,columnaFicha='En casa'}){
   </section>`;
 }
 function cotejoListas({titulo,ayuda,nombres,filas,miniaturas=false,encabezado='Año'}){
-  const fechaBreve=fecha=>miniaturas?fecha.replace(/ de (\w{3})\w+/," $1."):fecha;
+  const fechaBreve=fecha=>miniaturas?fecha.replace(/ de (\w{3})\w+(?: de )?/," $1. ").trim():fecha;
   const celdas=([fecha,...campos])=>campos.map(([texto,id],i)=>{
     const pieza=miniaturas&&archivo.recortes.find(x=>x.fichero===id);
     const muestra=pieza?`<img loading="lazy" src="${rutaRecorte(pieza)}" alt="">`:'';

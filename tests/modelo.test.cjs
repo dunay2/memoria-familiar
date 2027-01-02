@@ -76,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,110);
-assert.equal(a.hitos.length,195);
-assert.equal(Object.keys(a.fotos).length,298);
-assert.equal(Object.keys(a.fuentes).length,884);
-assert.equal(a.documentos.length,760);
-assert.equal(a.recortes.length,474);
+assert.equal(a.historias.length,111);
+assert.equal(a.hitos.length,196);
+assert.equal(Object.keys(a.fotos).length,301);
+assert.equal(Object.keys(a.fuentes).length,892);
+assert.equal(a.documentos.length,768);
+assert.equal(a.recortes.length,481);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -158,7 +158,8 @@ for(const h of a.historias){
         assert.ok(valor&&pieza&&pieza.historia===h.id&&pieza.completa);
         if(c.miniaturas){
           const d=a.documentos.find(d=>d.ref===pieza.ref);
-          assert.ok(d.lugar.includes(c.encabezado)&&d.lugar.startsWith(anio),clave);
+          if(c.encabezado==='Fecha')assert.equal(d.lugar,anio,clave);
+          else assert.ok(d.lugar.includes(c.encabezado)&&d.lugar.startsWith(anio),clave);
         }else assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
       }
     }
@@ -441,6 +442,15 @@ assert.deepEqual(Array.from(ramaGlos.tablaDeNombres.filas,f=>f[0]),['piede','car
 assert.ok(ramaGlos.fuentes.includes('piedadAlan19')&&ramaGlos.fuentes.includes('yernosJuan'));
 assert.ok(!textoRevisado(ramaGlos,8).some(m=>m.id==='piede'||m.id==='piedadM'));
 assert.ok(textoRevisado(ramaGlos,2).some(m=>m.id==='piede'));
+const actaDeLaPalmilla=a.historias.find(h=>h.id==='esquinaOjeda');
+assert.equal(actaDeLaPalmilla.cotejoListas.filas.length,3);
+assert.equal(textoRevisado(actaDeLaPalmilla,0).map(m=>m.id).join('/'),'paco');
+for(const i of [1,2,3,5])assert.equal(textoRevisado(actaDeLaPalmilla,i).length,0);
+assert.ok(textoRevisado(actaDeLaPalmilla,4).some(m=>m.texto==='Pepe Ojeda del Hoyo'&&m.id==='pepeO'));
+for(const i of [0,1,2])assert.equal(textoRevisado(a.historias.find(h=>h.id==='lali'),i).find(m=>m.texto==='Juan Antonio').id,'juanA');
+assert.ok(a.recortes.filter(c=>c.pregunta).every(c=>c.pendiente&&/^¿.*\?$/.test(c.pregunta)));
+assert.equal(a.recortes.filter(c=>c.historia==='pistasInglesas'&&c.pregunta).length,6);
+assert.ok(a.recortes.find(c=>c.ref==='cunadoAlcalde52').pregunta.includes('Titi Carmen'));
 const garajeDelAbuelo=a.historias.find(h=>h.id==='garajeBibiano');
 assert.equal(textoRevisado(garajeDelAbuelo,1).map(m=>m.id).join('/'),'paco/faustina/bibiano');
 assert.equal(textoRevisado(garajeDelAbuelo,3).length,0);

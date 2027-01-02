@@ -3283,6 +3283,61 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   P.bibiano.biografia=P.bibiano.biografia.replace('En 1954 ascendió','En diciembre de 1950 el Ayuntamiento de La Aldea le aprobó los planos de un garaje en el kilómetro dos de la carretera de la Playa. En 1954 ascendió');
   hito(1950,0,'El garaje de Papá Juan','El 17 de diciembre, en un pleno presidido por Francisco Ramos León, el Ayuntamiento autorizó a Bibiano Sánchez Ojeda a iniciar las obras de un garaje en la carretera de la Playa.','bibiano paco','aldea','garaje50','garaje-bibiano-1950','Acta municipal');
   Object.assign(archivo.hitos.at(-1),{historia:historiaGaraje.id,mes:12,dia:17,otras:['alcaldeGaraje50','cierreGaraje50']});
+
+  relato('esquinaOjeda','El cuñado del alcalde y el puesto de turrón','La Palmilla y la esquina del bar · 1952–1956',
+    'cunado-paco-1952 epoca11','paco carmen pepeO faustina lali juanA felix','hermanosOjeda familiaS primerasGalas tioFelix',[
+      'El 25 de noviembre de 1952, Francisco Ramos León dejó su puesto al primer teniente de alcalde, Luis Romero Sánchez. Tocaba hablar de una casa de La Palmilla. En medio de la página, el secretario explicó por qué se apartaba Paco. El dueño, José Ojeda Araujo, era «cuñado de dicho Sr. Alcalde».',
+      'El asunto venía de tres semanas atrás. El 4 de noviembre, el Ayuntamiento había contestado a José que debía ajustarse al plano del pueblo. El acta del día 25 cuenta que el permiso se había denegado y que le habían dado aviso el día 8. Ahora el pleno le pedía que parase las obras.',
+      'Años después volvió a aparecer el nombre de José Ojeda Araujo, esta vez por un puesto de turrón. Tomás Guerra Oliva quería reservarse la esquina del bar para todas las fiestas que se celebraran en el pueblo. En octubre de 1955, los concejales dejaron la petición sobre la mesa.',
+      'La respuesta llegó en febrero de 1956. Había tanto tráfico que el Ayuntamiento consideró peligroso para los peatones instalar un puesto fijo. Al justificar la negativa, el secretario dejó escrito quién era el propietario del bar.',
+      'En casa, al marido de Titi Carmen lo recuerdan como Pepe Ojeda del Hoyo. Carmen y Paco eran hermanos de Faustina. Por eso el nombre y el parentesco encajan. Las actas omiten el nombre de la mujer de José. Una partida que reúna a María del Carmen Ramos León y José Ojeda Araujo permitiría reconocer al matrimonio.',
+      '¿Y dónde estaba el bar? Al contar cómo nació la Subida de la Rama, Francisco Valencia del Pino recordó una tarde en La Rambla y mencionó a Pepe Ojeda. El secretario habla del bar de José Ojeda Araujo sin decir cómo se llamaba. Queda por saber si el turronero y los amigos de la Subida de la Rama pensaban en la misma esquina.'
+    ]);
+  const esquinaBar=historiaDe('esquinaOjeda');
+  const esquinaPapeles=paginasDeActas(esquinaBar.id,[
+    [35537,152,'sesion-paco-1952','pacoSesion52','paco','25 de noviembre de 1952','El alcalde que abrió la sesión','La relación de asistentes y el texto de la convocatoria identifican a Francisco Ramos León como alcalde presidente. Sesión extraordinaria del 25 de noviembre.'],
+    [35537,153,'cunado-paco-1952','cunadoAlcalde52','paco pepeO carmen','25 de noviembre de 1952','José Ojeda Araujo, cuñado del alcalde','Folio 74 recto. El acta dice que José era cuñado del alcalde. Al tratar las obras de La Palmilla, Luis Romero Sánchez sustituyó a Francisco Ramos León. El nombre de la esposa de José no figura en el acuerdo.',{pendiente:true}],
+    [35537,145,'casa-ojeda-plano-1952','casaOjeda52','pepeO','4 de noviembre de 1952','El plano de población y la casa de José Ojeda Araujo','Folio 70 recto. Al reanudarse la sesión del primero de noviembre, el Ayuntamiento exige que el proyecto de la casa respete el plano de población.',{pendiente:true}],
+    [35537,317,'turron-octubre-1955','sesionTurron55','pepeO','6 de octubre de 1955','El pleno de octubre de 1955','La fecha y los asistentes preceden a la solicitud para instalar un puesto en la esquina del bar. La sesión se abrió a las seis de la tarde.',{pendiente:true}],
+    [35537,318,'esquina-ojeda-1955','turron55','pepeO','6 de octubre de 1955','Un puesto de feria para vender turrón','Tomás Guerra Oliva pidió un sitio fijo para todas las fiestas en la esquina del bar de José Ojeda Araujo. El Ayuntamiento lo dejó pendiente de estudio.',{pendiente:true}],
+    [35537,348,'turron-febrero-1956','sesionTurron56','pepeO','2 de febrero de 1956','La sesión que resolvió la petición','El 2 de febrero de 1956 los concejales se reunieron a las seis de la tarde. Dos páginas después aparece la resolución de la solicitud.',{pendiente:true}],
+    [35537,350,'confiteria-ojeda-1956','confiteria56','pepeO','2 de febrero de 1956','La esquina del bar de José Ojeda Araujo','La respuesta identifica al dueño del bar, recoge la fecha del escrito de Tomás Guerra Oliva, el 16 de septiembre de 1955, y explica por qué se denegó el puesto de confitería.',{pendiente:true}]
+  ]);
+  enPortada(esquinaBar,esquinaPapeles.cunadoAlcalde52,'La casa de La Palmilla y el cuñado del alcalde','25 nov 1952','Libro 28 · folio 74 recto');
+  recorteEnAlbum(esquinaPapeles.turron55,esquinaBar.id,'El puesto de turrón junto al bar','6 oct 1955','Libro 28 · folio 156 vuelto');
+  recorteEnAlbum(esquinaPapeles.confiteria56,esquinaBar.id,'La respuesta al turronero','2 feb 1956','Libro 28 · folio 172 vuelto');
+  esquinaBar.acceso='cunadoAlcalde52';
+  esquinaBar.piezas={1:['casa-ojeda-plano-1952']};
+  esquinaBar.cotejoListas={posicion:3,encabezado:'Fecha',miniaturas:true,
+    titulo:'Tres sesiones en un mismo libro',ayuda:'A la izquierda está la fecha de cada sesión. A la derecha, el renglón que nombra a José Ojeda Araujo. Pulsa sobre la escritura para leerla.',
+    nombres:['Comienzo del acta','El acuerdo'],filas:[
+      ['25 de noviembre de 1952',['Paco preside','sesion-paco-1952'],['Su cuñado','cunado-paco-1952']],
+      ['6 de octubre de 1955',['Octubre','turron-octubre-1955'],['El puesto','esquina-ojeda-1955']],
+      ['2 de febrero de 1956',['Febrero','turron-febrero-1956'],['La respuesta','confiteria-ojeda-1956']]
+    ]};
+  esquinaBar.mencionesRevisadas={
+    0:{'Francisco Ramos León':'paco','Luis Romero Sánchez':null,'José Ojeda Araujo':null},
+    1:{José:null},2:{'José Ojeda Araujo':null,'Tomás Guerra Oliva':null},
+    4:{'Titi Carmen':'carmen','Pepe Ojeda del Hoyo':'pepeO',Carmen:'carmen',Paco:'paco',Faustina:'faustina','María del Carmen Ramos León':'carmen','José Ojeda Araujo':null},
+    5:{'Pepe Ojeda':null,'José Ojeda Araujo':null}
+  };
+  documento('ojedaHoyo',esquinaBar.id,'pepeO','registro','La Aldea · El Hoyo','Los apellidos Ojeda Araujo en El Hoyo',
+    'Ayuntamiento de La Aldea de San Nicolás · Homenaje a Antonio María Ojeda García · 22 de julio de 2021',
+    'La semblanza identifica a Francisco Ojeda Araujo, padre del músico, como natural del barrio de El Hoyo. No da el nombre de sus hermanos.',
+    'https://laaldeasanicolas.es/el-profesor-y-compositor-aldeano-antonio-maria-ojeda-sera-homenajeado-en-la-ii-edicion-de-la-aldea-canta/');
+  esquinaBar.consulta={titulo:'¿Qué quería decir «del Hoyo»?',texto:'El Hoyo es un barrio de La Aldea. En la historia del compositor Antonio María Ojeda García, el Ayuntamiento recuerda que su padre, Francisco Ojeda Araujo, era de allí. Le enseñó las primeras notas a los ocho años. Los apellidos y el barrio vuelven a coincidir, pero el relato no indica si Francisco y José eran parientes.',enlaces:[['ojedaHoyo','Francisco y su hijo, el compositor'],['primerasGalas','El recuerdo de Pepe en La Rambla']]};
+  for(const id of ['lali','felix','callePaco'])vincularHistoria(id,[esquinaBar.id]);
+  vincularHistoria(esquinaBar.id,['lali','subidaRama','felix','callePaco','helados']);
+  const casaTiti=historiaDe('lali');
+  casaTiti.parrafos[1]='Eulalia es Lali. De su hermano pequeño, Juan Antonio, en casa cuentan que le encantaban los inventos.';
+  casaTiti.parrafos.push('En 1952, al tratar una obra en La Palmilla, el secretario del Ayuntamiento anotó el nombre de un cuñado de Paco. Lo llamó José Ojeda Araujo. En casa, al padre de Lali lo llamaban Pepe Ojeda del Hoyo. ¿Eran el mismo hombre?');
+  casaTiti.mencionesRevisadas={...casaTiti.mencionesRevisadas,0:{Eulalia:'lali','Juan Antonio':'juanA'},1:{'Juan Antonio':'juanA'},2:{'Juan Antonio':'juanA'},3:{Paco:'paco','José Ojeda Araujo':null,Lali:'lali','Pepe Ojeda del Hoyo':'pepeO'}};
+  casaTiti.personas.push('paco');
+  casaTiti.fuentes.push('cunadoAlcalde52');
+  (casaTiti.piezas||={})[3]=['cunado-paco-1952'];
+  P.pepeO.biografia='Los sobrinos de María del Carmen Ramos León, Titi Carmen, conocían a su marido como Pepe Ojeda del Hoyo. Sus hijos son Eulalia, a quien llaman Lali, y Juan Antonio, el menor. Un acta de 1952 llama cuñado del alcalde Francisco Ramos León a José Ojeda Araujo. La partida de matrimonio podría aclarar si así se llamaba Pepe.';
+  hito(1952,0,'Paco deja el puesto a su teniente de alcalde','El 25 de noviembre, al tratar las obras de una casa de José Ojeda Araujo en La Palmilla, Francisco Ramos León dejó la presidencia. El acta identifica al dueño como cuñado del alcalde.','paco','aldea','cunadoAlcalde52','cunado-paco-1952','Acta municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:esquinaBar.id,mes:11,dia:25,otras:['pacoSesion52','casaOjeda52']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

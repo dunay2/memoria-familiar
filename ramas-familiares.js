@@ -1241,4 +1241,30 @@
   const recienteDelPleno=historiaDe('garajeBibiano');
   archivo.historias.splice(archivo.historias.indexOf(recienteDelPleno),1);
   archivo.historias.unshift(recienteDelPleno);
+
+  const recienteDeLaPalmilla=historiaDe('esquinaOjeda');
+  vincularHistoria('subidaRama',[recienteDeLaPalmilla.id]);
+  archivo.historias.splice(archivo.historias.indexOf(recienteDeLaPalmilla),1);
+  archivo.historias.unshift(recienteDeLaPalmilla);
+
+  // La pregunta se conserva al abrir la hoja completa desde el archivo.
+  const preguntasDeArchivo={
+    esquinaOjeda:'¿Era José el marido de Titi Carmen?',
+    edadCura:'¿Recuerda esta calle al hermano de Magdalena?',
+    padresBibiano:'¿Era el dueño de la finca el padre de Bibiano?',
+    seis:'¿Es Ana María, la hija de Bibiano y Faustina?',
+    firmaRamos:'¿Era el concejal el padre de Francisco Ramos Díaz?',
+    galope:'¿Era el jinete el hermano de Faustina?',
+    vocalPedro:'¿A qué Pedro Sánchez se refiere el acta?',
+    inspectorFilologia:'¿Era Juan Antonio, el inspector?',
+    elenaDocente:'¿Era la maestra hermana de Faustina?'
+  };
+  const hermanasDelIndice={piede:'Piede',carmenRios:'Carmen',lolaRios:'Lola'};
+  for(const c of archivo.recortes){
+    if(!c.pendiente)continue;
+    const quien=hermanasDelIndice[c.personas[0]];
+    const pregunta=c.historia==='pistasInglesas'&&quien?
+      '¿Es la boda de '+quien+' Ríos Martín?':preguntasDeArchivo[c.historia];
+    if(pregunta)c.pregunta=pregunta;
+  }
 }
