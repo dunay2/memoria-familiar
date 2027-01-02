@@ -242,7 +242,7 @@ function tabs(opts,active,attr,cls='tabs') {
   return `<div class="${cls}">${opts.map(([key,label,ic])=>`<button data-${attr}="${key}" aria-pressed="${key===active}">${ic?icon(ic,17):''}${label}</button>`).join('')}</div>`;
 }
 function metaArbol(r,mode,ids){
-  return `${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='general'?(mode==='lista'?'6 generaciones y una rama de 4':'6 generaciones'):r==='maestrosLeon'?'1 generación':r==='primos'?'4 niveles':agruparLista(ids)[0].grupos.length+' generaciones'} <em></em> ${icon('pin',16)} ${['doble','estela','navas','rios','riosMartin','musicosLeon','hijasDiego','familiaAna','familiaJose','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','yarena','primos','maestrosLeon'].includes(r)?'Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':'Gran Canaria y Cuba'}`;
+  return `${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='general'?(mode==='lista'?'6 generaciones y una rama de 4':'6 generaciones'):r==='maestrosLeon'?'1 generación':r==='primos'?'4 niveles':agruparLista(ids)[0].grupos.length+' generaciones'} <em></em> ${icon('pin',16)} ${['rios','riosMartin','hijasDiego','familiaAna','familiaJose','doble'].includes(r)?'Gran Canaria y Tenerife':['estela','navas','musicosLeon','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','yarena','primos','maestrosLeon'].includes(r)?'Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':r==='general'?'Canarias, Cuba y Londres':'Gran Canaria y Cuba'}`;
 }
 function render() {
   surface?.destroy(); surface=null;
@@ -753,7 +753,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -813,7 +813,7 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const avisoFecha=['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato" data-story="padresBibiano">Padres de Bibiano · Testimonio familiar</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
+  const avisoFecha=id==='juanRioHijo'?'<button class="revisar-dato" data-story="juanRios">Padre e hijo con el mismo nombre · Ver documentos</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato" data-story="padresBibiano">Padres de Bibiano · Testimonio familiar</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
   const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
@@ -944,7 +944,7 @@ function renderDocuments(){
         <div class="doclabel">${icon(d.tipo==='foto'?'photo':d.tipo==='voz'?'people':'book',17)}${labels[d.tipo]}<span>${d.lugar}</span></div>
         <h2><a href="${url}" rel="noopener noreferrer" target="_blank">${title}</a></h2>${imagenesDeFuente(d.ref)}<p>${d.nota}</p><small>${origin}</small>
         ${archivo.recortes.filter(c=>c.ref===d.ref&&!c.foto).map(c=>`<button class="abrir-recorte doc-recorte" data-recorte="${c.fichero}"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${new URL('documentos/'+c.fichero+'.png',carpetaWeb)}"><span class="corner">${icon('expand',16)}</span></button>`).join('')}
-        <div class="tags">${d.personas.map(id=>`<button data-person="${id}">${g.nombre(id)}</button>`).join('')}</div>
+        <div class="tags">${d.personas.map(id=>`<button data-person="${id}">${g.etiqueta(id)}</button>`).join('')}</div>
         <div class="doclinks">${externo(url,'Ver original')}<button class="inline" data-story="${d.historia}">Leer historia ${icon('right',14)}</button></div>
       </article>`;
     }).join('')}</div></section>`;
@@ -998,7 +998,7 @@ function abrirRecorte(fichero){
     <div class="credits">${c.pendiente?'<strong>Identificación pendiente</strong>':''}<p>${c.pie}</p>
       <p class="creditline">${externo(url,origen)}</p>
       ${desdeAnterior?`<button class="inline" data-generacion>${icon('left',16)} Volver a la generación anterior</button>`:relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
-      <div class="tags">${c.personas.map(id=>`<button data-person="${id}">${g.nombre(id)}</button>`).join('')}</div>
+      <div class="tags">${c.personas.map(id=>`<button data-person="${id}">${g.etiqueta(id)}</button>`).join('')}</div>
     </div>`);
 }
 function showPhoto(id){
@@ -1363,7 +1363,7 @@ function storyButton(r) {
 function contrasteDocumental(){
   const rotulos={documentado:'Coincidencia documental',probable:'Relación probable',pendiente:'Por verificar',familiar:'Testimonio familiar'};
   return `<section class="contraste"><h3>Qué sabemos de cada maestro</h3>
-    <p>Las listas permiten seguir expedientes. Para identificar al abuelo de Diego falta unir uno de ellos con su familia.</p>
+    <p>En la familia hay dos Juan Ríos Martín. Los boletines también distinguen a dos maestros. ¿Qué tendría que coincidir para saber si son los mismos?</p>
     ${archivo.cotejos.map(c=>`<details class="${c.estado}"><summary><span>${rotulos[c.estado]}</span>${c.titulo}</summary>
       <p>${c.texto}</p>${c.fuentes.map(k=>citation(k)).join('')}</details>`).join('')}</section>`;
 }
@@ -1454,7 +1454,7 @@ function renderStories(){
       ${['dolores','excursion','almacen','molino'].includes(r.id)?`<button class="inline" data-story="padresBibiano">Los padres de Papá Juan ${icon('right',14)}</button>`:''}
       ${['sancion','maestros','dolores','padresBibiano'].includes(r.id)?`<button class="inline" data-story="servicios">Los documentos de Papá Juan ${icon('right',14)}</button>`:''}
       ${r.id!=='juanRios'&&!r.carrera&&otrosDocumentos.length?`<div class="story-links">${otrosDocumentos.map(d=>`<p>${externo(refs[d.ref][3],refs[d.ref][0])}</p>`).join('')}</div>`:''}
-      <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.nombre(i)}${icon('right',13)}</button>`).join('')}</div></section>
+      <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.etiqueta(i)}${icon('right',13)}</button>`).join('')}</div></section>
       <details class="evidence"><summary>Fuentes de esta historia (${r.fuentes.length})</summary>${r.nota?`<p class="nota-documental">${narrar(r.nota)}</p>`:''}${r.fuentes.map(citation).join('')}</details>
       <div class="nextstory"><small>Siguiente historia</small>${storyButton(next)}</div>
     </div>

@@ -95,7 +95,7 @@
     ['aliciaRios','Alicia','f','Hermana de José · fallecida','Alicia fue una de las hermanas de José Ríos Martín. Diego la recuerda como la hermana que falleció. En la generación de los bisnietos de Juan y Piedad hay otra Alicia, hija de Estelita.','Tía Alicia · hermana fallecida']
   ])ficha(id,nombre,'',sexo,4,detalle,'ochoRios padresRios',bio,fotosRios,alias);
   const riosNuevos=['juanRioHijo','piede','carmenRios','saro','manoloRios','aliciaRios'];
-  proponer(riosNuevos,'Ríos Martín','Apellidos propuestos a partir de sus hermanos José y Estela y de la pareja Juan Ríos Martín y Piedad Martín Sosa. Diego ha dado los nombres de pila de los seis hermanos que se incorporan a esta rama.');
+  proponer(riosNuevos.filter(id=>id!=='juanRioHijo'),'Ríos Martín','Apellidos propuestos a partir de sus hermanos Juan, José y Estela y de la pareja Juan Ríos Martín y Piedad Martín Sosa.');
   P.juanRios.biografia='Juan Ríos Martín fue maestro de escuela. Con Piedad Martín Sosa formó la familia de los ocho hermanos que recuerda Diego. Sus nombres son '+nombresRios+'. Juan, el hermano mayor de José, llevaba el nombre de su padre. José también fue maestro. Diego recuerda que su abuelo pudo enseñar en Tasarte o en Tasartico, en La Aldea de San Nicolás.';
   P.piedadM.biografia='En esta familia hay tres generaciones con el nombre de Piedad. Piedad Martín Sosa es la abuela de Diego. A su hija Piedad la llaman Piede y una de las hijas de Estela se llama Piedad Desire. Los ocho hermanos son '+nombresRios+'.';
   P.hermanoE.biografia=P.hermanoE.biografia.replace('y hermano de Estela.','y hermano de Juan, Piede, Carmen, Estela, Saro, Manolo y Alicia. Juan era mayor que José.');
@@ -163,10 +163,23 @@
   ficha('felixRios','Félix','','m',5,'Hijo de Juan Ríos','riosTenerife ochoRios',
     'Félix es hijo de Juan Ríos, el hermano mayor de José. Es primo de Diego y Daniel y nieto de Juan Ríos Martín y Piedad Martín Sosa. En Tenerife coincide una parte de las dos familias.','canteras bahia','Félix de Juan · Ríos · Tenerife');
   proponer(['felixRios'],'Ríos','El apellido se propone a partir de su padre, Juan Ríos. Diego ha dado su nombre de pila.');
-  F.hijosJuanRios={titulo:'Juan y su hijo Félix',padres:['juanRioHijo'],hijos:['felixRios'],fuente:'riosTenerife'};
-  P.juanRioHijo.apellidos='Ríos';
-  P.juanRioHijo.propuesta={forma:'Martín',motivo:'Diego ha confirmado Juan Ríos. Martín es el primer apellido de su madre, Piedad Martín Sosa.'};
-  P.juanRioHijo.biografia+=' Entre sus hijos está Félix. Parte de esta rama de los Ríos vive en Tenerife.';
+  memoria('dosJuanRios','Dos generaciones con el mismo nombre',
+    'Diego confirma que Juan Ríos Martín, el primer hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa, era el hermano mayor de José. Los dos hermanos se llevaban pocos años, según su recuerdo.');
+  memoria('biocoFamilia','Bioco, hijo de Juan',
+    'Diego recuerda a Bioco como hijo de su tío Juan Ríos Martín en una segunda relación.');
+  ficha('bioco','Bioco','','m',5,'Hijo de Juan Ríos','biocoFamilia dosJuanRios',
+    'Bioco es hijo de Juan Ríos Martín, el hermano mayor de José. Nació de una segunda relación de Juan. Es hermano de Félix por parte de padre y primo de Diego y Daniel.','','Bioco · hijo de Juan Ríos');
+  F.hijosJuanRios={titulo:'Juan y sus hijos',padres:['juanRioHijo'],hijos:['felixRios','bioco'],
+    fuente:'riosTenerife',porHijo:{bioco:'biocoFamilia'}};
+  Object.assign(P.juanRioHijo,{apellidos:'Ríos Martín',fecha:'Hijo mayor de Juan y Piedad',
+    alias:'Juan hijo · tío Juan · hermano mayor de José · padre de Félix y Bioco',
+    biografia:'Juan Ríos Martín fue el primer hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa. A su hermano José le llevaba pocos años, según recuerda Diego. Parte de su familia vive en Tenerife, entre ellos su hijo Félix. En una segunda relación tuvo a Bioco.'});
+  P.juanRios.alias+=' · Juan padre · maestro de escuela';
+  P.juanRios.biografia=P.juanRios.biografia.replace('Juan, el hermano mayor de José, llevaba el nombre de su padre.','Su primer hijo también se llamaba Juan Ríos Martín.');
+  P.felixRios.biografia+=' Bioco es su hermano por parte de padre.';
+  for(const id of ['juanRios','piedadM','juanRioHijo','hermanoE','felixRios'])apuntar(id,'dosJuanRios');
+  for(const id of ['juanRioHijo','felixRios'])apuntar(id,'biocoFamilia');
+  F.riosMartin.porHijo.juanRioHijo='dosJuanRios';
   P.daniel.biografia+=' Su primo Félix es hijo de su tío Juan Ríos. Parte de la familia de ambos vive en Tenerife.';
   for(const id of ['daniel','diego','juanRioHijo','hermanoE','juanRios','piedadM'])apuntar(id,'riosTenerife');
   apuntar('raquel','emisorasRaquel');
@@ -263,6 +276,39 @@
   const juan=historiaDe('juanRios');
   juan.parrafos[0]=juan.parrafos[0].replace('la familia de la que vienen José y Estela','una familia de ocho hermanos, entre ellos Juan, José y Estela');
   juan.fuentes.push('ochoRios');
+  // El abuelo y su primogénito se llaman igual. Los dos expedientes son
+  // hipótesis de trabajo, separadas de las fechas y profesiones de las fichas.
+  const ocho=historiaDe('ochoRios');
+  ocho.personas.push('bioco');
+  ocho.fuentes.push('dosJuanRios','biocoFamilia');
+  ocho.parrafos[0]='En casa de los Ríos hasta los dos apellidos se repetían. El abuelo de Diego, Juan Ríos Martín, era maestro. Su hijo mayor se llamaba también Juan Ríos Martín y le llevaba pocos años a José, el padre de Diego. También había dos Piedades. La abuela se llamaba Piedad Martín Sosa. A su hija, la tía de Diego, la llaman Piede.';
+  ocho.parrafos.push('Entre los hijos de su tío Juan, Diego recuerda también a Bioco, nacido de una segunda relación. Félix y Bioco son primos de Diego y Daniel.');
+  juan.personas.push('juanRioHijo');
+  juan.fuentes.push('dosJuanRios','ingresoJose','basesJose','edadEGB','listaEGB75');
+  juan.parrafos.splice(1,0,'El hijo mayor del maestro heredó algo más que el nombre. Su padre le dio el apellido Ríos y su madre, Piedad Martín Sosa, el apellido Martín. De modo que el tío Juan de Diego también se llamaba Juan Ríos Martín. José, su hermano, era algo menor.');
+  juan.parrafos.push('La clave está en una cuenta sencilla. En junio de 1946 el Juan nacido en octubre de 1934 tenía once años. El del número 986 ya llevaba seis años, nueve meses y veintitrés días de servicio interino. En dos registros del magisterio aparecen, por tanto, dos hombres distintos.',
+    'Hay un detalle que acerca al más joven a la historia de la familia. En 1955 un Juan Ríos Martín figura en Las Palmas en el grupo de hijos o huérfanos de maestros. El nombre reaparece junto a los mismos compañeros en 1958. Cuando José ingresó en el cuerpo de EGB, en diciembre de 1974, el maestro nacido en 1934 tenía cuarenta años. ¿Eran el padre y su hijo los dos maestros de los boletines? La respuesta depende de encontrar los nombres de los padres de aquel joven.');
+  juan.relacionados=[...new Set(['ochoRios','jose',...(juan.relacionados||[])])];
+  const pistasVolante=['juan55','juanMar58','juanVolante','juanAscenso','juanEscalafon59'];
+  for(const ref of pistasVolante){
+    apuntar('juanRioHijo',ref);
+    const doc=archivo.documentos.find(d=>d.ref===ref);
+    if(doc&&!doc.personas.includes('juanRioHijo'))doc.personas.push('juanRioHijo');
+    for(const c of archivo.recortes.filter(c=>c.ref===ref)){
+      if(!c.personas.includes('juanRioHijo'))c.personas.push('juanRioHijo');
+      c.pendiente=true;
+    }
+  }
+  archivo.cotejos.unshift({
+    estado:'familiar',titulo:'El abuelo y su hijo mayor',
+    texto:'Los dos se llamaban Juan Ríos Martín. La familia confirma que el padre fue maestro de escuela. Del hijo sabemos que era el mayor de los ocho hermanos. Su oficio sigue abierto.',
+    fuentes:['dosJuanRios','ochoRios']
+  });
+  archivo.cotejos.push({
+    estado:'pendiente',titulo:'Las edades de Juan y José',
+    texto:'El aspirante de 1944 necesitaba 19 años si concurría como maestro titulado. Por esa vía habría nacido en 1925 o antes, si los ejercicios empezaron cuando estaba previsto. Al maestro nacido en 1934 le faltaban semanas para cumplir diez años en septiembre de 1944. Para José, el mínimo general de 18 años en las pruebas de 1974 solo da un tope orientativo de 1956. Una oposición no establece la edad de los hermanos.',
+    fuentes:['base44','juan1946','juanVolante','edadEGB','basesJose','ingresoJose','boeJose']
+  });
   const rios=historiaDe('rios');
   rios.parrafos[1]=rios.parrafos[1].replace('tuvieron a José y a Estela.', 'tuvieron ocho hijos. Dos de ellos, José y Estela, unen las dos ramas de esta historia.');
   rios.parrafos[2]=rios.parrafos[2].replace('Los seis primos','Estos seis primos');

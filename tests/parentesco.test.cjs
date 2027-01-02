@@ -20,6 +20,10 @@ function comprobar(origen,destino,resumen,ids) {
 // Las tres Alicias y las dos generaciones de gemelas se comparan por sus
 // líneas familiares. El matrimonio de Gustavo no presupone maternidad.
 for(const fila of [
+  ['bioco','juanRioHijo','Padre','bioco/juanRioHijo'],
+  ['bioco','juanRios','Abuelo paterno','bioco/juanRioHijo/juanRios'],
+  ['bioco','felixRios','Hermano','bioco/felixRios'],
+  ['bioco','diego','Primo hermano','bioco/juanRioHijo/hermanoE/diego'],
   ['daniel','felixRios','Primo hermano','daniel/hermanoE/juanRioHijo/felixRios'],
   ['felixRios','juanRios','Abuelo paterno','felixRios/juanRioHijo/juanRios'],
   ['lauraRios','juliaHija','Prima hermana','lauraRios/daniel/diego/juliaHija'],

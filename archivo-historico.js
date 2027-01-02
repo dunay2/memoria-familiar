@@ -1389,6 +1389,33 @@
     hito(anyo,0,titulo,texto,id,lugar,ref,imagen,tipo);
     archivo.hitos.at(-1).historia='oficiosRios';
   }
+
+  documento('base44','juanRios','juanRios','registro','Convocatoria de 1944','La edad de acceso por la vía de Magisterio','BOE · 22 de marzo de 1944 · pág. 2395',
+    'Las bases segunda y cuarta pedían 19 años cumplidos a los maestros titulados y preveían los ejercicios en septiembre de 1944. También se admitía a licenciados que reunieran otras condiciones.',
+    'https://www.boe.es/gazeta/dias/1944/03/22/pdfs/BOE-1944-82.pdf#page=37');
+  documento('basesJose','jose','hermanoE','registro','18 mar 1974','La convocatoria de José para EGB','BOE · 18 de marzo de 1974 · págs. 5562–5564',
+    'La base quinta enumera los títulos admitidos. Los apartados 35 y 37 describen la acreditación del nacimiento y contemplan excepciones para quienes ya fueran funcionarios.',
+    'https://www.boe.es/boe/dias/1974/03/18/pdfs/A05562-05568.pdf#page=1');
+  documento('ingresoJose','jose','hermanoE','registro','23 dic 1974','Cuándo ingresó José en el cuerpo de EGB','BOE · 9 de enero de 1975 · pág. 439 · apartados 4.º a 6.º',
+    'La orden reconoce el ingreso con fecha de 23 de diciembre de 1974. Parte de los nuevos profesores podían continuar en la misma escuela en la que ya trabajaban como interinos.',
+    'https://www.boe.es/boe/dias/1975/01/09/pdfs/A00438-00464.pdf#page=2');
+  documento('listaEGB75','jose','hermanoE','registro','15 jul 1975','La lista definitiva de la promoción de José','BOE · 15 de julio de 1975 · pág. 15254 · apartado cuarto',
+    'La orden de junio remite a la lista general publicada el 24 y el 31 de marzo de 1975 en el boletín del Ministerio de Educación y Ciencia. El acta no indica la edad de José.',
+    'https://www.boe.es/boe/dias/1975/07/15/pdfs/A15253-15254.pdf#page=2');
+  documento('edadEGB','jose','hermanoE','registro','Función pública · 1964','Edad general de admisión a las pruebas','Decreto 315/1964 · artículo 30.1.b · texto original',
+    'La ley general exigía haber cumplido 18 años para acceder a las pruebas. Aplicada a 1974, fija 1956 como límite superior orientativo, sin determinar cuándo nació José.',
+    'https://www.boe.es/buscar/doc.php?id=BOE-A-1964-2140');
+  recorteDeArchivo('juan-bases-1944','base44','juanRios','juanRios',
+    'Bases segunda y cuarta de la convocatoria de 1944. Para los titulados en Magisterio se exigían diecinueve años al comienzo de los ejercicios.');
+  recorteDeArchivo('juan-volantes-1958','juanVolante','juanRios','juanRios',
+    'En la fila número 24 se lee 3 de octubre de 1934. El dato es del expediente, sin asignar a ningún familiar.',true);
+  recorteDeArchivo('juan-ascenso-1958','juanAscenso','juanRios','juanRios',
+    'Una semana después se vuelve a leer Juan Ríos Martín, de Las Palmas, volante de 1954 con el número 24.',true);
+  recorteDeArchivo('jose-requisitos-1974','basesJose','jose','hermanoE','La base quinta de la convocatoria de 1974 enumera los títulos con los que podía presentarse el aspirante.');
+  recorteDeArchivo('jose-certificacion-1974','basesJose','jose','hermanoE','En la página 5564, el apartado 35 incluye un extracto de nacimiento entre los documentos solicitados.');
+  recorteDeArchivo('jose-ingreso-1974','ingresoJose','jose','hermanoE','La orden de diciembre de 1974 fija el ingreso y explica el destino provisional de los maestros que ya ejercían como interinos.');
+  recorteDeArchivo('jose-lista-1975','listaEGB75','jose','hermanoE','La orden de 1975 eleva a definitiva la lista de la promoción y remite al boletín del Ministerio del 24 y el 31 de marzo.');
+  historiaDe('jose').parrafos.push('El nombramiento de José lleva fecha del 23 de diciembre de 1974, aunque el boletín llegó en enero. No todos los maestros de aquella lista tuvieron que hacer las maletas al aprobar. La orden permitía que algunos siguieran en el aula que ya atendían como interinos. De ahí que la fecha de ingreso, por sí sola, no diga cuándo empezó José a enseñar.');
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

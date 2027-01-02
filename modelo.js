@@ -13,7 +13,7 @@ const vistasFamilia={
   familiaTeresa:{origen:'teresaS',inicial:['yurena','desire']}
 };
 const rutaFicha=Object.fromEntries(Object.entries({
-  familiaJose:['felixRios'],
+  familiaJose:['felixRios','bioco'],
   hijasDiego:['lauraRios','daniel','anaHija','juliaHija','raquel'],
   navas:['navas','franciscoNavas','gustavo','marisa','aliciaNavas','carlosNavas'],
   juanRosadelia:['rosadelia','rosadeliaHija','ricardoJuan'], pedroMarina:['marinaPedro','olivia'],
@@ -129,7 +129,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   }
   // Solo las formas inequívocas se reconocen en todas las ramas. Las formas
   // cortas que se repiten se habilitan para personas y relatos concretos.
-  const nombresTexto=new Map(todas.filter(id=>personas[id].apellidos&&id!=='barrionuevoPadre').map(id=>[nombre(id),id]));
+  // Un homónimo no debe heredar la última ficha que se insertó en el árbol.
+  const nombresTexto=new Map(todas.filter(id=>personas[id].apellidos&&id!=='barrionuevoPadre')
+    .map(id=>[nombre(id),repeticiones.has(nombre(id))?null:id]));
   const apodos={
     bibiano:['Bibiano','Papá Juan'],faustina:['Faustina','Mamá Faustina'],
     marcos:['Marcos Sánchez Ojeda','Pepito Sánchez','Pepe Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
@@ -261,7 +263,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       locales({Pepe:'pepeLlinas',Pablo:'pablo'});
       if(/(?:tuvieron a|hijos son|hermana es|Pablo y) Gloria/.test(texto))destinos.set('Gloria','gloriaHija');
     }
-    if(refs.includes('riosTenerife'))locales({Félix:'felixRios','Juan Ríos':'juanRioHijo'});
+    if(refs.includes('riosTenerife')||refs.includes('biocoFamilia'))locales({Félix:'felixRios','Juan Ríos':'juanRioHijo',Bioco:'bioco'});
     if(refs.includes('ochoRios')){
       locales({Piede:'piede',Carmen:'carmenRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
         'tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',
@@ -295,6 +297,15 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       let id=destinos.get(forma);
       const ref=documentos.get(forma),antes=texto.slice(0,index),despues=texto.slice(index+forma.length);
       // En un solo párrafo pueden aparecer dos personas con el mismo nombre.
+      if(forma==='Juan Ríos Martín'){
+        // Los dos maestros de los boletines no han sido identificados.
+        if(/(?:aquel |maestros llamados |maestro de San Mateo llamado |grupo de |un |el expediente de )$/iu.test(antes))id=null;
+        else if(/(?:hijo de |tío |primer hijo también se llamaba |tío Juan de Diego también se llamaba |hijo mayor se llamaba también )$/iu.test(antes)
+          && !despues.startsWith(' y Piedad Martín Sosa') && (propia==='bioco'||antes.includes('también')||antes.endsWith('tío ')))id='juanRioHijo';
+        else if(despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
+          /(?:maestro |padre de José, |su abuelo, |El abuelo de Diego, )$/u.test(antes))id='juanRios';
+        else id=null;
+      }
       if(forma==='Gloria'&&despues.startsWith(' Esther Sánchez Ramos'))id=null;
       if(forma==='Alberto'&&propia==='estela'&&despues.startsWith(', Paco'))id='albertoH';
       if(forma==='Alberto'&&propia==='estelita'){
