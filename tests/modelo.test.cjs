@@ -76,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,107);
+assert.equal(a.historias.length,108);
 assert.equal(a.hitos.length,193);
-assert.equal(Object.keys(a.fotos).length,278);
-assert.equal(Object.keys(a.fuentes).length,856);
-assert.equal(a.documentos.length,732);
-assert.equal(a.recortes.length,460);
+assert.equal(Object.keys(a.fotos).length,281);
+assert.equal(Object.keys(a.fuentes).length,872);
+assert.equal(a.documentos.length,748);
+assert.equal(a.recortes.length,470);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -423,6 +423,18 @@ assert.equal(cincoSalidas.fotos[0],'pendennis-castle');
 assert.ok(cincoSalidas.relacionados.includes('pistasInglesas'));
 for(const fuente of ['salidas68','vuelo68'])
   assert.ok(a.recortes.some(c=>c.ref===fuente&&c.historia===cincoSalidas.id&&c.completa&&c.foto));
+const margenRios=a.historias.find(h=>h.id==='margenRios');
+assert.equal(margenRios.serieFotos.fechas.join('|'),'Boda|Aviso|Nacimiento');
+assert.equal(margenRios.serieFotos.fotos.map(k=>a.fotos[k].ref).join('|'),'matrimonios59|parte59|nacimientos59');
+for(const [clave,hoja] of [['matrimonios59',4],['parte59',19],['nacimientos59',3],['consulado57',4],['referencia57',5],['bodaCanonica89',1],['modelo70',3],['asiento70',1],['fallecimiento70',2],['oficina61',2]]) {
+  assert.ok(a.recortes.some(c=>c.ref===clave&&c.completa),clave);
+  assert.ok(a.fuentes[clave][3].endsWith('#page='+hoja),clave);
+}
+assert.equal(textoRevisado(margenRios,1).filter(x=>['Piede','Carmen','Lola'].includes(x.texto)).map(x=>x.id).join('/'),'piede/carmenRios/lolaRios');
+assert.ok(!textoRevisado(margenRios,1).some(x=>['Piedad','Dolores','Maria del Carmen'].includes(x.texto)));
+assert.equal(textoRevisado(margenRios,2).map(x=>x.id).join('/'),'juanRios/piedadM');
+assert.equal(enlacesRelato('padresBibiano').filter(x=>x.texto==='Pedro').at(-1).id,'donPedro');
+assert.equal(enlacesRelato('antonioCharco').filter(x=>x.texto==='Antonio').at(-1).id,'antonioS');
 const ramaGlos=a.historias.find(h=>h.id==='pistasInglesas');
 assert.equal(ramaGlos.fotos[0],'cheltenham-lansdown-1961');
 assert.deepEqual(Array.from(ramaGlos.tablaDeNombres.filas,f=>f[0]),['piede','carmenRios','lolaRios']);

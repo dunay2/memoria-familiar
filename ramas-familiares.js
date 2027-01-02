@@ -1036,4 +1036,117 @@
     rumbo,'palmas','salidas68','pendennis-castle','Contexto histórico');
   Object.assign(archivo.hitos.at(-1),{historia:ruta68,mes:11,otras:['vuelo68','canariasAire65','pendennisFoto']});
   ordenarHitos();
+
+  // Cada impreso lleva su publicación y folio. Nunca se presenta como partida de la familia.
+  const margen='margenRios', tresRios='piede carmenRios lolaRios', padresRios=tresRios+' juanRios piedadM';
+  relato(margen,'Una boda al margen de un nacimiento','Las Palmas y Gloucestershire · 1966–1971',
+    'cheltenham-promenade-mayo-1977',padresRios,'hermanasRios inglaterraRios esquelaJuan00 certificadoGRO usoGrsi cheltenhamMay77',[
+      'Una hoja de papel podía hacer el viaje de vuelta. Si una española se casaba en Inglaterra y la boda se inscribía en el consulado, la noticia llegaba al Registro Central. Otro impreso llevaba la referencia al pueblo o la ciudad donde se había inscrito el nacimiento de la novia.',
+      'Piede, Carmen y Lola son tres de las tías de Diego. En los índices ingleses hay tres novias con nombres que recuerdan a los suyos. Una Piedad en Cheltenham en 1966, una Maria del Carmen en el mismo distrito en 1968 y una Dolores en Gloucester en 1971.',
+      'En el libro español de matrimonios hay un renglón que empieza con dos palabras, «hija de». Después vienen dos espacios. Si las novias fueran las tres hermanas, allí esperaríamos leer los nombres de Juan Ríos Martín y Piedad Martín Sosa.',
+      'Un poco más abajo hay sitio para anotar el tomo y la página del nacimiento. En el otro extremo del viaje, quien recibía el aviso buscaba ese folio y escribía en el margen dónde encontrar el matrimonio. Así se podía ir de un libro al otro sin abrir el índice de los apellidos.',
+      'En los consulados, el asiento que abría folio se extendía por duplicado. Un ejemplar quedaba en el registro consular y el otro se enviaba al Central. Falta saber si alguna de las tres bodas llegó a esos libros.',
+      'El certificado inglés de aquellos años ofrece otra forma de reconocer a la familia. En él se anotaban el nombre del padre de la novia y su oficio. En casa, al hablar del padre de Piede, Carmen y Lola, hay dos datos que van juntos. Se llamaba Juan Ríos Martín y era maestro.'
+    ],'Los tres formularios son modelos oficiales en blanco publicados en 1959. Las inscripciones inglesas se conocen por sus índices.');
+  const hm=historiaDe(margen);
+  hm.mencionesRevisadas={
+    1:{Piedad:null,'Maria del Carmen':null,Dolores:null,Piede:'piede',Carmen:'carmenRios',Lola:'lolaRios'},
+    2:{'Juan Ríos Martín':'juanRios','Piedad Martín Sosa':'piedadM'},
+    5:{Piede:'piede',Carmen:'carmenRios',Lola:'lolaRios','Juan Ríos Martín':'juanRios'}};
+  const orden59='https://www.boe.es/datos/pdfs/BOE/1959/016/A00990-01015.pdf#page=';
+  for(const [ref,pag,stem,titulo,explicacion] of [
+    ['matrimonios59',4,'libro-matrimonios-1959','El libro de matrimonios · Modelo 2','Modelo en blanco. La línea de la novia pregunta por sus padres. Debajo de la fecha de nacimiento se reservan tres espacios para el registro, el tomo y la página.'],
+    ['parte59',19,'aviso-nacimiento-1959','El aviso al registro de nacimiento · Modelo 16','El encargado enviaba los datos de la boda al lugar del nacimiento. En la mitad inferior de la hoja se imprimía el acuse de recibo.'],
+    ['nacimientos59',3,'libro-nacimientos-1959','El libro de nacimientos · Modelo 1','La hoja de 1959 recoge el nombre de los padres y, bajo cada uno, los de los abuelos. El nacimiento de las hermanas pudo inscribirse con un modelo anterior.']
+  ]){
+    const ed='BOE · 19 de enero de 1959 · pág. '+(989+pag);
+    documento(ref,margen,padresRios,'registro','España · Registro Civil',titulo,ed,explicacion,orden59+pag);
+    recorteEnAlbum(facsimil(stem,ref,margen,padresRios,explicacion,stem+'-hoja'),margen,titulo,'1959','Pág. '+(989+pag));
+  }
+  hm.acceso='matrimonios59';
+  hm.serieFotos={posicion:3,titulo:'Tres impresos para seguir la pista',fechas:['Boda','Aviso','Nacimiento'],
+    fotos:['libro-matrimonios-1959','aviso-nacimiento-1959','libro-nacimientos-1959']};
+  hm.piezas={4:['duplicado-consular-1957','nota-margen-1957']};
+  for(const [ref,pag,stem,art,titulo,explicacion] of [
+    ['consulado57',4,'duplicado-consular-1957',12,'Una copia para el Registro Central','Los cónsules extendían por duplicado los asientos que abrían folio. Uno de los dos ejemplares se remitía al Registro Central.'],
+    ['referencia57',5,'nota-margen-1957',39,'Una nota en el margen del nacimiento','La ley de 1957 preveía una nota en el nacimiento que remitía al matrimonio y una referencia de vuelta.']
+  ]){
+    documento(ref,margen,tresRios,'registro','España · Registro Civil',titulo,'Ley de 8 de junio de 1957 · art. '+art+' · BOE, pág. '+(371+pag),explicacion,'https://www.boe.es/datos/pdfs/BOE/1957/151/A00372-00379.pdf#page='+pag);
+    facsimil(stem,ref,margen,tresRios,explicacion,stem+'-hoja');
+  }
+  for(const [ref,pag,art,titulo,nota] of [
+    ['identidad58',3,12,'Qué se anotaba para identificar a una persona','Entre los datos de identidad figuraban el nombre de los padres y el lugar de origen.'],
+    ['consulado58',10,118,'El correo entre el consulado y el Central','El reglamento fijaba los diez primeros días de cada mes para remitir los duplicados del anterior.'],
+    ['matrimonio58',17,253,'Los nombres de los contrayentes','La inscripción de matrimonio incluía la identidad de ambos junto a la hora, la fecha y el lugar de celebración.']
+  ])documento(ref,margen,tresRios,'registro','España · Registro Civil',titulo,'Reglamento de 14 de noviembre de 1958 · art. '+art+' · BOE, pág. '+(10976+pag),nota,'https://www.boe.es/datos/pdfs/BOE/1958/296/A10977-11004.pdf#page='+pag);
+  hm.consulta={titulo:'Dos nombres para cotejar',texto:'La partida inglesa permitiría contrastar el nombre y la profesión del padre. Una inscripción española de la misma boda podría dar también el nombre de la madre y el registro de nacimiento.',
+    enlaces:[['certificadoGRO','Los campos del certificado inglés'],['identidad58','El nombre de los padres en el registro español'],['matrimonio58','La inscripción de matrimonio'],['consulado58','Cuándo se enviaba el duplicado']]};
+  vincularHistoria(margen,['pistasInglesas','ochoRios','juanRios','salidasInglaterra']);
+  for(const h of ['pistasInglesas','ochoRios','juanRios'])vincularHistoria(h,[margen]);
+  archivo.historias.splice(2,0,archivo.historias.pop());
+  documento('lugarGlos',pistasGB.id,tresRios,'registro','Gloucestershire · Índice matrimonial','Qué lugar da el índice del condado',
+    'Gloucestershire Family History Society · 3 de marzo de 2026',
+    'La sociedad que transcribió los registros explica que desde el cambio del buscador en febrero de 2026 ya no se muestra el lugar de la ceremonia. Las referencias de libro y asiento identifican el registro.',
+    'https://gfhs.org.uk/2026/03/03/gloucestershire-bmd/');
+  pistasGB.consulta.texto+=' Cheltenham designaba un distrito que incluía también Charlton Kings y Bishop’s Cleeve. Para saber en qué iglesia u oficina se celebró la boda hace falta otra fuente.';
+  pistasGB.consulta.enlaces.push(['lugarGlos','Qué se veía antes en el índice'],['distritoChelt','Los pueblos del distrito de Cheltenham']);
+
+  const origenCivil='https://www.boe.es/gazeta/dias/1870/06/20/pdfs/GMD-1870-171.pdf#page=';
+  const paraDonPedro='bibiano donPedro doloresO antonioS';
+  const aldeaRamos='ramos magdalena gonzalez diaz';
+  const documentosDeFamilia=[
+    ['asiento70','padresBibiano',paraDonPedro+' juanRios','padres-abuelos-1870','Los nombres de las dos parejas de abuelos',
+      'Ley provisional del Registro Civil · Gaceta de Madrid, 20 de junio de 1870 · art. 48.6',
+      'Entre las circunstancias del nacimiento estaban los nombres y apellidos de los padres y de los cuatro abuelos, su origen y su oficio cuando podían ser designados.',origenCivil+1],
+    ['modelo70','padresBibiano',paraDonPedro+' juanRios','modelo-abuelos-1870','Un ejemplo de acta de nacimiento de 1870',
+      'Dirección General de los Registros Civil y de la Propiedad y del Notariado · Gaceta de Madrid, 23 de diciembre de 1870 · pág. 3',
+      'La Dirección General publicó un ejemplo para los juzgados. Tras los datos de la madre se leen por separado las dos líneas de abuelos. Los nombres de este impreso pertenecen al ejemplo.',
+      'https://www.boe.es/gazeta/dias/1870/12/23/pdfs/GMD-1870-357.pdf#page=3'],
+    ['fallecimiento70','antonioCharco',paraDonPedro,'padres-fallecido-1870','Qué podía contar una partida de defunción sobre los padres',
+      'Ley provisional del Registro Civil · Gaceta de Madrid, 20 de junio de 1870 · art. 79.3',
+      'El tercer apartado pedía indicar los nombres de los padres, sus oficios y si vivían, cuando esos datos podían hacerse constar.',origenCivil+2],
+    ['bodaCanonica89','antesRamos',aldeaRamos,'padres-contrayentes-1889','Qué datos de los padres llevaba un acta de boda',
+      'Instrucción de 26 de abril de 1889 · Gaceta de Madrid, 28 de abril de 1889 · art. 9.4',
+      'Para las bodas canónicas a las que asistía el juez, el acta recogía los dos apellidos y el lugar de origen de los padres de los novios. El formulario C se publicó al final de la página.',
+      'https://www.boe.es/gazeta/dias/1889/04/28/pdfs/GMD-1889-118.pdf#page=1']
+  ];
+  for(const [ref,id,personas,stem,titulo,ed,explicacion,url] of documentosDeFamilia){
+    documento(ref,id,personas,'registro','España · Registro Civil',titulo,ed,explicacion,url);
+    facsimil(stem,ref,id,personas,explicacion,stem+'-hoja');
+  }
+  const padres1909=historiaDe('padresBibiano');
+  padres1909.parrafos.push('La partida de nacimiento podía ir aún más lejos. En el modelo que recibieron los juzgados en 1870, después de los padres se reservaba un párrafo para los abuelos. Si el acta de Bibiano conserva las dos líneas, por la materna podríamos saber de quién era hija María Dolores. Por la paterna se podría comprobar si Rodríguez era el segundo apellido de Pedro.');
+  padres1909.piezas[padres1909.parrafos.length-1]=['padres-abuelos-1870','modelo-abuelos-1870'];
+  const muerte1920=historiaDe('antonioCharco');
+  muerte1920.parrafos.push('En la partida de Antonio cabía otra parte de la historia familiar. El artículo 79 de la ley de 1870 preguntaba cómo se llamaban los padres, en qué trabajaban y si vivían al morir el niño. Esos renglones permitirían comparar los apellidos de sus padres con los que se anotaron al nacer su hermano Bibiano.');
+  muerte1920.piezas[muerte1920.parrafos.length-1]=['padres-fallecido-1870'];
+  const antes1892=historiaDe('antesRamos');
+  antes1892.parrafos[7]='En la familia se recuerda el 18 de mayo de 1892 como el día en que se casaron Francisco Ramos Díaz y María Magdalena León Llarena en La Aldea. Si el juez asistió a una boda por la Iglesia, el acta civil tenía un renglón especialmente valioso. Allí se pedían los dos apellidos y el pueblo de origen de los padres de cada novio. Sería una forma de buscar el segundo apellido de María Antonia Díaz y los nombres de los padres de Magdalena.';
+  antes1892.piezas[7]=['padres-contrayentes-1889'];
+  const padresJuan=historiaDe('juanRios');
+  for(const clave of ['asiento70','modelo70'])if(!padresJuan.fuentes.includes(clave))padresJuan.fuentes.push(clave);
+  padresJuan.parrafos.push('El abuelo y su hijo mayor compartían los apellidos Ríos Martín. Una partida de nacimiento permitiría distinguir las dos generaciones. En la del hijo, los padres que buscamos son Juan Ríos Martín y Piedad Martín Sosa. En la del maestro nacido hacia 1910, los renglones de los padres y de los abuelos podrían llevar el árbol dos generaciones más atrás.');
+  padresJuan.piezas[padresJuan.parrafos.length-1]=['modelo-abuelos-1870'];
+  (padresJuan.mencionesRevisadas||={})[padresJuan.parrafos.length-1]={'Juan Ríos Martín':'juanRios','Piedad Martín Sosa':'piedadM'};
+  documento('oficina60',ruta68,rumbo,'registro','España · Emigración','Un registro para las solicitudes de trabajo en el extranjero',
+    'Ley 93/1960 · Base sexta, apartado 3 a) · 23 de diciembre de 1960',
+    'Las oficinas de colocación recogían las solicitudes de quienes buscaban trabajo fuera del país con contrato y las ofertas de empresas extranjeras.',
+    'https://www.boe.es/boe/dias/1960/12/23/pdfs/A17602-17606.pdf#page=3');
+  documento('oficina61',ruta68,rumbo,'registro','España · Emigración','La ficha que se abría antes de hacer el viaje',
+    'Dirección General de Empleo · Resolución de 23 de diciembre de 1960 · BOE, 9 de enero de 1961, pág. 327',
+    'El apartado tercero explica qué recogían las oficinas de colocación en las fichas auxiliares de trabajadores emigrantes. La inscripción correspondía a una solicitud de empleo.',
+    'https://www.boe.es/boe/dias/1961/01/09/pdfs/A00326-00327.pdf#page=2');
+  documento('oficina71',ruta68,rumbo,'registro','España · Emigración','Los registros de emigrantes en 1971',
+    'Ley 33/1971 · Art. 12.2 · 23 de julio de 1971','La Organización Sindical continuó a cargo de estos registros en colaboración con el Instituto Español de Emigración.',
+    'https://www.boe.es/boe/dias/1971/07/23/pdfs/A12083-12089.pdf#page=2');
+  const fichaEmpleo=facsimil('registro-emigrantes-1961','oficina61',ruta68,rumbo,'Desde las oficinas de colocación se podía seguir la situación laboral y personal de cada inscrito. Instrucciones de 1960, publicadas en enero de 1961.','registro-emigrantes-1961-hoja');
+  rutas.parrafos.splice(4,0,'Para algunas personas el primer papel del viaje era una ficha de trabajo. En las oficinas de colocación coincidían las solicitudes de quienes buscaban empleo fuera de España y las ofertas de las empresas extranjeras. Una persona podía inscribirse y quedarse en casa. Otra podía viajar por su cuenta, sin pasar por aquella oficina.');
+  rutas.piezas[4]=[fichaEmpleo.fichero];
+  rutas.juntoAlParrafo={5:'oxford-street-1966'};
+  rutas.consulta.texto+=' La búsqueda en los registros de trabajo de Las Palmas sigue abierta. Aún se desconoce si se conservaron las fichas de aquellos años.';
+  rutas.consulta.enlaces.push(['oficina61','Las fichas de trabajo en el BOE de 1961']);
+  vincularHistoria(ruta68,[margen]);
+  (padres1909.mencionesRevisadas||={})[padres1909.parrafos.length-1]={'María Dolores':'doloresO',Pedro:'donPedro',Bibiano:'bibiano'};
+  (muerte1920.mencionesRevisadas||={})[muerte1920.parrafos.length-1]={Antonio:'antonioS',Bibiano:'bibiano'};
+  (antes1892.mencionesRevisadas||={})[7]={'Francisco Ramos Díaz':'ramos','María Magdalena León Llarena':'magdalena','María Antonia Díaz':'diaz',Magdalena:'magdalena'};
 }
