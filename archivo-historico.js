@@ -2467,6 +2467,70 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   Object.assign(archivo.hitos.find(e=>e.titulo==='Juan, párroco de La Aldea'),{fuente:'aldeaCura02',historia:'edadCura',otras:['retrato','ordenCuratos02','canonico02']});
   hito(1918,0,'El cura León en Moya','El 2 de diciembre, La Gaceta de Tenerife anunció el nombramiento de Juan León Llarena para la parroquia de Moya.','juan','moya','curaMoya18','moya','Prensa');
   Object.assign(archivo.hitos.at(-1),{historia:'edadCura',otras:['bodaMoya33','carta']});
+
+  relato('relevoLeon','Dos hermanos en la misma página','Los maestros León Llarena · 1889–1927',
+    'plaza moya','pedroLL joseLL ramos magdalena juan','normal pedroMogan aspirantes05 escuelaPedro joseInterino joseMoya23 pedroAldea27 leonMoya27',[
+    'En la primera página de La Opinión del 28 de abril de 1908 se leen dos veces los apellidos León y Llarena. En una noticia Pedro aparece como maestro en propiedad de San Nicolás. En otra, su hermano José acaba de cesar como interino en el mismo pueblo.',
+    'La primera escuela que encontramos en la prensa junto al nombre de Pedro estaba en Mogán. En diciembre de 1889, El Auxiliar publicó su nombramiento como maestro interino de los niños. En septiembre de 1890 el mismo periódico recogió la reclamación de los sueldos que le debía el Ayuntamiento.',
+    'A finales de octubre, el nombre de Pedro volvió a aparecer en una lista de nombramientos para Mogán. Muchos años después, cuando se hizo el escalafón de maestros, su tiempo de servicio en propiedad se contó desde el 1 de noviembre de 1890.',
+    'En junio de 1891 el Rectorado de Sevilla anunció otro destino para Pedro, el Valle de Agaete. Una lista de mayo de 1904 aún lo sitúa en Agaete. En febrero de 1908 seguía siendo maestro del Valle cuando aspiraba a las escuelas de Yaiza, San Nicolás y Artenara.',
+    'En abril llegaron las dos noticias de San Nicolás. En el escalafón del año siguiente Pedro ocupaba el número 69 y tenía reconocidos dieciocho años, un mes y veintinueve días de servicios. El periódico separa en columnas el pueblo donde trabajaba y la fecha desde la que se le contaba la antigüedad.',
+    'En el verano de 1917, Pedro volvía a tener delante un cambio de escuela. El número 2.947 de la propuesta de traslados lo lleva de Las Palmas a la Aldea de San Nicolás. En agosto se ratificaron los nombramientos sin reclamación. Los maestros podían tomar posesión el primero de septiembre o el primero de octubre.',
+    'Aquel mismo septiembre, José dejó un puesto en La Aldea para volver a las aulas. El día 23 el alcalde anunció en el pleno que el secretario del Ayuntamiento había recibido un nombramiento de maestro interino en Sardina y presentaba la renuncia. El nombre del secretario era José León Llarena.',
+    'En julio de 1919 la Gaceta de Madrid publicó una lista de interinos que habían solicitado una escuela en propiedad. José encabezaba el grupo B de maestros. En junio del año siguiente, la Gaceta omitió el nombre de pila, pero conservó los dos apellidos y el número uno. Le correspondía la escuela mixta de Caboverde, en Moya.',
+    'En el anuario de 1927 Pedro figura en San Nicolás y José en Moya. En esta última villa, encima del nombre del maestro, está el de Juan León Llarena, el cura del pueblo y hermano de María Magdalena. En las dos familias se repiten los apellidos. Para saber si los cuatro se criaron en una misma casa faltan todavía los nombres de sus padres.'
+  ],'El cronista identifica como hermanos a Pedro y José. La prensa de 1908 sitúa el nombramiento y el cese en el mismo municipio. Las noticias no precisan si los dos puestos correspondían a una misma aula.');
+  const relevo=historiaDe('relevoLeon');
+  const aulaPedro=prensaAbierta('relevoLeon',[
+    ['0003132766',7,'aula-pedro-1889','moganInterino','pedroLL','Mogán · diciembre de 1889','La escuela de niños de Mogán','El Auxiliar · 10 dic 1889 · pág. 343','La noticia da el nombre de Pedro de León y Llarena y el carácter interino de su nombramiento.'],
+    ['0003133026',8,'aula-pedro-1890','sueldosMogan','pedroLL','Mogán · septiembre de 1890','Los sueldos que le debía el Ayuntamiento','El Auxiliar · 21 sep 1890 · pág. 208','Entre las instancias dirigidas al gobernador civil está la reclamación de Pedro de León y Llarena.'],
+    ['0003133062',6,'aula-pedro-mogan-1890','concursoMogan','pedroLL','Mogán · octubre de 1890','El segundo nombre y la segunda escuela','El Auxiliar · 31 oct 1890 · pág. 238','En la relación del concurso libre, el segundo maestro es Pedro de León Llarena y la segunda escuela es la de Mogán.'],
+    ['0003133269',8,'aula-pedro-1891','valleAgaete91','pedroLL','Agaete · junio de 1891','Maestro en propiedad en el Valle','El Auxiliar · 30 jun 1891 · pág. 144','El Rectorado de Sevilla nombró a Pedro León y Llarena para la escuela de niños del Valle de Agaete.'],
+    ['0004460766',4,'aula-pedro-agaete-1904','escalafonPedro04','pedroLL','Agaete · mayo de 1904','El número 86 del escalafón','El Magisterio Canario · 20 may 1904 · pág. 4','La entrada de Pedro de León Llarena lleva a su derecha el nombre de Agaete.'],
+    ['0004204604',2,'aula-opositores-1907','opositoresLeon07','pedroLL ramos','Escuelas canarias · dic 1907','Pedro y Francisco, opositores','La Opinión · 7 dic 1907 · pág. 2','La relación de opositores a escuelas de niños incluye a Pedro León y Llarena y Francisco Ramos Díaz.'],
+    ['0004204879',1,'aula-pedro-1908-oposiciones','aspiranteValle08','pedroLL','Agaete · febrero de 1908','En el Valle, con tres destinos en la convocatoria','La Opinión · 17 feb 1908 · pág. 1','En la noticia de las oposiciones a Yaiza, San Nicolás y Artenara, Pedro figura como maestro del Valle de Agaete.'],
+    ['0004205129',1,'aula-pedro-1908-propietario','dosMaestros08','pedroLL joseLL','San Nicolás · abril de 1908','Una plaza en propiedad y un cese','La Opinión · 28 abr 1908 · pág. 1','En esta página Pedro consta como maestro en propiedad de San Nicolás. Otra noticia da el cese de su hermano José.'],
+    ['0000020503',3,'aula-pedro-1909-fila','filaPedro09','pedroLL','San Nicolás · junio de 1909','El maestro número 69 y su antigüedad','El Defensor del Magisterio · 7 jun 1909 · pág. 3','La fila del escalafón de cuarta categoría recoge San Nicolás, la fecha de inicio del servicio en propiedad y la antigüedad.']
+  ]);
+  otroRecorte(aulaPedro.dosMaestros08,'aula-jose-1908-cese','En otra columna se anuncia que José de León y Llarena cesó como interino de San Nicolás.');
+  otroRecorte(aulaPedro.filaPedro09,'aula-pedro-1909-encabezado','El encabezado distingue la escuela donde sirve cada maestro de la fecha desde la que se le reconoce antigüedad.');
+  const gacetasAula=[
+    ['julioTraslado17','pedroLL','aula-pedro-1917','pedro-julio-pagina','De Las Palmas a la Aldea de San Nicolás','21 de julio de 1917 · anexo 2 · pág. 256','La propuesta provisional para la novena categoría da a Pedro de León Llarena el número 2.947 y distingue el destino de origen del propuesto.','https://www.boe.es/gazeta/dias/1917/07/21/pdfs/D00249-00272.pdf#page=8'],
+    ['cabeceraTraslado17','pedroLL','traslados-julio-1917','traslados-julio-1917-pagina','La cabecera del concurso general','21 de julio de 1917 · anexo 2 · pág. 254','La novena categoría tenía un sueldo de 1.100 pesetas. Las columnas distinguen la escuela de origen de la de destino.','https://www.boe.es/gazeta/dias/1917/07/21/pdfs/D00249-00272.pdf#page=6'],
+    ['agostoTraslado17','pedroLL','aula-agosto-1917-1','pedro-agosto-pagina','La resolución sobre los traslados','21 de agosto de 1917 · hoja 2','La orden de 17 de agosto incluye a Canarias entre las provincias donde no hubo reclamaciones.','https://www.boe.es/gazeta/dias/1917/08/21/pdfs/GMD-1917-233.pdf#page=2'],
+    ['grupoB19','joseLL','aula-gaceta1919-n1','jose-grupo-pagina','José, primero del grupo B','9 de julio de 1919 · anexo 1 · pág. 113','La relación del grupo B empieza por José León Llarena. Se le reconocen tres años, cuatro meses y diecisiete días de servicios interinos hasta el 31 de marzo de 1913.','https://www.boe.es/gazeta/dias/1919/07/09/pdfs/C00109-00116.pdf#page=5'],
+    ['caboverde20','joseLL','aula-gaceta1920-caboverde','jose-1920-pagina','La escuela mixta de Caboverde','24 de junio de 1920 · anexo 1 · pág. 862','La adjudicación al número uno del grupo B identifica a León Llarena por sus dos apellidos. El segundo, Salvador Ponce, mantiene también el puesto que tenía en 1919.','https://www.boe.es/gazeta/dias/1920/06/24/pdfs/C00857-00872.pdf#page=6']
+  ];
+  for(const [ref,id,nom,entera,tit,ed,pie,url] of gacetasAula){
+    documento(ref,'relevoLeon',id,'registro','Escuelas canarias · '+ed.split(' · ')[0],tit,'Gaceta de Madrid · '+ed,pie,url);
+    if(ref==='cabeceraTraslado17')facsimil(nom,ref,'relevoLeon',id,pie,entera);
+    else Object.assign(recorteDeArchivo(nom,ref,'relevoLeon',id,pie),{completa:entera,formatoPagina:'jpg'});
+  }
+  otroRecorte(archivo.recortes.find(c=>c.ref==='agostoTraslado17'),'aula-agosto-1917-2','El segundo apartado ratifica las propuestas y el cuarto fija los dos días en que cabía incorporarse a la plaza.');
+  otroRecorte(archivo.recortes.find(c=>c.ref==='grupoB19'),'aula-gaceta1919-grupoB','El encabezado del grupo B corresponde a interinos que solicitaron un destino en propiedad.');
+  const secretarioEscuela=piezaMunicipal(35560,188,'jose-escuela-1917','joseSardina17','relevoLeon','joseLL','San Nicolás · 23 sep 1917','De la Secretaría de San Nicolás a la escuela de Sardina','El alcalde comunicó al pleno que José León Llarena dejaba la Secretaría municipal al ser nombrado interino de la escuela pública de niños de Sardina. El acta no identifica el municipio de esa escuela.');
+  enPortada(relevo,secretarioEscuela,'La renuncia del secretario','23 de septiembre de 1917','Folio 182');
+  recorteEnAlbum(aulaPedro.moganInterino,'relevoLeon','El primer destino de Pedro que cita la prensa','10 de diciembre de 1889','El Auxiliar · pág. 343');
+  recorteEnAlbum(aulaPedro.dosMaestros08,'relevoLeon','Pedro en la escuela de San Nicolás','28 de abril de 1908','La Opinión · pág. 1');
+  relevo.piezas={1:['aula-pedro-1889','aula-pedro-1890'],2:['aula-pedro-mogan-1890'],3:['aula-pedro-1891','aula-pedro-1908-oposiciones'],4:['aula-pedro-1908-propietario','aula-jose-1908-cese','aula-pedro-1909-encabezado','aula-pedro-1909-fila'],5:['traslados-julio-1917','aula-pedro-1917'],7:['aula-gaceta1919-n1','aula-gaceta1920-caboverde']};
+  relevo.acceso='dosMaestros08';
+  const hermanosLlarena=historiaDe('leonLlarena');
+  hermanosLlarena.fuentes.push('sueldosMogan','joseSardina17','grupoB19','caboverde20');
+  P.pedroLL.biografia+=' El Auxiliar publicó su nombramiento interino en Mogán en 1889 y su reclamación de sueldos en 1890. En 1891 obtuvo la escuela del Valle de Agaete. En abril de 1908 aparece en San Nicolás y en 1917 vuelve a figurar un traslado desde Las Palmas a La Aldea.';
+  P.joseLL.biografia+=' En septiembre de 1917 dejó la Secretaría del Ayuntamiento de San Nicolás por una plaza interina en Sardina. En junio de 1920 se le adjudicó la escuela mixta de Caboverde.';
+  P.joseLL.alias+=' · secretario de San Nicolás · Sardina';
+  P.pedroLL.alias+=' · Valle de Agaete';
+  for(const id of ['edadCura','leonLlarena','indice1919'])vincularHistoria(id,['relevoLeon']);
+  vincularHistoria('relevoLeon',['leonLlarena','edadCura','indice1919']);
+  for(const [y,id,ref,tit,pie,lugar,fotoId,otras] of [
+    [1889,'pedroLL','moganInterino','La escuela de niños de Mogán','En diciembre se anunció el nombramiento de Pedro de León y Llarena como interino.','','aula-pedro-1889',['sueldosMogan','concursoMogan']],
+    [1908,'pedroLL joseLL','dosMaestros08','Pedro y José en una página de La Opinión','El periódico publicó el nombre del maestro en propiedad y el del interino que acababa de cesar en San Nicolás.','aldea','aula-pedro-1908-propietario',['filaPedro09']],
+    [1917,'joseLL','joseSardina17','José deja la Secretaría','El 23 de septiembre el alcalde de San Nicolás comunicó la renuncia del secretario, nombrado maestro interino en Sardina.','aldea','jose-escuela-1917',[]],
+    [1920,'joseLL','caboverde20','Una escuela mixta en Caboverde','La Gaceta adjudica la escuela de Caboverde, en Moya, a León Llarena, que encabezaba el grupo de maestros en 1919.','moya','moya',['grupoB19','joseMoya23']]
+  ]){
+    hito(y,0,tit,pie,id,lugar,ref,fotoId,'Documento');
+    Object.assign(archivo.hitos.at(-1),{historia:'relevoLeon',otras});
+  }
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

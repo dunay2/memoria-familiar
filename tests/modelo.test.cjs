@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,93);
-assert.equal(a.hitos.length,165);
-assert.equal(Object.keys(a.fotos).length,216);
-assert.equal(Object.keys(a.fuentes).length,677);
-assert.equal(a.documentos.length,553);
-assert.equal(a.recortes.length,312);
+assert.equal(a.historias.length,94);
+assert.equal(a.hitos.length,169);
+assert.equal(Object.keys(a.fotos).length,219);
+assert.equal(Object.keys(a.fuentes).length,692);
+assert.equal(a.documentos.length,568);
+assert.equal(a.recortes.length,331);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -272,6 +272,8 @@ function enlacesRelato(id){
   return h.parrafos.flatMap(t=>g.menciones(t,h.personas,h.fuentes)).filter(x=>x.id);
 }
 assert.ok(!enlacesRelato('gestora36').some(m=>m.id==='paco'));
+assert.equal(enlacesRelato('relevoLeon').filter(l=>l.texto==='Pedro'&&l.id==='pedroLL').length,7);
+assert.ok(!enlacesRelato('relevoLeon').some(l=>l.id==='pedroCris'||l.id==='donPedro'));
 assert.ok(!enlacesRelato('indice1919').some(m=>['juan','joseLL','pedroLL','alcalde','ramos'].includes(m.id)));
 assert.equal(a.fuentes.casaRegistro19[3].endsWith('40045#page=42'),true);
 assert.ok(!enlacesRelato('despedida').some(m=>m.texto==='María'));
