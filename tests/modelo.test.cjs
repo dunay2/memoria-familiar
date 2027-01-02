@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,98);
+assert.equal(a.historias.length,99);
 assert.equal(a.hitos.length,177);
-assert.equal(Object.keys(a.fotos).length,239);
-assert.equal(Object.keys(a.fuentes).length,760);
-assert.equal(a.documentos.length,636);
-assert.equal(a.recortes.length,379);
+assert.equal(Object.keys(a.fotos).length,240);
+assert.equal(Object.keys(a.fuentes).length,770);
+assert.equal(a.documentos.length,646);
+assert.equal(a.recortes.length,389);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -140,7 +140,10 @@ for(const h of a.historias){
       for(const [valor,clave] of campos){
         const pieza=a.recortes.find(x=>x.fichero===clave);
         assert.ok(valor&&pieza&&pieza.historia===h.id&&pieza.completa);
-        assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
+        if(c.miniaturas){
+          const d=a.documentos.find(d=>d.ref===pieza.ref);
+          assert.ok(d.lugar.includes(c.encabezado)&&d.lugar.startsWith(anio),clave);
+        }else assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
       }
     }
   }
@@ -289,6 +292,9 @@ function enlaces(id){
   const p=a.personas[id];
   return g.menciones(p.biografia,[id],p.fuentes,id);
 }
+assert.equal(enlaces('daniel').find(m=>m.texto==='María Dolores').id,'doloresO');
+assert.equal(enlaces('piedadM').find(m=>m.texto==='Juan').id,'juanRios');
+assert.equal(enlaces('piedadM').find(m=>m.texto==='Juan Antonio').id,'juanRioHijo');
 for(const id of a.familias.estela.hijos)assert.ok(enlaces('estela').some(m=>m.id===id));
 assert.equal(enlaces('gloriaS').find(m=>m.texto==='Carmen León').id,'carmenLeon');
 assert.equal(enlaces('carmenLeon').find(m=>m.texto==='Gloria Sánchez Ramos').id,'gloriaS');

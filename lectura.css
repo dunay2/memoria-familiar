@@ -453,3 +453,10 @@
 .historias .dos-copias .storypic img {position:static;width:100%;height:auto;max-height:none;object-fit:contain;display:block}
 .historias .dos-copias:has(input:checked) #segunda-copia .storypic img {transform:scaleX(-1)}
 .dos-copias small {display:block;font-size:.92rem;line-height:1.45;color:#435b60}
+.cotejo-manuscrito tbody th {font-size:clamp(.8rem,2cqi,.92rem);line-height:1.28}
+.cotejo-manuscrito td button {display:flex;flex-direction:column;padding:6px;gap:4px;line-height:1.32;font-size:clamp(.78rem,2cqi,.94rem)}
+.cotejo-manuscrito td img {display:block;width:100%;height:auto;max-height:90px;object-fit:contain;aspect-ratio:3.1;border-radius:4px;background:#eee3cb}
+@media(max-width:470px){
+  .cotejo-manuscrito td button {padding:6px 1px}
+  .cotejo-manuscrito td {padding:4px 2px}
+}

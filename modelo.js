@@ -338,6 +338,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       'Gloria Esther Sánchez Ramos','José Antonio Cubaldo','Pedro Sánchez González','dos Pedro Sánchez',
       'Juan Alamo Sosa','Juan Álamo Sosa'])
       if(!destinos.has(forma))destinos.set(forma,null);
+    if(propia==='daniel')locales({'María Dolores':'doloresO'});
+    if(propia==='piedadM')locales({Juan:'juanRios','Juan Antonio':'juanRioHijo'});
     if(revisadas)locales(revisadas);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){

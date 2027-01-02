@@ -2760,6 +2760,48 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   hermanoAntonio.consulta.enlaces.push(['guiaCausas','El inventario de causas penales de Guía']);
   for(const r of ['antonioCharco','excursion','padresBibiano'])vincularHistoria(r,[espejoCharco.id]);
   vincularHistoria(espejoCharco.id,['antonioCharco','excursion','padresBibiano']);
+
+  // El mismo libro ofrece dos lecturas del segundo apellido en tres meses.
+  // Se conservan las diez imágenes, incluidas las firmas sin segundo apellido.
+  const dosPedros='donPedro pedroO bibiano';
+  relato('vocalPedro','El apellido que cambió en septiembre','La Aldea · junio a octubre de 1941',
+    'epoca10 finca-24-puerto-1959',dosPedros+' paco doloresO','padres41 gestoraPaco41 finca24 pedro38',[
+      'En casa de María Dolores Ojeda había dos Pedro Sánchez. Uno era su marido. El otro, su hijo, era hermano de Bibiano Sánchez Ojeda y trabajaba en la exportación de tomates. Para seguir el rastro de uno y otro importa mucho el apellido que viene después.',
+      'El 19 de junio de 1941 los vocales se reunieron en San Nicolás. En la columna izquierda del acta, por debajo de José Saavedra Ojeda, se lee Pedro Sánchez Ojeda. Al final de la sesión, junto a la rúbrica de Saavedra, se distinguen los dos apellidos. El 3 de agosto se repiten en la lista y en la firma.',
+      'El 14 de septiembre aparece una variante. El secretario escribió Pedro Sánchez Rodríguez entre los asistentes. Al pie del acta la firma termina en Sánchez. El 9 de octubre la lista recupera Ojeda y la firma vuelve a quedarse en Sánchez.',
+      'Un nombre en el margen y una firma en la última página cuentan cosas distintas. El 19 de octubre, por ejemplo, la lista vuelve a decir Ojeda. Al final del acta, a la izquierda, solo se leen dos palabras.',
+      '¿Era el vocal uno de los dos Pedro de la familia? Los cinco encabezamientos y sus firmas no dan la edad ni la filiación del vocal. Tampoco explican el cambio de septiembre. Para reconocer a los dos hombres hay otra pista, esta vez en un papel de Obras Públicas.',
+      'En 1959, en el trazado de la carretera al puerto, Pedro Sánchez Rodríguez figura como dueño de la finca 24. En la columna de los arrendatarios quedaron escritos un nombre y un plural, «Viviano Sánchez Ojeda y hermanos». La historia de los padres de Bibiano empieza con otro documento, la carta en que el alcalde dio los nombres de Pedro y Dolores.'
+    ]);
+  const vocalPedro=historiaDe('vocalPedro');
+  const fechasVocal=[
+    ['19 de junio','junio41',144,145,'Ojeda',true],
+    ['3 de agosto','agosto41',148,152,'Ojeda',true],
+    ['14 de septiembre','septiembre41',153,155,'Rodríguez',false],
+    ['9 de octubre','octubre41',156,161,'Ojeda',false],
+    ['19 de octubre','oct19-41',162,163,'Ojeda',false]
+  ];
+  vocalPedro.cotejoListas={posicion:3,encabezado:'1941',miniaturas:true,titulo:'Cinco sesiones, dos apellidos',
+    ayuda:'Toca la lista o la firma de cada día para leer la hoja completa del libro municipal.',
+    nombres:['Lista de asistentes','Firma al pie'],
+    filas:fechasVocal.map(([dia,serie,lista,firma,apellido,completa])=>{
+      const nombre='Pedro Sánchez '+apellido, rubrica=completa?'Pedro Sánchez Ojeda':'Pedro Sánchez';
+      const pie='En la lista de la sesión del '+dia+' se lee '+nombre+'.';
+      const trazo='En el último folio de la sesión del '+dia+' se distingue la firma «'+rubrica+'».';
+      const a=piezaMunicipal(35535,lista,'pedro-lista-'+serie,'vocalLista'+lista,'vocalPedro',dosPedros,dia+' de 1941','La lista del '+dia,pie,porIdentificar);
+      const b=piezaMunicipal(35535,firma,'pedro-firma-'+serie,'vocalFirma'+firma,'vocalPedro',dosPedros,dia+' de 1941','Las firmas del '+dia,trazo,porIdentificar);
+      if(apellido==='Rodríguez')enPortada(vocalPedro,a,'El renglón de septiembre','14 de septiembre de 1941','Libro 27 · pág. 147');
+      return [dia,[nombre,a.fichero],[rubrica,b.fichero]];
+    })};
+  vocalPedro.mencionesRevisadas={
+    0:{'Pedro Sánchez':null},
+    1:{'José Saavedra Ojeda':null,'Pedro Sánchez Ojeda':null},
+    2:{'Pedro Sánchez Rodríguez':null},
+    5:{'Pedro Sánchez Rodríguez':null,'Viviano Sánchez Ojeda':null,'Pedro':'donPedro','Dolores':'doloresO'}
+  };
+  vocalPedro.acceso='vocalLista153';
+  for(const id of ['padresBibiano','almacen','abastosPaco'])vincularHistoria(id,['vocalPedro']);
+  vincularHistoria('vocalPedro',['padresBibiano','almacen','abastosPaco','antonioCharco']);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

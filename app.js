@@ -1466,15 +1466,20 @@ function tablaDeNombres({titulo,cabeceras,filas,nota}){
     <p>${nota}</p>
   </section>`;
 }
-function cotejoListas({titulo,ayuda,nombres,filas}){
-  return `<section class="serie-boletin">
+function cotejoListas({titulo,ayuda,nombres,filas,miniaturas=false,encabezado='Año'}){
+  const fechaBreve=fecha=>miniaturas?fecha.replace(/ de (\w{3})\w+/," $1."):fecha;
+  const celdas=([fecha,...campos])=>campos.map(([texto,id],i)=>{
+    const pieza=miniaturas&&archivo.recortes.find(x=>x.fichero===id);
+    const muestra=pieza?`<img loading="lazy" src="${rutaRecorte(pieza)}" alt="">`:'';
+    const etiqueta=miniaturas?`${fecha} · ${nombres[i]} · ${texto}. Abrir documento`:`Leer el número ${texto} de ${nombres[i]} en ${fecha}`;
+    return `<td><button data-recorte="${id}" aria-label="${etiqueta}">${muestra}${texto} ${pieza?'':icon('book',15)}</button></td>`;
+  }).join('');
+  return `<section class="serie-boletin${miniaturas?' cotejo-manuscrito':''}">
     <h3>${titulo}</h3>
     <p>${ayuda}</p>
     <table aria-label="${titulo}">
-      <thead><tr><th scope="col">Año</th>${nombres.map(n=>`<th scope="col">${n}</th>`).join('')}</tr></thead>
-      <tbody>${filas.map(([anio,...celdas])=>`<tr><th scope="row">${anio}</th>${celdas.map(([n,rec],i)=>
-        `<td><button data-recorte="${rec}" aria-label="Leer el número ${n} de ${nombres[i]} en ${anio}">${n} ${icon('book',15)}</button></td>`
-      ).join('')}</tr>`).join('')}</tbody>
+      <thead><tr><th scope="col">${encabezado}</th>${nombres.map(n=>`<th scope="col">${n}</th>`).join('')}</tr></thead>
+      <tbody>${filas.map(fila=>`<tr><th scope="row">${fechaBreve(fila[0])}</th>${celdas(fila)}</tr>`).join('')}</tbody>
     </table>
   </section>`;
 }
