@@ -1829,7 +1829,7 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   // Cada recorte del libro de actas conserva su localizador y una copia de la plana.
   const recursoCanario=(n,pg)=>'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV'+String(n).padStart(30,'0')+'#page='+pg;
   function piezaMunicipal(libro,pagina,nombre,ref,historia,ids,fecha,titulo,pie,opciones={}){
-    const volumen=({35533:26,35535:27,35538:29,35559:15,35560:16,35561:16})[libro];
+    const volumen=({35551:4,35552:5,35564:7,35565:8,35533:26,35535:27,35538:29,35559:15,35560:16,35561:16})[libro];
     const archivoLocal=opciones.origen||'Archivo Municipal de La Aldea de San Nicolás · Libro de actas '+volumen+' · imagen '+pagina;
     documento(ref,historia,ids,'registro',fecha,titulo,archivoLocal,pie,recursoCanario(libro,pagina));
     const rec=recorteDeArchivo(nombre,ref,historia,ids,pie,!!opciones.pendiente);
@@ -2029,6 +2029,82 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
     hito(1936,0,titulo,nota,'bibiano','aldea',ref,fotoId,'Acta municipal');
     Object.assign(archivo.hitos.at(-1),{historia:'gestora36',otras});
   }
+
+  // Cada página se conserva una vez. Los recortes adicionales apuntan al mismo facsímil.
+  function paginasDeActas(historia,registros){
+    const referencias={};
+    for(const [libro,pagina,nombre,ref,ids,fecha,titulo,pie,opciones] of registros){
+      referencias[ref]=piezaMunicipal(libro,pagina,nombre,ref,historia,ids,fecha,titulo,pie,opciones);
+    }
+    return referencias;
+  }
+  function otroDetalle(c,nombre,pie){
+    return facsimil(nombre,c.ref,c.historia,c.personas.join(' '),pie,c.completa,c.pendiente);
+  }
+  relato('firmaRamos','Dos Franciscos en renglones contiguos','San Nicolás · 1880–1911',
+    'san-nicolas-1911-03-24-concejales','gonzalez diaz ramos','registro leonLista11',[
+      'El día de Año Nuevo de 1880, los concejales de San Nicolás se reunieron para hacer una lista. Al terminar la sesión, uno de ellos dibujó una larga raya bajo su nombre. Encima de la rúbrica se lee Francisco Ramos González.',
+      'La reunión del primero de enero tenía una razón precisa. La ley electoral del Senado mandaba formar cada año una lista con los miembros del Ayuntamiento y un grupo de vecinos cuatro veces más numeroso. Los vecinos entraban en la lista por la cuantía de sus contribuciones. Unos y otros elegían a los compromisarios que iban a votar a los senadores.',
+      'El nombre de Francisco Ramos González está entre los concejales, al comienzo del acta, y de nuevo al pie de la hoja siguiente. Diez días después firmó otra vez en el mismo libro.',
+      'En abril de 1881, otra de esas firmas aparece bajo una petición que explica cómo se abastecía el valle. En un pueblo sin carretera, decía el Ayuntamiento, escaseaban los compradores y no había un camino que facilitara la llegada de gente de fuera. El acta cuenta 476 vecinos, la unidad de recuento que empleó el secretario.',
+      'El día 20 acordaron pedir permiso a la Diputación para abrir puestos públicos de venta al por menor de vino, aguardiente, aceite y carne. En junio volvieron a reunirse por otro artículo de la despensa. Les correspondía repartir el impuesto sobre la sal.',
+      'En 1883 la lista de contribuyentes reunió a dos hombres en líneas consecutivas. Se llamaban Francisco, los dos llevaban González de segundo apellido y solo los separaba una palabra. El primero era Ramos. El segundo, Ramírez. En diciembre de 1884 el secretario volvió a escribirlos en el mismo orden.',
+      'En enero de 1910, ya en letra de imprenta, Francisco Ramos González compartía la columna de mayores contribuyentes con Francisco Ramos Díaz. Entre ambos se leen los nombres de tres vecinos. Al pie firmaron José León Martín, alcalde, y José León Llarena, secretario interino.',
+      'Los mismos dos nombres se repiten en la relación de 1911. En el árbol, Francisco Ramos González y María Antonia Díaz son los padres del maestro Francisco Ramos Díaz. Queda una pregunta para los libros de la parroquia. ¿Era el padre del maestro aquel concejal que firmaba en 1880?'
+    ],'Las actas distinguen a Ramos de Ramírez. Para enlazar al concejal con el árbol faltan los nombres de sus familiares en un documento del mismo vecino. La fecha aproximada de 1838 procede de una genealogía sin partidas adjuntas.');
+  const firmasRamos=historiaDe('firmaRamos');
+  const porIdentificar={pendiente:true};
+  const papelesRamos=paginasDeActas('firmaRamos',[
+    [35551,3,'ramos-concejal-1880','ramosActa80','gonzalez','1 de enero de 1880','El concejal de San Nicolás','En el acta extraordinaria la abreviatura del nombre de Francisco va seguida de los dos apellidos, Ramos González.',porIdentificar],
+    [35551,4,'ramos-ayuntamiento-1880','ramosLista80','gonzalez','1 de enero de 1880','Los individuos del Ayuntamiento','La relación de miembros de la corporación incluye a Francisco Ramos González en la columna de la derecha.',porIdentificar],
+    [35551,6,'ramos-firma-1880','ramosFirma80','gonzalez','1 de enero de 1880','La firma del primero de enero','La rúbrica de Francisco Ramos González cierra la sesión junto a las de los demás concejales. El acta no identifica a su familia.',porIdentificar],
+    [35551,7,'ramos-sesion-enero-1880','ramosOtra80','gonzalez','11 de enero de 1880','Otra sesión del mismo mes','El inicio de la segunda sesión permite fechar las firmas que aparecen en la imagen 11.',porIdentificar],
+    [35551,11,'ramos-otra-firma-1880','ramosRubrica80','gonzalez','11 de enero de 1880','El trazo bajo el apellido','El nombre abreviado, los dos apellidos y la raya que se prolonga bajo ellos permiten comparar las dos firmas de enero.',porIdentificar],
+    [35552,21,'ramos-puestos-1881','puestos81','gonzalez','20 de abril de 1881','Un pueblo de 476 vecinos','El Ayuntamiento justifica su solicitud por el escaso consumo y las comunicaciones del valle. La cifra del acta corresponde a vecinos, sin dar el número de personas que vivían en cada casa.',porIdentificar],
+    [35552,35,'ramos-junio-1881','fechaSal81','gonzalez','27 de junio de 1881','La fecha al pie de la página','La reunión sobre la sal empieza en las dos últimas líneas de la imagen 35 del libro quinto.',porIdentificar],
+    [35552,36,'ramos-sal-1881','sal81','gonzalez','27 de junio de 1881','El impuesto de la sal','El margen izquierdo nombra a Francisco Ramos González entre los regidores. En la columna principal se lee el acuerdo sobre el reparto.',porIdentificar],
+    [35564,51,'ramos-sesion-1883','fecha83','gonzalez','7 de enero de 1883','La sesión de enero de 1883','El encabezamiento fecha la sesión en que se formó la lista de contribuyentes. La relación de nombres aparece dos páginas después.',porIdentificar],
+    [35564,53,'ramos-ramirez-1883','dosVecinos83','gonzalez','7 de enero de 1883','Ramos y Ramírez en líneas consecutivas','Francisco Ramos González y Francisco Ramírez González aparecen por separado en la columna de contribuyentes. Ambos siguen a Calixto Espino Afonso.',porIdentificar],
+    [35565,104,'ramos-sesion-1884','fecha84','gonzalez','28 de diciembre de 1884','El último domingo de diciembre','La fecha de la sesión ordinaria está al pie de la hoja 104 del archivo digital.',porIdentificar],
+    [35565,106,'ramos-ramirez-1884','dosVecinos84','gonzalez','28 de diciembre de 1884','Los mismos dos renglones un año después','Vuelven a aparecer Francisco Ramos González y Francisco Ramírez González. La segunda lista conserva el orden de los nombres.',porIdentificar]
+  ]);
+  otroDetalle(papelesRamos.puestos81,'ramos-firma-1881','El acuerdo municipal sobre los puestos de venta y, al pie, la firma abreviada de Francisco Ramos González.');
+  otroDetalle(papelesRamos.sal81,'ramos-junio-firma-1881','La firma se lee a la derecha, debajo de la de Juan Martín.');
+  documento('electoral1877','firmaRamos','gonzalez','registro','8 de febrero de 1877','Por qué se reunían en Año Nuevo',
+    'Gaceta de Madrid · 10 de febrero de 1877 · pág. 574 · capítulo IV',
+    'El artículo 25 regula la lista que se confeccionaba el primero de enero. El artículo 31 explica la elección de compromisarios para las elecciones al Senado.',
+    'https://www.boe.es/gazeta/dias/1877/02/10/pdfs/GMD-1877-41.pdf#page=2');
+  facsimil('senado-ley-1877-listas','electoral1877','firmaRamos','gonzalez','El artículo 25 describe la proporción entre los miembros de la corporación y los vecinos contribuyentes.','senado-ley-1877');
+  facsimil('senado-ley-1877-votos','electoral1877','firmaRamos','gonzalez','El artículo 31 trata de la elección de compromisarios en cada distrito municipal.','senado-ley-1877');
+  documento('listaEnero10','firmaRamos','gonzalez ramos joseLL alcalde','registro','25 de enero de 1910',
+    'Los dos Franciscos en la lista de San Nicolás','Boletín Oficial de Canarias · 25 de abril de 1910 · pág. 3 · Hemeroteca ULL',
+    'La lista se cerró el 25 de enero. La encabeza José León Martín. En la columna de contribuyentes aparecen Francisco Ramos González y Francisco Ramos Díaz. José León Llarena firma como secretario interino.',
+    'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=3&query=id%3A0002129440&view=hemeroteca');
+  for(const [nombre,pie] of [
+    ['ramos-concejales-1910','El encabezamiento de la lista electoral y los nueve miembros del Ayuntamiento.'],
+    ['ramos-contribuyentes-1910','Los tres vecinos intermedios son Francisco Rodríguez Viera, Francisco Déniz Afonso y Francisco Almeida García.'],
+    ['ramos-firmas-1910','Al pie se leen los nombres del alcalde y del secretario interino, y la fecha del 25 de enero de 1910.'],
+    ['ramos-lista-1910','La columna entera en el boletín, desde el nombre del pueblo hasta las firmas.']
+  ]){
+    const fragmento=recorteDeArchivo(nombre,'listaEnero10','firmaRamos','gonzalez ramos joseLL alcalde',pie);
+    Object.assign(fragmento,{completa:'ramos-lista-1910-p3',formatoPagina:'jpg'});
+  }
+  enPortada(firmasRamos,papelesRamos.ramosFirma80,'Francisco Ramos González en el libro de actas','1 ene 1880','Imagen 6');
+  recorteEnAlbum(papelesRamos.dosVecinos83,'firmaRamos','Francisco Ramos y Francisco Ramírez','7 ene 1883','Imagen 53');
+  firmasRamos.acceso='ramosFirma80';
+  firmasRamos.piezas={1:['senado-ley-1877-listas','senado-ley-1877-votos'],2:['ramos-concejal-1880','ramos-ayuntamiento-1880','ramos-sesion-enero-1880','ramos-otra-firma-1880'],3:['ramos-puestos-1881','ramos-firma-1881'],4:['ramos-sal-1881','ramos-junio-firma-1881'],5:['ramos-ramirez-1883','ramos-ramirez-1884'],6:['ramos-contribuyentes-1910','ramos-firmas-1910']};
+  firmasRamos.consulta={titulo:'Dos hombres y un mismo segundo apellido',texto:'El libro de 1883 da los dos nombres seguidos y el de 1884 vuelve a distinguirlos. La búsqueda de una partida para la familia de María Antonia Díaz corresponde a la rama Ramos.',enlaces:[['dosVecinos83','Los dos renglones de enero de 1883'],['dosVecinos84','La lista de diciembre de 1884'],['registro','La genealogía del maestro']]};
+  const antesRamosD=historiaDe('antesRamos');
+  antesRamosD.fuentes.push('ramosFirma80','listaEnero10','dosVecinos83','dosVecinos84');
+  antesRamosD.parrafos.splice(1,0,'El año anterior, en 1910, los dos figuraban en la misma lista. Treinta años antes, el primero de enero de 1880, un concejal del pueblo firmaba ya como Francisco Ramos González. En los libros de 1883 y 1884 se distingue con claridad su nombre del de otro vecino, Francisco Ramírez González.');
+  P.gonzalez.biografia+='\n\nEn las actas de 1880 y 1881 hay varias firmas de un concejal de San Nicolás con su nombre y apellidos. Era vecino de un Francisco Ramírez González. Las dos grafías se ven una debajo de la otra en las listas de 1883 y 1884. Sigue abierta la identificación del concejal con el padre del maestro.';
+  vincularHistoria('antesRamos',['firmaRamos']);
+  vincularHistoria('firmaRamos',['antesRamos','callePaco','leonLlarena']);
+  vincularHistoria('callePaco',['firmaRamos']);
+  hito(1880,0,'Un concejal llamado Francisco Ramos González','El primero de enero firmó la lista de San Nicolás. El nombre coincide con el del padre del maestro. El acta no indica filiación.','gonzalez','aldea','ramosFirma80','ramos-firma-1880','Identidad por confirmar');
+  Object.assign(archivo.hitos.at(-1),{historia:'firmaRamos',otras:['ramosActa80','ramosRubrica80','electoral1877']});
+  hito(1883,1884,'Dos vecinos, Ramos y Ramírez','Dos listas municipales permiten distinguir a Francisco Ramos González de Francisco Ramírez González.','gonzalez','aldea','dosVecinos83','ramos-ramirez-1883','Lista electoral');
+  Object.assign(archivo.hitos.at(-1),{historia:'firmaRamos',otras:['dosVecinos84']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -2051,7 +2127,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
+const destacados=['firmaRamos','despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 function ordenarHitos(){
   archivo.hitos.sort((a,b)=>a.inicio-b.inicio);

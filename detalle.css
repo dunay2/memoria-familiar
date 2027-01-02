@@ -522,3 +522,35 @@ body {
 .historias .reading figure.lectura-folio{display:block;margin:24px 0 28px}
 .historias .lectura-columnas button{justify-content:start}
 .historias .doc-access button.inline{font:inherit;padding:0;text-align:left;color:inherit;line-height:inherit}
+/* El documento se lee en su proporción original, con las referencias en el mismo marco. */
+.historias .doc-access button.inline{margin:0;min-width:0}
+.historias .reading figure.facsimil-relato .storypic{
+  display:grid;place-items:center;aspect-ratio:auto;min-height:110px;
+  padding:12px;background:#f8f2e5;border:1px solid #d5c9b2;box-shadow:0 3px 10px #382e1a10
+}
+.historias .reading figure.facsimil-relato .storypic img{
+  position:static;inset:auto;width:100%;height:auto;max-height:350px;object-fit:contain;transform:none
+}
+.autor-pendiente{display:block;color:#80501e;font-weight:650;margin-bottom:4px}
+.visor-recorte .modalhead{margin:0;padding:16px 21px 12px;align-items:center}
+.escala-documental{display:flex;align-items:center;justify-content:center;gap:7px;background:#102f3e;padding:9px 10px 0}
+.escala-documental button,.escala-documental output{display:inline-flex;align-items:center;justify-content:center;min-height:36px;color:#fff;font-size:14px;font-weight:600;line-height:1.15}
+.escala-documental button{border:1px solid #ffffff47;border-radius:8px;min-width:37px;padding:5px 10px}
+.escala-documental output{min-width:61px;font-variant-numeric:tabular-nums}
+.escala-documental button:disabled{opacity:.42;cursor:default}
+.escala-documental button:enabled:hover{background:#236b65;border-color:#94d5c7}
+.escala-documental button:focus-visible,.visor-recorte .lienzo-recorte:focus-visible{outline:2px solid #f7cf8c;outline-offset:-2px}
+.visor-recorte .lienzo-recorte{scrollbar-color:#75a59a #102f3e;touch-action:pan-x pan-y pinch-zoom}
+.visor-recorte .lienzo-recorte.con-zoom{height:54dvh}
+.visor-recorte .lienzo-recorte.con-zoom [data-tamano-recorte] img{width:100%;max-width:none;max-height:none}
+.visor-recorte .credits{padding-block:14px 18px}
+.visor-recorte .credits .ver-pagina{margin:8px 0 0}
+@media(max-width:520px){
+  .visor-recorte .modalhead{padding:10px 12px}
+  .visor-recorte .modalhead h2{font-size:19px}
+  .visor-recorte .credits{padding:12px 14px}
+  .escala-documental{gap:4px;padding-inline:4px}
+  .escala-documental button{padding:6px;min-width:35px;font-size:13px}
+  .escala-documental output{min-width:51px;font-size:13px}
+  .historias .reading figure.facsimil-relato .storypic img{max-height:280px}
+}

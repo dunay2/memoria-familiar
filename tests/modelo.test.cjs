@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,85);
-assert.equal(a.hitos.length,152);
-assert.equal(Object.keys(a.fotos).length,191);
-assert.equal(Object.keys(a.fuentes).length,546);
-assert.equal(a.documentos.length,421);
-assert.equal(a.recortes.length,181);
+assert.equal(a.historias.length,86);
+assert.equal(a.hitos.length,154);
+assert.equal(Object.keys(a.fotos).length,193);
+assert.equal(Object.keys(a.fuentes).length,560);
+assert.equal(a.documentos.length,435);
+assert.equal(a.recortes.length,201);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -418,6 +418,12 @@ for(const id of ['donPedro','doloresO']){
   assert.match(a.fuentes[padre.fuente][2],/Pedro Sánchez y María Dolores Ojeda/);
   assert.ok(a.personas[id].fuentes.includes('parroquiaSanN'));
 }
+const dosFranciscos=a.historias.find(h=>h.id==='firmaRamos');
+assert.equal(dosFranciscos.fotos[0],'ramos-firma-1880');
+assert.equal(a.recortes.filter(c=>c.historia==='firmaRamos'&&c.completa).length,20);
+assert.equal(enlacesRelato('firmaRamos').filter(m=>m.id==='gonzalez').length,1);
+assert.ok(!enlacesRelato('firmaRamos').some(m=>m.texto.includes('Ramírez González')));
+assert.ok(a.recortes.find(c=>c.ref==='ramosFirma80').pendiente);
 const gestora=a.historias.find(h=>h.id==='gestora36');
 assert.match(gestora.parrafos[2],/diez y seis.*diez y siete/);
 assert.match(gestora.parrafos[4],/a las tres de la tarde/);

@@ -1014,22 +1014,64 @@ function fuentesAnteriores(){
       <img src="documentos/parroquia-aldea-series.png" alt="">
       <span>San Nicolás de Tolentino<small>Bautismos y bodas desde 1742</small></span>${icon('expand',16)}
     </button>
+    <button class="indice-antiguo" data-recorte="ramos-firma-1880">
+      <img src="documentos/ramos-firma-1880.jpg" alt="">
+      <span>La firma de 1880<small>Francisco Ramos González · identidad por confirmar</small></span>${icon('expand',16)}
+    </button>
     <button class="indice-antiguo" data-recorte="san-nicolas-1911-03-24-concejales">
       <img src="documentos/san-nicolas-1911-03-24-concejales.png" alt="">
       <span>Los dos Franciscos<small>Boletín del 24 de marzo de 1911</small></span>${icon('expand',16)}
     </button>
     <button class="inline" data-story="antesRamos">${icon('book',17)}Leer la investigación ${icon('right',16)}</button>`);
 }
+// El tamaño se mide sobre el ancho disponible. Al cambiarlo se conserva el renglón que se está leyendo.
+function escalarDocumento(accion,event){
+  const lienzo=$dialog.querySelector('.lienzo-recorte');
+  if(!lienzo)return;
+  const boton=lienzo.querySelector('[data-tamano-recorte]'),imagen=boton.querySelector('img');
+  const pagina=imagen.getBoundingClientRect(), marco=lienzo.getBoundingClientRect();
+  const actual=Number(boton.dataset.ancho||0);
+  if(!pagina.width||!pagina.height)return;
+  const puntero=event?.detail>0;
+  const x=puntero?event.clientX:marco.left+marco.width/2;
+  const y=puntero?event.clientY:marco.top+marco.height/2;
+  const px=Math.min(1,Math.max(0,(x-pagina.left)/pagina.width));
+  const py=Math.min(1,Math.max(0,(y-pagina.top)/pagina.height));
+  const escalas=[0,100,150,200,300,400],paso=escalas.indexOf(actual);
+  const ancho=accion==='alternar'?(actual?0:200):accion==='mas'?escalas[Math.min(paso+1,escalas.length-1)]
+    :accion==='menos'?escalas[Math.max(0,paso-1)]:accion==='ancho'?100:0;
+  boton.dataset.ancho=ancho;
+  boton.setAttribute('aria-pressed',String(!!ancho));
+  boton.setAttribute('aria-label',ancho?'Mostrar el documento entero':'Ampliar esta zona del documento');
+  boton.style.width=ancho?ancho+'%':'';
+  lienzo.classList.toggle('con-zoom',!!ancho);
+  const nueva=imagen.getBoundingClientRect();
+  if(ancho){
+    lienzo.scrollLeft+=nueva.left+px*nueva.width-x;
+    lienzo.scrollTop+=nueva.top+py*nueva.height-y;
+  }else lienzo.scrollTo(0,0);
+  const barra=$dialog.querySelector('.escala-documental');
+  barra.querySelector('output').textContent=ancho?ancho+' %':'Entero';
+  barra.querySelector('[data-escala-doc="menos"]').disabled=!ancho;
+  barra.querySelector('[data-escala-doc="mas"]').disabled=ancho===400;
+}
 function abrirRecorte(fichero,entera=false){
-  const desdeAnterior=$dialog.open&&$dialog.classList.contains('anteriores');
+  const desdeAnterior=$dialog.open&&($dialog.classList.contains('anteriores')||!!$dialog.querySelector('[data-generacion]'));
   const c=archivo.recortes.find(x=>x.fichero===fichero);
   if(!c)return;
   const [titulo,origen,,url]=refs[c.ref];
   const src=rutaRecorte(c,entera);
   const relato=stories.find(r=>r.id===(c.historia||archivo.documentos.find(d=>d.ref===c.ref)?.historia));
   openDialog('visor-recorte',`<div class="modalhead"><h2 id="modal-heading">${titulo}</h2>${closeButton}</div>
-    <div class="lienzo-recorte" tabindex="0" aria-label="Recorte de ${origen}">
-      <button data-tamano-recorte aria-pressed="false" aria-label="Cambiar tamaño del recorte"><img src="${src}" alt="${c.pie}"></button>
+    <div class="escala-documental" role="group" aria-label="Tamaño del documento">
+      <button data-escala-doc="menos" aria-label="Reducir documento" disabled>${icon('minus',17)}</button>
+      <output aria-live="polite">Entero</output>
+      <button data-escala-doc="mas" aria-label="Ampliar documento">${icon('plus',17)}</button>
+      <button data-escala-doc="ancho">Al ancho</button>
+      <button data-escala-doc="entero">Ajustar</button>
+    </div>
+    <div class="lienzo-recorte" tabindex="0" aria-label="${entera?'Página completa':'Recorte'} de ${origen}">
+      <button data-tamano-recorte aria-pressed="false" aria-label="Ampliar esta zona del documento"><img draggable="false" src="${src}" alt="${c.pie}"></button>
     </div>
     <div class="credits">${c.pendiente?'<strong>Identificación pendiente</strong>':''}<p>${c.pie}</p>
       ${paginaGuardada(c.fichero,entera)}
@@ -1037,6 +1079,8 @@ function abrirRecorte(fichero,entera=false){
       ${desdeAnterior?`<button class="inline" data-generacion>${icon('left',16)} Volver a la generación anterior</button>`:relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
       <div class="tags">${c.personas.map(id=>`<button data-person="${id}">${g.etiqueta(id)}</button>`).join('')}</div>
     </div>`);
+  $dialog.scrollTop=0;
+  $dialog.querySelector('.close')?.focus({preventScroll:true});
 }
 function showPhoto(id){
   const ph=photos[id];
@@ -1315,10 +1359,8 @@ document.addEventListener('click',e=>{
     return;
   }
   if(d.recorte)return abrirRecorte(d.recorte,'entera' in d);
-  if('tamanoRecorte' in d){
-    b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
-    return;
-  }
+  if('tamanoRecorte' in d)return escalarDocumento('alternar',e);
+  if(d.escalaDoc)return escalarDocumento(d.escalaDoc);
   if(d.zoomphoto)return seePhoto(d.zoomphoto);
   if(d.step)return advance(+d.step);
   if(d.filter)return change({filter:d.filter,fotoTexto:'',consulta:''});
@@ -1340,6 +1382,10 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if($dialog.open){
+    if(modeModal==='visor-recorte'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['+','=','-','0'].includes(e.key)){
+      e.preventDefault();
+      return escalarDocumento(e.key==='-'?'menos':e.key==='0'?'entero':'mas');
+    }
     if(modeModal==='viewer'&&['ArrowRight','ArrowLeft'].includes(e.key))advance(e.key==='ArrowRight'?1:-1);
     if(modeModal==='lookup'&&e.target.matches('.personrow')&&['ArrowDown','ArrowUp'].includes(e.key)){
       e.preventDefault();
@@ -1442,9 +1488,9 @@ function renderStories(){
     <span class="count">${index+1} / ${stories.length}</span>
     <button class="float control" data-story="${next.id}" aria-label="Historia siguiente">${icon('right',16)}</button>
     ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
-  const figure=p=>`<figure><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
+  const figure=p=>`<figure${p.tipo==='Recorte'?' class="facsimil-relato"':''}><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
-    <figcaption>${p.titulo} · ${p.fecha}${paginaGuardada(p.id)}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
+    <figcaption>${p.tipo==='Recorte'&&archivo.recortes.some(c=>c.fichero===p.id&&c.pendiente)?'<strong class="autor-pendiente">Identificación pendiente</strong>':''}${p.titulo} · ${p.fecha}${paginaGuardada(p.id)}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
   const narrar=texto=>conEnlaces(texto,r.personas,r.fuentes);
   const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto))&&!recortesDelTexto.includes(c.fichero));
   const copiaLocal=r.fichaDocumento||archivo.recortes.find(c=>refs[c.ref]===acceso)?.fichero;
