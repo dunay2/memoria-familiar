@@ -243,11 +243,13 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   P.faustina.fuentes.push('viajeFaustina');
   P.faustina.biografia+=' De niña iba camino de Cuba cuando el barco tuvo que regresar y los pasajeros quedaron en cuarentena, según recuerda Diego. La historia de un vapor que volvió a Tenerife en enero de 1920 se parece al relato familiar. Falta encontrar a Faustina en una lista de pasajeros.';
   relato('cuarentena','El barco de Faustina tuvo que volver','Entre Canarias y Cuba · Recuerdo de infancia','bahia puerto-habana-1921 muelle','faustina paco','viajeFaustina registro testimonio diario1919',[
-    'Faustina Ramos León era una niña cuando embarcó rumbo a Cuba. Del viaje se recuerdan en casa dos cosas. El barco tuvo que dar la vuelta y los pusieron en cuarentena. Su nieto Diego conserva ese recuerdo. Todavía no sabemos el nombre del buque.',
-    'En enero de 1920 un vapor que había hecho escala en Las Palmas vivió una situación muy parecida. Era el Roger de Lluria. Después de recoger pasajeros en La Palma, regresó a Santa Cruz de Tenerife. Las noticias hablan de una avería en el condensador y de gripe a bordo.',
-    'Una crónica escrita en Las Palmas el 30 de enero y publicada en marzo en el Diario de la Marina describe la espera fuera del puerto. Los enfermos pasaban al lazareto, el establecimiento donde se los aislaba. Los demás seguían a bordo. Los pasajeros pidieron bajar a tierra. Según la prensa de Tenerife, las autoridades alegaron que no había dónde alojarlos.',
-    'La correspondencia siguió viaje en otro vapor, el Carolina. Mientras las cartas avanzaban, los viajeros tenían que decidir si seguían o renunciaban al pasaje. El 28 de enero, El Sol informó de que los sanos ya podían desembarcar bajo vigilancia. El barco salió de nuevo el día 29.',
-    'El 18 de febrero la prensa de La Habana anunció la llegada del Roger de Lluria, después de su escala en Santiago de Cuba. La noticia cuenta 107 pasajeros para La Habana y siete en tránsito. La cifra se refiere a esa escala final. La noticia no da sus nombres.',
+    'Faustina Ramos León era una niña cuando embarcó rumbo a Cuba. Del viaje se recuerdan en casa dos cosas. El barco tuvo que dar la vuelta y los pusieron en cuarentena. Diego, su nieto, recuerda el episodio. En los periódicos de Canarias hay un viaje que se parece al de su abuela. ¿Pudo ser el suyo?',
+    'El 12 de enero de 1920 un vapor que había pasado por Las Palmas fondeó de madrugada en Santa Cruz de Tenerife. A bordo del Roger de Lluria iban 428 pasajeros en tránsito a La Habana. Otros esperaban en tierra para embarcar. La Gaceta de Tenerife del día 13 daba el buque por salido la noche anterior.',
+    'El Progreso cuenta dos movimientos en la tarde del 13. El barco puso rumbo a Santa Cruz de La Palma y, al poco de salir, tuvo que volver. Fallaba la máquina de las cadenas. El día 16 regresó otra vez, ahora desde La Palma. Se había averiado el condensador. Al subir a bordo, los médicos encontraron veintiséis casos de gripe.',
+    'Mientras el barco seguía aislado, la mayoría del pasaje firmó una petición para que les dejaran bajar a tierra. Lo primero que pudo salir fueron las cartas. El 18 de enero, después de desinfectarlas, las trasladaron a un vapor francés, el Caroline.',
+    'El día 26, después de dos días sin casos nuevos, la Junta de Sanidad autorizó el desembarco. Al día siguiente bajaron unas doscientas personas. La Prensa contó que muchos emigrantes se quedaron a bordo porque no podían pagarse la estancia en tierra.',
+    'El 28 de enero, el periódico creía que todos querían seguir viaje. La noche del 29 el vapor salió por fin hacia Cuba. A la mañana siguiente el mismo diario daba otra cifra. En la lista había 34 bajas, entre quienes habían desistido y quienes seguían en el lazareto, el hospital donde se aislaba a los enfermos.',
+    'Las noticias del 5 de marzo llegaron de dos orillas. El Progreso publicó un cable de la naviera. Tras hacer escala en Santiago de Cuba, el buque había llegado a La Habana el 17 de febrero. Y en Tenerife, La Prensa contaba que el día anterior había salido del lazareto el último pasajero enfermo.',
     'Si se confirma el nacimiento de Faustina en 1912, tendría siete u ocho años en enero de 1920. Su hermano Francisco Ramos León, Paco, ya dirigía el colegio Santo Tomás en La Habana. En el periódico de 1919 se anunciaba otro curso. El colegio y la edad ayudan a situar la historia en su tiempo. No sabemos si ella iba a reunirse con él.',
     'El Archivo Nacional de Cuba conserva libros de pasajeros de la aduana de La Habana y registros de ingreso en Triscornia. Una lista de llegada solo resolvería parte del misterio. Si la familia se quedó en Canarias al dar la vuelta, habría que buscarla en los embarques y desembarques de las islas.'
   ],'El regreso y la cuarentena de Faustina proceden de la memoria familiar. El Roger de Lluria es una hipótesis. Las imágenes de los puertos muestran el entorno de la época.');
@@ -368,8 +370,8 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   viaje.personas.push('ramos','magdalena');
   viaje.parrafos.splice(-2,2,
     'Por entonces, en la calle Reina de La Habana, su hermano Paco dirigía el colegio Santo Tomás. En septiembre de 1919 lo anunciaba la prensa habanera. Si nació en 1912, como recoge el árbol familiar, Faustina habría tenido siete u ocho años en aquel invierno.',
-    'Al buscar a una niña en los papeles de un viaje, también cuentan los nombres de los mayores. Los padres de Faustina eran Francisco Ramos Díaz y María Magdalena León Llarena. La prensa cuenta que los pasajeros pidieron bajar a tierra, pero deja sin nombrar a quienes firmaron la petición. En la familia se conservó la historia de la niña que vio dar la vuelta al barco.');
-  viaje.nota='Diego confirma que la niña era Faustina. Se han buscado también los nombres de sus padres y variantes como Magdalena León y señora de Ramos. Ninguna mención permite situarlos en el Roger de Lluria. PARES describe los registros de entrada de La Habana y Triscornia. Una familia que se quedó en Canarias tras el regreso a puerto no figuraría entre los desembarcados en Cuba.';
+    'Al buscar a una niña en los papeles de un viaje, también cuentan los nombres de los mayores. Los padres de Faustina eran Francisco Ramos Díaz y María Magdalena León Llarena. La solicitud de desembarco tendría sus propias pistas si se conservaran las firmas. En la noticia que cuenta cómo la presentaron no se leen los nombres de Faustina ni de sus padres.');
+  viaje.nota='El testimonio de Diego identifica a Faustina. El nombre del vapor sigue abierto. Las fechas y los recuentos del Roger de Lluria proceden de la prensa de 1920. Las cifras de Tenerife y La Habana corresponden a escalas distintas. Los registros de la aduana de La Habana y de Triscornia sirven para buscar a quienes desembarcaron en Cuba.';
   archivo.fuentes.busquedaPadres=['Los nombres en la búsqueda del viaje','Familia Ramos León · fuentes consultadas','En la prensa digitalizada se contrastaron Faustina Ramos León, Francisco Ramos Díaz y María Magdalena León Llarena y variantes de esos nombres. No se dispone de una lista nominal completa del pasaje.'];
   viaje.fuentes.push('busquedaPadres');
   for(const id of ['faustina','ramos','magdalena'])P[id].fuentes.push('busquedaPadres');
@@ -1931,7 +1933,7 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   const vocesDeEnero=historiaDe('cuarentena');
   vocesDeEnero.fuentes.push('prensa17');
   vocesDeEnero.personas.push('antonioR');
-  vocesDeEnero.parrafos.push('Otro de los hermanos de Faustina, Antonio Ramos León, también vivió en Cuba. La Prensa contó que allí había estudiado Derecho y que volvió a Canarias en 1934. Del barco en que viajó Faustina de niña, la familia recuerda la vuelta atrás y la cuarentena.');
+  vocesDeEnero.parrafos.push('Otro de los hermanos de Faustina, Antonio Ramos León, también vivió en Cuba. La Prensa contó que allí había estudiado Derecho y que volvió a Canarias en 1934. En casa, del viaje de la niña ha quedado sobre todo el momento en que el barco dio la vuelta.');
   vincularHistoria('cuarentena',['despedida']);
   vincularHistoria('despedida',['cuarentena','seis','reina','padresBibiano']);
   for(const [anio,titulo,nota,lugar]of [
@@ -2123,6 +2125,39 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   Object.assign(archivo.hitos.at(-1),{historia:'firmaRamos',otras:['ramosActa80','ramosRubrica80','electoral1877']});
   hito(1883,1884,'Dos vecinos, Ramos y Ramírez','Dos listas municipales permiten distinguir a Francisco Ramos González de Francisco Ramírez González.','gonzalez','aldea','dosVecinos83','ramos-ramirez-1883','Lista electoral');
   Object.assign(archivo.hitos.at(-1),{historia:'firmaRamos',otras:['dosVecinos84']});
+
+  const recortesDelRoger=prensaAbierta('cuarentena',[
+    ['0003844629',2,'roger-fondeo-12-enero','puertoRoger12','faustina','Santa Cruz de Tenerife · 12 de enero','El barco que venía de Las Palmas','El Progreso · 12 de enero de 1920 · pág. 2','Tras Gibraltar y Las Palmas, el barco fondeó de madrugada en Santa Cruz con 428 pasajeros en tránsito a La Habana.'],
+    ['0003961844',2,'roger-primera-salida-13-enero','anuncioRoger13','faustina','Tenerife · 13 de enero','La primera noticia de la salida','Gaceta de Tenerife · 13 de enero de 1920 · pág. 2','La Gaceta daba el buque por salido la noche anterior. El Progreso contó al día siguiente una partida y una vuelta en la tarde del 13.'],
+    ['0003844637',2,'roger-primera-averia-14-enero','cadenasRoger14','faustina','Santa Cruz de Tenerife · 13 de enero','La avería de las cadenas','El Progreso · 14 de enero de 1920 · pág. 2','En el camino a Santa Cruz de La Palma falló la máquina de las cadenas. El barco tuvo que regresar y quedó fondeado fuera de la rada.'],
+    ['0004223653',2,'roger-regreso-17-enero','gripeRoger17','faustina','Tenerife · 16 de enero','El condensador y los veintiséis enfermos','La Prensa · 17 de enero de 1920 · pág. 2','Desde La Palma, el buque regresó a Tenerife por otra avería y por los casos de gripe que se habían declarado a bordo.'],
+    ['0004949203',1,'roger-carta-18-enero','cartasRoger18','faustina','Tenerife · 18 de enero','La correspondencia y la petición de los pasajeros','La Prensa · 18 de enero de 1920 · portada','Mientras el Roger de Lluria seguía aislado, el periódico anunció que las cartas se enviarían en el Caroline.'],
+    ['0003844657',1,'roger-correo-19-enero','caroline19','faustina','Tenerife · 18 de enero','Las cartas cambian de barco','El Progreso · 19 de enero de 1920 · portada','La noticia del día siguiente confirma el traslado del correo, ya desinfectado, al buque francés Caroline.'],
+    ['0004223691',2,'roger-junta-27-enero','juntaRoger27','faustina','Tenerife · 26 de enero','La Junta autoriza el desembarco','La Prensa · 27 de enero de 1920 · pág. 2','Cuarenta y ocho horas sin casos nuevos. Se permitía bajar a quienes abandonaran el viaje o quisieran esperar en tierra.'],
+    ['0004223696',2,'roger-pasajeros-28-enero','pasajeRoger28','faustina','Tenerife · 27 de enero','Doscientas personas bajan a tierra','La Prensa · 28 de enero de 1920 · pág. 2','El diario dice que la mayoría de los emigrantes no podía costearse el alojamiento y que por entonces nadie había renunciado a continuar el viaje.'],
+    ['0004223706',2,'roger-salida-30-enero','salidaRoger30','faustina','Tenerife · 29 de enero','Las 34 bajas de la lista de pasajeros','La Prensa · 30 de enero de 1920 · pág. 2','El periódico suma a quienes seguían en el lazareto y a quienes renunciaron a embarcar. La cifra se refiere a personas que no continuaron en el barco.'],
+    ['0003961904',1,'roger-gaceta-30-enero','cifrasRoger30','faustina','Tenerife · 29 de enero','Quiénes continuaron hacia Cuba','Gaceta de Tenerife · 30 de enero de 1920 · portada','La Gaceta cuenta 234 emigrantes embarcados en Santa Cruz y 420 en tránsito.'],
+    ['0004223773',1,'roger-santiago-19-febrero','escalaSantiago20','faustina','Cuba · 19 de febrero','Una escala en Santiago de Cuba','La Prensa · 19 de febrero de 1920 · portada','Noticia breve sobre la escala en Santiago. El 19 de febrero es el día de publicación.'],
+    ['0003844836',2,'roger-cable-5-marzo','cableRoger20','faustina','La Habana · 17 de febrero','El cable de la casa Tayá','El Progreso · 5 de marzo de 1920 · pág. 2','La naviera anuncia que el vapor llegó a La Habana el 17 de febrero. Un grupo de pasajeros acudió a la sucursal de la compañía en Cuba.'],
+    ['0004952368',1,'roger-lazareto-5-marzo','lazaretoRoger20','faustina','Tenerife · 4 de marzo','Sale del lazareto el último pasajero','La Prensa · 5 de marzo de 1920 · portada','El diario informa del alta en Tenerife del último de los viajeros enfermos que habían quedado en el lazareto.']
+  ]);
+  otroRecorte(recortesDelRoger.cartasRoger18,'roger-peticion-18-enero','La mayoría del pasaje, según La Prensa, firmó una instancia para que les dejaran bajar a tierra. El artículo no reproduce las firmas.');
+  const vapor=historiaDe('cuarentena');
+  vapor.acceso='gripeRoger17';
+  vapor.piezas={1:['roger-fondeo-12-enero','roger-primera-salida-13-enero'],2:['roger-primera-averia-14-enero','roger-regreso-17-enero'],3:['roger-peticion-18-enero','roger-carta-18-enero','roger-correo-19-enero'],4:['roger-junta-27-enero','roger-pasajeros-28-enero'],5:['roger-salida-30-enero','roger-gaceta-30-enero'],6:['roger-santiago-19-febrero','roger-cable-5-marzo','roger-lazareto-5-marzo']};
+  vapor.juntoAlParrafo={2:'roger2',5:'muelle',6:'puerto-habana-1921',7:'colegio-santo-tomas-1919'};
+  for(const [ref,titulo,fecha,pag] of [
+    ['gripeRoger17','El regreso a Tenerife','17 de enero de 1920','Pág. 2'],
+    ['caroline19','El correo pudo salir antes','19 de enero de 1920','Portada'],
+    ['salidaRoger30','La lista cambió al zarpar','30 de enero de 1920','Pág. 2'],
+    ['cableRoger20','Un cable desde La Habana','5 de marzo de 1920','Pág. 2']
+  ])recorteEnAlbum(recortesDelRoger[ref],vapor.id,titulo,fecha,pag);
+  const hitoRoger=archivo.hitos.find(h=>h.fuente==='prensaRoger');
+  hitoRoger.titulo='Dos regresos a Tenerife en cuatro días';
+  hitoRoger.texto='Del 13 al 16 de enero de 1920, los diarios describen dos regresos del Roger de Lluria. En el segundo, a la avería del buque se sumó la gripe. La familia recuerda una cuarentena en el viaje de Faustina a Cuba, sin identificar el vapor.';
+  hitoRoger.otras.push('cadenasRoger14','gripeRoger17','salidaRoger30','cableRoger20');
+  const indiceVapor=archivo.historias.indexOf(vapor);
+  archivo.historias.splice(1,0,archivo.historias.splice(indiceVapor,1)[0]);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
