@@ -408,3 +408,17 @@
   .serie-boletin thead th {font-size:.8rem}
   .serie-boletin td button {padding:0 2px;gap:4px;font-size:.86rem}
 }
+/* El mando de aumento se sitúa en el margen del pie. El papel queda a la vista. */
+:is(.historias .reading, .arbol) .recorte > .abrir-recorte {overflow:visible}
+:is(.historias .reading, .arbol) .recorte > .abrir-recorte .corner {
+  top:calc(100% + 22px); right:0; z-index:1; color:var(--verde,#236b65);
+  background:#e9f4f0; border:1px solid #c5dbd3;
+}
+:is(.historias .reading, .arbol) .recorte > figcaption {
+  padding-inline-end:42px; min-height:46px; overflow-wrap:anywhere;
+}
+.historias .reading .sidephoto.integrada .storypic {aspect-ratio:auto; background:#f6f3eb}
+.historias .reading .sidephoto.integrada .storypic img {
+  position:static; height:auto; width:100%; max-height:380px; object-fit:contain;
+}
+.historias .opening .storypic:has([src$="oxford-street-1966.jpg"]) {aspect-ratio:1024/697}

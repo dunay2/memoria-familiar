@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,89);
+assert.equal(a.historias.length,90);
 assert.equal(a.hitos.length,161);
-assert.equal(Object.keys(a.fotos).length,208);
-assert.equal(Object.keys(a.fuentes).length,642);
-assert.equal(a.documentos.length,517);
-assert.equal(a.recortes.length,277);
+assert.equal(Object.keys(a.fotos).length,210);
+assert.equal(Object.keys(a.fuentes).length,648);
+assert.equal(a.documentos.length,523);
+assert.equal(a.recortes.length,279);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -85,7 +85,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -263,6 +263,7 @@ function enlacesRelato(id){
 }
 assert.ok(!enlacesRelato('gestora36').some(m=>m.id==='paco'));
 assert.ok(!enlacesRelato('despedida').some(m=>m.texto==='María'));
+assert.equal(enlacesRelato('pistasInglesas').filter(m=>m.texto==='Juan Ríos Martín').map(m=>m.id).join('/'),'juanRios/juanRios');
 assert.equal(enlacesRelato('casaColumnas').find(m=>m.texto==='Ana María Barrionuevo').id,'ana');
 assert.ok(!enlaces('pedrin').some(m=>m.id==='donPedro'));
 assert.ok(!g.menciones('En casa había dos Pedro Sánchez, padre e hijo.',['donPedro','pedroO'],[]).some(m=>m.id));
@@ -301,6 +302,12 @@ assert.ok(!/ocho hermanos|los ocho ríos|sus ocho hijos/i.test([ochoHermanos.tit
 assert.equal(a.familias.riosMartin.hijos.length,9);
 assert.ok(a.familias.riosMartin.hijos.includes('aliciaRios'));
 assert.equal(g.nombre('lolaRios'),'Dolores Ríos Martín');
+for(const [ficha,fuente] of [['carmenRios','cheltenham68'],['lolaRios','gloucester71']]){
+  assert.ok(a.personas[ficha].fuentes.includes(fuente));
+  assert.ok(a.recortes.some(c=>c.ref===fuente&&c.historia==='pistasInglesas'&&c.pendiente));
+  assert.ok(!g.relaciones(ficha).some(r=>r.tipo==='pareja'));
+  assert.ok(enlacesRelato('pistasInglesas').some(x=>x.id===ficha));
+}
 assert.equal(g.relaciones('carmenRios').find(p=>p.id==='lolaRios').rol,'Hermana');
 assert.equal(enlacesRelato('ochoRios').find(m=>m.texto==='Lola').id,'lolaRios');
 assert.equal(enlacesRelato('ochoRios').find(m=>m.texto==='Carmen').id,'carmenRios');
@@ -568,7 +575,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org',
-      'www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com'].includes(new URL(p.url).hostname));
+      'www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));

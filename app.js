@@ -1530,7 +1530,7 @@ function renderStories(){
     </div>
     <div class="narration">
       <p>${narrar(r.parrafos[1])}</p>${pieDeArchivo(1)}
-      ${r.fichaDocumento?lecturaFolio():b&&!contiguas.includes(b.id)?`<div class="sidephoto">${figure(b)}</div>`: ''}
+      ${r.fichaDocumento?lecturaFolio():b&&!contiguas.includes(b.id)&&!recortesDelTexto.includes(b.id)?`<div class="sidephoto">${figure(b)}</div>`: ''}
       ${r.parrafos.slice(2).map((p,i)=>{
         const id=r.juntoAlParrafo?.[i+2];
         return (id?`<div class="sidephoto integrada">${figure(photos[id])}</div>`:'')+`<p>${narrar(p)}</p>`+pieDeArchivo(i+2);

@@ -709,4 +709,42 @@
     documento(ref,'dosRosarios','rosarioMS','registro','Las Palmas · enero de 2002','Cuatro tías en el aviso de Octavio Martín Santana',edicion+' · Hemeroteca ULL','El índice de la esquela enumera a tres mujeres de apellidos Santana Rodríguez y a Rosario Martín Sosa como tías. No se nombra a Piedad en ese pasaje.',hemerotecaULL(id));
   }
   rosarios.consulta={titulo:'El nombre de Rosario en otra familia',texto:'En enero de 2002, La Provincia y Canarias 7 publicaron sendos avisos por Octavio Martín Santana. Entre sus cuatro tías nombran a Rosario Martín Sosa. Para saber si era también la tía de Juan Antonio hace falta identificar a los padres de Octavio y a los de Piedad.',enlaces:[['tiaRosarioEnero','La Provincia, 4 de enero'],['tiaRosarioEnero7','Canarias 7, 11 de enero']]};
+
+  relato('pistasInglesas','Dos pistas en Gloucestershire','Carmen y Lola · Inglaterra, 1968 y 1971','oxford-street-1966',
+    'carmenRios lolaRios juanRios piedadM hermanoE diego','ochoRios hermanasRios inglaterraRios esquelaJuan00 hijosInspector inspectorElDia oxford66 ieeCanarias',[
+    'En casa las llamaban Carmen y Lola. A Diego le suena que las dos hermanas de su padre se fueron a Inglaterra. En la esquela de su abuelo Juan Ríos Martín hay dos apellidos que permiten seguir esa pista al otro lado del mar. Son Hoyle y Clutterbuck.',
+    'En el oeste de Inglaterra, a pocos kilómetros una de otra, están Cheltenham y Gloucester. En los índices de matrimonios de esos dos distritos los apellidos de la esquela vuelven a aparecer junto a nombres españoles.',
+    'En Cheltenham, en el primer trimestre de 1968, una entrada da a la novia los apellidos Rios Martin y el nombre abreviado Maria D. C. En la casilla del cónyuge pone Hoyle. En el mismo volumen y página, Anthony R. Hoyle figura con los apellidos de ella.',
+    'La inscripción deja un pequeño rompecabezas. Al buscar por Martin, el nombre se lee Maria del C. R. Al buscar por Rios, se lee Maria D. C. M. La pareja, el distrito, el trimestre y la página coinciden. Todo apunta a tres formas de ordenar un mismo nombre en el índice inglés. La inicial C encaja con Carmen.',
+    'En Gloucester, en el segundo trimestre de 1971, aparece otra pareja. A un lado del índice se lee Maria de los D. R. Martin y al otro, Anthony G. Clutterbuck. Aquí hay una diferencia importante. La D podría corresponder a Dolores y la R a Ríos, pero las dos quedan reducidas a una inicial.',
+    'En Las Palmas, en enero de 2001, el periódico llama Toni a los dos hombres de la esquela. Las coincidencias llevan hasta dos páginas concretas de los registros ingleses. Una casilla del certificado permitiría comprobar el vínculo con las islas. En la casilla del padre de la novia esperaríamos encontrar a Juan Ríos Martín y, en la del oficio, la palabra inglesa para maestro, teacher.'
+  ],'Los trimestres indican cuándo se registraron los enlaces. Las imágenes reproducen las entradas individuales transcritas por FreeBMD. Las actas completas permitirían comprobar los nombres y la filiación de las novias.');
+  const pistasGB=historiaDe('pistasInglesas');
+  for(const [id,ref,archivoGB,fecha,titulo,edicion,info,url,contraste,vol] of [
+    ['carmenRios','cheltenham68','cheltenham-matrimonio-1968','Cheltenham · enero a marzo de 1968','Los dos apellidos de la novia','FreeBMD · matrimonio · 1968 · primer trimestre · 7B, pág. 919','La transcripción de Poozan da los dos apellidos, Rios Martin, y el de su cónyuge, Hoyle. La C aparece abreviada.','https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=239042743:7339&d=bmd_1798428945','paginaHoyle','https://www.freebmd.org.uk/cgi/search.pl?start=1968&end=1968&sq=1&eq=1&type=Marriages&vol=7B&pgno=919'],
+    ['lolaRios','gloucester71','gloucester-matrimonio-1971','Gloucester C. · abril a junio de 1971','La inicial que precede a Martin','FreeBMD · matrimonio · 1971 · segundo trimestre · 7b, pág. 1140','La transcripción de NickelBandit recoge Martin y el apellido Clutterbuck. La R del nombre de la novia no se desarrolla.','https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=246412562:5450&d=bmd_1798428945','paginaClutterbuck','https://www.freebmd.org.uk/cgi/search.pl?start=1971&end=1971&sq=2&eq=2&type=Marriages&vol=7b&pgno=1140']
+  ]){
+    documento(ref,'pistasInglesas',id,'registro',fecha,titulo,edicion,info,url);
+    const c=recorteDeArchivo(archivoGB,ref,'pistasInglesas',id,info,true);
+    recorteEnAlbum(c,'pistasInglesas',titulo,fecha,'Ver la entrada en FreeBMD');
+    archivo.fotos[archivoGB].licencia='FreeBMD · transcripción individual';
+    documento(contraste,'pistasInglesas',id,'registro',fecha,contraste==='paginaHoyle'?'Variantes de Rios Martin y la entrada de Anthony R. Hoyle':'Las entradas de Martin y de Anthony G. Clutterbuck',edicion,'La consulta lleva al formulario de FreeBMD con año, trimestre, tomo y página. El botón Find muestra los nombres inscritos en esa página.',vol);
+    P[id].enlaces=[[ref,'La pista de '+fecha],...(P[id].enlaces||[])];
+    P[id].fuentes.push(...['esquelaJuan00','certificadoGRO'].filter(r=>!P[id].fuentes.includes(r)));
+    ocho.fuentes.push(ref);
+    indInglaterra.fuentes.push(ref);
+    juan.fuentes.push(ref);
+  }
+  documento('certificadoGRO','pistasInglesas','juanRios','registro','Inglaterra y Gales · registro civil','Qué puede decir la partida sobre el padre de la novia','General Register Office · Guide to marriage certificates','La guía explica los cuatro trimestres de inscripción y los campos de los certificados históricos, entre ellos el nombre del padre y su profesión.','https://www.gov.uk/government/publications/family-tree-guide-to-marriage-certificates/guide-to-marriage-certificates');
+  documento('bmdApellidos','pistasInglesas','carmenRios lolaRios','registro','Inglaterra y Gales · desde 1912','El apellido del cónyuge en los índices ingleses','FreeBMD · Finding the spouse','Desde 1912 el índice incorpora el apellido del cónyuge. La consulta recíproca ayuda a separar a las parejas que comparten página.','https://www.freebmd.org.uk/marriage-help.html');
+  pistasGB.piezas={2:['cheltenham-matrimonio-1968'],4:['gloucester-matrimonio-1971']};
+  pistasGB.acceso='cheltenham68';
+  pistasGB.consulta={titulo:'Cómo cotejar los nombres',texto:'Cada enlace abre el formulario con el trimestre, el tomo y la página. Al pulsar Find aparecen las entradas de ambos cónyuges. El certificado puede incluir el nombre y la profesión del padre.',enlaces:[['paginaHoyle','Cheltenham · tomo 7B, pág. 919'],['paginaClutterbuck','Gloucester C. · tomo 7b, pág. 1140'],['certificadoGRO','Guía del registro civil británico']]};
+  ocho.consulta={titulo:'Dos pistas en Gloucestershire',texto:'Los apellidos Hoyle y Clutterbuck de la esquela de Juan reaparecen junto a nombres españoles en dos distritos ingleses. En Cheltenham se leen juntos Rios y Martin. En Gloucester solo se desarrolla Martin.',enlaces:[['cheltenham68','La entrada de Cheltenham, 1968'],['gloucester71','La entrada de Gloucester, 1971']]};
+  P.carmenRios.biografia+=' En Cheltenham se registró en 1968 un matrimonio a nombre de Maria D. C. Rios Martin con un Hoyle. El apellido aparece también en la esquela de su padre. Falta conocer la filiación de la novia.';
+  P.lolaRios.biografia+=' En Gloucester aparece en 1971 una novia de apellido Martin, inscrita como Maria de los D. R. El apellido del cónyuge, Clutterbuck, figura también en la esquela de su padre. Las iniciales dejan abierta la identificación.';
+  indInglaterra.texto='La esquela de Juan y las inscripciones de 1968 y 1971 coinciden en los apellidos Hoyle y Clutterbuck. Rios Martin está completo en Cheltenham. En Gloucester la R queda sin desarrollar. Falta un documento que identifique a los padres de las novias.';
+  for(const id of ['ochoRios','juanRios','dosRosarios'])vincularHistoria(id,['pistasInglesas']);
+  vincularHistoria('pistasInglesas',['ochoRios','juanRios','dosRosarios']);
+  archivo.historias.unshift(archivo.historias.pop());
 }

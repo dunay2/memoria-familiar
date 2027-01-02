@@ -337,7 +337,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         if(/(?:aquel |maestros llamados |maestro de San Mateo llamado |grupo de |un |el expediente de )$/iu.test(antes))id=null;
         else if(/(?:tío |su hijo mayor también se llamaba )$/iu.test(antes))id='juanRioHijo';
         else if(despues.startsWith(', viudo de Piedad Martín Sosa')||despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
-          /(?:maestro |padre de José, |su abuelo, |su abuelo paterno, |El abuelo de Diego, )$/u.test(antes))id='juanRios';
+          /(?:maestro |padre de José, |su abuelo,? |su abuelo paterno,? |El abuelo de Diego, )$/u.test(antes)||
+          (refs.includes('cheltenham68')&&antes.endsWith('la novia esperaríamos encontrar a ')))id='juanRios';
         else id=null;
       }
       if(forma==='Gloria'&&despues.startsWith(' Esther Sánchez Ramos'))id=null;
