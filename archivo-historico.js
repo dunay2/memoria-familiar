@@ -16,7 +16,7 @@ function imagenPublicada(archivoLocal,ref,pagina,historia,titulo,fecha,autor,tex
 }
 
 function recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente=false){
-  const c={fichero,ref,historia,personas:ids.split(' '),pie,pendiente};
+  const c={fichero,ref,historia,personas:ids.split(' ').filter(Boolean),pie,pendiente};
   archivo.recortes.push(c);
   return c;
 }

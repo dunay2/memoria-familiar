@@ -95,12 +95,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,116);
+assert.equal(a.historias.length,117);
 assert.equal(a.hitos.length,203);
-assert.equal(Object.keys(a.fotos).length,345);
-assert.equal(Object.keys(a.fuentes).length,961);
-assert.equal(a.documentos.length,835);
-assert.equal(a.recortes.length,536);
+assert.equal(Object.keys(a.fotos).length,346);
+assert.equal(Object.keys(a.fuentes).length,965);
+assert.equal(a.documentos.length,839);
+assert.equal(a.recortes.length,541);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -132,6 +132,8 @@ for(const c of a.recortes){
   else if(c.ref==='quintasCapital')assert.equal(a.fuentes[c.ref][3],'https://sedeelectronica.laspalmasgc.es/textos/2/doc/Inventario_Admon_Local_AHPLP.pdf#page=3');
   else if(c.ref==='reclutasPalmas')assert.equal(a.fuentes[c.ref][3],'https://ejercito.defensa.gob.es/eu/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/20220707-agm-guadalajara-fondos.pdf#page=13');
   else if(c.ref==='padronesCapital')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/208-Padron_General_habitantes_LPGC.pdf#page=2');
+  else if(c.ref==='rubioRosario01')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/results.vm?o=&w=%22R%C3%ADos+Rubio%22+%22Mart%C3%ADn+Sosa%22&lang=es&view=general&f=');
+  else if(c.ref==='escuelasAire')assert.equal(a.fuentes[c.ref][3],'https://sede.defensa.gob.es/acceda/tablon/descargarfichero?id=868#page=9');
   else if(c.ref==='lluviasCanteras')assert.equal(a.fuentes[c.ref][3],'https://dialnet.unirioja.es/descarga/articulo/250569.pdf#page=10');
   else if(c.ref==='lluviasGuanarteme')assert.equal(a.fuentes[c.ref][3],'https://dialnet.unirioja.es/descarga/articulo/250569.pdf#page=11');
   else if(c.ref==='guiaFicheros')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=13'));
@@ -160,6 +162,13 @@ assert.equal(new Set(a.recortes.map(c=>c.fichero)).size,a.recortes.length);
 for(const c of a.recortes){
   if(c.historia)assert.ok(a.historias.find(h=>h.id===c.historia)?.fuentes.includes(c.ref),c.ref);
 }
+const nombreAndres=a.historias.find(h=>h.id==='andresRubio');
+assert.ok(nombreAndres.fuentes.includes('rubioEsc01')&&nombreAndres.fuentes.includes('rubio48'));
+assert.ok(a.recortes.some(c=>c.ref==='rubioEsc01'&&c.foto&&c.pendiente));
+assert.ok(a.recortes.filter(c=>c.ref==='rubio48').every(c=>!c.personas.length&&c.pendiente&&c.completa));
+assert.ok(!a.hitos.some(h=>h.fuente==='rubio48'));
+assert.ok(!Object.values(a.personas).some(p=>p.fuentes.includes('rubio48')));
+assert.equal(g.buscarRelatos('Andrés Ríos Rubio')[0].id,'andresRubio');
 const enero1936=a.historias.find(h=>h.id==='despedida');
 assert.equal(enero1936.fotos[0],'ramos-leon-1936');
 assert.match(enero1936.parrafos[3],/15 de enero.*Faustina.*habría disparado/);
@@ -440,7 +449,8 @@ for(const [id,persona,desde] of [['javier','javier',8],['magisterioPaco','paco',
 const textoRevisado=(h,n)=>g.menciones(h.parrafos[n],h.personas,h.fuentes).filter(m=>m.id);
 assert.equal(textoRevisado(ochoHermanos,6).find(m=>m.texto==='Piedad').id,'piede');
 assert.equal(textoRevisado(a.historias.find(h=>h.id==='hijosInspector'),5).find(m=>m.texto==='Rosario').id,'rosarioMS');
-for(const i of [4,5,6])assert.equal(textoRevisado(a.historias.find(h=>h.id==='dosRosarios'),i).length,0);
+assert.equal(textoRevisado(a.historias.find(h=>h.id==='dosRosarios'),4).map(m=>m.id).join('/'),'juanRios');
+for(const i of [5,6])assert.equal(textoRevisado(a.historias.find(h=>h.id==='dosRosarios'),i).length,0);
 assert.ok(a.familias.riosMartin.hijos.includes('aliciaRios'));
 assert.equal(g.nombre('lolaRios'),'Dolores Ríos Martín');
 for(const [ficha,fuente] of [['piede','cheltenham66'],['carmenRios','cheltenham68'],['lolaRios','gloucester71']]){

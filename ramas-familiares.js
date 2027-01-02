@@ -1506,4 +1506,87 @@
   hito(1950,1951,'La primera Subida de la Rama','Cuando los dueños de los bares pudieron cerrar, Paco Ventura propuso sacar las papagüevas otra vez. Diego reconoce entre quienes participaron a Paco y a su cuñado Pepe Ojeda. Francisco Valencia situaba aquella salida hacia 1950 o 1951.','ventura pepeO','aldea','primerasGalas','rama-plano','Fecha aproximada');
   Object.assign(archivo.hitos.at(-1),{historia:subir,otras:['dosDeLaSubida','ramaMapa']});
   ordenarHitos();
+
+  // Dos búsquedas sobre la misma esquela comparten ejemplar y página.
+  // El homónimo de Aviación queda como pieza independiente sin ID familiar.
+  const andresAviso='andresRubio';
+  const nombreRubio='ull-andres-rubio-2001';
+  const urlRubio='https://veda.bbtk.ull.es/results.vm?o=&w=%22Clutterbuck%22+%22Rubio%22+%22ausente%22&lang=es&view=general&f=';
+  relato(andresAviso,'Andrés Ríos Rubio, el nombre que sigue a los tres yernos','Las Palmas · 3 de enero de 2001',
+    nombreRubio+' ull-yernos-2001','juanRios piedadM diego alanJones anthonyHoyle anthonyClutterbuck',
+    'esquelaJuan00 yernosJuan maridosDeLasRios',[
+      'Diego reconoció a Alan Jones, Toni Hoyle y Toni Clutterbuck en la esquela de su abuelo Juan Ríos Martín. El nombre que venía a continuación le resultaba nuevo. Era Andrés Ríos Rubio.',
+      'La primera vez, el fragmento de la hemeroteca se cortaba en la palabra «hermano». Al buscar juntos Clutterbuck y Rubio apareció la continuación. En el índice de Canarias 7 se lee «Toni Clutterbuck, hermano: Andrés Ríos Rubio (ausente)».',
+      'A Juan lo despedían como viudo de Piedad Martín Sosa. La esquela salió en la página 75, ocho días después de su muerte. El buscador recoge palabras sueltas de las columnas del periódico. Sus fragmentos permiten leer algunos nombres que quedaban fuera de la primera búsqueda.',
+      'Aparece una pregunta nueva en la familia. ¿Por qué Juan lleva Martín de segundo apellido y Andrés, Rubio? El periódico no da los nombres de sus padres. Con los dos apellidos solos tampoco se puede saber si tuvieron un progenitor en común.',
+      'El nombre completo de Andrés aparece también en un lugar inesperado. En febrero de 1948, al pasar de la primera a la segunda columna del Boletín Oficial del Estado, se lee «Andrés Ríos Rubio». Es la continuación de una lista de aspirantes sin título seleccionados para un curso de vuelo sin motor.',
+      'La orden, de 26 de enero, preveía un viaje a Madrid y un reconocimiento médico. Solo después se distribuiría a los alumnos entre las escuelas. El boletín no dice de dónde era aquel aspirante ni si llegó a volar. Podía ser otra persona del mismo nombre.',
+      'El Archivo Histórico del Ejército del Aire y del Espacio conserva fondos de las antiguas escuelas de vuelo sin motor. Una ficha de alumno con la fecha y el pueblo de nacimiento permitiría distinguir al aspirante de otros Andrés. Para saber quién era el Andrés de la familia, el primer documento que falta es la columna impresa de la esquela.'
+    ],'La palabra «ausente» figura en el índice de la hemeroteca. No señala una residencia ni un destino de viaje.');
+  const quienRubio=historiaDe(andresAviso);
+  quienRubio.mencionesRevisadas={
+    0:{'Juan Ríos Martín':'juanRios','Andrés Ríos Rubio':null,'Alan Jones':'alanJones','Toni Hoyle':'anthonyHoyle','Toni Clutterbuck':'anthonyClutterbuck'},
+    1:{Andrés:null,'Toni Clutterbuck':'anthonyClutterbuck'},2:{Juan:'juanRios','Piedad Martín Sosa':'piedadM'},3:{Juan:'juanRios',Andrés:null},
+    4:{'Andrés Ríos Rubio':null,Andrés:null},6:{Andrés:null}
+  };
+  documento('rubioEsc01',andresAviso,'juanRios alanJones anthonyHoyle anthonyClutterbuck','registro','Las Palmas · 3 ene 2001',
+    'Después de Toni Clutterbuck, la palabra «hermano»','Canarias 7 · 3 de enero de 2001 · pág. 75 · Índice de la Biblioteca de la Universidad de La Laguna',
+    'La búsqueda por Clutterbuck, Rubio y ausente reúne en un solo fragmento los tres nombres de los yernos, la palabra «hermano» y el nombre de Andrés Ríos Rubio. El ejemplar es el mismo que recoge la esquela de Juan Ríos Martín.',urlRubio);
+  const recRubio=recorteDeArchivo(nombreRubio,'rubioEsc01',andresAviso,'juanRios alanJones anthonyHoyle anthonyClutterbuck',
+    'Fragmento del índice de la ULL. Tras los nombres de los tres yernos se lee «hermano» y el nombre de Andrés Ríos Rubio. Falta ver la columna impresa.',true);
+  recRubio.pregunta='¿Quién era Andrés Ríos Rubio?';
+  recorteEnAlbum(recRubio,andresAviso,'Andrés Ríos Rubio después de los yernos de Juan','3 ene 2001','Leer el resultado en la ULL');
+  archivo.fotos[nombreRubio].licencia='Fragmento del índice de la Biblioteca de la Universidad de La Laguna';
+  documento('rubio48',andresAviso,'','registro','Ministerio del Aire · 5 feb 1948',
+    'Un aspirante llamado Andrés Ríos Rubio','Boletín Oficial del Estado · núm. 36, 5 de febrero de 1948 · pág. 534',
+    'Orden de 26 de enero. El nombre encabeza la segunda columna, que continúa la relación de aspirantes sin título de la primera. No figuran ni la edad ni el lugar de nacimiento.',
+    'https://www.boe.es/gazeta/dias/1948/02/05/pdfs/BOE-1948-36.pdf#page=6');
+  documento('escuelasAire',andresAviso,'','registro','Archivo Histórico del Ejército del Aire y del Espacio',
+    'Fondos de las antiguas escuelas de vuelo sin motor','Ministerio de Defensa · Carta de servicios 2024–2027 · pág. 9',
+    'Dentro de la agrupación de Regiones y Zonas Aéreas, la guía menciona las escuelas de vuelo sin motor. La descripción se refiere al conjunto, sin relación nominal de alumnos.',
+    'https://sede.defensa.gob.es/acceda/tablon/descargarfichero?id=868#page=9');
+  for(const [fichero,ref,descripcion,hoja] of [
+    ['vuelo-rubio-1948','rubio48','La primera línea de la segunda columna. El nombre coincide con el de la esquela. El boletín no menciona a la familia Ríos Martín.','vuelo-rubio-1948-hoja'],
+    ['curso-vuelo-1948','rubio48','El título, la fecha de la orden y las instrucciones a los aspirantes están en la primera columna de la misma página.','vuelo-rubio-1948-hoja'],
+    ['archivos-vuelo-motor','escuelasAire','Las escuelas aparecen al final de la relación de fondos de las Regiones y Zonas Aéreas.','archivos-vuelo-motor-hoja']]){
+    const c=facsimil(fichero,ref,andresAviso,'',descripcion,hoja,ref==='rubio48');
+    if(c.pendiente)c.pregunta='¿Es el aspirante de 1948 el hombre de la esquela de Juan?';
+  }
+  quienRubio.piezas={4:['vuelo-rubio-1948'],5:['curso-vuelo-1948'],6:['archivos-vuelo-motor']};
+  quienRubio.acceso='rubioEsc01';
+  quienRubio.consulta={titulo:'Una página, tres búsquedas',
+    texto:'Los tres fragmentos se solapan. Todos vienen de la página 75 de Canarias 7. El original en papel permitiría seguir el renglón y distinguirlo de los avisos vecinos.',
+    enlaces:[['esquelaJuan00','Canarias 7 · Página 75'],['yernosJuan','Primera búsqueda · Los yernos'],['rubioEsc01','Segunda búsqueda · Andrés Ríos Rubio']]};
+  juan.fuentes.push('rubioEsc01','rubio48','escuelasAire');
+  juan.piezas[19]=[nombreRubio];
+  juan.consulta={titulo:'El nombre de Andrés Ríos Rubio',texto:'El fragmento de la esquela encadena los nombres de los tres yernos con la palabra «hermano» y el nombre de Andrés Ríos Rubio. Diego reconoce a los yernos. A Andrés aún no lo tiene situado.',enlaces:quienRubio.consulta.enlaces};
+  if(!juan.fuentes.includes('yernosJuan'))juan.fuentes.push('yernosJuan');
+  P.juanRios.biografia+=' En el índice de la esquela, tras la lista de los yernos, la palabra «hermano» precede al nombre de Andrés Ríos Rubio.';
+  P.juanRios.enlaces||=[];
+  P.juanRios.enlaces.unshift(['rubioEsc01','El nombre de Andrés en la esquela']);
+  archivo.cotejos.push({estado:'pendiente',titulo:'Andrés Ríos Rubio y el hermano de Juan',texto:'Los tres fragmentos del índice proceden de una sola página. El BOE de 1948 aporta un nombre igual, sin edad ni parentesco. Faltan por documentar los padres de Juan.',fuentes:['esquelaJuan00','rubioEsc01','yernosJuan','rubio48','escuelasAire']});
+  vincularHistoria(andresAviso,['juanRios','pistasInglesas','dosRosarios','quintasRios']);
+  for(const id of ['juanRios','pistasInglesas','dosRosarios','quintasRios'])vincularHistoria(id,[andresAviso]);
+  archivo.historias.splice(1,0,archivo.historias.pop());
+
+  documento('rubioRosario01',andresAviso,'juanRios','registro','Las Palmas · 3 ene 2001',
+    'Piedad, Andrés y Rosario en el índice de una misma página','Canarias 7 · 3 de enero de 2001 · pág. 75 · Índice de la Biblioteca de la Universidad de La Laguna',
+    'Al buscar juntos los apellidos Ríos Rubio y Martín Sosa, el índice devuelve separados los nombres de Piedad, Andrés y Rosario. Los cortes impiden saber si Rosario estaba en el mismo aviso.',
+    'https://veda.bbtk.ull.es/results.vm?o=&w=%22R%C3%ADos+Rubio%22+%22Mart%C3%ADn+Sosa%22&lang=es&view=general&f=');
+  const avisoRosario=recorteDeArchivo('ull-rosario-andres-2001','rubioRosario01',andresAviso,'juanRios',
+    'Los puntos suspensivos pertenecen al índice de la hemeroteca. El fragmento no enlaza la palabra «hermana» con el nombre de Rosario.',true);
+  avisoRosario.pregunta='¿En qué columna se nombraba a Rosario Martín Sosa?';
+  quienRubio.piezas[2]=[avisoRosario.fichero];
+  quienRubio.parrafos[2]+=' En una tercera búsqueda aparece Rosario Martín Sosa. Es el nombre de la tía de Juan Antonio. Entre la palabra «hermana» y el nombre de Rosario falta parte del texto.';
+  quienRubio.mencionesRevisadas[2]['Rosario Martín Sosa']=null;
+  quienRubio.mencionesRevisadas[2]['Juan Antonio']='juanRioHijo';
+  quienRubio.mencionesRevisadas[2].Rosario=null;
+  quienRubio.personas.push('juanRioHijo');
+  quienRubio.consulta.enlaces.push(['rubioRosario01','Tercera búsqueda · Los dos apellidos de Piedad']);
+  juan.fuentes.push('rubioRosario01');
+  archivo.cotejos.find(c=>c.fuentes.includes('rubio48')).fuentes.push('rubioRosario01');
+  const deRosario=historiaDe('dosRosarios');
+  deRosario.fuentes.push('rubioRosario01');
+  deRosario.parrafos[4]+=' En enero de 2001 aparece el mismo nombre en la página de la esquela de Juan Ríos Martín. El índice corta la frase justo antes del nombre de Rosario.';
+  ((deRosario.mencionesRevisadas||={})[4]||={})['Juan Ríos Martín']='juanRios';
 }
