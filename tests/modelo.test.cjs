@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,102);
+assert.equal(a.historias.length,103);
 assert.equal(a.hitos.length,183);
-assert.equal(Object.keys(a.fotos).length,246);
-assert.equal(Object.keys(a.fuentes).length,793);
-assert.equal(a.documentos.length,669);
-assert.equal(a.recortes.length,416);
+assert.equal(Object.keys(a.fotos).length,247);
+assert.equal(Object.keys(a.fuentes).length,801);
+assert.equal(a.documentos.length,677);
+assert.equal(a.recortes.length,420);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -107,6 +107,8 @@ for(const c of a.recortes){
     const rutaMuerte='https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=';
     assert.equal(a.fuentes[c.ref][3],rutaMuerte+c.completa.replace('suarez-muerte-',''));
   }
+  else if(c.ref==='cierreHabana30')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.medigraphic.com');
+  else if(['londresVentas','londresCarga'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'economiaagriculturayexportacionencanarias.com');
   else if(c.ref==='correctoresEcca'){
     assert.equal(a.fuentes[c.ref][3],'https://ecca.edu.es/wp-content/uploads/2024/12/Radio-ECCA.-Centro-docente.pdf#page=115');
     assert.ok(c.pendiente);
@@ -635,7 +637,7 @@ for(const [k,p] of Object.entries(a.fotos)){
   for(const ref of p.otrasFuentes||[])assert.ok(a.fuentes[ref]?.[3],k+' / '+ref);
   if(p.ref){
     assert.ok(p.autor&&p.pagina&&p.licencia&&p.url===a.fuentes[p.ref][3]);
-    assert.ok(['oldpik.com','www.bienmesabe.org','infonortedigital.com','revistaelpajar.com',
+    assert.ok(['oldpik.com','www.bienmesabe.org','commons.wikimedia.org','infonortedigital.com','revistaelpajar.com',
       'mdc.ulpgc.es','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','dialnet.unirioja.es',
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',

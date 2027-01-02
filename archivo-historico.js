@@ -2951,6 +2951,68 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   Object.assign(archivo.hitos.at(-1),{historia:'pacoIslenos',otras:['pilarSaavedra24','laDiscusion24']});
   vincularHistoria('pacoIslenos',['carta','beneficencia','reina','callePaco']);
   for(const id of ['carta','beneficencia','reina','callePaco'])vincularHistoria(id,['pacoIslenos']);
+
+  const hermanosDeEnero=historiaDe('despedida');
+  const fichaProvincia10='https://pandora02.bbtk.ull.es/details.vm?q=id:0001773024&lang=es&view=hemeroteca';
+  documento('provinciaAnita10','despedida','anaR antonioR faustina','registro','Gran Canaria · 6 de junio de 2010','Explicar lo inexplicable',
+    'La Provincia · 6 de junio de 2010 · pág. 16 · Hemeroteca ULL',
+    'En el índice por página coinciden el título, la familia Ramos León y los nombres Anita y Faustina. Los terminales de la hemeroteca permiten consultar la página íntegra.',fichaProvincia10);
+  documento('provinciaAnitaIndice','despedida','anaR antonioR faustina','registro','Gran Canaria · 2010','Anita, Faustina y la referencia a Cuba',
+    'La Provincia · 6 de junio de 2010 · pág. 16 · fragmentos del índice ULL',
+    'En la misma página se habla de Cuba y del bachillerato. El fragmento disponible no permite saber quién hablaba. Las dos referencias de 2010 corresponden al mismo artículo.',
+    'https://pandora02.bbtk.ull.es/results.vm?w=%22Anita+y+Faustina+Ramos+Le%C3%B3n%22+%22Cuba%22&view=hemeroteca&lang=es&g=p&s=0');
+  documento('guiaPartido27','despedida','anaR antonioR antonioS','registro','San Nicolás · 16 de marzo de 1927','San Nicolás en el partido judicial de Guía',
+    'Gaceta de Madrid n.º 75 · 16 de marzo de 1927 · pág. 1563',
+    'El artículo primero del Real Decreto-ley 509 sitúa la finca de la Hacienda de La Aldea en San Nicolás y en el partido de Guía. Es una referencia geográfica para consultar el archivo judicial.',
+    'https://www.boe.es/gazeta/dias/1927/03/16/pdfs/GMD-1927-75.pdf#page=3');
+  function paginaConsultada(id,fuente,historia,ids,nota){
+    return Object.assign(recorteDeArchivo(id,fuente,historia,ids,nota),{completa:id+'-hoja',formatoPagina:'jpg'});
+  }
+  paginaConsultada('guia-partido-1927','guiaPartido27','despedida','anaR antonioR antonioS','El texto sitúa a San Nicolás en el partido judicial de Guía. El decreto de 1927 trata de la Hacienda de La Aldea.');
+  hermanosDeEnero.fuentes.push('guiaCausas');
+  historiaDe('antonioCharco').fuentes.push('guiaPartido27');
+  hermanosDeEnero.parrafos.push('Setenta y cuatro años después del entierro, los nombres de las hermanas volvieron a salir juntos en un periódico. Fue en la página 16 de La Provincia del 6 de junio de 2010. El título era «Explicar lo inexplicable». Esta vez, al lado del nombre de Faustina, se leía Anita.');
+  hermanosDeEnero.nota='El pie de la fotografía identifica a Ana y fecha las dos muertes. Las circunstancias proceden de las crónicas del 15 y del 17 de enero de 1936. La del 17 solo da un nombre de pila para María. Del artículo de 2010 se han consultado los fragmentos públicos de la hemeroteca. La nota 24 remite a «Una tragedia familiar en La Plaza, 1936», págs. 161–163 del libro de Anroart (ISBN 978-84-92628-92-6). Falta cotejar el capítulo y las partidas de defunción. El archivo provincial conserva causas penales de Guía de 1916 a 1985. No hemos localizado una de los hermanos.';
+  const anitaHito=archivo.hitos.find(h=>h.inicio===1936&&h.ids.includes('antonioR'));
+  anitaHito.otras.push('provinciaAnita10');
+
+  relato('receptor','La fruta que esperaba Antonio','Cuba, Canarias y Londres · 1934–1935',
+    'antonio-cuba-londres mercado','antonioR anaR faustina','prensa17 hermanos36',[
+      'Una noticia de enero de 1936 le dedica dos párrafos a lo que hizo Antonio Ramos León en los últimos años de su vida. El primero cuenta hasta dónde llegó en la carrera de Derecho. El segundo lo sitúa en Londres, a la espera de los envíos de varios exportadores.',
+      'Según La Prensa, Antonio había aprobado hasta cuarto de Derecho en Cuba. El periódico atribuye su vuelta a las dificultades económicas. En 1934 estaba de nuevo en Canarias.',
+      'Eran años difíciles también en las aulas de la isla. En diciembre de 1930 el Gobierno había cerrado la Universidad de La Habana. En medio de la crisis política ni siquiera pudo empezar el curso de 1933 a 1934. La escalinata de la fotografía es la de aquella universidad. La noticia sobre Antonio deja sin nombrar el centro donde estudiaba.',
+      'En 1935, Antonio estaba en Londres. Un pariente que era párroco en Gran Canaria lo había enviado allí, según el diario. Su tarea era recibir la fruta de varios exportadores.',
+      '¿Qué hacía un receptor? Miguel Suárez Bosa y Manuel Rebollo López cuentan que los exportadores canarios solían confiar esa tarea a un familiar. En Londres se negociaban los precios con los mayoristas y los plazos para cobrar. A veces había que conseguir un anticipo para la siguiente partida.',
+      'Los autores pueden seguir el recorrido del tomate. Tras cinco o seis días de barco, a veces más, la mercancía tenía que llegar al mercado en condiciones de venderse. En el caso de Antonio, el periódico solo habla de fruta. Tampoco da los nombres de los exportadores ni del cura que organizó el viaje.',
+      'La fotografía de Covent Garden se tomó en Londres en 1940, cinco años después de la estancia de Antonio. En el mercado se ven las cajas apiladas y varios compradores entre los puestos.'
+    ]);
+  const esperaAntonio=historiaDe('receptor');
+  documento('escalinata30','receptor','antonioR','foto','La Habana · 1930','La escalinata de la Universidad de La Habana','Colección particular · Wikimedia Commons · U of Havana 1930','Vista del recinto universitario en 1930. La imagen ilustra la época de los estudios de Antonio en Cuba. La prensa no identifica su universidad.',
+    'https://commons.wikimedia.org/wiki/File:U_of_Havana_1930.jpg');
+  imagenPublicada('universidad-habana-1930.jpg','escalinata30','Wikimedia Commons · colección particular','receptor','La escalinata de la Universidad de La Habana','1930','Autor sin identificar · colección particular','La Habana en 1930, el año en que se ordenó el cierre de la universidad. Imagen de contexto.');
+  archivo.fotos['universidad-habana-1930'].licencia='Dominio público según Wikimedia Commons';
+  esperaAntonio.fotos.push('universidad-habana-1930');
+  P.antonioR.fotos.push('universidad-habana-1930');
+  esperaAntonio.juntoAlParrafo={2:'universidad-habana-1930'};
+  esperaAntonio.acceso='prensa17';
+  documento('cierreHabana30','receptor','antonioR','registro','La Habana · 1930–1934','Los años del cierre universitario','Pilar Marchante Castellanos, Amelié González Atá y Francisco Merchán González · Revista Cubana de Farmacia 49 (1), 2015 · pág. 172','En el estudio sobre la Escuela de Farmacia los autores describen el cierre de la universidad en diciembre de 1930 y la interrupción del curso de 1933 a 1934.','https://www.medigraphic.com/pdfs/revcubfar/rcf-2015/rcf151q.pdf#page=2');
+  paginaConsultada('habana-1930-1934','cierreHabana30','receptor','antonioR','La vida universitaria de La Habana se vio interrumpida en los años que precedieron al regreso de Antonio.');
+  documento('archivoHabana','receptor','antonioR','registro','La Habana · Universidad','El archivo donde buscar una matrícula','Censo-Guía de Archivos de España e Iberoamérica · Universidad de La Habana · CU.101.ACUH/1','Descripción del fondo universitario. La búsqueda de un expediente de Derecho a nombre de Antonio Ramos León sigue abierta.','https://censoarchivos.cultura.gob.es/CensoGuia/fondoDetail.htm?id=1743453');
+  for(const [pagina,ref,titulo,nota] of [
+    [691,'londresVentas','El pariente que recibía la mercancía','Precio, plazos y anticipos. Las relaciones entre los mayoristas y los cosecheros pasaban a menudo por un familiar instalado en Londres.'],
+    [692,'londresCarga','Cinco o seis días de barco','El estudio describe los envíos al Reino Unido y el trabajo de los receptores. Una de las empresas estudiadas hizo su primera exportación en 1935.']
+  ]){
+    documento(ref,'receptor','antonioR marcos','registro','Gran Canaria y Londres · siglo XX',titulo,'Miguel Suárez Bosa y Manuel Rebollo López · El tomate en Gran Canaria · XX Coloquio de Historia Canario-Americana · pág. '+pagina,nota,'https://economiaagriculturayexportacionencanarias.com/wp-content/uploads/2025/02/EL-TOMATE-EN-GRAN-CANARIA.pdf#page='+(pagina-686));
+    paginaConsultada('londres-receptor-'+pagina,ref,'receptor','antonioR marcos',nota);
+  }
+  esperaAntonio.piezas={2:['habana-1930-1934'],4:['londres-receptor-691'],5:['londres-receptor-692']};
+  esperaAntonio.mencionesRevisadas={4:{'Miguel Suárez Bosa':null,'Manuel Rebollo López':null}};
+  for(const h of archivo.hitos.filter(h=>h.ids.includes('antonioR')&&[1934,1935].includes(h.inicio))){
+    h.historia='receptor';
+    h.otras=h.inicio===1934?['cierreHabana30','escalinata30','archivoHabana']:['londresVentas','londresCarga'];
+  }
+  vincularHistoria('receptor',['despedida','cuarentena','pepito','almacen']);
+  for(const id of ['despedida','cuarentena','pepito','almacen'])vincularHistoria(id,['receptor']);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
