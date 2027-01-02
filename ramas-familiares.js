@@ -946,4 +946,52 @@
   P.carmenRios.biografia+=' En el índice de Cheltenham de 1968, una novia llamada Maria del Carmen Rios aparece junto a Anthony Richard Hoyle. El índice nacional añade Martin. En la esquela de Juan Ríos Martín figura Toni Hoyle entre los hijos políticos.';
   P.lolaRios.biografia+=' En Gloucester hay una inscripción de 1971 con dos formas del nombre de la novia, Dolores Rios Martin y Maria De Los Dolores Rios Martin. En las dos aparece Anthony George Clutterbuck. Años más tarde, entre los hijos políticos de su padre, la esquela menciona a Toni Clutterbuck.';
   indInglaterra.texto='El índice del condado desarrolla las iniciales de Carmen y Dolores. Hoyle y Clutterbuck son también los apellidos de dos hijos políticos de Juan. El dato que resolvería ambas identificaciones es la filiación de las novias.';
+
+  // Los transportes vienen del horario de 1968. No son trayectos personales.
+  const rumbo='carmenRios lolaRios', ruta68='salidasInglaterra';
+  relato(ruta68,'Cinco barcos para Inglaterra','Las Palmas · Invierno de 1968',
+    'pendennis-castle oxford-street-1966',rumbo,'inglaterraRios ieeCanarias oxford66 grsi68 grsi71',[
+      'Al hablar de sus tías Carmen y Lola, Diego recuerda Inglaterra. ¿Cómo se llegaba allí desde Las Palmas? En una página de la guía de noviembre de 1968 se podían elegir cinco salidas para tres puertos británicos.',
+      'Para llegar a Southampton se podía escoger entre tres jueves seguidos. El 21 de noviembre se anunciaba el Edinburgh Castle. El 28 le tocaba al S. A. Vaal y el 5 de diciembre, al Pendennis Castle, el buque de la fotografía. Para Liverpool había una salida el miércoles 27 de noviembre en el Apapa.',
+      'A quien fuera a Londres el 3 de diciembre le convenía mirar la letra pequeña. Junto al nombre del Himalaya aparecen un 1 y un 7 entre paréntesis. Al pie del cuadro, el 1 corresponde a Lisboa y el 7 a Rotterdam. Para llegar a Londres, el barco pasaba antes por Portugal y los Países Bajos.',
+      'Unas páginas más atrás, la misma guía presentaba las novedades de Iberia para el invierno. Entre ellas estaba el vuelo directo de Tenerife a Londres. A finales de 1965 Iberia ya había puesto un DC-8 entre Gran Canaria y Londres. Con los aviones a reacción, el trayecto entre Londres y las islas se podía hacer de una vez en unas cuatro horas.',
+      'En la historia de Carmen y Lola, las dos pistas llevan al oeste de Inglaterra. Una está en un libro de matrimonios de Cheltenham y la otra en Gloucester. Una carta con fecha y matasellos podría decirnos cuándo llegaron las primeras noticias a casa.'
+    ],'La guía anunciaba los servicios del 15 de noviembre al 15 de diciembre de 1968. Se desconoce el itinerario de las hermanas.');
+  const rutas=historiaDe(ruta68);
+  rutas.mencionesRevisadas={0:{Carmen:'carmenRios',Lola:'lolaRios'}};
+  rutas.piezas={2:['salidas-las-palmas-1968'],3:['invierno-londres-1968']};
+  rutas.juntoAlParrafo={4:'oxford-street-1966'};
+  const dirGuia='https://documentos.docutren.com/Biblioteca/GuiasHorarios/1968_NOVIEMBRE.pdf#page=';
+  const autoriaGuia='Guía Horario · Noviembre de 1968 · Biblioteca Ferroviaria de la Fundación de los Ferrocarriles Españoles';
+  documento('pendennisFoto',ruta68,rumbo,'foto','Reino Unido · Buques de pasaje','El Pendennis Castle de la Union-Castle Line',
+    'foundin_a_attic · Flickr y Wikimedia Commons · CC BY 2.0','El transatlántico atracado junto a las grúas del puerto. La fecha de la copia digital, de 2018, no permite fechar la escena.',
+    'https://commons.wikimedia.org/wiki/File:Pendennis_Castle_ship.jpg');
+  imagenPublicada('pendennis-castle.jpg','pendennisFoto','Wikimedia Commons · CC BY 2.0',ruta68,
+    'El Pendennis Castle en el muelle','Sin fecha','foundin_a_attic','La guía anuncia el Pendennis Castle para el 5 de diciembre de 1968 en Las Palmas con destino a Southampton. La fotografía muestra el barco de la compañía Union-Castle. Se conserva la versión de Wikimedia de 1280 píxeles.');
+  archivo.fotos['pendennis-castle'].licencia='CC BY 2.0';
+  for(const id of rutas.personas)P[id].fotos.push('pendennis-castle');
+  for(const [ref,hoja,fichero,titulo,pie] of [
+    ['salidas68',14,'salidas-las-palmas-1968','De Las Palmas a Southampton, Liverpool y Londres','Las cinco salidas anunciadas desde Las Palmas a Inglaterra. Bajo el cuadro se descifran las escalas numeradas.'],
+    ['vuelo68',5,'invierno-londres-1968','El vuelo directo entre Tenerife y Londres','En la primera columna del editorial, la guía recoge el vuelo directo entre las novedades de Iberia para el invierno de 1968 a 1969.']
+  ]){
+    documento(ref,ruta68,rumbo,'registro','Canarias · Noviembre de 1968',titulo,autoriaGuia+' · pág. '+hoja+' del PDF',pie,dirGuia+hoja);
+    const rec=facsimil(fichero,ref,ruta68,rumbo,pie,fichero+'-hoja');
+    recorteEnAlbum(rec,ruta68,titulo,'Noviembre de 1968','Guía Horario · pág. '+hoja+' del PDF');
+  }
+  documento('canariasAire65',ruta68,rumbo,'registro','Gran Canaria y Londres · 1965','El DC-8 entre Gran Canaria y Londres',
+    'J. Á. Hernández Luis, M. Armengol Martín, A. González Morales y S. Sobral García · Cuadernos de Turismo 28, 2011 · págs. 84 y 87',
+    'Los autores explican cómo los reactores acortaron el viaje desde Londres y datan a finales de 1965 la entrada del DC-8 de Iberia en la ruta de Gran Canaria.',
+    'https://dialnet.unirioja.es/descarga/articulo/3838442.pdf#page=13');
+  rutas.acceso='salidas68';
+  rutas.consulta={titulo:'Dos nombres en el oeste de Inglaterra',texto:'El índice de Cheltenham recoge el nombre de Maria del Carmen en 1968. El de Gloucester recoge dos formas del nombre de Dolores en un mismo asiento de 1971.',
+    enlaces:[['grsi68','El índice de matrimonios del condado'],['canariasAire65','La aviación en Canarias en los años sesenta']]};
+  vincularHistoria(ruta68,['pistasInglesas','ochoRios']);
+  vincularHistoria('pistasInglesas',[ruta68]);
+  vincularHistoria('ochoRios',['pistasInglesas',ruta68]);
+  archivo.historias.splice(1,0,archivo.historias.pop());
+  hito(1968,0,'Cinco barcos para Inglaterra',
+    'En un mes se anunciaron cinco salidas de Las Palmas a puertos británicos. La guía también presentaba el vuelo directo de Tenerife a Londres.',
+    rumbo,'palmas','salidas68','pendennis-castle','Contexto histórico');
+  Object.assign(archivo.hitos.at(-1),{historia:ruta68,mes:11,otras:['vuelo68','canariasAire65','pendennisFoto']});
+  ordenarHitos();
 }

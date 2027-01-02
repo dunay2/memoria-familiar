@@ -1008,23 +1008,24 @@ function openDialog(kind,content) {
 }
 const closeButton=glyph('x','Cerrar','data-close','icon close');
 function fuentesAnteriores(){
+  const imagen=id=>rutaRecorte(archivo.recortes.find(r=>r.fichero===id));
   openDialog('guide anteriores',`<div class="modalhead"><h2 id="modal-heading">La generación anterior</h2>${closeButton}</div>
     <p>¿Quiénes fueron los padres de <strong>Francisco Ramos González</strong> y de <strong>María Antonia Díaz</strong>?</p>
     <p>Aún desconocemos sus nombres. La partida de bautismo de María de los Dolores, hija de la pareja, podría identificar a sus cuatro abuelos. La familia sitúa su nacimiento hacia 1864.</p>
     <button class="indice-antiguo" data-recorte="parroquia-aldea-series">
-      <img src="documentos/parroquia-aldea-series.png" alt="">
+      <img src="${imagen('parroquia-aldea-series')}" alt="">
       <span>San Nicolás de Tolentino<small>Bautismos y bodas desde 1742</small></span>${icon('expand',16)}
     </button>
     <button class="indice-antiguo" data-recorte="guia-cupo-marzo92">
-      <img src="documentos/guia-cupo-marzo92.png" alt="">
+      <img src="${imagen('guia-cupo-marzo92')}" alt="">
       <span>El cupo militar de 1888<small>Francisco Ramos Díaz · una pista para buscar el bautismo hacia 1869</small></span>${icon('expand',16)}
     </button>
     <button class="indice-antiguo" data-recorte="ramos-firma-1880">
-      <img src="documentos/ramos-firma-1880.jpg" alt="">
+      <img src="${imagen('ramos-firma-1880')}" alt="">
       <span>La firma de 1880<small>Francisco Ramos González · identidad por confirmar</small></span>${icon('expand',16)}
     </button>
     <button class="indice-antiguo" data-recorte="san-nicolas-1911-03-24-concejales">
-      <img src="documentos/san-nicolas-1911-03-24-concejales.png" alt="">
+      <img src="${imagen('san-nicolas-1911-03-24-concejales')}" alt="">
       <span>Los dos Franciscos<small>Boletín del 24 de marzo de 1911</small></span>${icon('expand',16)}
     </button>
     <button class="inline" data-story="antesRamos">${icon('book',17)}Leer la investigación ${icon('right',16)}</button>`);
@@ -1087,6 +1088,10 @@ function abrirRecorte(fichero,entera=false){
   $dialog.scrollTop=0;
   $dialog.querySelector('.close')?.focus({preventScroll:true});
 }
+function estadoIdentificacion(p){
+  return p.tipo==='Recorte'&&archivo.recortes.some(c=>c.fichero===p.id&&c.pendiente)
+    ?'<strong class="autor-pendiente">Identificación pendiente</strong>':'';
+}
 function showPhoto(id){
   const ph=photos[id];
   const linked=id==='magisterio-aldea'?['ramos','bibiano']:allIds.filter(i=>P[i].fotos.includes(id));
@@ -1101,7 +1106,7 @@ function showPhoto(id){
       <span class="position">${currentPhoto+1} / ${album.length}</span>`:''}
     </div><div class="credits">
     <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
-    <p>${ph.texto}</p>
+    ${estadoIdentificacion(ph)}<p>${ph.texto}</p>
     ${ph.tipo==='Recorte'?`<button class="inline" data-recorte="${id}">${icon('expand',16)} Leer el recorte a mayor tamaño</button>${paginaGuardada(id)}`:''}
     <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(paginaFuente,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>
     ${(ph.otrasFuentes||[]).map(ref=>`<p class="creditline">También en ${externo(refs[ref][3],refs[ref][1])}</p>`).join('')}
@@ -1275,7 +1280,7 @@ function showMapYear() {
   $('#sheet').innerHTML=`<div class="yearhead"><div class="eyebrow">${y} · ${caption}</div>
    ${rutaInglesa()}
    ${atlasPoint?'<button class="inline" data-place="">Ver todos los lugares</button>':''}
-   <div class="tags">${(filtered.length?['1915','1920','1927','1928','1971']:nearby).map(t=>`<button data-exact="${t}" aria-pressed="${+t===y}">${t}</button>`).join('')}</div>
+   <div class="tags">${(filtered.length?['1915','1920','1927','1928','1968','1971']:nearby).map(t=>`<button data-exact="${t}" aria-pressed="${+t===y}">${t}</button>`).join('')}</div>
    ${filtered.length>1&&!atlasPoint?`<div class="tags">${[...pins.keys()].map(k=>`<button data-place="${k}">${places[k][0]}</button>`).join('')}</div>`:''}
    ${filtered.length&&!pins.size?'<p>Sin ubicación precisa para el mapa.</p>':''}</div>
    ${list.length?list.map(h=>eventDetail(h,false)).join(''):empty}`;
@@ -1529,7 +1534,7 @@ function renderStories(){
     ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
   const figure=p=>`<figure${p.tipo==='Recorte'?' class="facsimil-relato"':''}><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
-    <figcaption>${p.tipo==='Recorte'&&archivo.recortes.some(c=>c.fichero===p.id&&c.pendiente)?'<strong class="autor-pendiente">Identificación pendiente</strong>':''}${p.titulo} · ${p.fecha}${paginaGuardada(p.id)}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
+    <figcaption>${estadoIdentificacion(p)}${p.titulo} · ${p.fecha}${paginaGuardada(p.id)}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
   const narrar=texto=>conEnlaces(texto,r.personas,r.fuentes);
   const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto))&&!recortesDelTexto.includes(c.fichero));
   const copiaLocal=r.fichaDocumento||archivo.recortes.find(c=>refs[c.ref]===acceso)?.fichero;
@@ -1617,7 +1622,10 @@ function renderStories(){
       panel.hidden=panel.id!=='escena-'+ev.target.value;
   });
   $('#sheet').innerHTML=`<h2>Todos los relatos</h2>${stories.map(storyButton).join('')}`;
-  const current=$('#sheet [aria-current=page]');
-  $('#sheet').scrollTop=current?Math.max(0,current.offsetTop-146):0;
+  // Dejar el relato anterior entero bajo el encabezado fijo, aunque su
+  // título ocupe más de una línea o el lector cambie el tamaño de letra.
+  const actual=$('#sheet [aria-current=page]'), primero=$('#sheet .storylink');
+  const anterior=actual?.previousElementSibling;
+  $('#sheet').scrollTop=primero&&anterior?Math.max(0,anterior.offsetTop-primero.offsetTop):0;
 }
 

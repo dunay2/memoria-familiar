@@ -354,6 +354,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       if(!destinos.has(forma))destinos.set(forma,null);
     if(propia==='daniel')locales({'María Dolores':'doloresO'});
     if(propia==='piedadM')locales({Juan:'juanRios','Juan Antonio':'juanRioHijo'});
+    if(propia==='lolaRios')locales({'Juan Antonio':'juanRioHijo'});
+    if(propia==='juanRios'&&texto.includes('José, Piedad, Carmen'))
+      locales({'Piedad Martín Sosa':'piedadM',Piedad:'piede'});
     if(revisadas)locales(revisadas);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){

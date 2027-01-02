@@ -53,6 +53,17 @@ for(const c of a.cotejos){
   assert.ok(c.titulo&&c.texto&&['familiar','probable','documentado','pendiente'].includes(c.estado));
   assert.ok(c.fuentes.every(k=>a.fuentes[k]&&a.historias.find(h=>h.id==='juanRios').fuentes.includes(k)));
 }
+// Las miniaturas también se abren al cargar la aplicación desde otra carpeta.
+{
+assert.doesNotMatch(read('app.js'), /<img[^>]+src="documentos\//);
+const anteriores=read('app.js').split('function fuentesAnteriores(){')[1].split('function escalarDocumento')[0];
+const portadas=Array.from(anteriores.matchAll(/data-recorte="([^"]+)"/g),m=>m[1]);
+assert.ok(portadas.length>=4);
+for(const id of portadas){
+  assert.ok(a.recortes.some(r=>r.fichero===id),id);
+  assert.ok(anteriores.includes("imagen('"+id+"')"),id);
+}
+}
 const lista=read('app.js').split('function agruparLista(ids)')[1].split('function renderList()')[0];
 const agrupar=vm.runInNewContext('const nivelesIsa='+JSON.stringify(vm.runInNewContext(read('modelo.js')+'\nnivelesIsa'))+'; (function agruparLista(ids)'+lista+')',{P:a.personas});
 const bloques=agrupar(ids);
@@ -65,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,106);
-assert.equal(a.hitos.length,191);
-assert.equal(Object.keys(a.fotos).length,271);
-assert.equal(Object.keys(a.fuentes).length,845);
-assert.equal(a.documentos.length,721);
-assert.equal(a.recortes.length,455);
+assert.equal(a.historias.length,107);
+assert.equal(a.hitos.length,192);
+assert.equal(Object.keys(a.fotos).length,274);
+assert.equal(Object.keys(a.fuentes).length,849);
+assert.equal(a.documentos.length,725);
+assert.equal(a.recortes.length,457);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -85,7 +96,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -404,6 +415,14 @@ const notasTomate=a.historias.find(h=>h.id==='anunciosTomate');
 assert.ok(textoRevisado(notasTomate,5).some(m=>m.id==='juanLeonM'));
 for(const j of [1,2,3,4])assert.ok(!textoRevisado(notasTomate,j).some(m=>m.id==='juanLeonM'));
 assert.ok(a.recortes.some(c=>c.ref==='pedro38'&&c.completa==='pedro-exportador-1938-hoja'));
+assert.ok(enlaces('juanRios').some(m=>m.texto==='Piedad'&&m.id==='piede'));
+assert.ok(enlaces('juanRios').some(m=>m.texto==='Piedad Martín Sosa'&&m.id==='piedadM'));
+assert.ok(enlaces('lolaRios').some(m=>m.texto==='Juan Antonio'&&m.id==='juanRioHijo'));
+const cincoSalidas=a.historias.find(h=>h.id==='salidasInglaterra');
+assert.equal(cincoSalidas.fotos[0],'pendennis-castle');
+assert.ok(cincoSalidas.relacionados.includes('pistasInglesas'));
+for(const fuente of ['salidas68','vuelo68'])
+  assert.ok(a.recortes.some(c=>c.ref===fuente&&c.historia===cincoSalidas.id&&c.completa&&c.foto));
 const ramaGlos=a.historias.find(h=>h.id==='pistasInglesas');
 assert.equal(ramaGlos.fotos[0],'gloucester-st-aldate-1962');
 for(const [ref,id,lugar,anio] of [['grsi68','carmenRios','cheltenham',1968],['grsi71','lolaRios','gloucester',1971]]){
@@ -682,7 +701,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org','www.redalyc.org',
-      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk'].includes(new URL(p.url).hostname));
+      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));
