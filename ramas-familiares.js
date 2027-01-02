@@ -715,10 +715,10 @@
   }
   rosarios.consulta={titulo:'El nombre de Rosario en otra familia',texto:'En enero de 2002, La Provincia y Canarias 7 publicaron sendos avisos por Octavio Martín Santana. Entre sus cuatro tías nombran a Rosario Martín Sosa. Para saber si era también la tía de Juan Antonio hace falta identificar a los padres de Octavio y a los de Piedad.',enlaces:[['tiaRosarioEnero','La Provincia, 4 de enero'],['tiaRosarioEnero7','Canarias 7, 11 de enero']]};
 
-  relato('pistasInglesas','Tres pistas en Gloucestershire','Piede, Carmen y Lola · Inglaterra, 1966–1971','gloucester-st-aldate-1962 cheltenham-promenade-mayo-1977',
+  relato('pistasInglesas','Tres hermanas y tres bodas en Gloucestershire','Piede, Carmen y Lola · Inglaterra, 1966–1971','gloucester-st-aldate-1962 cheltenham-promenade-mayo-1977',
     'piede carmenRios lolaRios juanRios piedadM hermanoE diego','ochoRios hermanasRios inglaterraRios esquelaJuan00 hijosInspector inspectorElDia oxford66 ieeCanarias piede2019',[
-    'Al hablar de sus tías Carmen y Lola, Diego recuerda que quizá se fueron a Inglaterra. En la esquela de su abuelo Juan Ríos Martín hay tres nombres seguidos que llevan al mismo condado inglés. Al seguir el primero aparece una tercera pista, la de su tía Piede.',
-    'Alan Jones, Toni Hoyle y Toni Clutterbuck. Así los nombra Canarias 7 el 3 de enero de 2001 entre los hijos políticos de Juan. En Gloucestershire, las tres historias caben en dos distritos entre 1966 y 1971.',
+    'Diego recordaba que sus tías Carmen y Lola quizá se habían marchado a Inglaterra. Al leer la esquela de su abuelo Juan Ríos Martín reconoció tres nombres seguidos. Eran los maridos de sus tías. El primero de los tres llevaba a otra hermana, Piede.',
+    'Alan Jones, Toni Hoyle y Toni Clutterbuck. Así los nombra Canarias 7 el 3 de enero de 2001 entre los hijos políticos de Juan. En Inglaterra, los libros de matrimonios de Gloucestershire ponen al lado de cada nombre el de una de las hermanas.',
     'En el índice de matrimonios de Inglaterra y Gales, buscar a Piedad por su nombre no daba resultado. Había que empezar por Alan. En la página 799 del volumen 7B, junto al apellido de la novia, Martin, la transcripción de FreeBMD dice Pifdad R. Una sola letra bastaba para perder la pista.',
     'El índice del condado permite leer el nombre entero. En el libro 3, asiento 6, aparecen Alan Dalton Jones y Piedad Rios Martin. La inscripción corresponde a Cheltenham, entre enero y marzo de 1966. A la hermana de José que llevaba el nombre de su madre, en casa la llamaban Piede.',
     'Dos años después, en el primer trimestre de 1968, vuelve a aparecer Cheltenham. En la página 919 del volumen 7B se lee Maria D. C. Rios Martin. En esa misma página está Anthony R. Hoyle.',
@@ -726,9 +726,9 @@
     'El tercer matrimonio se inscribió en Gloucester City, entre abril y junio de 1971. El índice nacional recoge a Anthony G. Clutterbuck. En el nombre de la novia se lee Maria de los D. R. y en la columna del apellido, Martin.',
     'El índice del condado devuelve dos renglones. En el primero se lee Dolores Rios. En el segundo, Maria De Los Dolores Rios. Los dos llevan el apellido Martin y el nombre de Anthony George Clutterbuck. Es un solo matrimonio. Las dos referencias llevan al libro 27B, asiento 47.',
     'El 24 de enero de 2019, el nombre de Alan Dalton Jones vuelve a aparecer completo en Canarias 7. En esa misma página se lee Piedad Ríos Martín. El buscador de la hemeroteca mezcla dos esquelas contiguas justo donde aparece la palabra «viuda». Para saber a cuál pertenece hay que ver cómo se repartían las columnas en el periódico.',
-    'En la esquela de Las Palmas a los dos Anthony los llaman Toni. Si las tres novias eran las hermanas de José, los certificados ingleses podrían conservar una misma respuesta en la casilla del padre, Juan Ríos Martín, y en la del oficio, teacher, maestro.',
+    'A los dos Anthony los llaman Toni en la esquela de Las Palmas. En los certificados ingleses de aquellos años había otras dos casillas, una para el nombre del padre de la novia y otra para su oficio. En las tres bodas cabría buscar a Juan Ríos Martín y, al lado, la palabra «teacher», maestro.',
     'Las dos ciudades de estos registros estaban unidas por el tren. El 14 de enero de 1961, Ben Brooksbank fotografió la locomotora 45260 entrando en Cheltenham Lansdown. Venía de Gloucester Eastgate en el servicio de las 13.44 y seguía hasta Birmingham. En cada ciudad se leía un diario distinto. De aquellos años se conservan en microfilme el Gloucestershire Echo de Cheltenham y el Citizen de Gloucester.'
-  ],'Los tres matrimonios están localizados. La identificación de las novias con Piede, Carmen y Lola es probable y queda por comprobar mediante la filiación. Los trimestres y distritos son los de inscripción.');
+  ],'Diego reconoció a los tres yernos. Los índices permiten identificar a cada pareja y datar su inscripción. El lugar de la ceremonia y las fechas de los viajes siguen sin conocerse.');
   const pistasGB=historiaDe('pistasInglesas');
   for(const [id,ref,archivoGB,fecha,titulo,edicion,info,url,contraste,vol] of [
     ['piede','cheltenham66','cheltenham-matrimonio-1966','Cheltenham · enero a marzo de 1966','Una letra en el nombre de Piedad','FreeBMD · matrimonio · 1966 · primer trimestre · 7B, pág. 799','La transcripción de Stan dice Pifdad R. bajo Martin, con Jones en la columna del cónyuge. La entrada remite a la imagen 1966M1-M-0757, columna derecha, entre Phyllis y Queenie.','https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=234400940:5839&d=bmd_1798428945','paginaJones','https://www.freebmd.org.uk/cgi/search.pl?start=1966&end=1966&sq=1&eq=1&type=Marriages&vol=7B&pgno=799'],
@@ -854,13 +854,15 @@
   };
   pistasGB.mencionesRevisadas={
     0:{Carmen:'carmenRios',Lola:'lolaRios',Piede:'piede','Juan Ríos Martín':'juanRios'},
-    1:{Toni:null,Juan:'juanRios'},
-    2:{Piedad:'piede'},
-    3:{'Piedad Rios Martin':null,José:'hermanoE',Piede:'piede'},
-    5:{'Maria del Carmen Rios':null},
-    7:{'Dolores Rios':null,'Maria De Los Dolores Rios':null},
-    8:{'Piedad Ríos Martín':null},
-    9:{Toni:null,José:'hermanoE','Juan Ríos Martín':'juanRios'}
+    1:{'Alan Jones':'alanJones','Toni Hoyle':'anthonyHoyle','Toni Clutterbuck':'anthonyClutterbuck',Juan:'juanRios'},
+    2:{Alan:'alanJones',Piedad:'piede'},
+    3:{'Alan Dalton Jones':'alanJones','Piedad Rios Martin':'piede',José:'hermanoE',Piede:'piede'},
+    4:{'Maria D. C. Rios Martin':'carmenRios','Anthony R. Hoyle':'anthonyHoyle'},
+    5:{'Maria del Carmen Rios':'carmenRios','Anthony Richard Hoyle':'anthonyHoyle'},
+    6:{'Anthony G. Clutterbuck':'anthonyClutterbuck','Maria de los D. R.':'lolaRios'},
+    7:{'Dolores Rios':'lolaRios','Maria De Los Dolores Rios':'lolaRios','Anthony George Clutterbuck':'anthonyClutterbuck'},
+    8:{'Alan Dalton Jones':null,'Piedad Ríos Martín':null},
+    9:{Toni:null,'Juan Ríos Martín':'juanRios'}
   };
   historiaDe('abastosPaco').mencionesRevisadas={
     2:{'Pedro Sánchez Ojeda':null,'Juan León Martín':null},
@@ -969,25 +971,25 @@
   pistasGB.acceso='grsi66';
   pistasGB.piezas={1:['ull-yernos-2001'],2:['cheltenham-matrimonio-1966'],3:[enlaceCondado[0][5]],4:['cheltenham-matrimonio-1968'],5:[enlaceCondado[1][5]],6:['gloucester-matrimonio-1971'],7:[enlaceCondado[2][5]]};
   pistasGB.tablaDeNombres={
-    posicion:9,titulo:'Alan y los dos Toni de la esquela',columnaFicha:'Posible ficha',cabeceras:[['En Las Palmas · 2001','yernosJuan'],['En el condado · 1966–1971','grsi66']],
+    posicion:9,titulo:'Alan y los dos Toni de la esquela',columnaFicha:'Hermanas',cabeceras:[['En Las Palmas · 2001','yernosJuan'],['En el condado · 1966–1971','grsi66']],
     filas:[['piede','Piede','Alan Jones','Alan Dalton Jones'],['carmenRios','Carmen','Toni Hoyle','Anthony Richard Hoyle'],['lolaRios','Lola','Toni Clutterbuck','Anthony George Clutterbuck']],
-    nota:'Las tres formas de los nombres ingleses coinciden con la relación de hijos políticos de Juan. En la ficha de cada hermana se pueden abrir los registros que apuntan a ella.'
+    nota:'Los nombres de las parejas proceden del registro del condado. Los trimestres corresponden a las inscripciones. En cada ficha están las imágenes de los dos índices.'
   };
   pistasGB.consulta={titulo:'Cómo localizar las tres inscripciones',
     texto:'En Marriage Search busca el apellido del primer contrayente, su nombre y el año. Para 1966 usa Jones, Alan y el apellido Martin de la novia. Para 1968, Hoyle y Anthony. Para 1971, Clutterbuck y Anthony, con Maria en el campo del nombre de la segunda persona. Pulsa Additional Entries para ver las dos formas del nombre de Dolores. En FreeBMD, pulsa Find para consultar la página del trimestre.',
     enlaces:[['grsi66','Registro del condado · Marriage Search'],['paginaJones','Cheltenham · enero a marzo de 1966 · 7B, pág. 799'],['paginaHoyle','Cheltenham · enero a marzo de 1968 · 7B, pág. 919'],['paginaClutterbuck','Gloucester City · abril a junio de 1971 · 7b, pág. 1140'],['piedadAlan19','Piedad y Alan en el índice de Canarias 7'],['partidaGlos','Padres y testigos en la partida'],['certificadoGRO','Cómo leer un certificado inglés']]};
-  ocho.consulta={titulo:'Tres pistas en Gloucestershire',
-    texto:'Piedad, Maria del Carmen y Maria De Los Dolores. A los nombres de las novias se suman los tres apellidos ingleses que recoge la esquela de Juan.',
+  ocho.consulta={titulo:'Tres bodas en Gloucestershire',
+    texto:'Piede y Alan, Carmen y Toni Hoyle, Lola y Toni Clutterbuck. Dos inscripciones en Cheltenham y una en Gloucester.',
     enlaces:[['grsi66','El índice del condado'],['cheltenham66','Cheltenham · 1966'],['cheltenham68','Cheltenham · 1968'],['gloucester71','Gloucester · 1971']]};
-  ocho.parrafos[2]='Cuando Diego piensa en Carmen y Lola, le viene a la memoria un viaje a Inglaterra. En la esquela de su abuelo Juan, al lado de los apellidos Hoyle y Clutterbuck, aparece Alan Jones. Aquel tercer nombre lleva a otra de las hermanas. En un libro de matrimonios de Cheltenham, junto a Alan Dalton Jones, se lee Piedad Rios Martin. Es el nombre de Piede.';
-  ocho.mencionesRevisadas[2]={Carmen:'carmenRios',Lola:'lolaRios',Juan:'juanRios','Piedad Rios Martin':null,Piede:'piede'};
-  P.piede.biografia+=' En el primer trimestre de 1966 se inscribió en Cheltenham un matrimonio de Piedad Rios Martin y Alan Dalton Jones. La esquela de su padre menciona a Alan Jones entre los hijos políticos. Queda por comprobar la filiación de la novia.';
+  ocho.parrafos[2]='En la esquela de su abuelo Juan, Diego reconoció a los maridos de tres de sus tías. Los libros de Cheltenham guardan dos de aquellas bodas, la de Piede con Alan Jones en 1966 y la de Carmen con Toni Hoyle en 1968. En Gloucester, tres años después, se inscribió la de Lola con Toni Clutterbuck.';
+  ocho.mencionesRevisadas[2]={Carmen:'carmenRios',Lola:'lolaRios',Juan:'juanRios','Alan Jones':'alanJones','Toni Hoyle':'anthonyHoyle','Toni Clutterbuck':'anthonyClutterbuck',Piede:'piede'};
+  P.piede.biografia+=' Se casó con Alan Dalton Jones. Su matrimonio se inscribió en Cheltenham en el primer trimestre de 1966. La esquela de su padre nombra a su marido como Alan Jones.';
   P.piede.fuentes.push('distritoChelt','partidaGlos','echoGlos','cheltenhamMay77');
   P.piede.fotos=['cheltenham-lansdown-1961','grsi-piedad-1966-libro-3','cheltenham-matrimonio-1966','cheltenham-promenade-mayo-1977',...P.piede.fotos.filter(k=>!['cheltenham-lansdown-1961','grsi-piedad-1966-libro-3','cheltenham-matrimonio-1966'].includes(k))];
-  P.carmenRios.biografia+=' En el índice de Cheltenham de 1968, una novia llamada Maria del Carmen Rios aparece junto a Anthony Richard Hoyle. El índice nacional añade Martin. En la esquela de Juan Ríos Martín figura Toni Hoyle entre los hijos políticos.';
-  P.lolaRios.biografia+=' En Gloucester hay una inscripción de 1971 con dos formas del nombre de la novia, Dolores Rios Martin y Maria De Los Dolores Rios Martin. En las dos aparece Anthony George Clutterbuck. Años más tarde, entre los hijos políticos de su padre, la esquela menciona a Toni Clutterbuck.';
+  P.carmenRios.biografia+=' Se casó con Anthony Richard Hoyle, el Toni Hoyle de la esquela de Juan Ríos Martín. En el libro 4 de Cheltenham figura como Maria del Carmen Rios. El índice nacional añade Martin y sitúa el matrimonio en el primer trimestre de 1968.';
+  P.lolaRios.biografia+=' Se casó con Anthony George Clutterbuck, el Toni Clutterbuck de la esquela de su padre. En Gloucester, la inscripción del segundo trimestre de 1971 se puede encontrar con los nombres de Dolores y María de los Dolores.';
   indInglaterra.titulo='Piede, Carmen y Lola en Gloucestershire';
-  indInglaterra.texto='En Cheltenham y Gloucester aparecen los nombres de tres novias junto a los apellidos Jones, Hoyle y Clutterbuck. La esquela de Juan reúne a los tres hijos políticos. Quedan por cotejar las filiaciones de las novias.';
+  indInglaterra.texto='Diego reconoció a los tres yernos de Juan. Los índices local y nacional identifican a cada pareja. Las inscripciones sitúan sus bodas entre 1966 y 1971. Faltan los certificados para leer allí los nombres de los padres y de los testigos.';
 
   // Los transportes vienen del horario de 1968. No son trayectos personales.
   const rumbo='carmenRios lolaRios', ruta68='salidasInglaterra';
@@ -1042,11 +1044,11 @@
   relato(margen,'Una boda al margen de un nacimiento','Las Palmas y Gloucestershire · 1966–1971',
     'cheltenham-promenade-mayo-1977',padresRios,'hermanasRios inglaterraRios esquelaJuan00 certificadoGRO usoGrsi cheltenhamMay77',[
       'Una hoja de papel podía hacer el viaje de vuelta. Si una española se casaba en Inglaterra y la boda se inscribía en el consulado, la noticia llegaba al Registro Central. Otro impreso llevaba la referencia al pueblo o la ciudad donde se había inscrito el nacimiento de la novia.',
-      'Piede, Carmen y Lola son tres de las tías de Diego. En los índices ingleses hay tres novias con nombres que recuerdan a los suyos. Una Piedad en Cheltenham en 1966, una Maria del Carmen en el mismo distrito en 1968 y una Dolores en Gloucester en 1971.',
-      'En el libro español de matrimonios hay un renglón que empieza con dos palabras, «hija de». Después vienen dos espacios. Si las novias fueran las tres hermanas, allí esperaríamos leer los nombres de Juan Ríos Martín y Piedad Martín Sosa.',
+      'Piede, Carmen y Lola son tres de las tías de Diego. En los índices ingleses las tres aparecen por su nombre. Piedad en Cheltenham en 1966, Maria del Carmen en el mismo distrito en 1968 y Dolores en Gloucester en 1971.',
+      'En el libro español de matrimonios hay un renglón que empieza con dos palabras, «hija de». Después vienen dos espacios. Si las bodas se inscribieron también en España, allí esperaríamos leer los nombres de Juan Ríos Martín y Piedad Martín Sosa.',
       'Un poco más abajo hay sitio para anotar el tomo y la página del nacimiento. En el otro extremo del viaje, quien recibía el aviso buscaba ese folio y escribía en el margen dónde encontrar el matrimonio. Así se podía ir de un libro al otro sin abrir el índice de los apellidos.',
       'En los consulados, el asiento que abría folio se extendía por duplicado. Un ejemplar quedaba en el registro consular y el otro se enviaba al Central. Falta saber si alguna de las tres bodas llegó a esos libros.',
-      'El certificado inglés de aquellos años ofrece otra forma de reconocer a la familia. En él se anotaban el nombre del padre de la novia y su oficio. En casa, al hablar del padre de Piede, Carmen y Lola, hay dos datos que van juntos. Se llamaba Juan Ríos Martín y era maestro.'
+      'El certificado inglés de aquellos años guarda una pista sobre el abuelo. En él se anotaban el nombre del padre de la novia y su oficio. En casa, al hablar del padre de Piede, Carmen y Lola, hay dos datos que van juntos. Se llamaba Juan Ríos Martín y era maestro.'
     ],'Los tres formularios son modelos oficiales en blanco publicados en 1959. Las inscripciones inglesas se conocen por sus índices.');
   const hm=historiaDe(margen);
   hm.mencionesRevisadas={
@@ -1159,17 +1161,17 @@
     'juan felix pepeO','primerasGalas banda marinita memoriaPlaza',[
       'Al terminar las fiestas de San Nicolás, los dueños de los bares de La Plaza por fin podían cerrar y salir a divertirse. Las papagüevas esperaban en el barranquillo Hondo a que las llevaran al Ayuntamiento. Un grupo de amigos decidió sacarlas otra vez. Tocaba subir la Rama.',
       'En 2004, Francisco Valencia del Pino atribuyó la ocurrencia a Paco Ventura. Calculaba que sería 1950 o 1951. Por la Montañeta y Los Cardones se oyeron el clarinete de Alfonso Rodríguez y los platillos de Ofito. Al oscurecer encendieron teas.',
-      'La conversación empezó en La Rambla. En el recuerdo de Francisco aparecen también Pepe Ojeda y Félix Ojeda. Tres nombres que se repiten en la familia.',
-      'Titi Marina y Titi Carmen eran hermanas de Faustina. Paco Ventura era el marido de la primera y Pepe Ojeda, el de la segunda. Y un tío de Lali se llamaba Félix. ¿Serían los mismos que salieron de fiesta aquella noche?',
+      'Francisco estaba sentado en La Rambla con Miguel Rodríguez Quintana. En la entrevista habla de un bar que llevaban dos cuñados y nombra a Pepe Ojeda. A Panchito Suárez, que hacía de alcalde, le pidieron una figura. Les prestó la que en el pueblo llamaban «El Negro». También se unió un Félix Ojeda.',
+      'Titi Marina y Titi Carmen eran hermanas de Faustina. Sus maridos, Paco Ventura y Pepe Ojeda, eran cuñados. Diego reconoce a los dos en el relato de aquella primera Subida. En casa de Lali también había un tío llamado Félix, aunque todavía no sabemos si era el que salió con ellos.',
       'La Bajada era mucho más antigua. En septiembre de 1907 la banda que había impulsado Juan León Llarena ya salía a la calle con los gigantones. Con el tiempo, el camino desde Los Llanos hasta La Plaza se alargó unos 865 metros hasta el barranquillo Hondo. Allí donde acababa la Bajada empezó la Subida.',
       'Antonio Sosa Suárez recordaba otra salida, la del año en que volvió de Brasil, hacia 1965. Esta vez sonó también su saxofón. Hubo años en que nadie organizó la vuelta. En los ochenta la Subida encontró un sitio fijo al final de las fiestas.',
       'En el taller, Aarón Martín García se inclina sobre la cara del Moro con un pincel en la mano. La foto es de 2022. En la misma página aparecen los trabajos de Juan Antonio Godoy Delgado, que empezó en 1990 con las fiestas de Tasarte.'
-    ],'Las entrevistas con Francisco Valencia del Pino y Antonio Sosa Suárez se hicieron el 26 de julio de 2004. La primera fotografía que se muestra aquí es de hacia 1959.');
+    ],'Francisco Valencia del Pino situó la salida hacia 1950 o 1951. Las entrevistas son del 26 de julio de 2004. La foto de la banda se tomó hacia 1959.');
   const subirH=historiaDe(subir);
   subirH.personas.push('carmen','lali','marina','ventura','faustina');
   subirH.mencionesRevisadas={
-    1:{'Paco Ventura':null,'Francisco Valencia del Pino':null,'Alfonso Rodríguez':null,Ofito:null},
-    2:{'Pepe Ojeda':null,'Félix Ojeda':null,Francisco:null},
+    1:{'Paco Ventura':'ventura','Francisco Valencia del Pino':null,'Alfonso Rodríguez':null,Ofito:null},
+    2:{'Pepe Ojeda':'pepeO','Félix Ojeda':null,'Miguel Rodríguez Quintana':null,'Panchito Suárez':null,Francisco:null},
     3:{'Paco Ventura':'ventura','Pepe Ojeda':'pepeO',Félix:'felix','Titi Marina':'marina','Titi Carmen':'carmen',Lali:'lali',Faustina:'faustina'},
     4:{'Juan León Llarena':'juan'},5:{'Antonio Sosa Suárez':null},
     6:{'Aarón Martín García':null,'Juan Antonio Godoy Delgado':null}};
@@ -1263,12 +1265,9 @@
     inspectorFilologia:'¿Era Juan Antonio, el inspector?',
     elenaDocente:'¿Era la maestra hermana de Faustina?'
   };
-  const hermanasDelIndice={piede:'Piede',carmenRios:'Carmen',lolaRios:'Lola'};
   for(const c of archivo.recortes){
     if(!c.pendiente)continue;
-    const quien=hermanasDelIndice[c.personas[0]];
-    const pregunta=c.historia==='pistasInglesas'&&quien?
-      '¿Es la boda de '+quien+' Ríos Martín?':preguntasDeArchivo[c.historia];
+    const pregunta=preguntasDeArchivo[c.historia];
     if(pregunta)c.pregunta=pregunta;
   }
 
@@ -1443,4 +1442,68 @@
   }
   dosIsletas.ilustraciones=planosIsleta.map(x=>x[0]);
   vincularHistoria('istmo',['callesIsleta']);
+
+  // El testimonio identifica al grupo de yernos. El reparto por parejas
+  // procede de cada asiento, no del orden de los nombres en el periódico.
+  memoria('maridosDeLasRios','Alan Jones y los dos Toni',
+    'Diego reconoce a Alan Jones, Toni Hoyle y Toni Clutterbuck como maridos de sus tías. Los índices de Gloucestershire permiten emparejar los nombres de los seis. La esquela de Juan nombra a los tres yernos sin repartirlos por parejas.');
+  const maridosGB=[
+    ['alanJones','Alan Dalton','Jones','Alan Jones','Piede','bodaPiede','paginaJones','cheltenham-lansdown-1961',
+      'En la esquela de su suegro se lee Alan Jones. En el libro 3 de Cheltenham, el primer apellido de su esposa, Piedad Ríos Martín, quedó en la casilla de los nombres de pila. El apellido de Alan permitió localizar a Piede incluso donde la transcripción del índice nacional la llama Pifdad.'],
+    ['anthonyHoyle','Anthony Richard','Hoyle','Toni Hoyle','Carmen','bodaCarmen','paginaHoyle','cheltenham-promenade-mayo-1977',
+      'En la esquela de su suegro Juan Ríos Martín aparece como Toni Hoyle. En el libro 4 de Cheltenham, junto a María del Carmen Ríos, se leen sus dos nombres, Anthony Richard. En el índice nacional, la R de Richard y la página 919 permiten seguir la misma boda.'],
+    ['anthonyClutterbuck','Anthony George','Clutterbuck','Toni Clutterbuck','Lola','bodaLola','paginaClutterbuck','gloucester-docks-1973',
+      'Al marido de Lola lo llaman Toni Clutterbuck en la esquela de su suegro Juan Ríos Martín. El libro 27B de Gloucester recoge su nombre completo, Anthony George, junto a las dos formas del nombre de su esposa, Dolores y María de los Dolores. Ambas entradas llevan al asiento 47.']
+  ];
+  for(const [i,[novio,nombre,apellido,alias,apelativo,familia,contraste,foto,biografia]] of maridosGB.entries()){
+    const [ref,nacional,novia,anio,lugar,fichero,libro,asiento]=enlaceCondado[i];
+    const registro=archivo.lugares[lugar][0], miniatura=archivo.recortes.find(c=>c.ref===nacional).foto;
+    const refs=['maridosDeLasRios',ref,nacional,contraste,'yernosJuan','esquelaJuan00','usoGrsi',archivo.fotos[foto].ref];
+    if(novio==='alanJones')refs.push('alan66','piedadAlan19');
+    ficha(novio,nombre,apellido,'m',4,'Esposo de '+apelativo,refs.join(' '),biografia,
+      [foto,fichero,miniatura,'ull-yernos-2001'].join(' '),alias);
+    P[novio].enlaces=[[ref,registro+' · Libro '+libro+' · asiento '+asiento],[nacional,'Índice nacional · '+anio],['yernosJuan','Los tres yernos en Canarias 7']];
+    apuntar(novia,'maridosDeLasRios');
+    F[familia]={titulo:apelativo+' y '+alias,padres:[novia,novio],hijos:[],fuente:ref};
+    const h=archivo.hitos.find(e=>e.fuente===ref);
+    h.ids.push(novio);
+    h.otras.push('maridosDeLasRios','yernosJuan');
+    h.certeza='Índices y memoria familiar';
+    for(const d of [...archivo.recortes,...archivo.documentos]){
+      if(![ref,nacional,contraste,'yernosJuan'].includes(d.ref))continue;
+      if(!d.personas.includes(novio))d.personas.push(novio);
+      if(d.fichero){d.pendiente=false;delete d.pregunta}
+    }
+    pistasGB.personas.push(novio);
+    ocho.personas.push(novio);
+  }
+  for(const h of [pistasGB,ocho,historiaDe('margenRios'),juan]){
+    h.fuentes.push('maridosDeLasRios');
+  }
+  for(const id of ['juanRios','piedadM'])apuntar(id,'maridosDeLasRios');
+  Object.assign(P.carmenRios,{apellidos:'Ríos Martín',nombreFamiliar:'María del Carmen',alias:'Carmen · María del Carmen Ríos Martín · tía Carmen'});
+  delete P.carmenRios.propuesta;
+  P.lolaRios.alias+=' · María de los Dolores Ríos Martín';
+  indInglaterra.fuentes.push('maridosDeLasRios');
+  indInglaterra.estado='familiar';
+
+  const aLasNovias=historiaDe('margenRios');
+  Object.assign(aLasNovias.mencionesRevisadas[1],{Piedad:'piede','Maria del Carmen':'carmenRios',Dolores:'lolaRios'});
+  const destacados=[pistasGB,subirH,ocho];
+  archivo.historias.splice(0,archivo.historias.length,...destacados,...archivo.historias.filter(h=>!destacados.includes(h)));
+
+  memoria('dosDeLaSubida','Paco Ventura y Pepe Ojeda en la Subida',
+    'Diego identifica entre los participantes a los maridos de Titi Marina y Titi Carmen. El recuerdo se refiere a la fiesta. El nombre del bar y la identidad de Félix Ojeda quedan por cotejar.');
+  subirH.fuentes.unshift('dosDeLaSubida');
+  for(const id of ['ventura','marina','pepeO','carmen']){
+    apuntar(id,'dosDeLaSubida');
+    apuntar(id,'primerasGalas');
+  }
+  P.ventura.biografia='Paco Ventura era el marido de Titi Marina. Francisco Valencia del Pino lo recordaba como el hombre que propuso sacar otra vez las papagüevas cuando terminaban las fiestas de San Nicolás. Su cuñado Pepe Ojeda también participó en aquella Subida de la Rama.';
+  P.pepeO.biografia+=' Cuando acabaron las fiestas, salió a celebrar la Subida de la Rama con su cuñado Paco Ventura. En una entrevista de 2004, Francisco Valencia del Pino recordó a Pepe como uno de los que llevaban el bar.';
+  P.marina.biografia+=' Paco y su cuñado Pepe Ojeda participaron en la primera Subida de la Rama.';
+  P.carmen.biografia+=' Su marido y el de su hermana Marina, Paco Ventura, salieron juntos en la primera Subida de la Rama.';
+  hito(1950,1951,'La primera Subida de la Rama','Cuando los dueños de los bares pudieron cerrar, Paco Ventura propuso sacar las papagüevas otra vez. Diego reconoce entre quienes participaron a Paco y a su cuñado Pepe Ojeda. Francisco Valencia situaba aquella salida hacia 1950 o 1951.','ventura pepeO','aldea','primerasGalas','rama-plano','Fecha aproximada');
+  Object.assign(archivo.hitos.at(-1),{historia:subir,otras:['dosDeLaSubida','ramaMapa']});
+  ordenarHitos();
 }

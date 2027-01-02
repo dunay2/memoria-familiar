@@ -43,6 +43,7 @@ function portadasPara(id,relatos){
     bibiano:'magisterio-aldea',faustina:'casa-columnas-fachada',paco:'epoca11',ramos:'magisterio-aldea',
     juanRios:'valle-tasarte',piedadM:'oxford-street-1966',juanRioHijo:'oxford-street-1966',
     piede:'cheltenham-lansdown-1961',carmenRios:'cheltenham-lansdown-1961',lolaRios:'gloucester-docks-1973',
+    alanJones:'cheltenham-lansdown-1961',anthonyHoyle:'cheltenham-lansdown-1961',anthonyClutterbuck:'gloucester-docks-1973',
     diego:'istmo',hermanoE:'oxford-street-1966',alberto:'playa04',ana:'banda-1963',nestor:'banda-1963',
     javier:'javier-colegio-1959',juanS:'imperio',marcos:'carnaval-cencerras',
     carmela:'cambulloneros-puerto-luz',padreC:'cambulloneros-puerto-luz',asuncionPR:'calle-juan-rejon',

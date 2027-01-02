@@ -6,14 +6,14 @@ const vistasFamilia={
   auyanet:{base:'auyanet'}, sanchez:{base:'sanchez'}, abuelos:{base:'sanchez'},
   familiaAna:{base:'sanchez',inicial:['rios','hijasDiego','hijaDaniel']},
   rios:{base:'rios'}, hijasDiego:{base:'rios',inicial:['hijasDiego','hijaDaniel']},
-  familiaJose:{base:'riosMartin',inicial:['hijosJuanRios','rios','estela','hijosEstelita']},
-  riosMartin:{base:'riosMartin'}, estela:{base:'estela',inicial:['hijosEstelita']},
+  familiaJose:{base:'riosMartin',inicial:['hijosJuanRios','rios','bodaPiede','bodaCarmen','bodaLola','estela','hijosEstelita']},
+  riosMartin:{base:'riosMartin',inicial:['bodaPiede','bodaCarmen','bodaLola']}, estela:{base:'estela',inicial:['hijosEstelita']},
   navas:{origen:'marilola',inicial:['gustavo']}, juanRosadelia:{origen:'juanS'},
   pedroMarina:{origen:'pedroS'}, gloriaPepe:{origen:'gloriaS'},
   familiaTeresa:{origen:'teresaS',inicial:['yurena','desire']}
 };
 const rutaFicha=Object.fromEntries(Object.entries({
-  riosMartin:['rosarioMS'],
+  riosMartin:['rosarioMS','alanJones','anthonyHoyle','anthonyClutterbuck'],
   familiaJose:['montseRios','felixRios','lydiaRios','teresitaRios','joseJorgeRios','manuelHijoJuan','jonayRios','bioco'],
   hijasDiego:['lauraRios','daniel','anaHija','juliaHija','raquel'],
   navas:['navas','franciscoNavas','gustavo','marisa','aliciaNavas','carlosNavas'],
@@ -23,6 +23,7 @@ const rutaFicha=Object.fromEntries(Object.entries({
   estela:['albertoEstelita','aliciaEstelita']
 }).flatMap(([rama,ids])=>ids.map(id=>[id,rama])));
 const despliegues={
+  piede:{clave:'bodaPiede'}, carmenRios:{clave:'bodaCarmen'}, lolaRios:{clave:'bodaLola'},
   juanRioHijo:{clave:'hijosJuanRios'}, marilola:{clave:'navas'}, juanS:{clave:'juanRosadelia'}, pedroS:{clave:'pedroMarina'},
   anaMari:{clave:'rios'}, hermanoE:{clave:'rios',izquierda:true}, gloriaS:{clave:'gloriaPepe'},
   teresaS:{clave:'familiaTeresa'}, gustavo:{clave:'gustavo',familia:'hijosGustavo',union:'matrimonioGustavo'},
@@ -354,6 +355,13 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       if(!destinos.has(forma))destinos.set(forma,null);
     if(propia==='daniel')locales({'María Dolores':'doloresO'});
     if(propia==='piedadM')locales({Juan:'juanRios','Juan Antonio':'juanRioHijo'});
+    if(refs.includes('maridosDeLasRios')){
+      locales({'Alan Jones':'alanJones','Alan Dalton Jones':'alanJones','Toni Hoyle':'anthonyHoyle',
+        'Anthony Richard Hoyle':'anthonyHoyle','Toni Clutterbuck':'anthonyClutterbuck','Anthony George Clutterbuck':'anthonyClutterbuck'});
+      if(propia==='alanJones')locales({'Piedad Ríos Martín':'piede',Piede:'piede'});
+      if(propia==='anthonyHoyle')locales({'María del Carmen Ríos':'carmenRios'});
+      if(propia==='anthonyClutterbuck')locales({Lola:'lolaRios',Dolores:'lolaRios','María de los Dolores':'lolaRios'});
+    }
     if(propia==='lolaRios')locales({'Juan Antonio':'juanRioHijo'});
     if(propia==='juanRios'&&texto.includes('José, Piedad, Carmen'))
       locales({'Piedad Martín Sosa':'piedadM',Piedad:'piede'});
@@ -382,7 +390,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         if(/(?:aquel |maestros llamados |maestro de San Mateo llamado |grupo de |un |el expediente de )$/iu.test(antes))id=null;
         else if(/(?:tío |su hijo mayor también se llamaba )$/iu.test(antes))id='juanRioHijo';
         else if(despues.startsWith(', viudo de Piedad Martín Sosa')||despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
-          /(?:maestro |padre de José, |su abuelo,? |su abuelo paterno,? |El abuelo de Diego, )$/u.test(antes)||
+          /(?:maestro |padre de José, |su abuelo,? |su abuelo paterno,? |El abuelo de Diego, |su suegro )$/u.test(antes)||
+          (propia==='carmenRios'&&antes.endsWith('la esquela de '))||
           (refs.includes('cheltenham68')&&antes.endsWith('la novia esperaríamos encontrar a ')))id='juanRios';
         else id=null;
       }
@@ -602,7 +611,12 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     // Una sola generación ancha. Al entrar desde una ficha en móvil,
     // mantener a sus padres en la ventana sin partir a los hermanos en filas.
     const indice=base==='auyanet'&&compacto?f.hijos.indexOf(seleccionado):-1;
-    const x=(indice<0?(anchura(lista)-1)/2:Math.min(lista.length-2,Math.max(1,indice)))*paso;
+    let x=(indice<0?(anchura(lista)-1)/2:Math.min(lista.length-2,Math.max(1,indice)))*paso;
+    if(base==='riosMartin'&&compacto){
+      // Abrir una pareja en el móvil con los dos padres encima, en el mismo nivel de siempre.
+      const i=lista.findIndex(n=>n.grupos.some(k=>k.par===seleccionado||k.par&&n.id===seleccionado));
+      if(i>=0)x=(anchura(lista.slice(0,i))+lista[i].pivote+lista[i].grupos[0].lado/2)*paso;
+    }
     if(rama==='rios'){
       pareja(...familias.sanchez.padres,x-paso,-fila);
       pareja(...familias.riosMartin.padres,x+paso,-fila);
