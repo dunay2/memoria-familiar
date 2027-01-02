@@ -492,3 +492,8 @@ body {
 @container relato (max-width:540px){
   .historias .narration .sidephoto.integrada{width:min(80%,275px);margin:24px auto}
 }
+.historias figcaption .ver-pagina,.credits .ver-pagina{display:flex;width:fit-content;margin-top:8px;white-space:normal;text-align:left;line-height:1.35}
+.historias figcaption .ver-pagina + br{display:none}
+.historias .opening .storypic:has([src$="elena-laguna-1923.png"]){aspect-ratio:176/118}
+.historias .sidephoto .storypic:has([src$="espinos-barrio-1936.png"]){aspect-ratio:174/55}
+.historias .sidephoto .storypic:has([src$="elena-cambalud-1936.png"]){aspect-ratio:169/78}

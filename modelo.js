@@ -136,7 +136,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     bibiano:['Bibiano','Papá Juan'],faustina:['Faustina','Mamá Faustina'],
     marcos:['Marcos Sánchez Ojeda','Pepito Sánchez','Pepe Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
     juan:['cura León'],magdalena:['María Magdalena'],carmen:['Titi Carmen'],
-    hector:['Héctor Cubaldo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
+    hector:['Héctor Cubaldo'],ana:['Ana María Barrionuevo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
     piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],raquel:['Raquel'],daniel:['Daniel'],
     padreLeon:['Miguelito León','Miguelito'],nestor:['Néstor León','Néstor'],rayko:['Rayko','Raico'],
     hermanaRayko:['Ithaysa'],isabel:['Isa'],cristinaIsa:['Cris','Cristina'],chari:['Chari'],daniIsa:['Dani'],
@@ -145,6 +145,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
+    elenaLaguna:['tribunal de La Laguna'],elenaFirgas:['Cabalud-Firgas'],elenaFebrero:['Calatayud-Firgas'],
+    elenaSep36:['Cambalud al lado','En Firgas'],elenaEscalafon:['10.116'],elenaAscenso:['5.137'],
+    decretoMaestros36:['segundo artículo del decreto'],espinosBarrio36:['página 2054','Gaceta de septiembre de 1936'],
     arona23:['centro cultural de El Fraile','Santa Brígida'],arona10:['plantilla del Patronato de Cultura'],
     arona13:['Feria del Libro de Arona'],raquel05:['primer premio'],raquel07:['Canarias en la Onda'],
     premioRaquel:['Colegio de Médicos de Las Palmas'],r8bits:['8BITS'],raquel26:['Al volante tasa cero'],
@@ -226,6 +229,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     if(propia==='lorenza')destinos.set('Carlos','carlos');
     if(propia==='elena')destinos.set('Marina','marina').set('María del Carmen','carmen').set('Francisco','paco');
+    if(refs.includes('elenaMemoria')&&/una Elena Ramos|escalafón|número 5.137|con el mismo nombre|un ascenso/i.test(texto))
+      destinos.set('Elena Ramos León',null);
     if(propia==='bebito')destinos.set('José Antonio','hector').set('María','maruca');
     if(propia==='hector')destinos.set('José Antonio','cronista');
     if(propia==='faustina')destinos.set('Ana María','anaMari').set('Gloria','gloriaS').set('Teresa','teresaS').set('Antonio','antonioR');
@@ -281,7 +286,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(texto.includes('hijos de Félix, el dueño'))destinos.set('Néstor León',null);
     // Las formas largas tienen prioridad sobre cualquier nombre corto.
     for(const forma of ['María del Carmen Castillo Jiménez','Carmen Macías Martín','Carmen Macías','Carmen Chinea Negrín',
-      'Gloria Esther Sánchez Ramos','José Antonio Cubaldo','Pedro Sánchez Rodríguez','Juan Alamo Sosa','Juan Álamo Sosa'])
+      'Gloria Esther Sánchez Ramos','José Antonio Cubaldo','Pedro Sánchez González','dos Pedro Sánchez',
+      'Juan Alamo Sosa','Juan Álamo Sosa'])
       if(!destinos.has(forma))destinos.set(forma,null);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){

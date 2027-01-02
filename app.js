@@ -732,6 +732,11 @@ function citation(key) {
   const [title,origin,description,url]=refs[key];
   return `<article class="source"><small>${origin}</small><h3>${url?externo(url,title):title}</h3>${imagenesDeFuente(key)}<p>${description}</p></article>`;
 }
+function paginaGuardada(id,entera=false){
+  if(!archivo.recortes.some(c=>c.fichero===id&&c.completa))return '';
+  return `<button class="inline ver-pagina" data-recorte="${id}" ${entera?'':'data-entera'}>
+    ${icon(entera?'left':'book',16)}${entera?'Volver al recorte':'Ver la página completa'}</button>`;
+}
 function recorte({fichero,ref,pie,pendiente}){
   const [,origen,,url]=refs[ref];
   const src=new URL('documentos/'+fichero+'.png',carpetaWeb);
@@ -741,7 +746,7 @@ function recorte({fichero,ref,pie,pendiente}){
       <span class="corner">${icon('expand',16)}</span>
     </button>
     <figcaption>${pendiente?'<strong>Identificación pendiente</strong>':''}${pie}
-      ${externo(url,origen)}
+      ${paginaGuardada(fichero)} ${externo(url,origen)}
     </figcaption>
   </figure>`;
 }
@@ -753,7 +758,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -984,18 +989,19 @@ function fuentesAnteriores(){
     </button>
     <button class="inline" data-story="antesRamos">${icon('book',17)}Leer la investigación ${icon('right',16)}</button>`);
 }
-function abrirRecorte(fichero){
+function abrirRecorte(fichero,entera=false){
   const desdeAnterior=$dialog.open&&$dialog.classList.contains('anteriores');
   const c=archivo.recortes.find(x=>x.fichero===fichero);
   if(!c)return;
   const [titulo,origen,,url]=refs[c.ref];
-  const src=new URL('documentos/'+c.fichero+'.png',carpetaWeb);
+  const src=new URL('documentos/'+(entera&&c.completa?c.completa:c.fichero)+'.png',carpetaWeb);
   const relato=stories.find(r=>r.id===(c.historia||archivo.documentos.find(d=>d.ref===c.ref)?.historia));
   openDialog('visor-recorte',`<div class="modalhead"><h2 id="modal-heading">${titulo}</h2>${closeButton}</div>
     <div class="lienzo-recorte" tabindex="0" aria-label="Recorte de ${origen}">
       <button data-tamano-recorte aria-pressed="false" aria-label="Cambiar tamaño del recorte"><img src="${src}" alt="${c.pie}"></button>
     </div>
     <div class="credits">${c.pendiente?'<strong>Identificación pendiente</strong>':''}<p>${c.pie}</p>
+      ${paginaGuardada(c.fichero,entera)}
       <p class="creditline">${externo(url,origen)}</p>
       ${desdeAnterior?`<button class="inline" data-generacion>${icon('left',16)} Volver a la generación anterior</button>`:relato?`<button class="inline" data-story="${relato.id}">${icon('book',16)} ${relato.titulo}</button>`:''}
       <div class="tags">${c.personas.map(id=>`<button data-person="${id}">${g.etiqueta(id)}</button>`).join('')}</div>
@@ -1016,7 +1022,7 @@ function showPhoto(id){
     </div><div class="credits">
     <small>${ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     <p>${ph.texto}</p>
-    ${ph.tipo==='Recorte'?`<button class="inline" data-recorte="${id}">${icon('expand',16)} Leer el recorte a mayor tamaño</button>`:''}
+    ${ph.tipo==='Recorte'?`<button class="inline" data-recorte="${id}">${icon('expand',16)} Leer el recorte a mayor tamaño</button>${paginaGuardada(id)}`:''}
     <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(paginaFuente,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>
     ${(ph.otrasFuentes||[]).map(ref=>`<p class="creditline">También en ${externo(refs[ref][3],refs[ref][1])}</p>`).join('')}
     ${ph.historia?`<button class="inline" data-story="${ph.historia}">${stories.find(r=>r.id===ph.historia).titulo} →</button>`:''}
@@ -1277,7 +1283,7 @@ document.addEventListener('click',e=>{
     if(e.detail===0)$('#sheet [aria-pressed=true][data-pic]')?.focus({preventScroll:true});
     return;
   }
-  if(d.recorte)return abrirRecorte(d.recorte);
+  if(d.recorte)return abrirRecorte(d.recorte,'entera' in d);
   if('tamanoRecorte' in d){
     b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));
     return;
@@ -1406,7 +1412,7 @@ function renderStories(){
     ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
   const figure=p=>`<figure><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
-    <figcaption>${p.titulo} · ${p.fecha}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
+    <figcaption>${p.titulo} · ${p.fecha}${paginaGuardada(p.id)}${p.ref?`<br><span class="credito-foto">${p.autor} · ${externo(p.paginaPdf?p.url.replace(/#page=\d+$/,'#page='+p.paginaPdf):p.url,p.pagina)}</span>`:''}</figcaption></figure>`;
   const narrar=texto=>conEnlaces(texto,r.personas,r.fuentes);
   const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto)));
   const portada=r.id==='elLasso'?muestras.shift():null;

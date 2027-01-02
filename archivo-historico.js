@@ -61,8 +61,7 @@
 
   documento('elenaGaceta','faustina','elena','registro','Las Palmas · 1932','Una maestra llamada Elena Ramos León','Gaceta de Madrid · 16 de agosto de 1932 · pág. 1245','En Las Palmas, Elena Ramos León es la tercera en la lista de once maestras. Falta un dato familiar para identificarla con la hermana de Faustina.','https://www.boe.es/gazeta/dias/1932/08/16/pdfs/GMD-1932-229.pdf#page=29');
   documento('elenaPlantilla','faustina','elena','registro','Las Palmas · 1942','Elena Ramos León en las plantillas del magisterio','BOE · 15 de julio de 1942 · pág. 5154 · n.º 10.116','La sexta categoría de maestras del Magisterio Nacional Primario incluye ese nombre en Las Palmas. La lista no indica la filiación.','https://www.boe.es/gazeta/dias/1942/07/15/pdfs/BOE-1942-196.pdf#page=10');
-  P.elena.biografia+=' En la Gaceta de 1932 figura una maestra de Las Palmas llamada Elena Ramos León. El nombre vuelve a aparecer en el BOE de 1942. En ambos casos queda por comprobar si se trata de la hermana de Faustina.';
-  historiaDe('faustina').parrafos.push('Otra pista concierne a Elena, hermana de Faustina. Una maestra de Las Palmas con sus mismos nombres y apellidos figura en la Gaceta de 1932 y en el BOE de 1942. Ninguna de las listas dice quiénes eran sus padres.');
+  historiaDe('faustina').parrafos.push('También Elena, la hermana de Faustina, fue maestra. En casa se habla de Lanzarote o Fuerteventura. En las listas de Las Palmas, una maestra con el mismo nombre y los dos apellidos aparece destinada a Firgas en 1933.');
 
   documento('tesisNestor','pianos','nestor','registro','Gran Canaria · 2003','La tesis doctoral de Néstor José León Ojeda','Universidad de Murcia · ficha de tesis · 10 de julio de 2003','Néstor estudió la relación entre literatura y música en las canciones de Silvio Rodríguez dentro de la Nueva Trova cubana. La ficha incluye el resumen de la investigación.','https://portalinvestigacion.um.es/documentos/6393e034a88bbe44501dadea');
   documento('tesisUlpgc','pianos','nestor','registro','ULPGC · 2003','El doctorado en la memoria de la ULPGC','Universidad de Las Palmas de Gran Canaria · Memoria de investigación 2003 · tesis doctorales','La universidad incluye el trabajo de N. León Ojeda sobre la obra de Silvio Rodríguez entre las tesis del año.','https://www.ulpgc.es/sites/default/files/ArchivosULPGC/vinvestigacion/Archivos%20grupo%20Vicerrectorado%20de%20Investigacion%20Desarrollo%20e%20Innovacion/memoria_investigacion_2003.pdf#page=196');
@@ -482,7 +481,7 @@
   documento('orden55','juanRios','juanRios','registro','10 de octubre de 1955','Las convocatorias de los maestros volantes','BOE n.º 283 · pág. 6127','Las órdenes de noviembre de 1954 y enero de 1955 que se citan aquí vuelven a aparecer en los listados de 1958.','https://www.boe.es/gazeta/dias/1955/10/10/pdfs/BOE-1955-283.pdf#page=7');
   documento('juanMar58','juanRios','juanRios','registro','8 de marzo de 1958','Cuatro nombres en la promoción de Las Palmas','BOE n.º 58 · págs. 2157–2158','La orden de 17 de febrero relaciona a los maestros volantes de la promoción de 1954. Los mismos cuatro aspirantes aparecen en el grupo de hijos o huérfanos del Magisterio en 1955. Es un indicio para distinguir expedientes.','https://www.boe.es/gazeta/dias/1958/03/08/pdfs/BOE-1958-58.pdf#page=22');
   documento('hoja64','juanRios','juanRios','registro','6 de enero de 1964','La hoja de servicios del aspirante','BOE · pág. 234 · apartado tercero','La convocatoria de las escuelas anejas exigía presentar la hoja de servicios certificada en la delegación provincial. Se conserva aquí la convocatoria, no la hoja personal.','https://www.boe.es/boe/dias/1964/01/06/pdfs/A00234-00235.pdf#page=1');
-  documento('actasNormal','juanRios','juanRios','registro','Archivo de la ULPGC','Actas de toma de posesión y cese','Escuela Normal de Maestros de Las Palmas · EN-2-2.2','Inventario de la serie de actas de 1880 a 1989. Es una vía de consulta para investigar la escuela aneja, sin identificación individual en el catálogo.','https://archivo.ulpgc.es/index.php/en-2-2');
+  documento('actasNormal','juanRios','juanRios','registro','Archivo de la ULPGC','Actas de toma de posesión y cese','Escuela Normal de Maestros de Las Palmas · EN-2-2.2','La descripción de Recursos Humanos acota las actas de posesión y cese a 1915–1964. El nombramiento para la Aneja en 1965 queda fuera de ese tramo.','https://archivo.ulpgc.es/index.php/en-2-2');
 
   documento('posesion46','juanRios','juanRios','registro','1 de octubre de 1946','¿Había que mudarse a Asturias?','BOE n.º 274 · pág. 7378 · apartados 7.º y 8.º','La orden fija el plazo de posesión y contempla que, bajo ciertas condiciones, un maestro siga en la escuela que ya atendía provisionalmente.','https://www.boe.es/gazeta/dias/1946/10/01/pdfs/BOE-1946-274.pdf#page=10');
   documento('tasarte35','juanRios','juanRios','registro','San Nicolás · 1935','Dos vacantes distintas en San Nicolás','Gaceta de Madrid · 11 de mayo de 1935 · pág. 1268','En las listas de escuelas mixtas, Tasarte aparece en el número 34 para maestros. En el 65 para maestras, la Gaceta imprime Tasartica.','https://www.boe.es/gazeta/dias/1935/05/11/pdfs/GMD-1935-131.pdf#page=28');
@@ -501,7 +500,7 @@
     {estado:'documentado',titulo:'Dos maestras para una plaza',texto:'La propuesta de marzo de 1955 cambió en julio. En 1959, el BOE volvió a identificar a Carmen Chinea Negrín en la misma escuela de Tasartico.',fuentes:['tasartico55','tasarticoJul55','tasartico59']},
     {estado:'documentado',titulo:'El maestro n.º 986',texto:'La procedencia y el número unen las listas de junio, septiembre y octubre de 1946. Sobrefoz sustituyó a Pelúgano. El expediente no nombra a Piedad.',fuentes:['juanMayo46','juan1946','juanSep46','juanOct46','posesion46','escuelaPonga']},
     {estado:'probable',titulo:'El grupo de maestros volantes',texto:'Cuatro nombres y las convocatorias enlazan las listas de 1955 y 1958. El año de nacimiento descarta que sea el maestro n.º 986. No conocemos el nombre de sus padres.',fuentes:['orden55','juan55','juanMar58','juanVolante','juanAscenso','juanEscalafon59']},
-    {estado:'pendiente',titulo:'Garachico y San Mateo',texto:'La coincidencia del nombre no basta para reunir estos destinos. La hoja de servicios y el acta de posesión permitirían cotejarlos.',fuentes:['juanGarachico','hoja64','juan1964','juanSanMateo','actasNormal']}
+    {estado:'pendiente',titulo:'Garachico y San Mateo',texto:'La convocatoria de la Aneja exigía una hoja de servicios. El inventario de actas de la Escuela Normal termina en 1964, un año antes del nombramiento. La serie de expedientes de personal sí abarca 1965.',fuentes:['juanGarachico','hoja64','juan1964','juanSanMateo','actasNormal','inventarioNormal','expedientesNormal']}
   ];
   hito(1950,0,'Las escuelas de Tasarte y Tasartico','La misma orden propone desdoblar la escuela de Tasarte y suprimir la de Tasartico. Diego recuerda uno de los dos lugares como posible destino de su abuelo paterno.','juanRios','aldea','tasarte50','valle-tasarte','Historia local · destino sin confirmar');
   Object.assign(archivo.hitos.at(-1),{historia:'juanRios',otras:['tasarte35','tasarte78']});
@@ -1416,6 +1415,118 @@
   recorteDeArchivo('jose-ingreso-1974','ingresoJose','jose','hermanoE','La orden de diciembre de 1974 fija el ingreso y explica el destino provisional de los maestros que ya ejercían como interinos.');
   recorteDeArchivo('jose-lista-1975','listaEGB75','jose','hermanoE','La orden de 1975 eleva a definitiva la lista de la promoción y remite al boletín del Ministerio del 24 y el 31 de marzo.');
   historiaDe('jose').parrafos.push('El nombramiento de José lleva fecha del 23 de diciembre de 1974, aunque el boletín llegó en enero. No todos los maestros de aquella lista tuvieron que hacer las maletas al aprobar. La orden permitía que algunos siguieran en el aula que ya atendían como interinos. De ahí que la fecha de ingreso, por sí sola, no diga cuándo empezó José a enseñar.');
+
+  // La profesión de Elena está confirmada por la familia. Los destinos
+  // que figuran en los boletines pertenecen a la investigación de homónimos.
+  archivo.fuentes.elenaMemoria=['La maestra de la familia Ramos León','Testimonio de Diego Javier Ríos Sánchez',
+    'Diego confirma que su tía abuela Elena era maestra. Le suena que pudo enseñar en Lanzarote o Fuerteventura, sin recordar la escuela.'];
+  P.elena.fuentes.push('elenaMemoria');
+  P.elena.fecha='1896 (?) · maestra';
+  P.elena.profesion='Maestra';
+  P.elena.alias='Tía abuela Elena · maestra';
+  P.elena.biografia='Elena Ramos León era hermana de Faustina e hija de Francisco Ramos Díaz y María Magdalena León Llarena. Fue maestra, como su padre. Diego recuerda que pudo enseñar en Lanzarote o en Fuerteventura. En las listas de la Gaceta se puede seguir a una maestra de su nombre hasta una escuela mixta de Firgas. Ninguna de las listas nombra a sus padres.';
+  const faus=historiaDe('faustina');
+  faus.fuentes.push('elenaMemoria');
+  faus.relacionados=[...new Set(['elenaDocente',...(faus.relacionados||[])])];
+  relato('elenaDocente','La maestra y las tres grafías de Cambalud','La Laguna y Firgas · 1923–1959',
+    'elena-laguna-1923 elena-cambalud-1936','elena faustina ramos magdalena',
+    'elenaMemoria elenaGaceta elenaPlantilla registro',
+    [
+      'Elena Ramos León, hermana de Faustina, siguió los pasos de su padre, el maestro Francisco Ramos Díaz. A Diego le suena que su tía abuela dio clase en Lanzarote o en Fuerteventura. Siguiendo su nombre en los papeles del magisterio aparece otra pista, esta vez en el norte de Gran Canaria.',
+      'En agosto de 1923, entre las aspirantes a maestra que presentaron la documentación ante el tribunal de La Laguna, la sexta se llamaba Elena Ramos León. Nueve años después ese nombre se lee en dos listas de once maestras de Las Palmas. En la de agosto ocupa el tercer lugar y en la de octubre, el segundo.',
+      'En febrero de 1933, la Gaceta le asigna a una Elena Ramos León una escuela mixta en «Calatayud-Firgas». En junio el pueblo se llama «Cabalud-Firgas». Hay una manera de saber que estamos leyendo la misma línea. En las dos listas, a la maestra le corresponde el número 53 y se le reconocen cinco años, diez meses y diez días de servicios interinos.',
+      'La tercera grafía estaba ya impresa en noviembre de 1932. Al reorganizar las escuelas de Firgas, la Gaceta escribió «Cambalud». Y en septiembre de 1936, al enumerar a los docentes de las islas, volvió a escribir Cambalud al lado del nombre de Elena Ramos. Esta vez omitió el segundo apellido.',
+      'En otras dos páginas, la pista es un número. En abril de 1936, al resolver una reclamación sobre la posición de las maestras en el escalafón, se lee Elena Ramos León, 10.116. Pasaron seis años y ese mismo nombre, con el mismo número, volvió a figurar en Las Palmas.',
+      'Un ascenso de 1958 publicado en febrero de 1959 recoge de nuevo los dos apellidos, pero con el número 5.137. Para unir la historia de la maestra de los boletines con la hermana de Faustina, el dato que buscamos es el nombre de alguno de sus padres.'
+    ]);
+  const historiaElena=historiaDe('elenaDocente');
+  historiaElena.relacionados=['septiembre36','faustina','servicios'];
+  historiaElena.acceso='elenaFirgas';
+  const documentosElena=[
+    ['elenaLaguna','elena-laguna-1923','La Laguna · 1923','La aspirante número seis','Gaceta de Madrid · 26 de agosto de 1923 · págs. 845–846',
+      'Elena Ramos León figura con el expediente completo ante el tribunal de La Laguna. Es una lista de aspirantes y no acredita que diera clase en Tenerife.','https://www.boe.es/gazeta/dias/1923/08/26/pdfs/GMD-1923-238.pdf#page=6'],
+    ['elenaVacante','elena-vacante-1931','Firgas · 1931','Una escuela mixta en Cabalud','Gaceta de Madrid · 5 de septiembre de 1931 · pág. 1672',
+      'El anuncio de plazas para maestras sitúa una escuela mixta en Cabalud-Firgas, población de 153 habitantes. No se nombra a la titular.','https://www.boe.es/gazeta/dias/1931/09/05/pdfs/GMD-1931-248.pdf#page=24'],
+    ['elenaOctubre','elena-octubre-1932','Las Palmas · 1932','Once plazas para maestras','Gaceta de Madrid · 18 de octubre de 1932 · pág. 412',
+      'Bajo el epígrafe de Las Palmas se lee el nombre de Elena Ramos León en segunda posición. En agosto aparecía en la tercera.','https://www.boe.es/gazeta/dias/1932/10/18/pdfs/GMD-1932-292.pdf#page=20'],
+    ['escuelaCambalud','elena-cambalud-1932','Firgas · 1932','El topónimo Cambalud','Gaceta de Madrid · 20 de noviembre de 1932 · pág. 1264 · fila 51',
+      'Al crear una plaza de niños, la tabla indica el paso de la escuela mixta a escuela de niñas. El listado de destinos de 1933 aún dice mixta.','https://www.boe.es/gazeta/dias/1932/11/20/pdfs/GMD-1932-325.pdf#page=21'],
+    ['elenaFebrero','elena-destino-1933','Firgas · febrero de 1933','Primera grafía del destino de la maestra','Gaceta de Madrid · 26 de febrero de 1933 · anexo, pág. 561',
+      'En la fila 53, junto al nombre de Elena Ramos León, se lee «Calatayud-Firgas». La columna de servicios acredita cinco años, diez meses y diez días.','https://www.boe.es/gazeta/dias/1933/02/26/pdfs/C00553-00576.pdf#page=9'],
+    ['elenaFirgas','elena-firgas-1933','Firgas · junio de 1933','El nombramiento definitivo en Firgas','Gaceta de Madrid · 4 de junio de 1933 · anexo, pág. 127',
+      'Elena Ramos León conserva el puesto 53 y el tiempo de servicios de febrero. En la columna de destinos se lee «Cabalud-Firgas».','https://www.boe.es/gazeta/dias/1933/06/04/pdfs/C00105-00144.pdf#page=23'],
+    ['elenaServicios','elena-servicios-1934','Madrid · 1934','Las hojas de servicios de la promoción','Gaceta de Madrid · 24 de junio de 1934 · pág. 1942',
+      'La petición de hojas de servicios incluye a Elena Ramos León entre las maestras con nombramiento definitivo publicado en junio de 1933. El recorte muestra la relación, no la hoja personal.','https://www.boe.es/gazeta/dias/1934/06/24/pdfs/GMD-1934-175.pdf#page=22'],
+    ['elenaEscalafon','elena-escalafon-1936','Madrid · abril de 1936','El número 10.116 en el escalafón','Gaceta de Madrid · 11 de abril de 1936 · pág. 339 · apartado quinto, punto 8',
+      'La resolución desestima una reclamación sobre la posición en el escalafón. El mismo número y nombre se leen en la plantilla de 1942.','https://www.boe.es/gazeta/dias/1936/04/11/pdfs/GMD-1936-102.pdf#page=19'],
+    ['elenaSep36','elena-cambalud-1936','Cambalud · septiembre de 1936','Elena Ramos en la escuela de Cambalud','Gaceta de Madrid · 29 de septiembre de 1936 · pág. 2052',
+      'En Firgas, entre las entradas del Cerrillo y de Barranco de la Montaña, se lee Elena Ramos. La relación ofrece un único apellido.','https://www.boe.es/gazeta/dias/1936/09/29/pdfs/GMD-1936-273.pdf#page=12'],
+    ['elenaAscenso','elena-ascenso-1958','Las Palmas · octubre de 1958','Un ascenso en Las Palmas','BOE · 23 de febrero de 1959 · pág. 3118',
+      'Entre las resultas del 12 de octubre de 1958, Elena Ramos León figura con el número 5.137. Falta un documento que enlace este número con el 10.116.','https://www.boe.es/gazeta/dias/1959/02/23/pdfs/BOE-1959-46.pdf#page=19']
+  ];
+  for(const [ref,fichero,lugar,titulo,origen,nota,url] of documentosElena){
+    documento(ref,'elenaDocente','elena','registro',lugar,titulo,origen,nota,url);
+    const c=recorteDeArchivo(fichero,ref,'elenaDocente','elena',nota,!['elenaVacante','escuelaCambalud'].includes(ref));
+    if(ref==='elenaLaguna')recorteEnAlbum(c,'elenaDocente',titulo,'26 ago 1923','Pág. 846 · tribunal de La Laguna',['elena']);
+    if(ref==='elenaSep36'){
+      c.completa='gaceta-1936-2052';
+      recorteEnAlbum(c,'elenaDocente',titulo,'29 sep 1936','Pág. 2052 · columna central');
+    }
+  }
+  archivo.recortes.find(c=>c.ref==='elenaGaceta').pie='Una maestra llamada Elena Ramos León ocupa el tercer puesto en la relación de Las Palmas. La lista no menciona a sus padres.';
+  for(const ref of ['elenaGaceta','elenaPlantilla'])archivo.recortes.find(c=>c.ref===ref).historia='elenaDocente';
+  documento('elenaTebeto','elenaDocente','elena','registro','Gran Canaria · septiembre de 1936','Elena Ramos en el estudio del magisterio canario','Olegario Negrín Fajardo · Tebeto 20 · 2012 · pág. 137, n.º 148',
+    'La entrada de Firgas reproduce los datos de la Gaceta de 1936. Es otra edición de la misma relación, sin una segunda identificación independiente.',
+    'https://oai.e-spacio.uned.es/server/api/core/bitstreams/0493bbe3-543d-4bae-b741-ba418c85de02/content#page=13');
+  documento('normalPracticas','elenaDocente','elena','registro','Archivo de la ULPGC','Las memorias de prácticas de la Escuela Normal','Archivo de la ULPGC · EN-3-3.8',
+    'La serie de memorias y calificaciones describe 17 libros y seis cajas. La ficha de catálogo no individualiza a Elena ni establece dónde estudió.','https://atom.ulpgc.es/index.php/practicas-memorias-y-calificaciones-2');
+  historiaElena.consulta={titulo:'Lanzarote o Fuerteventura',texto:'El recuerdo familiar conserva dos islas posibles. El nombramiento de Firgas abre otra etapa que cotejar. Las hojas de servicios reunirían los destinos y las fechas de una misma maestra.',enlaces:[['elenaServicios','Petición de hojas de servicios de 1934'],['normalPracticas','Memorias de prácticas en la ULPGC']]};
+
+  relato('septiembre36','Juntos en la foto y en la Gaceta','Los Espinos, El Barrio y Cambalud · septiembre de 1936',
+    'magisterio-aldea espinos-barrio-1936','bibiano ramos elena faustina','fotoMaestros negrin negrinDepura elenaSep36 elenaTebeto',
+    [
+      'El hombre del sombrero es Francisco Ramos Díaz, el padre de Faustina. A su lado, en el extremo derecho de la fotografía, está Bibiano Sánchez Ojeda, a quien en casa llamaban Papá Juan. Así los reconoce Diego. También en los papeles de las escuelas aparecen uno junto al otro.',
+      'En la página 2054 de la Gaceta del 29 de septiembre de 1936 hay que buscar la primera columna. En Los Espinos, la escuela de niñas lleva el nombre de Sara Díaz y la de niños, el de Bibiano Sánchez. Justo debajo, en El Barrio, se leen los nombres de Francisco Ramos y Josefa Sosa. Los cuatro figuran también en el pie de la fotografía de los maestros.',
+      'Dos páginas antes aparece Firgas. Junto al nombre de Cambalud se lee Elena Ramos. En los nombramientos de 1933, la maestra destinada allí figura con los dos apellidos, Elena Ramos León. Es el nombre de la hermana de Faustina.',
+      'La lista se imprimió al comienzo de la Guerra Civil. El 27 de septiembre, el Gobierno de la República había dispuesto la separación colectiva de los maestros nacionales destinados en Canarias. En el segundo artículo del decreto, firmado por Manuel Azaña y Jesús Hernández Tomás, se preveía revisar cada caso si el Gobierno recuperaba el control de las islas.',
+      'Por eso conviene leer la primera página del decreto junto con los nombres de las escuelas. El texto se refiere a todo el grupo y no contiene un juicio individual sobre ninguno de aquellos cuatro maestros. La depuración de Bibiano por las autoridades franquistas dejó otro rastro, el que seguimos en los papeles de 1940 y en su regreso al aula.'
+    ]);
+  const septiembre=historiaDe('septiembre36');
+  septiembre.relacionados=['elenaDocente','servicios','sancion','maestros'];
+  documento('decretoMaestros36','septiembre36','bibiano ramos elena','registro','Madrid · 27 sep 1936',
+    'El decreto sobre las escuelas de Canarias','Gaceta de Madrid n.º 273 · 29 de septiembre de 1936 · pág. 2045',
+    'Los artículos primero y segundo explican la separación colectiva y la revisión que preveía el Gobierno de la República. La relación de destinos se extiende por las páginas siguientes.',
+    'https://www.boe.es/gazeta/dias/1936/09/29/pdfs/GMD-1936-273.pdf#page=5');
+  documento('espinosBarrio36','septiembre36','bibiano ramos','registro','Los Espinos y El Barrio · 1936',
+    'Bibiano Sánchez y Francisco Ramos, en dos líneas seguidas','Gaceta de Madrid n.º 273 · 29 de septiembre de 1936 · pág. 2054',
+    'La primera columna nombra a Sara Díaz y Bibiano Sánchez en Los Espinos y a Francisco Ramos y Josefa Sosa en El Barrio. Los nombres aparecen con un solo apellido.',
+    'https://www.boe.es/gazeta/dias/1936/09/29/pdfs/GMD-1936-273.pdf#page=14');
+  const edicto36=recorteDeArchivo('decreto-docentes-1936','decretoMaestros36','septiembre36','bibiano ramos elena',
+    'Decreto del Gobierno de la República de 27 de septiembre de 1936. La relación de maestros corresponde a una medida colectiva.');
+  edicto36.completa='gaceta-1936-2045';
+  const dosDocentes=recorteDeArchivo('espinos-barrio-1936','espinosBarrio36','septiembre36','bibiano ramos',
+    'Sara Díaz, Bibiano Sánchez, Francisco Ramos y Josefa Sosa en las escuelas de Los Espinos y El Barrio.');
+  dosDocentes.completa='gaceta-1936-2054';
+  recorteEnAlbum(dosDocentes,'septiembre36','Los maestros de Los Espinos y El Barrio','29 sep 1936','Pág. 2054 · primera columna');
+  septiembre.acceso='espinosBarrio36';
+  const serviciosBibiano=historiaDe('servicios');
+  serviciosBibiano.fuentes.push('espinosBarrio36','decretoMaestros36');
+  serviciosBibiano.carrera.splice(4,0,['Septiembre de 1936','Los Espinos y El Barrio',
+    'El Gobierno de la República publicó una relación de los maestros de las islas. En la columna de San Nicolás, Bibiano Sánchez y Francisco Ramos aparecen en dos líneas seguidas. La orden afectaba al conjunto del magisterio canario.',
+    'espinosBarrio36 decretoMaestros36']);
+  for(const hist of ['servicios','maestros','sancion','faustina']){
+    const h=historiaDe(hist);
+    h.relacionados=[...new Set(['septiembre36',...(h.relacionados||[])])];
+  }
+  P.ramos.biografia+=' En septiembre de 1936 la Gaceta sitúa en El Barrio a Francisco Ramos, justo debajo de Bibiano Sánchez, el maestro de Los Espinos.';
+  P.bibiano.biografia+=' En la Gaceta de septiembre de 1936, su nombre y el de Francisco Ramos aparecen en dos líneas seguidas, como en la foto de los maestros.';
+  hito(1936,0,'Dos escuelas, una misma columna','El 29 de septiembre, en la relación de maestros de Canarias, Bibiano Sánchez y Francisco Ramos aparecen en Los Espinos y El Barrio.','bibiano ramos','aldea','espinosBarrio36','espinos-barrio-1936','Gaceta de Madrid');
+  Object.assign(archivo.hitos.at(-1),{historia:'septiembre36',otras:['decretoMaestros36','negrin']});
+
+  documento('inventarioNormal','juanRios','juanRios','registro','Las Palmas · Escuela Normal','Qué años cubren las actas de la Escuela Normal','Servicio de descripción archivística de la ULPGC · EN-2',
+    'El inventario acota las actas de toma de posesión y cese a 1915–1964. La fecha final de 1989 corresponde al conjunto de la sección de Recursos Humanos.','https://atom.ulpgc.es/index.php/en-2');
+  documento('expedientesNormal','juanRios','juanRios','registro','Las Palmas · Escuela Normal','Expedientes de personal de la Escuela Normal','Servicio de descripción archivística de la ULPGC · EN-2-2.3',
+    'Los expedientes abarcan hasta 1989. El inventario no especifica si incluye al profesorado de la Aneja ni ofrece nombres.','https://atom.ulpgc.es/index.php/en-2-3');
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1438,7 +1549,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
