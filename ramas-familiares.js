@@ -14,7 +14,7 @@
   memoria('nietasTeresa','Las tres nietas de Teresa','Diego identifica a Paula y Victoria como hijas gemelas de Yurena y a Inés como hija de Desire.');
   memoria('ochoRios','Los ocho hermanos de la familia Ríos','Diego recuerda a Juan, hermano mayor de su padre José, a Piedad, a quien llaman Piede, a Carmen, a Estela, a Saro, a Manolo y a Alicia. Alicia fue la hermana que falleció.');
   memoria('hijosEstelita','Alberto y Alicia, hijos de Estelita','Estela Marina, a quien Diego llama Estelita, es madre de Alberto y Alicia.');
-  const nombresRios='Juan, José, Piedad, Carmen, Estela, Saro, Manolo y Alicia';
+  const nombresRios='Juan Antonio, José, Piedad, Carmen, Estela, Saro, Manolo y Alicia';
   const fotosCasa='';
   const fotosRios='canteras bahia';
   const apuntar=(id,ref)=>{
@@ -98,7 +98,7 @@
   proponer(riosNuevos.filter(id=>id!=='juanRioHijo'),'Ríos Martín','Apellidos propuestos a partir de sus hermanos Juan, José y Estela y de la pareja Juan Ríos Martín y Piedad Martín Sosa.');
   P.juanRios.biografia='Juan Ríos Martín fue maestro de escuela. Con Piedad Martín Sosa formó la familia de los ocho hermanos que recuerda Diego. Sus nombres son '+nombresRios+'. Juan, el hermano mayor de José, llevaba el nombre de su padre. José también fue maestro. Diego recuerda que su abuelo pudo enseñar en Tasarte o en Tasartico, en La Aldea de San Nicolás.';
   P.piedadM.biografia='En esta familia hay tres generaciones con el nombre de Piedad. Piedad Martín Sosa es la abuela de Diego. A su hija Piedad la llaman Piede y una de las hijas de Estela se llama Piedad Desire. Los ocho hermanos son '+nombresRios+'.';
-  P.hermanoE.biografia=P.hermanoE.biografia.replace('y hermano de Estela.','y hermano de Juan, Piede, Carmen, Estela, Saro, Manolo y Alicia. Juan era mayor que José.');
+  P.hermanoE.biografia=P.hermanoE.biografia.replace('y hermano de Estela.','y hermano de Juan, Piede, Carmen, Estela, Saro, Manolo y Alicia. Juan Antonio era mayor que José.');
   P.estela.biografia+=' Entre sus hermanos están Juan, José, Piede, Carmen, Saro, Manolo y Alicia. Su hija Estelita es madre de Alberto y Alicia.';
   P.estelita.biografia+=' Es madre de Alberto y Alicia.';
   ficha('albertoEstelita','Alberto','','m',6,'Hijo de Estelita','hijosEstelita familiaRios',
@@ -160,27 +160,31 @@
     'Diego confirma que su hermano Daniel es el profesor de piano de Arona. También recuerda que en Tenerife viven Félix y otros hijos de su tío Juan Ríos, hermano mayor de José.');
   memoria('emisorasRaquel','Las emisoras de Raquel',
     'Diego confirma que su esposa, la periodista Raquel Quiñones Pereira, trabajó en Onda Cero y en Canarias Radio.');
-  ficha('felixRios','Félix','','m',5,'Hijo de Juan Ríos','riosTenerife ochoRios',
-    'Félix es hijo de Juan Ríos, el hermano mayor de José. Es primo de Diego y Daniel y nieto de Juan Ríos Martín y Piedad Martín Sosa. En Tenerife coincide una parte de las dos familias.','canteras bahia','Félix de Juan · Ríos · Tenerife');
-  proponer(['felixRios'],'Ríos','El apellido se propone a partir de su padre, Juan Ríos. Diego ha dado su nombre de pila.');
-  memoria('dosJuanRios','Dos generaciones con el mismo nombre',
-    'Diego confirma que Juan Ríos Martín, el primer hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa, era el hermano mayor de José. Los dos hermanos se llevaban pocos años, según su recuerdo.');
-  memoria('biocoFamilia','Bioco, hijo de Juan',
-    'Diego recuerda a Bioco como hijo de su tío Juan Ríos Martín en una segunda relación.');
-  ficha('bioco','Bioco','','m',5,'Hijo de Juan Ríos','biocoFamilia dosJuanRios',
-    'Bioco es hijo de Juan Ríos Martín, el hermano mayor de José. Nació de una segunda relación de Juan. Es hermano de Félix por parte de padre y primo de Diego y Daniel.','','Bioco · hijo de Juan Ríos');
-  F.hijosJuanRios={titulo:'Juan y sus hijos',padres:['juanRioHijo'],hijos:['felixRios','bioco'],
-    fuente:'riosTenerife',porHijo:{bioco:'biocoFamilia'}};
-  Object.assign(P.juanRioHijo,{apellidos:'Ríos Martín',fecha:'Hijo mayor de Juan y Piedad',
-    alias:'Juan hijo · tío Juan · hermano mayor de José · padre de Félix y Bioco',
-    biografia:'Juan Ríos Martín fue el primer hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa. A su hermano José le llevaba pocos años, según recuerda Diego. Parte de su familia vive en Tenerife, entre ellos su hijo Félix. En una segunda relación tuvo a Bioco.'});
+
+  memoria('dosJuanRios','Juan y Juan Antonio, padre e hijo',
+    'Diego identifica al inspector de enseñanza Juan Antonio Ríos Martín como su tío Juan, hijo mayor del maestro Juan Ríos Martín y de Piedad Martín Sosa. Recuerda que a su padre, José, le llevaba pocos años.');
+  memoria('felixProfesor','La rama de Tenerife',
+    'Diego reconoce al profesor y antiguo decano de Filología de La Laguna, Félix Juan Ríos Torres, como hijo de su tío Juan Antonio y primo suyo.');
+  memoria('biocoFamilia','Bioco, hijo de Juan Antonio',
+    'Diego recuerda a Bioco como hijo de su tío Juan Antonio Ríos Martín en una segunda relación.');
+  ficha('felixRios','Félix Juan','Ríos Torres','m',5,'Catedrático de Literatura','riosTenerife ochoRios felixProfesor',
+    'Félix Juan Ríos Torres es hijo de Juan Antonio Ríos Martín y nieto del maestro Juan Ríos Martín y de Piedad Martín Sosa. Es primo de Diego y Daniel. Bioco es su hermano por parte de padre.\n\nEn la Universidad de La Laguna, Félix ha enseñado a leer y comparar obras literarias. Fue nombrado profesor titular en 1996 y estuvo al frente del Decanato de Filología. En 2024 presentó, con Ramón Hernández Armas, un monográfico sobre la vida y la identidad en las islas. En diciembre de 2025 obtuvo la cátedra de Teoría de la Literatura y Literatura Comparada.','','Félix Ríos Torres · Félix de Juan · Filología · Universidad de La Laguna · Tenerife');
+  Object.assign(P.felixRios,{lugar:'laguna',profesion:'Catedrático de Teoría de la Literatura y Literatura Comparada'});
+  ficha('bioco','Bioco','','m',5,'Hijo de Juan Antonio','biocoFamilia dosJuanRios',
+    'Bioco es hijo de Juan Antonio Ríos Martín, el hermano mayor de José. Nació de una segunda relación de Juan Antonio. Es hermano de Félix por parte de padre y primo de Diego y Daniel.','','Bioco · hijo de Juan Ríos');
+  F.hijosJuanRios={titulo:'Juan Antonio y sus hijos',padres:['juanRioHijo'],hijos:['felixRios','bioco'],
+    fuente:'riosTenerife',porHijo:{bioco:'biocoFamilia',felixRios:'felixProfesor'}};
+  Object.assign(P.juanRioHijo,{nombre:'Juan Antonio',apellidos:'Ríos Martín',fecha:'1934 · Inspector',profesion:'Inspector de enseñanza',nacimiento:'3 de octubre de 1934',lugar:'tenerife',
+    alias:'Tío Juan · Juan hijo · hermano mayor de José · padre de Félix y Bioco · inspección de enseñanza',
+    biografia:'Juan Antonio Ríos Martín fue el primer hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa. En casa le decían Juan, igual que a su padre. Era el hermano mayor de José.\n\nNació el 3 de octubre de 1934. En septiembre de 1974 lo nombraron inspector de Enseñanza Primaria. Su destino abarcaba La Gomera y El Hierro. En 1979 y 1983 presidió en Santa Cruz de Tenerife tribunales del área de Ciencias Sociales.\n\nSu hijo Félix Juan Ríos Torres fue decano de Filología en la Universidad de La Laguna. De una segunda relación nació Bioco.'});
   P.juanRios.alias+=' · Juan padre · maestro de escuela';
-  P.juanRios.biografia=P.juanRios.biografia.replace('Juan, el hermano mayor de José, llevaba el nombre de su padre.','Su primer hijo también se llamaba Juan Ríos Martín.');
-  P.felixRios.biografia+=' Bioco es su hermano por parte de padre.';
+  P.juanRios.biografia=P.juanRios.biografia.replace('Juan, el hermano mayor de José, llevaba el nombre de su padre.','En octubre de 1934 nació su primer hijo, Juan Antonio Ríos Martín, que más tarde sería inspector de enseñanza.');
+  P.piedadM.biografia+=' El mayor de sus ocho hijos, Juan Antonio Ríos Martín, nació el 3 de octubre de 1934. En Tenerife, su nieto Félix Juan Ríos Torres fue decano de Filología.';
+  for(const id of ['felixRios','juanRioHijo','piedadM','juanRios','daniel','diego'])apuntar(id,'felixProfesor');
   for(const id of ['juanRios','piedadM','juanRioHijo','hermanoE','felixRios'])apuntar(id,'dosJuanRios');
   for(const id of ['juanRioHijo','felixRios'])apuntar(id,'biocoFamilia');
   F.riosMartin.porHijo.juanRioHijo='dosJuanRios';
-  P.daniel.biografia+=' Su primo Félix es hijo de su tío Juan Ríos. Parte de la familia de ambos vive en Tenerife.';
+  P.daniel.biografia+=' Su primo Félix Juan Ríos Torres es hijo de su tío Juan Antonio Ríos Martín. Parte de la familia de ambos vive en Tenerife.';
   for(const id of ['daniel','diego','juanRioHijo','hermanoE','juanRios','piedadM'])apuntar(id,'riosTenerife');
   apuntar('raquel','emisorasRaquel');
   P.daniel.biografia=P.daniel.biografia.replace('Daniel y su hermano Diego',
@@ -276,42 +280,128 @@
   const juan=historiaDe('juanRios');
   juan.parrafos[0]=juan.parrafos[0].replace('la familia de la que vienen José y Estela','una familia de ocho hermanos, entre ellos Juan, José y Estela');
   juan.fuentes.push('ochoRios');
-  // El abuelo y su primogénito se llaman igual. Los dos expedientes son
-  // hipótesis de trabajo, separadas de las fechas y profesiones de las fichas.
+
+  // La fecha que comparten las listas enlaza documentos. El testimonio
+  // que identifica al inspector permite unir ese registro a la familia.
   const ocho=historiaDe('ochoRios');
   ocho.personas.push('bioco');
-  ocho.fuentes.push('dosJuanRios','biocoFamilia');
-  ocho.parrafos[0]='En casa de los Ríos hasta los dos apellidos se repetían. El abuelo de Diego, Juan Ríos Martín, era maestro. Su hijo mayor se llamaba también Juan Ríos Martín y le llevaba pocos años a José, el padre de Diego. También había dos Piedades. La abuela se llamaba Piedad Martín Sosa. A su hija, la tía de Diego, la llaman Piede.';
-  ocho.parrafos.push('Entre los hijos de su tío Juan, Diego recuerda también a Bioco, nacido de una segunda relación. Félix y Bioco son primos de Diego y Daniel.');
-  juan.personas.push('juanRioHijo');
-  juan.fuentes.push('dosJuanRios','ingresoJose','basesJose','edadEGB','listaEGB75');
-  juan.parrafos.splice(1,0,'El hijo mayor del maestro heredó algo más que el nombre. Su padre le dio el apellido Ríos y su madre, Piedad Martín Sosa, el apellido Martín. De modo que el tío Juan de Diego también se llamaba Juan Ríos Martín. José, su hermano, era algo menor.');
-  juan.parrafos.push('La clave está en una cuenta sencilla. En junio de 1946 el Juan nacido en octubre de 1934 tenía once años. El del número 986 ya llevaba seis años, nueve meses y veintitrés días de servicio interino. En dos registros del magisterio aparecen, por tanto, dos hombres distintos.',
-    'Hay un detalle que acerca al más joven a la historia de la familia. En 1955 un Juan Ríos Martín figura en Las Palmas en el grupo de hijos o huérfanos de maestros. El nombre reaparece junto a los mismos compañeros en 1958. Cuando José ingresó en el cuerpo de EGB, en diciembre de 1974, el maestro nacido en 1934 tenía cuarenta años. ¿Eran el padre y su hijo los dos maestros de los boletines? La respuesta depende de encontrar los nombres de los padres de aquel joven.');
-  juan.relacionados=[...new Set(['ochoRios','jose',...(juan.relacionados||[])])];
+  ocho.fuentes.push('dosJuanRios','biocoFamilia','felixProfesor','inspector74','catedraFelix');
+  ocho.parrafos[0]='En casa de los Ríos había dos Juan. El abuelo de Diego, Juan Ríos Martín, era maestro. Su hijo mayor, Juan Antonio Ríos Martín, llegó a ser inspector de enseñanza. Diego recuerda que le llevaba pocos años a José, su padre. También había dos Piedades. La abuela se llamaba Piedad Martín Sosa. A su hija, la tía de Diego, la llaman Piede.';
+  ocho.parrafos[4]='Dos ramas de los hermanos Ríos llevan hasta Tenerife. Una pasa por José, cuyo hijo Daniel enseña piano en Arona. La otra pasa por su hermano mayor, Juan Antonio. Su hijo Félix Juan Ríos Torres, primo de Daniel, es catedrático en la Universidad de La Laguna.';
+  ocho.parrafos.push('Entre los hijos de su tío Juan Antonio, Diego recuerda también a Bioco, nacido de una segunda relación. Félix y Bioco son primos de Diego y Daniel.');
+  juan.personas.push('juanRioHijo','felixRios','bioco');
+  juan.fuentes.push('dosJuanRios','ingresoJose','basesJose','edadEGB','listaEGB75','felixProfesor','biocoFamilia','inspector74','inspectorIslas');
+  juan.parrafos.splice(1,0,'El hijo mayor llevaba el primer nombre y los dos apellidos de su padre. En familia también lo llamaban Juan. En la orden que lo nombró inspector de enseñanza, entre Juan y Ríos aparece un segundo nombre. Es Juan Antonio Ríos Martín, el tío de Diego, nacido el 3 de octubre de 1934.');
+  juan.parrafos.splice(11,2,
+    'En 1955 aparece otro aspirante en Las Palmas, en el grupo de hijos o huérfanos de maestros. La lista de marzo de 1958 lo sitúa cuarto en su provincia, con 16,50 puntos. En junio conserva los puntos, pero ahora es el número 24 de la lista general. En la última columna se lee su fecha de nacimiento, el 3 de octubre de 1934.',
+    'La misma fecha se vuelve a leer en la relación de inspectores de septiembre de 1974. Esta vez aparece el nombre completo de Juan Antonio Ríos Martín. Diego reconoce al inspector que trabajó en La Gomera y El Hierro como su tío Juan.',
+    'En junio de 1946 el hijo tenía once años. Aquel mes, el maestro número 986 ya llevaba seis años, nueve meses y veintitrés días de servicio interino. Es imposible que la lista se refiera al hijo. ¿Era el padre? La fecha encaja con un maestro cuyo primer hijo nació en 1934. El boletín no nombra a Piedad ni a los hijos.',
+    'Cuando José ingresó en el cuerpo de EGB, en diciembre de 1974, su hermano mayor acababa de cumplir cuarenta años. Solo habían pasado tres meses desde el nombramiento de Juan Antonio como inspector. La fecha de ingreso de José no dice a qué edad empezó a enseñar.',
+    'Queda otra pista en Gran Canaria. En julio de 1965, un maestro de San Mateo llamado Juan Ríos Martín consiguió plaza en una escuela aneja de Las Palmas. La convocatoria pedía una hoja de servicios. En ella podrían leerse, uno detrás de otro, los pueblos donde había enseñado.');
+  juan.piezas={1:['juan-antonio-1974-inspector'],3:['tasarte-1950','tasartico-1950'],9:['juan-1946'],10:['juan-sep46','juan-oct46'],11:['juan-mar58','juan-volantes-1958'],12:['juan-antonio-1974-gomera-hierro']};
+  juan.relacionados=['inspectorFilologia','ochoRios','jose','aulaTasarte'];
   const pistasVolante=['juan55','juanMar58','juanVolante','juanAscenso','juanEscalafon59'];
   for(const ref of pistasVolante){
     apuntar('juanRioHijo',ref);
     const doc=archivo.documentos.find(d=>d.ref===ref);
-    if(doc&&!doc.personas.includes('juanRioHijo'))doc.personas.push('juanRioHijo');
+    if(doc)doc.personas=['juanRioHijo'];
     for(const c of archivo.recortes.filter(c=>c.ref===ref)){
-      if(!c.personas.includes('juanRioHijo'))c.personas.push('juanRioHijo');
+      c.personas=['juanRioHijo'];
       c.pendiente=true;
     }
   }
   archivo.cotejos.unshift({
     estado:'familiar',titulo:'El abuelo y su hijo mayor',
-    texto:'Los dos se llamaban Juan Ríos Martín. La familia confirma que el padre fue maestro de escuela. Del hijo sabemos que era el mayor de los ocho hermanos. Su oficio sigue abierto.',
-    fuentes:['dosJuanRios','ochoRios']
+    texto:'Diego reconoce en el inspector de 1974 a su tío Juan Antonio, hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa.',
+    fuentes:['dosJuanRios','ochoRios','inspector74','inspectorIslas']
   });
+  const volante=archivo.cotejos.find(c=>c.titulo==='El grupo de maestros volantes');
+  volante.texto='El Juan de las listas de maestros se apellida Ríos Martín y nació el 3 de octubre de 1934, igual que el inspector de 1974. Los 16,50 puntos y los compañeros permiten seguirlo de una lista a otra. La primera serie omite Antonio.';
+  volante.fuentes.push('inspector74','inspectorIslas','sesionVolantes');
   archivo.cotejos.push({
-    estado:'pendiente',titulo:'Las edades de Juan y José',
-    texto:'El aspirante de 1944 necesitaba 19 años si concurría como maestro titulado. Por esa vía habría nacido en 1925 o antes, si los ejercicios empezaron cuando estaba previsto. Al maestro nacido en 1934 le faltaban semanas para cumplir diez años en septiembre de 1944. Para José, el mínimo general de 18 años en las pruebas de 1974 solo da un tope orientativo de 1956. Una oposición no establece la edad de los hermanos.',
-    fuentes:['base44','juan1946','juanVolante','edadEGB','basesJose','ingresoJose','boeJose']
+    estado:'documentado',titulo:'Dos nombramientos en el mismo trimestre',
+    texto:'El 11 de septiembre de 1974, cuando lo nombraron inspector, Juan Antonio tenía 39 años. Cumplió 40 el 3 de octubre. Su hermano José ingresó en el cuerpo de EGB el 23 de diciembre. Las fechas permiten comparar sus carreras, pero no calcular la edad exacta de José.',
+    fuentes:['inspector74','inspectorIslas','ingresoJose','boeJose']
   });
   const rios=historiaDe('rios');
   rios.parrafos[1]=rios.parrafos[1].replace('tuvieron a José y a Estela.', 'tuvieron ocho hijos. Dos de ellos, José y Estela, unen las dos ramas de esta historia.');
   rios.parrafos[2]=rios.parrafos[2].replace('Los seis primos','Estos seis primos');
   rios.fuentes.push('ochoRios');
   archivo.historias.splice(3,0,...archivo.historias.splice(-3));
+
+  relato('inspectorFilologia','De las escuelas de dos islas a la Facultad de Filología','La Gomera, El Hierro y Tenerife · 1934–2025',
+    'felix-ull juan-antonio-1974-gomera-hierro','juanRioHijo felixRios juanRios piedadM hermanoE bioco daniel diego','dosJuanRios felixProfesor biocoFamilia ingresoJose boeJose juanVolante',[
+      'El 24 de julio de 2025, en una sala de la Universidad de La Laguna, Virginia Martín Dávila defendió su tesis sobre cómo se cuenta una isla en las novelas canarias. Junto a ella, en la fotografía de aquel día, está uno de sus directores, Félix Juan Ríos Torres. El padre de Félix fue inspector de enseñanza. Su abuelo, maestro.',
+      'El abuelo de Félix era el maestro Juan Ríos Martín. Su hijo mayor, Juan Antonio Ríos Martín, nació el 3 de octubre de 1934. En casa le llamaban Juan a secas. En el boletín que lo nombró inspector de Enseñanza Primaria hay que buscar el número 45.',
+      'El 16 de septiembre de 1974, junto a su nombre solo se leía Santa Cruz de Tenerife. Dos semanas después, el boletín volvió a imprimir el renglón. La corrección añadía las dos islas que Juan Antonio tendría a su cargo, La Gomera y El Hierro.',
+      'Aquel diciembre su hermano José ingresó en el cuerpo de profesores de EGB. En las convocatorias de 1979 y 1983 Juan Antonio presidió tribunales de Ciencias Sociales en Santa Cruz de Tenerife.',
+      'Félix Juan Ríos Torres, primo de Diego y Daniel, siguió en la enseñanza. Bioco, hermano de Félix por parte de padre, nació de una segunda relación.',
+      'En agosto de 1996 la Universidad de La Laguna nombró a Félix profesor titular de Teoría de la Literatura. En 2005 ya firmaba como decano de Filología. La memoria del curso 2006–2007 lo sitúa al frente de la Facultad en el campus de Guajara.',
+      'Félix volvió muchas veces a la pregunta de qué significa vivir en una isla. Con Ramón Hernández Armas presentó en 2024 un número de la revista Atlántida dedicado a las identidades insulares. En la tesis de Virginia, la pregunta se traslada a las novelas de J. J. Armas Marcelo, Luis León Barreto y Víctor Ramírez, publicadas entre 1978 y 1988.',
+      'El último día de 2025 salió en el Boletín Oficial de Canarias su nombramiento como catedrático de Teoría de la Literatura y Literatura Comparada. Entre el primer nombramiento universitario que recoge este álbum y el segundo habían pasado veintinueve años.'
+    ]);
+  const dosIslas=historiaDe('inspectorFilologia');
+  const fuentesIslas=[
+    ['inspector74','juanRioHijo','11 de septiembre de 1974','El nombramiento de Juan Antonio','BOE de 16 de septiembre de 1974 · pág. 19018 · n.º 45',
+      'En la relación de inspectores de Enseñanza Primaria figura Juan Antonio Ríos Martín, nacido el 3 de octubre de 1934. Diego reconoce en este nombramiento a su tío Juan.','https://www.boe.es/boe/dias/1974/09/16/pdfs/A19018-19018.pdf#page=1','juan-antonio-1974-inspector'],
+    ['inspectorIslas','juanRioHijo','30 de septiembre de 1974','Las dos islas de Juan Antonio','BOE n.º 234 · pág. 19893 · corrección del n.º 45',
+      'La corrección precisa el destino de Juan Antonio Ríos Martín en la zona comarcal de Gomera-Hierro. La fecha de nacimiento se repite en los dos renglones.','https://www.boe.es/boe/dias/1974/09/30/pdfs/A19893-19894.pdf#page=1','juan-antonio-1974-gomera-hierro'],
+    ['jurado79','juanRioHijo','21 de junio de 1979','El tribunal de Ciencias Sociales','BOE · 21 de junio de 1979 · pág. 13896',
+      'El inspector técnico de EGB Juan Antonio Ríos Martín figura como presidente del tribunal n.º 1 del turno restringido en Ciencias Sociales.','https://www.boe.es/boe/dias/1979/06/21/pdfs/A13876-13907.pdf#page=21','inspector-1979'],
+    ['jurado83','juanRioHijo','13 de junio de 1983','El turno libre en Santa Cruz de Tenerife','BOE · 13 de junio de 1983 · pág. 16414',
+      'El tribunal n.º 3 de Ciencias Sociales aparece presidido por Juan Antonio Ríos Martín, inspector de Educación General Básica del Estado.','https://www.boe.es/boe/dias/1983/06/13/pdfs/A16409-16431.pdf#page=6','inspector-1983-santa-cruz'],
+    ['titularFelix','felixRios','1 de agosto de 1996','Profesor titular de Teoría de la Literatura','BOC n.º 120 · 20 de septiembre de 1996 · pág. 8661 · n.º 1597',
+      'El encabezamiento de la resolución de la Universidad de La Laguna da el nombre completo del profesor y el área de la plaza.','https://www.gobiernodecanarias.org/boc/1996/120/boc-1996-120-009.pdf#page=1','felix-titular-1996'],
+    ['decanoFelix','felixRios','6 de mayo de 2005','Félix firma como decano','BOE n.º 311 · 29 de diciembre de 2005 · pág. 12606',
+      'En una resolución de la Universidad de La Laguna se lee el nombre del decano de la Facultad de Filología, Félix Ríos Torres.','https://www.boe.es/boe/dias/2005/12/29/pdfs/B12606-12606.pdf#page=1','felix-decano-2005'],
+    ['guajaraFelix','felixRios','Curso 2006–2007','La Facultad de Filología de La Laguna','Universidad de La Laguna · Memoria académica 2006–2007 · pág. 50',
+      'El equipo de la Facultad de Filología en el campus de Guajara, con Félix Ríos Torres como decano.','https://riull.ull.es/xmlui/bitstream/item/4362/memo_academica0607.pdf#page=50','felix-filologia-2007'],
+    ['islasFelix','felixRios','Mayo de 2024','Identidades insulares, identidades singulares','Revista Atlántida · n.º 15 · págs. 9–12',
+      'Félix J. Ríos y Ramón Hernández Armas presentan el monográfico dedicado a la identidad insular, nacido de las jornadas sobre semiótica de la cultura celebradas en La Laguna en 2023.','https://www.ull.es/revistas/index.php/atlantida/es/article/download/6172/4699#page=1','felix-identidades-2024'],
+    ['catedraFelix','felixRios','18 de diciembre de 2025','Cátedra de Teoría de la Literatura y Literatura Comparada','BOC n.º 258 · 31 de diciembre de 2025 · pág. 55414',
+      'La resolución de la Universidad de La Laguna nombra catedrático a Félix Juan Ríos Torres en el Departamento de Filología Española.','https://sede.gobiernodecanarias.org/boc/boc-a-2025-258-4452.pdf#page=1','felix-catedratico-2025']
+  ];
+  for(const [ref,id,fecha,titulo,origen,nota,url,archivoLocal] of fuentesIslas){
+    documento(ref,dosIslas.id,id,'registro',fecha,titulo,origen,nota,url);
+    recorteDeArchivo(archivoLocal,ref,dosIslas.id,id,nota);
+  }
+  const conVirginia='Virginia Martín Dávila y su codirector Félix Ríos Torres, a la izquierda, en la Universidad de La Laguna. La tesis aborda la identidad en la narrativa canaria entre 1978 y 1988.';
+  documento('tesisFelix',dosIslas.id,'felixRios','foto','La Laguna · 24 de julio de 2025',
+    'La isla se autodescribe','Universidad de La Laguna · Noticias · 26 de agosto de 2025',conVirginia,'https://www.ull.es/portal/noticias/2025/tesis-semiotica-modelo-identitario-literatura-canaria-transicion/');
+  imagenPublicada('felix-ull.jpg','tesisFelix','Crónica de la defensa','inspectorFilologia','Félix Ríos con Virginia Martín Dávila','24 jul 2025','Universidad de La Laguna',conVirginia,'Álbum familiar');
+  P.felixRios.fotos=['felix-ull'];
+  delete P.felixRios.sinRetrato;
+  archivo.fotos['felix-ull'].original='https://www.ull.es/portal/noticias/wp-content/uploads/sites/2/2026/10/Tesis-Virginia-Martin-01.jpg?x57690';
+  documento('guiaCriticaFelix',dosIslas.id,'felixRios','registro','La Laguna · Filología',
+    'Los estudios de crítica literaria','Universidad de La Laguna · Guía docente','La guía de la asignatura incluye a Félix Juan Ríos Torres en el equipo docente y le asigna los estudios de crítica literaria.','https://www.ull.es/apps/guias/guias/view_guide/20214/');
+  documento('autorFelix',dosIslas.id,'felixRios','registro','4 de julio de 2024','La firma de Félix en Atlántida','Universidad de La Laguna · Revista Canaria de Ciencias Sociales',
+    'La ficha del artículo da los dos nombres y los dos apellidos de Félix, su universidad y el enlace a su identificador de investigador.','https://www.ull.es/revistas/index.php/atlantida/en/article/view/6172');
+  documento('sesionVolantes','juanRios','juanRioHijo','registro','8 de marzo de 1958','Quién repartía las escuelas de los maestros volantes','BOE n.º 58 · pág. 2157 · apartado primero',
+    'La Comisión Permanente del Consejo Provincial de Educación debía asignar las escuelas provisionales el segundo sábado a partir de la publicación de la orden. El acuerdo de la comisión de Las Palmas puede contener el primer destino de cada maestro.',
+    'https://www.boe.es/gazeta/dias/1958/03/08/pdfs/BOE-1958-58.pdf#page=21');
+  recorteDeArchivo('volantes-1958-asignacion-escuela','sesionVolantes','juanRios','juanRioHijo','Los destinos provisionales se decidían en las comisiones provinciales.');
+  const inspectorRecorte=archivo.recortes.find(c=>c.ref==='inspectorIslas');
+  recorteEnAlbum(inspectorRecorte,dosIslas.id,'Las islas del inspector','30 sep 1974','Pág. 19893',['juanRioHijo']);
+  const catedraRecorte=archivo.recortes.find(c=>c.ref==='catedraFelix');
+  recorteEnAlbum(catedraRecorte,dosIslas.id,'La cátedra de Félix','31 dic 2025','Pág. 55414');
+  dosIslas.piezas={1:['juan-antonio-1974-inspector'],3:['inspector-1979','inspector-1983-santa-cruz'],5:['felix-titular-1996','felix-decano-2005'],6:['felix-identidades-2024'],7:['felix-catedratico-2025']};
+  dosIslas.juntoAlParrafo={2:'juan-antonio-1974-gomera-hierro'};
+  dosIslas.acceso='inspectorIslas';
+  vincularHistoria('inspectorFilologia',['ochoRios','juanRios','jose','oficiosRios']);
+  for(const id of ['ochoRios','oficiosRios','jose'])vincularHistoria(id,['inspectorFilologia']);
+  for(const id of ['juanRios','piedadM','hermanoE'])apuntar(id,'inspector74');
+  archivo.lugares.laguna=['San Cristóbal de La Laguna',-16.315,28.486];
+  for(const [anio,titulo,nota,ids,lugar,ref,imagen,otras] of [
+    [1934,'El primero de los hermanos Ríos','El 3 de octubre nació Juan Antonio, el hijo mayor de Juan Ríos Martín y Piedad Martín Sosa. La fecha figura en su nombramiento como inspector.','juanRioHijo juanRios piedadM','','inspector74',inspectorRecorte.foto,['dosJuanRios','inspectorIslas']],
+    [1974,'Un inspector para La Gomera y El Hierro','El 11 de septiembre nombraron inspector a Juan Antonio Ríos Martín. La corrección del 30 de septiembre precisa las dos islas a su cargo.','juanRioHijo','tenerife','inspectorIslas',inspectorRecorte.foto,['inspector74']],
+    [1996,'Félix enseña Teoría de la Literatura','La Universidad de La Laguna nombró profesor titular a Félix Juan Ríos Torres el 1 de agosto.','felixRios','laguna','titularFelix','felix-ull',[]],
+    [2005,'El Decanato de Filología','El 6 de mayo Félix firmó una resolución como decano de la Facultad de Filología de La Laguna.','felixRios','laguna','decanoFelix','felix-ull',['guajaraFelix']],
+    [2024,'La identidad de las islas','Félix y Ramón Hernández Armas presentaron un monográfico sobre las identidades insulares en la revista Atlántida.','felixRios','laguna','islasFelix','felix-ull',['autorFelix']],
+    [2025,'La cátedra de Félix Ríos Torres','El 18 de diciembre la Universidad de La Laguna nombró a Félix catedrático de Teoría de la Literatura y Literatura Comparada.','felixRios','laguna','catedraFelix',catedraRecorte.foto,['tesisFelix']]
+  ]){
+    hito(anio,0,titulo,nota,ids,lugar,ref,imagen,'Documento');
+    Object.assign(archivo.hitos.at(-1),{historia:dosIslas.id,otras});
+  }
+  ordenarHitos();
+  archivo.historias.unshift(archivo.historias.pop());
 }

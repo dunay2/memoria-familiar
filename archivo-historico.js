@@ -1,23 +1,61 @@
 'use strict';
+
+function documento(ref,historia,ids,tipo,lugar,titulo,origen,nota,url){
+  const personas=ids.split(' ').filter(Boolean);
+  archivo.fuentes[ref]=[titulo,origen,nota,url];
+  archivo.documentos.push({ref,historia,personas,tipo,lugar,nota});
+  historiaDe(historia).fuentes.push(ref);
+  for(const id of personas)archivo.personas[id].fuentes.push(ref);
+}
+
+function imagenPublicada(archivoLocal,ref,pagina,historia,titulo,fecha,autor,texto,tipo='De época'){
+  const id=archivoLocal.split('.')[0];
+  originales[id]=archivo.fuentes[ref][3];
+  foto(id,titulo,fecha,autor,texto,'Sin licencia abierta indicada',tipo);
+  Object.assign(archivo.fotos[id],{src:'photos/'+archivoLocal,ref,pagina,historia});
+}
+
+function recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente=false){
+  const c={fichero,ref,historia,personas:ids.split(' '),pie,pendiente};
+  archivo.recortes.push(c);
+  return c;
+}
+
+function recorteEnAlbum(c,historia,titulo,fecha,pagina,primerPlano=[]){
+  const id=c.fichero;
+  const nombreArchivo=id+'.'+(c.ext||'png');
+  const autor=archivo.fuentes[c.ref][1].replace(/ · (?:págs?\.|folio|fila |imagen ).*$/i,'');
+  imagenPublicada(nombreArchivo,c.ref,pagina,historia,titulo,fecha,autor,c.pie,'Recorte');
+  archivo.fotos[id].src='documentos/'+nombreArchivo;
+  c.foto=id;
+  for(const persona of c.personas){
+    const fotos=archivo.personas[persona].fotos;
+    if(!fotos.includes(id))fotos.splice(primerPlano.includes(persona)?0:fotos.length,0,id);
+  }
+  const relato=historiaDe(historia);
+  if(!relato.fotos.includes(id))relato.fotos.push(id);
+}
+
+function facsimil(fichero,ref,historia,ids,pie,completa='',pendiente=false){
+  const c=recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente);
+  c.ext='jpg';
+  if(completa)c.completa=completa;
+  return c;
+}
+
+function vincularHistoria(id,otros){
+  const h=historiaDe(id);
+  h.relacionados=[...new Set([...otros,...(h.relacionados||[])])];
+}
+
+function enPortada(h,c,titulo,fecha,pie,personas=[]){
+  recorteEnAlbum(c,h.id,titulo,fecha,pie,personas);
+  h.fotos=[c.fichero,...h.fotos.filter(k=>k!==c.fichero)];
+}
+
 // Cada referencia se consulta desde el relato, las fichas y el índice de documentos.
 {
   const P=archivo.personas;
-  function documento(ref,historia,ids,tipo,lugar,titulo,origen,nota,url){
-    const personas=ids.split(' ');
-    archivo.fuentes[ref]=[titulo,origen,nota,url];
-    archivo.documentos.push({ref,historia,personas,tipo,lugar,nota});
-    historiaDe(historia).fuentes.push(ref);
-    for(const id of personas)P[id].fuentes.push(ref);
-  }
-
-  // La fuente enlaza la página con su pie editorial. Varias imágenes pueden
-  // proceder de la misma página sin compartir autor, fecha ni protagonistas.
-  function imagenPublicada(archivoLocal,ref,pagina,historia,titulo,fecha,autor,texto,tipo='De época'){
-    const id=archivoLocal.split('.')[0];
-    originales[id]=archivo.fuentes[ref][3];
-    foto(id,titulo,fecha,autor,texto,'Sin licencia abierta indicada',tipo);
-    Object.assign(archivo.fotos[id],{src:'photos/'+archivoLocal,ref,pagina,historia});
-  }
 
   relato('elLasso','Gloria y Carmen en el colegio León','El Lasso · Las Palmas de Gran Canaria','barrio paseo','gloriaS carmenLeon','leonFamilia colegioLeon maestrosCasa',[
     'Diego recuerda que su tía Gloria Sánchez Ramos y Carmen León trabajaron juntas en el colegio León. Gloria era la quinta de los seis hijos de Bibiano y Faustina. Carmen era hija de Miguelito León, el de la horchatería de La Aldea.',
@@ -1239,25 +1277,6 @@
 
   // Cada recorte conserva la referencia y el recorte original, incluso cuando
   // aparece también en la galería. No se crean dos ficheros para la misma pieza.
-  function recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente=false){
-    const c={fichero,ref,historia,personas:ids.split(' '),pie,pendiente};
-    archivo.recortes.push(c);
-    return c;
-  }
-  function recorteEnAlbum(c,historia,titulo,fecha,pagina,primerPlano=[]){
-    const id=c.fichero;
-    const nombreArchivo=id+'.'+(c.ext||'png');
-    const autor=archivo.fuentes[c.ref][1].replace(/ · (?:págs?\.|folio|fila |imagen ).*$/i,'');
-    imagenPublicada(nombreArchivo,c.ref,pagina,historia,titulo,fecha,autor,c.pie,'Recorte');
-    archivo.fotos[id].src='documentos/'+nombreArchivo;
-    c.foto=id;
-    for(const persona of c.personas){
-      const fotos=P[persona].fotos;
-      if(!fotos.includes(id))fotos.splice(primerPlano.includes(persona)?0:fotos.length,0,id);
-    }
-    const relato=historiaDe(historia);
-    if(!relato.fotos.includes(id))relato.fotos.push(id);
-  }
 
   // La fuente dice «Viviano». La coincidencia se conserva en el documento,
   // sin convertir la relación de arrendamiento en un vínculo de filiación.
@@ -1603,20 +1622,6 @@
   // Cada cita conserva el enlace a la imagen concreta del original. Una
   // diligencia puede constar de varios recortes y de más de una página.
   const rollo215=(tomo,pagina)=>'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV0000000000000000000000000'+(34867+tomo)+'#page='+pagina;
-  function facsimil(fichero,ref,historia,ids,pie,completa='',pendiente=false){
-    const c=recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente);
-    c.ext='jpg';
-    if(completa)c.completa=completa;
-    return c;
-  }
-  function vincularHistoria(id,otros){
-    const h=historiaDe(id);
-    h.relacionados=[...new Set([...otros,...(h.relacionados||[])])];
-  }
-  function enPortada(h,c,titulo,fecha,pie,personas=[]){
-    recorteEnAlbum(c,h.id,titulo,fecha,pie,personas);
-    h.fotos=[c.fichero,...h.fotos.filter(k=>k!==c.fichero)];
-  }
 
   const nombresDelFolio=historiaDe('padresBibiano');
   const familiaBibiano='bibiano donPedro doloresO';
@@ -1844,5 +1849,8 @@ archivo.epocas=[
 ];
 const destacados=['sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
-archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
-archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
+function ordenarHitos(){
+  archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
+  archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));
+}
+ordenarHitos();

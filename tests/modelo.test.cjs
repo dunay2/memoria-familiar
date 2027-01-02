@@ -36,7 +36,7 @@ assert.equal(a.personas.elena.profesion,'Maestra');
 assert.ok(a.personas.elena.fuentes.includes('elenaMemoria'));
 assert.ok(!a.personas.elena.lugar);
 for(const c of a.recortes.filter(c=>c.completa)){
-  assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.completa+'.'+(c.ext||'png'))).size>10000);
+  assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.completa+'.'+(c.formatoPagina||c.ext||'png'))).size>10000);
 }
 assert.equal(a.recortes.filter(c=>c.completa&&c.completa.startsWith('gaceta-1936-')).length,3);
 assert.ok(a.recortes.some(c=>c.ref==='solicitudPadres41'&&c.completa));
@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,81);
-assert.equal(a.hitos.length,135);
-assert.equal(Object.keys(a.fotos).length,182);
-assert.equal(Object.keys(a.fuentes).length,489);
-assert.equal(a.documentos.length,367);
-assert.equal(a.recortes.length,126);
+assert.equal(a.historias.length,82);
+assert.equal(a.hitos.length,141);
+assert.equal(Object.keys(a.fotos).length,185);
+assert.equal(Object.keys(a.fuentes).length,503);
+assert.equal(a.documentos.length,380);
+assert.equal(a.recortes.length,136);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -85,16 +85,18 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
-  }else if(c.ext==='jpg'&&a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
+    assert.ok(['www3.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
+  }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=dV\d+#page=\d+$/);
   }else if(/^(notasPaco10|interinoPaco11|tituloPaco13|secretarioPaco14|culturaAgosto20|escuelasCuba20|culturaOctubre20|marti20|sociedadCanarias24|pilarSaavedra24|libroCanario24)$/.test(c.ref)){
     assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   }else if(['leonActa10','leonLista11','leonEdicto11','joseMoya23','leonMoya27','pedroAldea27'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   else if(['joseTelde','prensaPedro'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'pandora02.bbtk.ull.es');
+  else if(c.ref==='guajaraFelix')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'riull.ull.es');
+  else if(c.ref==='islasFelix')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.ull.es');
   else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
   else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
-  else if(['raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
+  else if(['titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');
@@ -233,14 +235,21 @@ assert.ok(!enlaces('pedrin').some(m=>m.id==='donPedro'));
 assert.ok(!g.menciones('En casa había dos Pedro Sánchez, padre e hijo.',['donPedro','pedroO'],[]).some(m=>m.id));
 assert.ok(enlacesRelato('almacen').some(m=>m.id==='pedroO'));
 const hLL=a.historias.find(h=>h.id==='leonLlarena');
-assert.equal(g.nombre('juanRios'),g.nombre('juanRioHijo'));
+assert.equal(g.nombre('juanRioHijo'),'Juan Antonio Ríos Martín');
+assert.equal(g.nombre('felixRios'),'Félix Juan Ríos Torres');
+assert.equal(a.personas.juanRioHijo.nacimiento,'3 de octubre de 1934');
+assert.ok(!a.personas.juanRios.nacimiento);
+assert.equal(g.buscar('inspector').includes('juanRioHijo'),true);
+assert.equal(g.buscar('Félix Ríos Torres').join('/'),'felixRios');
+assert.equal(a.personas.felixRios.fotos[0],'felix-ull');
+assert.ok(!a.personas.felixRios.propuesta);
 assert.notEqual(g.etiqueta('juanRios'),g.etiqueta('juanRioHijo'));
 assert.ok(!a.personas.juanRioHijo.propuesta);
 assert.equal(g.buscar('Juan Ríos Martín').join('/'),'juanRios/juanRioHijo');
-assert.equal(enlaces('bioco').find(m=>m.texto==='Juan Ríos Martín').id,'juanRioHijo');
+assert.equal(enlaces('bioco').find(m=>m.texto==='Juan Antonio Ríos Martín').id,'juanRioHijo');
 assert.equal(enlaces('juanRioHijo').find(m=>m.texto==='Juan Ríos Martín').id,'juanRios');
 const ochoHermanos=a.historias.find(h=>h.id==='ochoRios');
-const juanes=g.menciones(ochoHermanos.parrafos[0],ochoHermanos.personas,ochoHermanos.fuentes).filter(m=>m.texto==='Juan Ríos Martín');
+const juanes=g.menciones(ochoHermanos.parrafos[0],ochoHermanos.personas,ochoHermanos.fuentes).filter(m=>/^Juan (?:Antonio )?Ríos Martín$/.test(m.texto));
 assert.equal(juanes.map(m=>m.id).join('/'),'juanRios/juanRioHijo');
 assert.equal(g.relaciones('bioco').filter(r=>r.tipo==='padre').map(r=>r.id).join('/'),'juanRioHijo');
 assert.ok(!g.menciones('Un maestro de San Mateo llamado Juan Ríos Martín.',['juanRios'],[]).some(m=>m.id));
@@ -472,7 +481,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
-      'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es',
+      'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org',
       'www.realacademiasantelmo.org','artevirgo.blogia.com'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));

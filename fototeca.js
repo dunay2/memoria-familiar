@@ -41,7 +41,7 @@ function renderFototeca(filtro){
     if(filtro==='fotos')return true;
     if(filtro==='album')return personales.includes(id)||!!photos[id].ref;
     if(filtro==='anden')return archivo.anden.includes(id)||['cafe-agaete','arrieros','puerto-nieves'].includes(id);
-    if(filtro==='retratos')return photos[id].tipo==='Retrato'||id==='magisterio-aldea'||['javierColegio','bandaFoto'].includes(photos[id].ref)||id==='carnaval-marcos';
+    if(filtro==='retratos')return photos[id].tipo==='Retrato'||['magisterio-aldea','felix-ull'].includes(id)||['javierColegio','bandaFoto'].includes(photos[id].ref)||id==='carnaval-marcos';
     return photos[id].tipo===({epoca:'De época',lugar:'Del lugar'})[filtro];
   });
   const enlaces=originales.filter(d=>filtro==='originales'||!fotosDeFuente(d.ref).length&&(['fotos','album'].includes(filtro)||

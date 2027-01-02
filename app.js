@@ -748,7 +748,7 @@ function paginaGuardada(id,entera=false){
     ${icon(entera?'left':'book',16)}${entera?'Volver al recorte':'Ver la página completa'}</button>`;
 }
 function rutaRecorte(c,entera=false){
-  return new URL('documentos/'+(entera&&c.completa?c.completa:c.fichero)+'.'+(c.ext||'png'),carpetaWeb);
+  return new URL('documentos/'+(entera&&c.completa?c.completa:c.fichero)+'.'+((entera&&c.formatoPagina)||c.ext||'png'),carpetaWeb);
 }
 function recorte(c){
   const {fichero,ref,pie,pendiente}=c;
@@ -789,7 +789,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({juanRios:'aulaTasarte',elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'sancion',donPedro:'padresBibiano',doloresO:'padresBibiano',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({juanRios:'juanRios',elena:'elenaDocente',juanRioHijo:'inspectorFilologia',bioco:'ochoRios',felixRios:'inspectorFilologia',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'sancion',donPedro:'padresBibiano',doloresO:'padresBibiano',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -849,7 +849,7 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const avisoFecha=id==='juanRioHijo'?'<button class="revisar-dato" data-story="juanRios">Padre e hijo con el mismo nombre · Ver documentos</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
+  const avisoFecha=id==='juanRioHijo'?'<button class="revisar-dato verificado" data-recorte="juan-antonio-1974-gomera-hierro">Inspector de enseñanza · BOE de 1974</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
   const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${['bibiano','donPedro','doloresO'].includes(id)?lecturaFolio(true):''}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
@@ -870,7 +870,7 @@ function renderSheet(){
     <button class="cover ${ph.tipo==='Retrato'||ph.tipo==='Recorte'||ph.id==='carnaval-marcos'?'portrait-cover':''}" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
       <img src="${ph.src}" alt="${ph.titulo}" fetchpriority="high">
       <span class="corner">${icon('expand',17)}</span>
-      <span class="caption"><span>${icon('camera',15)} ${ph.tipo==='Retrato'?'Retrato':ph.id==='magisterio-aldea'||['carnaval-marcos','javier-colegio-2024','javier-colegio-1959','museo-musica-2008'].includes(ph.id)?'Foto documentada':'Contexto · '+ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
+      <span class="caption"><span>${icon('camera',15)} ${ph.tipo==='Retrato'?'Retrato':ph.id==='magisterio-aldea'||['felix-ull','carnaval-marcos','javier-colegio-2024','javier-colegio-1959','museo-musica-2008'].includes(ph.id)?'Foto documentada':ph.tipo==='Recorte'?'Documento':'Contexto · '+ph.tipo} · ${ph.fecha}</span><b>${ph.titulo}</b></span>
     </button>
     <div class="thumbs"><div class="thumbstrip">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}</div>
     <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
@@ -1400,7 +1400,7 @@ function storyButton(r) {
 function contrasteDocumental(){
   const rotulos={documentado:'Coincidencia documental',probable:'Relación probable',pendiente:'Por verificar',familiar:'Testimonio familiar'};
   return `<section class="contraste"><h3>Qué sabemos de cada maestro</h3>
-    <p>En la familia hay dos Juan Ríos Martín. Los boletines también distinguen a dos maestros. ¿Qué tendría que coincidir para saber si son los mismos?</p>
+    <p>El maestro Juan Ríos Martín y su hijo Juan Antonio compartían los dos apellidos. La edad de Juan Antonio permite descartar que fuera el interino de 1946.</p>
     ${archivo.cotejos.map(c=>`<details class="${c.estado}"><summary><span>${rotulos[c.estado]}</span>${c.titulo}</summary>
       <p>${c.texto}</p>${c.fuentes.map(k=>citation(k)).join('')}</details>`).join('')}</section>`;
 }

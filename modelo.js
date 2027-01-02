@@ -268,7 +268,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       locales({Pepe:'pepeLlinas',Pablo:'pablo'});
       if(/(?:tuvieron a|hijos son|hermana es|Pablo y) Gloria/.test(texto))destinos.set('Gloria','gloriaHija');
     }
-    if(refs.includes('riosTenerife')||refs.includes('biocoFamilia'))locales({Félix:'felixRios','Juan Ríos':'juanRioHijo',Bioco:'bioco'});
+    if(refs.some(r=>['riosTenerife','biocoFamilia','felixProfesor','dosJuanRios'].includes(r)))
+      locales({'Félix Juan Ríos Torres':'felixRios','Félix Ríos Torres':'felixRios',Félix:'felixRios','Juan Antonio Ríos Martín':'juanRioHijo','Juan Antonio':'juanRioHijo',Bioco:'bioco'});
     if(refs.includes('ochoRios')){
       locales({Piede:'piede',Carmen:'carmenRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
         'tío Juan Ríos':'juanRioHijo','tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',
@@ -304,10 +305,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       const ref=documentos.get(forma),antes=texto.slice(0,index),despues=texto.slice(index+forma.length);
       // En un solo párrafo pueden aparecer dos personas con el mismo nombre.
       if(forma==='Juan Ríos Martín'){
-        // Los dos maestros de los boletines no han sido identificados.
+        // El nombre sin Antonio en un boletín no basta para atribuir un destino.
         if(/(?:aquel |maestros llamados |maestro de San Mateo llamado |grupo de |un |el expediente de )$/iu.test(antes))id=null;
-        else if(/(?:hijo de |tío |primer hijo también se llamaba |tío Juan de Diego también se llamaba |hijo mayor se llamaba también )$/iu.test(antes)
-          && !despues.startsWith(' y Piedad Martín Sosa') && (propia==='bioco'||antes.includes('también')||antes.endsWith('tío ')))id='juanRioHijo';
+        else if(/(?:tío |su hijo mayor también se llamaba )$/iu.test(antes))id='juanRioHijo';
         else if(despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
           /(?:maestro |padre de José, |su abuelo, |su abuelo paterno, |El abuelo de Diego, )$/u.test(antes))id='juanRios';
         else id=null;
