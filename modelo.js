@@ -275,11 +275,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(refs.some(r=>['riosTenerife','biocoFamilia','felixProfesor','dosJuanRios'].includes(r)))
       locales({'Félix Juan Ríos Torres':'felixRios','Félix Ríos Torres':'felixRios',Félix:'felixRios','Juan Antonio Ríos Martín':'juanRioHijo','Juan Antonio':'juanRioHijo',Bioco:'bioco'});
     if(refs.includes('ochoRios')){
-      locales({Piede:'piede',Carmen:'carmenRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
+      locales({Piede:'piede',Carmen:'carmenRios',Lola:'lolaRios',Dolores:'lolaRios','Dolores Ríos Martín':'lolaRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
         'tío Juan Ríos':'juanRioHijo','tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',
         'tía Piedad':'piede',Alicia:'aliciaRios'});
       if(/Piedad, Carmen|Juan, José, Piedad/.test(texto)&&propia!=='piedadM')destinos.set('Piedad','piede');
-      if(['juanRios','piedadM','hermanoE','estela','saro','carmenRios','manoloRios'].includes(propia))destinos.set('Juan','juanRioHijo');
+      if(['juanRios','piedadM','hermanoE','estela','saro','carmenRios','lolaRios','manoloRios'].includes(propia))destinos.set('Juan','juanRioHijo');
     }
     if(refs.includes('hijosInspector')){
       locales({'José Jorge':'joseJorgeRios',Montse:'montseRios',Lydia:'lydiaRios',Jonay:'jonayRios',
@@ -287,7 +287,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         'tía Piedad':'piede',Piede:'piede','Rosario Martín Sosa':null});
       if(!/Teresita Sánchez/.test(texto))destinos.set('Teresita','teresitaRios');
       destinos.set('Manuel',/José Jorge, Manuel|hijos de Juan Antonio .*Manuel/.test(texto)?'manuelHijoJuan':'manoloRios');
-      if(texto.includes('Dolores o Lola'))destinos.set('Dolores',null).set('Lola',null);
+      if(refs.includes('hermanasRios'))locales({Lola:'lolaRios',Dolores:'lolaRios','Dolores Ríos Martín':'lolaRios'});
     }
     if(refs.includes('hijosEstelita')&&(['estela','estelita','aliciaEstelita','albertoEstelita'].includes(propia)||
        !propia&&texto.includes('Estelita'))){

@@ -12,9 +12,11 @@
   memoria('gloriaPepe','Gloria, Pepe y sus dos hijos','Gloria Sánchez Ramos se casó con José Llinás, a quien llaman Pepe. Tuvieron a Gloria y Pablo.');
   memoria('tresHijasTeresa','Las tres hijas de Teresa','Teresa Sánchez Ramos tuvo a las gemelas Yurena y Desire con su primera pareja, Pepín. Después tuvo a Raquel García Sánchez con Toni.');
   memoria('nietasTeresa','Las tres nietas de Teresa','Diego identifica a Paula y Victoria como hijas gemelas de Yurena y a Inés como hija de Desire.');
-  memoria('ochoRios','Los ocho hermanos de la familia Ríos','Diego recuerda a Juan, hermano mayor de su padre José, a Piedad, a quien llaman Piede, a Carmen, a Estela, a Saro, a Manolo y a Alicia. Alicia fue la hermana que falleció.');
+  memoria('ochoRios','Los hermanos Ríos Martín','Diego recuerda a Juan, hermano mayor de su padre José, a Piedad, a quien llaman Piede, a Carmen, a Lola, a Estela, a Saro, a Manolo y a Alicia. Alicia fue la hermana que falleció.');
   memoria('hijosEstelita','Alberto y Alicia, hijos de Estelita','Estela Marina, a quien Diego llama Estelita, es madre de Alberto y Alicia.');
-  const nombresRios='Juan Antonio, José, Piedad, Carmen, Estela, Saro, Manolo y Alicia';
+  memoria('hermanasRios','Carmen y Lola, dos hermanas','Diego distingue a Piede, Carmen, Lola, Estela y Saro entre las hermanas de José. También recuerda a Alicia, fallecida.');
+  memoria('inglaterraRios','El recuerdo de Inglaterra','A Diego le suena que sus tías Carmen y Lola emigraron a Inglaterra. En el relato familiar no constan la ciudad ni las fechas.');
+  const nombresRios='Juan Antonio, José, Piedad, Carmen, Dolores, Estela, Saro, Manolo y Alicia';
   const fotosCasa='';
   const fotosRios='canteras bahia';
   const apuntar=(id,ref)=>{
@@ -89,17 +91,18 @@
   for(const [id,nombre,sexo,detalle,bio,alias] of [
     ['juanRioHijo','Juan','m','Hermano mayor de José','Juan lleva el nombre de su padre, el maestro Juan Ríos Martín. Es el hermano mayor de José Ríos Martín y tío de Diego y Daniel.','Juan hijo · hermano mayor de José'],
     ['piede','Piedad','f','Piede · hermana de José','En casa la llaman Piede. Su madre, Piedad Martín Sosa, también se llamaba Piedad. Su sobrina Piedad Desire es hija de su hermana Estela.','Piede · tía Piedad'],
-    ['carmenRios','Carmen','f','Hermana de José','Carmen es hermana de José Ríos Martín, el padre de Diego y Daniel. Comparte generación con sus hermanas Piede, Estela y Alicia.','Tía Carmen · Ríos'],
-    ['saro','Saro','x','Familia de José','Saro pertenece a la generación de los ocho hermanos Ríos. Diego recuerda a Saro junto a sus tíos Juan, Piede, Carmen, Estela, Manolo y Alicia.','Saro · Ríos'],
+    ['carmenRios','Carmen','f','Hermana de José','Carmen es hermana de José Ríos Martín, el padre de Diego y Daniel. Su hermana Dolores es la tía Lola. Al recordar a Carmen y Lola, Diego piensa en Inglaterra. Cree que las dos emigraron allí.','Tía Carmen · Ríos'],
+    ['lolaRios','Dolores','f','Lola · hermana de José','En casa la llaman Lola. Es hija de Juan Ríos Martín y Piedad Martín Sosa. Su hermano mayor era el inspector Juan Antonio. Al morir él, El Día la nombró como Lola y Canarias 7 como Dolores. Diego cree que tanto Carmen como Lola emigraron a Inglaterra.','Lola Ríos Martín · tía Lola · hermana de Carmen'],
+    ['saro','Rosario','f','Saro · hermana de José','Saro es hermana de José Ríos Martín.','Saro · Ríos'],
     ['manoloRios','Manolo','m','Hermano de José','Manolo es hermano de José y Estela Ríos Martín. Por José es tío de Diego y Daniel, y por Estela, de Alberto, Paco, Estelita y Piedad Desire.','Tío Manolo · Ríos'],
     ['aliciaRios','Alicia','f','Hermana de José · fallecida','Alicia fue una de las hermanas de José Ríos Martín. Diego la recuerda como la hermana que falleció. En la generación de los bisnietos de Juan y Piedad hay otra Alicia, hija de Estelita.','Tía Alicia · hermana fallecida']
   ])ficha(id,nombre,'',sexo,4,detalle,'ochoRios padresRios',bio,fotosRios,alias);
-  const riosNuevos=['juanRioHijo','piede','carmenRios','saro','manoloRios','aliciaRios'];
+  const riosNuevos=['juanRioHijo','piede','carmenRios','lolaRios','saro','manoloRios','aliciaRios'];
   proponer(riosNuevos.filter(id=>id!=='juanRioHijo'),'Ríos Martín','Apellidos propuestos a partir de sus hermanos Juan, José y Estela y de la pareja Juan Ríos Martín y Piedad Martín Sosa.');
-  P.juanRios.biografia='Juan Ríos Martín fue maestro de escuela. Con Piedad Martín Sosa formó la familia de los ocho hermanos que recuerda Diego. Sus nombres son '+nombresRios+'. Juan, el hermano mayor de José, llevaba el nombre de su padre. José también fue maestro. Diego recuerda que su abuelo pudo enseñar en Tasarte o en Tasartico, en La Aldea de San Nicolás.';
-  P.piedadM.biografia='En esta familia hay tres generaciones con el nombre de Piedad. Piedad Martín Sosa es la abuela de Diego. A su hija Piedad la llaman Piede y una de las hijas de Estela se llama Piedad Desire. Los ocho hermanos son '+nombresRios+'.';
-  P.hermanoE.biografia=P.hermanoE.biografia.replace('y hermano de Estela.','y hermano de Juan, Piede, Carmen, Estela, Saro, Manolo y Alicia. Juan Antonio era mayor que José.');
-  P.estela.biografia+=' Entre sus hermanos están Juan, José, Piede, Carmen, Saro, Manolo y Alicia. Su hija Estelita es madre de Alberto y Alicia.';
+  P.juanRios.biografia='Juan Ríos Martín fue maestro de escuela. Él y Piedad Martín Sosa fueron padres de '+nombresRios+'. Juan, el hermano mayor de José, llevaba el nombre de su padre. José también fue maestro. Diego recuerda que su abuelo pudo enseñar en Tasarte o en Tasartico, en La Aldea de San Nicolás.';
+  P.piedadM.biografia='En esta familia hay tres generaciones con el nombre de Piedad. Piedad Martín Sosa es la abuela de Diego. A su hija Piedad la llaman Piede y una de las hijas de Estela se llama Piedad Desire. En la familia de Juan y Piedad crecieron '+nombresRios+'.';
+  P.hermanoE.biografia=P.hermanoE.biografia.replace('y hermano de Estela.','y hermano de Juan, Piede, Carmen, Lola, Estela, Saro, Manolo y Alicia. Juan Antonio era mayor que José.');
+  P.estela.biografia+=' Entre sus hermanos están Juan, José, Piede, Carmen, Lola, Saro, Manolo y Alicia. Su hija Estelita es madre de Alberto y Alicia.';
   P.estelita.biografia+=' Es madre de Alberto y Alicia.';
   ficha('albertoEstelita','Alberto','','m',6,'Hijo de Estelita','hijosEstelita familiaRios',
     'Alberto y su hermana Alicia son hijos de Estelita. En esta rama hay otros dos Albertos, su abuelo, el músico Alberto Ramos Barrionuevo, y su tío, hermano de Estelita.','guanarteme playa07','Alberto de Estelita · hijo de Estela Marina');
@@ -118,7 +121,7 @@
   // Las uniones y las filiaciones se registran por separado cuando se cita
   // a un solo progenitor. El matrimonio de Gustavo no atribuye la maternidad.
   Object.assign(F.navas,{titulo:'Mari Lola y Francisco',hijos:['franciscoNavas','gustavo']});
-  Object.assign(F.riosMartin,{hijos:['juanRioHijo','hermanoE','piede','carmenRios','estela','saro','manoloRios','aliciaRios'],
+  Object.assign(F.riosMartin,{hijos:['juanRioHijo','hermanoE','piede','carmenRios','lolaRios','estela','saro','manoloRios','aliciaRios'],
     porHijo:Object.fromEntries(riosNuevos.map(id=>[id,'ochoRios']))});
   Object.assign(F,{
     juanRosadelia:{titulo:'Juan y Rosadelia',padres:['juanS','rosadelia'],hijos:['rosadeliaHija','ricardoJuan'],fuente:'rosadelias'},
@@ -179,7 +182,7 @@
     biografia:'Juan Antonio Ríos Martín fue el primer hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa. En casa le decían Juan, igual que a su padre. Era el hermano mayor de José.\n\nNació el 3 de octubre de 1934. En septiembre de 1974 lo nombraron inspector de Enseñanza Primaria. Su destino abarcaba La Gomera y El Hierro. En 1979 y 1983 presidió en Santa Cruz de Tenerife tribunales del área de Ciencias Sociales.\n\nSu hijo Félix Juan Ríos Torres fue decano de Filología en la Universidad de La Laguna. De una segunda relación nació Bioco.'});
   P.juanRios.alias+=' · Juan padre · maestro de escuela';
   P.juanRios.biografia=P.juanRios.biografia.replace('Juan, el hermano mayor de José, llevaba el nombre de su padre.','En octubre de 1934 nació su primer hijo, Juan Antonio Ríos Martín, que más tarde sería inspector de enseñanza.');
-  P.piedadM.biografia+=' El mayor de sus ocho hijos, Juan Antonio Ríos Martín, nació el 3 de octubre de 1934. En Tenerife, su nieto Félix Juan Ríos Torres fue decano de Filología.';
+  P.piedadM.biografia+=' El mayor de sus hijos, Juan Antonio Ríos Martín, nació el 3 de octubre de 1934. En Tenerife, su nieto Félix Juan Ríos Torres fue decano de Filología.';
   for(const id of ['felixRios','juanRioHijo','piedadM','juanRios','daniel','diego'])apuntar(id,'felixProfesor');
   for(const id of ['juanRios','piedadM','juanRioHijo','hermanoE','felixRios'])apuntar(id,'dosJuanRios');
   for(const id of ['juanRioHijo','felixRios'])apuntar(id,'biocoFamilia');
@@ -235,11 +238,11 @@
       'Con Mari Lola, la mayor de los seis hermanos, el nombre que se repite es Francisco. Se casó con Francisco Navas y se lo pusieron también a uno de sus hijos, Francisco Navas Sánchez. Su hermano es Gustavo Navas Sánchez, casado con Marisa. Una generación más abajo están Alicia y Carlos, los hijos de Gustavo.',
       'A Pedro Alfonso Sánchez Ramos y a su mujer, Marina, les corresponde otra rama de los primos. Su hija se llama Olivia. Pedro y sus hermanos Mari Lola, Juan, Ana María, Gloria y Teresa son los seis hijos de Bibiano Sánchez Ojeda y Faustina Ramos León.'
     ]);
-  relato('ochoRios','Los ocho hermanos Ríos','La familia de Juan y Piedad','canteras bahia',
-    'juanRios piedadM juanRioHijo hermanoE piede carmenRios estela saro manoloRios aliciaRios diego daniel alberto estelita albertoH albertoEstelita aliciaEstelita anaMari raquel anaHija juliaHija lauraRios felixRios',
-    'padresRios ochoRios hijosRios familiaRios hijosEstelita familiaDiego primasRios riosTenerife',[
+  relato('ochoRios','Los hermanos Ríos Martín','La familia de Juan y Piedad','canteras bahia',
+    'juanRios piedadM juanRioHijo hermanoE piede carmenRios lolaRios estela saro manoloRios aliciaRios diego daniel alberto estelita albertoH albertoEstelita aliciaEstelita anaMari raquel anaHija juliaHija lauraRios felixRios',
+    'padresRios ochoRios hermanasRios inglaterraRios hijosRios familiaRios hijosEstelita familiaDiego primasRios riosTenerife',[
       'Diego recuerda a dos Juan en la familia de su padre. Uno era su abuelo, Juan Ríos Martín, maestro de escuela. El otro era su tío Juan, hermano mayor de José. También había dos Piedades. La abuela se llamaba Piedad Martín Sosa. A su hija, la tía de Diego, la llaman Piede.',
-      'La lista de los ocho hermanos se completa con Carmen, Estela, Saro, Manolo y Alicia. Diego recuerda a Alicia como la hermana que falleció.',
+      'Cuando Diego repasa los nombres de sus tías, le salen como se decían en casa. Piede, Carmen, Lola, Estela y Saro. También recuerda a Alicia, la hermana que murió. Con Juan Antonio y José estaba Manolo.',
       'Estela se casó con el músico Alberto Ramos Barrionuevo. A su hija Estela Marina, prima de Diego y Daniel, la llaman Estelita. Ella tiene dos hijos, Alberto y Alicia. Ese Alberto comparte nombre con su abuelo y con uno de sus tíos. Alicia lo comparte con la hermana de su abuela.',
       'Por la rama de José y Ana María están las tres primas Ríos. Diego y Raquel Quiñones Pereira son los padres de Ana Ríos Quiñones y Julia Ríos Quiñones. Daniel, el hermano de Diego, es el padre de Laura Ríos. Las tres son bisnietas de Juan Ríos Martín y Piedad Martín Sosa.',
       'Dos ramas de los hermanos Ríos llevan hasta Tenerife. Una pasa por José, cuyo hijo Daniel enseña piano en Arona. La otra pasa por su hermano mayor, Juan. Entre los hijos de Juan que viven en la isla está Félix, primo de Daniel.'
@@ -258,7 +261,7 @@
       ['Madre e hija','gloriaS','gloriaHija']
     ],portada:['rosadelia','juanS','gloriaS']},
     ochoRios:{titulo:'Los hijos de Juan y Piedad',ramas:[
-      ['Los padres','juanRios','piedadM'],['Los ocho hermanos',...F.riosMartin.hijos]
+      ['Los padres','juanRios','piedadM'],['Los hermanos',...F.riosMartin.hijos]
     ],portada:['juanRios','piedadM','hermanoE']},
     dosGemelas:{titulo:'Dos parejas de gemelas',ramas:[
       ['Hijas de Teresa y Pepín','yurena','desire'],['Hijas de Yurena','paula','victoria']
@@ -278,7 +281,7 @@
   archivo.fotos['casa-columnas-fachada'].texto+=' Diego identifica esta fachada como la de la casa de sus abuelos en La Aldea.';
 
   const juan=historiaDe('juanRios');
-  juan.parrafos[0]=juan.parrafos[0].replace('la familia de la que vienen José y Estela','una familia de ocho hermanos, entre ellos Juan, José y Estela');
+  juan.parrafos[0]=juan.parrafos[0].replace('la familia de la que vienen José y Estela','una familia en la que crecieron Juan Antonio, José, Piede, Carmen, Lola, Estela, Saro, Manolo y Alicia');
   juan.fuentes.push('ochoRios');
 
   // La fecha que comparten las listas enlaza documentos. El testimonio
@@ -324,7 +327,7 @@
     fuentes:['inspector74','inspectorIslas','ingresoJose','boeJose']
   });
   const rios=historiaDe('rios');
-  rios.parrafos[1]=rios.parrafos[1].replace('tuvieron a José y a Estela.', 'tuvieron ocho hijos. Dos de ellos, José y Estela, unen las dos ramas de esta historia.');
+  rios.parrafos[1]=rios.parrafos[1].replace('tuvieron a José y a Estela.', 'fueron los padres de José y Estela, los dos hermanos que unen las ramas de esta historia.');
   rios.parrafos[2]=rios.parrafos[2].replace('Los seis primos','Estos seis primos');
   rios.fuentes.push('ochoRios');
   archivo.historias.splice(3,0,...archivo.historias.splice(-3));
@@ -475,6 +478,13 @@
   proponer([...hijosNuevos,'bioco'],'Ríos','El periódico da los nombres de pila de los hijos de Juan Antonio. Ríos es una propuesta por el primer apellido del padre.');
   Object.assign(F.hijosJuanRios,{hijos:idsDeJuan,fuente:'hijosInspector',fuenteHermanos:'hijosInspector'});
   for(const id of hijosNuevos)F.hijosJuanRios.porHijo[id]='hijosInspector';
+  P.lolaRios.nombreFamiliar='Dolores (Lola)';
+  for(const id of ['carmenRios','lolaRios']){
+    apuntar(id,'hermanasRios');
+    apuntar(id,'inglaterraRios');
+    F.riosMartin.porHijo[id]='hermanasRios';
+  }
+  for(const id of ['juanRios','piedadM','hermanoE','juanRioHijo','aliciaRios','estela','piede','saro','manoloRios'])apuntar(id,'hermanasRios');
   P.bioco.alias+=' · Bioko';
   P.bioco.nombreFamiliar='Bioco (Bioko)';
   P.bioco.biografia+=' En la esquela publicada por Canarias 7 su nombre se lee con k, Bioko. Diego lo escribe con c.';
@@ -488,7 +498,7 @@
     biografia:'En la familia de José se la conoce como Saro. En mayo de 2004, al morir su hermano Juan Antonio, El Día la nombró como en casa. Canarias 7 publicó su nombre, Rosario Ríos Martín.'});
   Object.assign(P.manoloRios,{nombre:'Manuel',nombreFamiliar:'Manuel (Manolo)',fecha:'Manolo · hermano de José'});
   P.manoloRios.biografia='Manuel Ríos Martín es el tío Manolo de Diego. '+P.manoloRios.biografia+' Comparte nombre de pila con uno de los hijos de su hermano Juan Antonio.';
-  for(const id of ['saro','manoloRios','piede']){
+  for(const id of ['saro','manoloRios','piede','lolaRios']){
     P[id].apellidos='Ríos Martín';
     delete P[id].propuesta;
   }
@@ -506,7 +516,7 @@
   primosJuan.esquema={titulo:'La familia de Juan Antonio',ramas:[
     ['Los padres de Juan Antonio','juanRios','piedadM'],['Los hijos de Juan Antonio',...idsDeJuan]
   ],portada:['juanRioHijo','felixRios','bioco']};
-  const hijosJuanPadre='juanRioHijo hermanoE piede estela saro manoloRios';
+  const hijosJuanPadre='juanRioHijo hermanoE piede lolaRios estela saro manoloRios';
   documento('esquelaJuan00','juanRios','juanRios piedadM '+hijosJuanPadre+' anaMari alberto','registro','Las Palmas · 26 de diciembre de 2000',
     'Juan Ríos Martín, viudo de Piedad Martín Sosa','Canarias 7 · 3 de enero de 2001 · pág. 75 · Hemeroteca ULL',
     'La esquela da el 26 de diciembre de 2000, Las Palmas de Gran Canaria y una edad de 90 años. Entre los hijos se lee el nombre de José y entre los hijos políticos, los de Ana María Sánchez y Alberto Ramos. Lectura de fragmentos del índice de prensa.',hemerotecaULL('0000466491'));
@@ -519,7 +529,7 @@
   primosJuan.acceso='hijosInspector';
   primosJuan.fuentes.push('esquelaJuan00');
   F.riosMartin.fuente='esquelaJuan00';
-  for(const id of ['piede','saro','manoloRios','hermanoE','estela'])F.riosMartin.porHijo[id]='esquelaJuan00';
+  for(const id of ['piede','lolaRios','saro','manoloRios','hermanoE','estela'])F.riosMartin.porHijo[id]='esquelaJuan00';
   const datosJuan=archivo.cotejos.find(c=>c.titulo==='La familia de Juan y Piedad');
   datosJuan.fuentes.push('esquelaJuan00','inspectorElDia','hijosInspector');
   datosJuan.texto='El aviso de Canarias 7 identifica al viudo de Piedad Martín Sosa. Las dos esquelas de 2004 distinguen a su hijo, el inspector, y a la generación de los nietos. Falta la partida de nacimiento del maestro.';
@@ -528,7 +538,9 @@
   juan.nota=[juan.nota,prensaRios].filter(Boolean).join(' ');
   ocho.fuentes.push('esquelaJuan00','inspectorElDia','hijosInspector');
   dosIslas.fuentes.push('inspectorElDia','hijosInspector');
-  ocho.parrafos.push('En la prensa se leen dos versiones de algunos nombres de la familia. En El Día aparecen Saro, Manolo y Pepe. En Canarias 7, Rosario, Manuel y José. En ambos periódicos figura también una hermana llamada Dolores o Lola. Sigue por aclarar cómo encaja con Carmen, a quien recuerda Diego.');
+  ocho.parrafos.splice(2,0,
+    'Dos de ellas, Carmen y Lola, llevan el recuerdo de Diego fuera de las islas. Le suena que las dos emigraron a Inglaterra.',
+    'En mayo de 2004, al morir Juan Antonio, los hermanos se despidieron en dos periódicos. En El Día se lee el nombre de Lola, como la llaman sus sobrinos. En Canarias 7 se lee Dolores Ríos Martín. También Saro, Manolo y Pepe aparecen en las dos páginas, la segunda vez como Rosario, Manuel y José.');
   dosIslas.parrafos.push('Juan Antonio murió en mayo de 2004. Tenía 69 años. Las dos esquelas de aquellos días permiten seguir la historia por la generación de sus ocho hijos.');
   for(const id of ['juanRios','ochoRios','inspectorFilologia'])vincularHistoria(id,['hijosInspector']);
   vincularHistoria('hijosInspector',['inspectorFilologia','ochoRios','juanRios']);

@@ -39,7 +39,7 @@ const externo=(url,title)=>`<a class="external" target="_blank" rel="noopener no
 const stories=archivo.historias;
 const cards=['arbol','historias','atlas','tiempo','archivo'];
 const vistas={arbol:['tree','Árbol'],historias:['book','Historias'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
-const ramas={familiaAna:'Rama de Ana María',familiaJose:'Los ocho Ríos',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
+const ramas={familiaAna:'Rama de Ana María',familiaJose:'Los Ríos Martín',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
 const tiposDoc={todo:'Todos',voz:'Testimonios',registro:'Escritos',foto:'Imágenes'};
 const shades={'Quiñones Pereira':5,'Martín Sosa':5,'León Martín':1,'Ríos Sánchez':5,'Ríos Martín':5,'Ríos':5,'Martín':5,'Sánchez Ramos':4,'Sánchez Ojeda':4,'Sánchez':4,'Ojeda':4,'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
 const $dialog=$('#dialog');
@@ -440,7 +440,7 @@ function renderGraph() {
   const rb=F.barrionuevo;
   const volver=history.state?.anterior?'<button class="float control" data-volver-rama>'+icon('back')+'Volver</button>':'<button data-branch="general" class="float control">'+icon('back')+'Vista general</button>';
   const msg={diaz:'Hijos de Francisco y María Antonia',leon:'Hijos de Francisco y María Magdalena',llarena:'Magdalena, su hermano Juan y la familia Ramos León',barrionuevo:`${rb.hijos.length} de ${rb.total} hijos · <button class="branch-link" data-branch="legado">Ver nietos</button>`,legado:'Dos líneas de descendencia · <button class="branch-link" data-branch="barrionuevo">Ver hermanos</button>'};
-  msg.familiaAna='<button class="branch-link" data-branch="familiaJose">Los ocho hermanos Ríos</button>';
+  msg.familiaAna='<button class="branch-link" data-branch="familiaJose">Los hermanos Ríos Martín</button>';
   msg.sanchez='<button class="branch-link" data-branch="abuelos">Los cuatro abuelos</button>';
   msg.doble='<button class="branch-link" data-story="doble">Cómo son primos</button>';
   msg.estela='<button class="branch-link" data-branch="doble">Doble parentesco</button>';
@@ -448,7 +448,7 @@ function renderGraph() {
   msg.riosMartin='<button class="branch-link" data-branch="rios">José y Ana María</button>';
   for(const rama of ['navas','juanRosadelia','pedroMarina','gloriaPepe'])msg[rama]='<button class="branch-link" data-story="nombresPrimos">Los nombres de los primos</button>';
   msg.familiaTeresa='<button class="branch-link" data-story="dosGemelas">Dos generaciones de gemelas</button>';
-  msg.familiaJose='<button class="branch-link" data-story="ochoRios">Los ocho hermanos Ríos</button>';
+  msg.familiaJose='<button class="branch-link" data-story="ochoRios">Los hermanos Ríos Martín</button>';
   msg.abuelos='<button class="branch-link" data-branch="sanchez">Los seis hermanos</button>';
   msg.vivos='<button class="branch-link" data-branch="carmela">Hermanos de Lidia</button>';
   msg.felix='<button class="branch-link" data-branch="ojedaR">Los padres de Lali</button>';
@@ -797,7 +797,7 @@ function renderSheet(){
   const code=archivo.identificadores[id];
   const otrasRamas=[
     [g.miembros('familiaAna'),'familiaAna','Ana María, José y sus descendientes'],
-    [g.miembros('familiaJose'),'familiaJose','Los ocho hermanos Ríos'],
+    [g.miembros('familiaJose'),'familiaJose','Los hermanos Ríos Martín'],
     [[...g.miembros('musicosLeon'),'bibiano','gloriaS','daniel','anaMari'],'musicosLeon','Miguelito León y su familia'],
     [['anaMari','magdalena','juan','faustina','padreLeon'],'yarena','José, Luisa y las cuatro generaciones de Isa y Cris'],
     [g.miembros('hijasDiego'),'hijasDiego','Ana, Julia y Laura, las tres primas Ríos'],

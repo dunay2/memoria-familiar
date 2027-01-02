@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 133 fichas, 85 relatos ilustrados, 152 acontecimientos, 191 imágenes y 544 referencias. En la sección de documentos se pueden consultar 421 piezas con enlaces al original. Los 181 recortes de boletines, prensa y libros tienen visor local y enlace a la fuente. De ellos, 23 también aparecen entre las 191 imágenes de la fototeca.
+El archivo reúne 134 fichas, 85 relatos ilustrados, 152 acontecimientos, 191 imágenes y 546 referencias. En la sección de documentos se pueden consultar 421 piezas con enlaces al original. Los 181 recortes de boletines, prensa y libros tienen visor local y enlace a la fuente. De ellos, 23 también aparecen entre las 191 imágenes de la fototeca.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -67,7 +67,7 @@ Los recortes se pueden leer en la propia web, con un control de tamaño y acceso
 
 ## Los hijos y los nietos
 
-[Las tres primas Ríos](https://dunay2.github.io/memoria-familiar/#arbol/lauraRios/hijasDiego) · [Los ocho hermanos Ríos](https://dunay2.github.io/memoria-familiar/#arbol/juanRios/familiaJose) · [Los primos Sánchez Ramos](https://dunay2.github.io/memoria-familiar/#historias/nombresPrimos) · [Dos generaciones de gemelas](https://dunay2.github.io/memoria-familiar/#arbol/teresaS/familiaTeresa)
+[Las tres primas Ríos](https://dunay2.github.io/memoria-familiar/#arbol/lauraRios/hijasDiego) · [Los hermanos Ríos Martín](https://dunay2.github.io/memoria-familiar/#arbol/juanRios/familiaJose) · [Los primos Sánchez Ramos](https://dunay2.github.io/memoria-familiar/#historias/nombresPrimos) · [Dos generaciones de gemelas](https://dunay2.github.io/memoria-familiar/#arbol/teresaS/familiaTeresa)
 
 En las ramas Sánchez Ramos y Ríos Martín, cada signo **+** despliega una familia dentro del mismo árbol. El signo **−** contrae esa familia. El enlace de cada vista conserva los niveles desplegados. Los nombres con asterisco muestran una propuesta de apellidos que se explica en la ficha.
 
