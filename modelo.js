@@ -75,15 +75,29 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const repeticiones = new Set(todas.map(nombre).filter((n,i,ns)=>ns.indexOf(n)!==i));
   const etiqueta = id => nombreVisible(id)+(repeticiones.has(nombre(id))?' · '+personas[id].fecha:'');
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+  // Buscar por palabras evita, por ejemplo, que «hermana» responda a «Ana».
+  // Si el nombre encaja, no mezclar a sus familiares por la descripción del vínculo.
+  const palabrasDe = s => normalizar(s).match(/[\p{L}\p{N}]+/gu)||[];
+  const busquedaPersonas=miembros('general').map(id=>{
+    const p=personas[id], n=palabrasDe(nombreVisible(id)), alias=p.alias.split(' · ');
+    const propias=alias.filter(a=>!/^\s*(?:hij[oa]|madre|padre|herman[oa]|marido|mujer|espos[oa]|pareja|niet[oa]|abuelo|abuela|cónyuge|rama|sobrin[oa]|tí[oa] del|prim[oa] de)\b/i.test(a));
+    const personales=[...n,...palabrasDe([...propias,p.profesion,p.nacimiento].join(' '))];
+    const contexto=palabrasDe([p.alias,p.profesion,p.nacimiento].join(' '));
+    return {id,n,personales,completo:[...n,...contexto],inicios:[n,...propias.map(palabrasDe)].map(v=>v.join(' '))};
+  });
   const buscar = s => {
-    const palabras=normalizar(s).split(/\s+/);
-    const consulta=normalizar(s);
-    const exacto=id=>[personas[id].nombre,nombre(id),personas[id].alias.split(' · ')[0]]
-      .some(n=>normalizar(n)===consulta||normalizar(n).startsWith(consulta+' '));
-    return miembros('general').filter(id => {
-      const texto=normalizar([nombreVisible(id),personas[id].alias,personas[id].profesion,personas[id].nacimiento].join(' '));
-      return palabras.every(p=>texto.includes(p));
-    }).sort((a,b)=>exacto(b)-exacto(a));
+    const palabras=palabrasDe(s);
+    if(!palabras.length)return s.trim()?[]:busquedaPersonas.map(p=>p.id);
+    const q=palabras.join(' ');
+    const encaja=v=>palabras.every(p=>v.some(t=>t.startsWith(p)));
+    const cercanas=[],otras=[];
+    for(const {id,n,personales,completo,inicios} of busquedaPersonas){
+      if(encaja(personales)){
+        const rango=inicios[0]===q?0:inicios.some(v=>v===q||v.startsWith(q+' '))?1:encaja(n)?2:3;
+        cercanas.push({id,rango});
+      }else if(encaja(completo))otras.push(id);
+    }
+    return cercanas.length?cercanas.sort((a,b)=>a.rango-b.rango).map(p=>p.id):otras;
   };
   // Dos filiaciones documentadas permiten subir hasta los abuelos, sin
   // suponer que los hermanos comparten ambos progenitores.

@@ -344,7 +344,7 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   documento('juan55','jose','juanRios','registro','Las Palmas · 11 de octubre de 1955','Juan Ríos Martín entre los hijos de maestros','BOE · 11 de octubre de 1955 · listado de Las Palmas, página 4 del PDF','El nombre figura entre los supernumerarios hijos o huérfanos del Magisterio. La relación no nombra a sus padres. Consta más de un maestro llamado Juan Ríos Martín en Las Palmas.','https://www.boe.es/gazeta/dias/1955/10/11/pdfs/BOE-1955-284.pdf#page=4');
   historiaDe('jose').parrafos.splice(-1,0,'En el boletín de octubre de 1955, un encabezamiento llama la atención. En Las Palmas, entre los hijos o huérfanos de maestros, el cuarto nombre es Juan Ríos Martín. Si fuera el padre de José, habría otra generación de maestros en los Ríos. En la página solo figuran los nombres de los aspirantes.');
   historiaDe('jose').parrafos[4]=historiaDe('jose').parrafos[4].replace(' El año de nacimiento o una escuela del abuelo ayudarían a identificarlo.','');
-  hito(1955,0,'Otro rastro del nombre de Juan','En la relación de hijos o huérfanos del Magisterio de Las Palmas figura un Juan Ríos Martín. Hay dos maestros con este nombre y la lista no permite saber si era el abuelo paterno de Diego.','juanRios','palmas','juan55','vega-san-mateo','Identidad por confirmar');
+  hito(1955,0,'El cuarto de los aspirantes de Las Palmas','Juan Ríos Martín cierra el grupo de hijos o huérfanos del Magisterio. En marzo de 1958 vuelven a aparecer los cuatro apellidos. La fecha de nacimiento de la lista de junio coincide con la del inspector Juan Antonio Ríos Martín, el hijo mayor de Juan y Piedad.','juanRioHijo','palmas','juan55','vega-san-mateo','Identificación probable');
   archivo.hitos.at(-1).historia='jose';
   for(const id of ['cuentas','javier']){
     const h=historiaDe(id);
@@ -3094,6 +3094,73 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   archivo.hitos.at(-1).historia='plazaMusica';
   hito(2018,0,'El regreso del quiosco','Al reconstruir el templete en un lateral de la plaza se recuperaron las columnas y los motivos musicales. La foto es de 2021.','padreLeon alberto','aldea','templete66','quiosco-2021','Historia local');
   archivo.hitos.at(-1).historia='plazaMusica';
+
+  const cuentasJose=historiaDe('cuentas');
+  const bancoJose=facsimil('jose-banco-bilbao','bancoBilbao','cuentas','joseLeonP',
+    'La primera fila empareja a José León del Pino con La Aldea y Mogán. El cuadro lleva fecha de 1958. Al pie, el investigador cita las memorias de 1960 del Banco de Bilbao en Las Palmas.',
+    'jose-banco-bilbao-hoja');
+  enPortada(cuentasJose,bancoJose,'La zona de cobro de José León del Pino','1958','Cuadro VIII · pág. 14',['joseLeonP']);
+  cuentasJose.acceso='bancoBilbao';
+  cuentasJose.parrafos.splice(4,0,'Debajo de la tabla, el historiador Manuel Rebollo López explica por qué los pagos del campo tenían su propio calendario. Entre la siembra y la venta de los frutos podían pasar meses. Los mayoristas adelantaban parte del dinero y, cuando se pedía un préstamo, hasta la cosecha que seguía en la tierra podía servir de garantía.');
+  Object.assign(archivo.hitos.find(h=>h.fuente==='bancoBilbao'),{historia:'cuentas',foto:bancoJose.fichero});
+
+  relato('mesaCenso','Un edicto en la pared de la iglesia','San Nicolás · 1909–1911',
+    'epoca11 plaza-iglesia','ramos joseLL alcalde gonzalez luisaSosa joseLeonP','leonLista11 leonActa10 leonEdicto11',[
+      'El 6 de enero de 1911 la junta electoral de San Nicolás tenía que hacer llegar una noticia a todo el pueblo. Sus vocales acababan de elegir quién presidiría la única mesa electoral. El anuncio iría a la pared exterior de la iglesia, el lugar donde los vecinos acostumbraban a leer los avisos.',
+      'A Pedro del Pino Afonso le tocaba presidir la mesa. Wenceslao Hernández Armas lo sustituiría si hacía falta. Quien preparó la copia que viajó hasta la imprenta se presentó con los mismos nombres y apellidos que el padre de Faustina. Se llamaba Francisco Ramos Díaz y era secretario de la Junta Municipal del Censo.',
+      'En febrero había que completar la mesa para las elecciones provinciales del 12 de marzo. Los vocales abrieron las listas por la M y avanzaron hacia la Z. Al llegar el turno de buscar suplentes, volvieron atrás. Ahora tocaba empezar por la L y caminar hacia la A.',
+      'De aquel recorrido hacia atrás salieron dos Josés. El primero se apellidaba León Llarena y el segundo, León Martín. En abril, un edicto municipal reunió otra vez los mismos nombres. Esta vez figuraban al pie, uno como secretario del Ayuntamiento y otro como alcalde.',
+      'La última pista está al pie de una columna del boletín de octubre de 1911. Francisco Ramos Díaz explica por qué le corresponde certificar los acuerdos de la junta. Es secretario del Juzgado Municipal. Para terminar de leer la noticia hay que volver a la parte alta de la columna siguiente.',
+      'Allí, entre los mayores contribuyentes por industria, utilidades y minas, se leen los nombres de José León Llarena como vocal y de Francisco Ramos Díaz entre los suplentes para 1912 y 1913. El secretario que expide la copia el 15 de octubre firma como Francisco Ramos.',
+      'Dos años antes, otro acuerdo había reunido a vecinos cuyos apellidos reaparecen en el árbol. Pedro de Sosa Suárez y Nicolás Sosa Suárez salieron elegidos vocales. En la lista de asistentes figuran Francisco Ramos González y José León Llarena. De la copia se ocuparon Francisco del Pino y Medina y Francisco Corrales Naranjo.',
+      'En la familia de Isa, Sosa Suárez son los apellidos de su abuela Luisa. En la de Faustina, Francisco Ramos González y Francisco Ramos Díaz son los nombres de su abuelo y de su padre. Para distinguir a los parientes de los vecinos que se llamaban igual hay que encontrar a cada uno en un documento que nombre a su familia.'
+    ],'El boletín identifica el oficio del secretario del Juzgado. Falta una segunda referencia que lo identifique con el maestro casado con María Magdalena León Llarena. La copia de octubre de 1909 se publicó en julio de 1910.');
+  const mesaCenso=historiaDe('mesaCenso');
+  const papeletas=prensaAbierta('mesaCenso',[
+    ['0002129590',3,'sosa-leon-ramos-1909','vocalesCenso09','gonzalez joseLL luisaSosa joseLeonP','San Nicolás · 28 de octubre de 1909','Pedro y Nicolás, vocales del censo','Boletín Oficial de Canarias · 6 de julio de 1910 · pág. 3','En la primera columna, los nombres de los vocales y los asistentes preceden a la fecha de la certificación. La elección no indica parentescos.',true],
+    ['0002130032',3,'secretario-censo-1911','presidirMesa11','ramos','San Nicolás · 6 de enero de 1911','El secretario de la junta electoral','Boletín Oficial de Canarias · 20 de enero de 1911 · pág. 3','Francisco Ramos Díaz certifica el acuerdo para escoger presidente y suplente de la mesa electoral de la sección única.',true],
+    ['0002130184',4,'unica-mesa-1911','mesaFebrero11','ramos joseLL alcalde','San Nicolás · 26 de febrero de 1911','El orden de los apellidos en las listas','Boletín Oficial de Canarias · 31 de marzo de 1911 · pág. 4','La junta se reúne para completar la mesa de las elecciones provinciales del 12 de marzo en el distrito de Guía. La certificación es del 27 de febrero.',true],
+    ['0002130624',1,'juzgado-ramos-1911','juzgadoOctubre11','ramos joseLL','San Nicolás · 15 de octubre de 1911','Un Francisco Ramos Díaz en el Juzgado Municipal','Boletín Oficial de Canarias · 30 de octubre de 1911 · pág. 1','Al pie de la tercera columna el secretario del Juzgado Municipal de San Nicolás da su nombre completo. La certificación continúa en la cuarta.',true]
+  ]);
+  const copiaPino=otroRecorte(papeletas.vocalesCenso09,'francisco-del-pino-1909','El texto que sigue a la elección identifica a Francisco del Pino y Medina como secretario del Ayuntamiento de San Nicolás.');
+  const papelIglesia=otroRecorte(papeletas.presidirMesa11,'edicto-iglesia-1911','Los vecinos podían leer el edicto en el exterior de la iglesia parroquial. Pedro del Pino Afonso fue el presidente elegido y Wenceslao Hernández Armas, el suplente.');
+  const suplentesMesa=otroRecorte(papeletas.mesaFebrero11,'suplentes-leon-1911','Desde la letra L hacia la A, los vocales eligieron a José León Llarena y a José León Martín como suplentes de los dos adjuntos.');
+  const vocalesOct=otroRecorte(papeletas.juzgadoOctubre11,'vocal-jose-leon-1911','En la columna siguiente figuran José León Llarena entre los vocales y Francisco Ramos Díaz entre los suplentes para el bienio 1912–1913.');
+  recorteEnAlbum(papelIglesia,'mesaCenso','Dónde se leían los avisos','6 de enero de 1911','Pág. 3 · columna 4');
+  recorteEnAlbum(suplentesMesa,'mesaCenso','Dos suplentes de apellido León','26 de febrero de 1911','Pág. 4 · columna 2');
+  recorteEnAlbum(papeletas.juzgadoOctubre11,'mesaCenso','El secretario del Juzgado de San Nicolás','15 de octubre de 1911','Pág. 1 · columna 3');
+  recorteEnAlbum(vocalesOct,'mesaCenso','La otra mitad de la noticia','15 de octubre de 1911','Pág. 1 · columna 4');
+  recorteEnAlbum(papeletas.vocalesCenso09,'mesaCenso','Los vocales del censo','28 de octubre de 1909','Pág. 3 · columna 1');
+  mesaCenso.juntoAlParrafo={2:papelIglesia.fichero,3:suplentesMesa.fichero,4:papeletas.juzgadoOctubre11.fichero,5:vocalesOct.fichero,6:papeletas.vocalesCenso09.fichero};
+  mesaCenso.acceso='juzgadoOctubre11';
+  mesaCenso.mencionesRevisadas={
+    1:{'Pedro del Pino Afonso':null,'Francisco Ramos Díaz':null},
+    4:{'Francisco Ramos Díaz':null},
+    5:{'José León Llarena':null,'Francisco Ramos Díaz':null,'Francisco Ramos':null},
+    6:{'Pedro de Sosa Suárez':null,'Francisco Ramos González':null,'José León Llarena':null,'Francisco del Pino y Medina':null,'Francisco Corrales Naranjo':null},
+    7:{Isa:'isabel',Luisa:'luisaSosa','Francisco Ramos González':'gonzalez','Francisco Ramos Díaz':'ramos'}
+  };
+  vincularHistoria('mesaCenso',['firmaRamos','relevoLeon','cuentas']);
+  for(const id of ['firmaRamos','relevoLeon','leonLlarena','salRamos','cuentas'])vincularHistoria(id,['mesaCenso']);
+  archivo.personas.ramos.biografia+=' En el boletín de octubre de 1911, un vecino de San Nicolás con su nombre aparece al frente de la secretaría del Juzgado Municipal. La copia del acta electoral permite leer los dos apellidos del secretario.';
+
+  const mesaExtra=paginasDeActas('mesaCenso',[
+    [35561,77,'del-pino-abril-1921','pinoAbril21','joseLeonP','3 de abril de 1921','El secretario Francisco del Pino Medina','El presidente comunica el fallecimiento de Francisco del Pino Medina y propone que lo sustituya Francisco del Pino Martín. El nombre del candidato continúa en la hoja siguiente.',porIdentificar],
+    [35561,78,'del-pino-sustituto-1921','pinoInterino21','joseLeonP alcalde','3 de abril de 1921','El nombramiento de Francisco del Pino Martín','El acta recoge el nombramiento interino. En la misma sesión se encarga al concejal José León Martín un viaje a Las Palmas y se acuerda dar el pésame a la familia del secretario fallecido.',porIdentificar],
+    [35561,80,'del-pino-oferta-1921','pinoAviso21','joseLeonP','17 de abril de 1921','Dos semanas después','El pleno recibe la noticia de que Francisco del Pino Martín no aceptó el puesto. No se expresa vínculo familiar entre los dos secretarios.',porIdentificar]
+  ]);
+  const darPesame=otroDetalle(mesaExtra.pinoInterino21,'del-pino-pesame-1921','Los concejales encargaron a dos compañeros que visitaran a la familia de Francisco del Pino Medina en nombre del Ayuntamiento.');
+  const posPino=mesaCenso.parrafos.length-1;
+  mesaCenso.parrafos.splice(posPino,0,
+    'En ese mismo boletín, unas líneas más abajo, Francisco del Pino y Medina se presenta como secretario del Ayuntamiento. En el libro del pleno del 3 de abril de 1921 consta la muerte del secretario Francisco del Pino Medina. Dos concejales recibieron el encargo de visitar a la familia para darle el pésame.',
+    'La propuesta de sustitución ocupa el final de una hoja y el principio de la siguiente. El candidato también se llamaba Francisco del Pino, pero su segundo apellido era Martín. El acta decía que aceptaba el puesto. Dos semanas después, el 17 de abril, el presidente explicó al pleno que había rechazado el nombramiento.');
+  mesaCenso.mencionesRevisadas[posPino+2]=mesaCenso.mencionesRevisadas[posPino];
+  mesaCenso.mencionesRevisadas[posPino]={'Francisco del Pino y Medina':null,'Francisco del Pino Medina':null};
+  mesaCenso.mencionesRevisadas[posPino+1]={'Francisco del Pino':null};
+  mesaCenso.fecha='San Nicolás · 1909–1921';
+  mesaCenso.piezas={1:[papeletas.presidirMesa11.fichero],7:[copiaPino.fichero,darPesame.fichero],8:[mesaExtra.pinoAbril21.fichero,mesaExtra.pinoInterino21.fichero,mesaExtra.pinoAviso21.fichero]};
+  hito(1911,0,'La mesa electoral de San Nicolás','En la certificación de octubre el secretario del Juzgado Municipal firma como Francisco Ramos. Su nombre completo, Francisco Ramos Díaz, aparece al principio de la noticia. En la otra columna se lee también José León Llarena.','ramos joseLL','aldea','juzgadoOctubre11',papeletas.juzgadoOctubre11.fichero,'Identidad por cotejar');
+  Object.assign(archivo.hitos.at(-1),{historia:'mesaCenso',otras:['presidirMesa11','mesaFebrero11']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

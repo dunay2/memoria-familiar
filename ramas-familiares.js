@@ -318,6 +318,12 @@
     texto:'Diego reconoce en el inspector de 1974 a su tío Juan Antonio, hijo del maestro Juan Ríos Martín y de Piedad Martín Sosa.',
     fuentes:['dosJuanRios','ochoRios','inspector74','inspectorIslas']
   });
+  const hitoVolante=archivo.hitos.find(h=>h.fuente==='juan55');
+  hitoVolante.otras=['juanMar58','juanVolante','inspector74'];
+  const corte55=archivo.recortes.find(c=>c.ref==='juan55');
+  recorteEnAlbum(corte55,'juanRios','El grupo de hijos de maestros de Las Palmas','11 de octubre de 1955','Pág. 4 del PDF');
+  hitoVolante.foto=corte55.fichero;
+  juan.piezas[11]=[corte55.fichero,...juan.piezas[11]];
   const volante=archivo.cotejos.find(c=>c.titulo==='El grupo de maestros volantes');
   volante.texto='El Juan de las listas de maestros se apellida Ríos Martín y nació el 3 de octubre de 1934, igual que el inspector de 1974. Los 16,50 puntos y los compañeros permiten seguirlo de una lista a otra. La primera serie omite Antonio.';
   volante.fuentes.push('inspector74','inspectorIslas','sesionVolantes');
