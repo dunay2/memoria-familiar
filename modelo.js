@@ -13,7 +13,7 @@ const vistasFamilia={
   familiaTeresa:{origen:'teresaS',inicial:['yurena','desire']}
 };
 const rutaFicha=Object.fromEntries(Object.entries({
-  familiaJose:['felixRios','bioco'],
+  familiaJose:['montseRios','felixRios','lydiaRios','teresitaRios','joseJorgeRios','manuelHijoJuan','jonayRios','bioco'],
   hijasDiego:['lauraRios','daniel','anaHija','juliaHija','raquel'],
   navas:['navas','franciscoNavas','gustavo','marisa','aliciaNavas','carlosNavas'],
   juanRosadelia:['rosadelia','rosadeliaHija','ricardoJuan'], pedroMarina:['marinaPedro','olivia'],
@@ -98,7 +98,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     for (const {padres,hijos,fuente,porHijo={},fuenteHermanos,gemelas,union} of Object.values(familias)) {
       if(padres.includes(id)) {
-        const pareja=union==='pareja'||['gonzalez','anaMari','juanRios'].includes(padres[0]);
+        const pareja=union==='pareja'||['gonzalez','anaMari'].includes(padres[0]);
         padres.forEach(p=>add(p,pareja?'Pareja':'Esposo',pareja?'Pareja':'Esposa',fuente,'pareja'));
         hijos.forEach(p=>add(p,'Hijo','Hija',porHijo[p]||fuente,'hijo'));
       }
@@ -187,6 +187,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     viajeExamen:['viajes para examinarse'],guiaColegio:['plano de La Aldea'],cinePalmilla:['carrillos de dulces'],plazaAntes:['Ferretería León Sosa'],
     javierPromocion:['15 de agosto de 1959'],javierMagisterio:['estudiantes de Magisterio'],
     diario1918:['27 de agosto de 1918'],diario1919:['1 de septiembre de 1919'],
+    esquelaJuan00:['El 3 de enero de 2001','esquela del abuelo'],hijosInspector:['El 13 de mayo de 2004','Canarias 7 del 13 de mayo de 2004'],inspectorElDia:['El Día del 12 de mayo'],
     libro10:['Una tragedia familiar en La Plaza'],retratoBanda:['libro de la banda'],
     librosAldea:['libros parroquiales de San Nicolás de Tolentino'],escuelaPedro:['escuela de La Plaza'],
     prensaPedro:['prensa del magisterio de 1922'],diegoLabyrinth:['Labyrinth'],diegoPerfil:['Altia'],
@@ -280,6 +281,14 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       if(/Piedad, Carmen|Juan, José, Piedad/.test(texto)&&propia!=='piedadM')destinos.set('Piedad','piede');
       if(['juanRios','piedadM','hermanoE','estela','saro','carmenRios','manoloRios'].includes(propia))destinos.set('Juan','juanRioHijo');
     }
+    if(refs.includes('hijosInspector')){
+      locales({'José Jorge':'joseJorgeRios',Montse:'montseRios',Lydia:'lydiaRios',Jonay:'jonayRios',
+        Bioko:'bioco',Bioco:'bioco',Saro:'saro',Rosario:'saro',Manolo:'manoloRios',Pepe:'hermanoE',
+        'tía Piedad':'piede',Piede:'piede','Rosario Martín Sosa':null});
+      if(!/Teresita Sánchez/.test(texto))destinos.set('Teresita','teresitaRios');
+      destinos.set('Manuel',/José Jorge, Manuel|hijos de Juan Antonio .*Manuel/.test(texto)?'manuelHijoJuan':'manoloRios');
+      if(texto.includes('Dolores o Lola'))destinos.set('Dolores',null).set('Lola',null);
+    }
     if(refs.includes('hijosEstelita')&&(['estela','estelita','aliciaEstelita','albertoEstelita'].includes(propia)||
        !propia&&texto.includes('Estelita'))){
       locales({Alicia:'aliciaEstelita',Alberto:'albertoEstelita'});
@@ -311,7 +320,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         // El nombre sin Antonio en un boletín no basta para atribuir un destino.
         if(/(?:aquel |maestros llamados |maestro de San Mateo llamado |grupo de |un |el expediente de )$/iu.test(antes))id=null;
         else if(/(?:tío |su hijo mayor también se llamaba )$/iu.test(antes))id='juanRioHijo';
-        else if(despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
+        else if(despues.startsWith(', viudo de Piedad Martín Sosa')||despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
           /(?:maestro |padre de José, |su abuelo, |su abuelo paterno, |El abuelo de Diego, )$/u.test(antes))id='juanRios';
         else id=null;
       }

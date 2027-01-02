@@ -454,4 +454,88 @@
   recorteDeArchivo('inspector-1974-nota','pruebasInspector74',dosIslas.id,'juanRioHijo','La fila 45 de junio de 1974. El nombre y el número son los mismos que en el nombramiento y su corrección de septiembre.');
   dosIslas.parrafos[1]+=' Ya había ocupado el mismo puesto en la relación de aprobados de junio. Junto al nombre de Juan Antonio se leían los 23,17 puntos que obtuvo en las pruebas.';
   dosIslas.piezas[1].unshift('inspector-1974-nota');
+
+  // Las dos páginas de mayo de 2004 permiten leer los nombres de casa junto a los del periódico.
+  const hemerotecaULL=(id)=>'https://veda.bbtk.ull.es/details.vm?q=id:'+id+'&lang=es&view=hemeroteca';
+  const prensaRios='Los periódicos se han leído a través de los fragmentos de texto del catálogo de la Universidad de La Laguna. Las páginas completas se consultan en la hemeroteca. El reconocimiento automático mezcla a veces las columnas de distintas esquelas.';
+  const hijosDelInspector=[
+    ['montseRios','Montse','f'],['felixRios','Félix','m'],['lydiaRios','Lydia','f'],['teresitaRios','Teresita','f'],
+    ['joseJorgeRios','José Jorge','m'],['manuelHijoJuan','Manuel','m'],['jonayRios','Jonay','m'],['bioco','Bioco','m']
+  ];
+  const idsDeJuan=hijosDelInspector.map(([id])=>id);
+  const hijosNuevos=idsDeJuan.filter(id=>!P[id]);
+  for(const [id,nombre,sexo] of hijosDelInspector){
+    if(P[id])continue;
+    const hija=sexo==='f';
+    ficha(id,nombre,'',sexo,5,hija?'Hija de Juan Antonio':'Hijo de Juan Antonio','dosJuanRios',
+      nombre+' figura entre los hijos de Juan Antonio Ríos Martín en la esquela que publicó Canarias 7 el 13 de mayo de 2004. '+(id==='manuelHijoJuan'?'Su padre tenía un hermano llamado también Manuel, el tío Manolo. ':'')+
+      'Por parte de su padre, sus abuelos eran el maestro Juan Ríos Martín y Piedad Martín Sosa.',
+      '',nombre+' · '+(hija?'hija':'hijo')+' del inspector · rama de Juan Antonio');
+  }
+  proponer([...hijosNuevos,'bioco'],'Ríos','El periódico da los nombres de pila de los hijos de Juan Antonio. Ríos es una propuesta por el primer apellido del padre.');
+  Object.assign(F.hijosJuanRios,{hijos:idsDeJuan,fuente:'hijosInspector',fuenteHermanos:'hijosInspector'});
+  for(const id of hijosNuevos)F.hijosJuanRios.porHijo[id]='hijosInspector';
+  P.bioco.alias+=' · Bioko';
+  P.bioco.nombreFamiliar='Bioco (Bioko)';
+  P.bioco.biografia+=' En la esquela publicada por Canarias 7 su nombre se lee con k, Bioko. Diego lo escribe con c.';
+  P.felixRios.biografia+='\n\nEn la esquela de su padre se lee el nombre de Félix entre los de Montse y Lydia.';
+  Object.assign(P.juanRioHijo,{fecha:'1934–2004 · Inspector',defuncion:'Mayo de 2004'});
+  P.juanRioHijo.biografia+='\n\nJuan Antonio falleció en mayo de 2004, a los 69 años. Canarias 7 nombra en su esquela a Montse, Félix, Lydia, Teresita, José Jorge, Manuel, Jonay y Bioko.';
+  Object.assign(P.juanRios,{fecha:'† 2000 · Maestro',profesion:'Maestro de escuela',defuncion:'26 de diciembre de 2000'});
+  P.juanRios.biografia+='\n\nMurió en Las Palmas de Gran Canaria el 26 de diciembre de 2000. Según la esquela de Canarias 7 tenía 90 años y era viudo de Piedad Martín Sosa. La edad sitúa su nacimiento entre el 27 de diciembre de 1909 y el 26 de diciembre de 1910.';
+  P.piedadM.biografia+=' En la esquela del maestro, publicada en enero de 2001, Juan figura como viudo de Piedad.';
+  Object.assign(P.saro,{nombre:'Rosario',genero:'f',fecha:'Saro · hermana de José',nombreFamiliar:'Rosario (Saro)',
+    biografia:'En la familia de José se la conoce como Saro. En mayo de 2004, al morir su hermano Juan Antonio, El Día la nombró como en casa. Canarias 7 publicó su nombre, Rosario Ríos Martín.'});
+  Object.assign(P.manoloRios,{nombre:'Manuel',nombreFamiliar:'Manuel (Manolo)',fecha:'Manolo · hermano de José'});
+  P.manoloRios.biografia='Manuel Ríos Martín es el tío Manolo de Diego. '+P.manoloRios.biografia+' Comparte nombre de pila con uno de los hijos de su hermano Juan Antonio.';
+  for(const id of ['saro','manoloRios','piede']){
+    P[id].apellidos='Ríos Martín';
+    delete P[id].propuesta;
+  }
+  relato('hijosInspector','Los ocho hijos de Juan Antonio','La familia Ríos · mayo de 2004',
+    '','juanRioHijo juanRios piedadM '+idsDeJuan.join(' ')+' hermanoE piede estela saro manoloRios diego daniel',
+    'dosJuanRios felixProfesor biocoFamilia ochoRios',[
+      'Diego recordaba a Félix, el profesor de La Laguna, y a Bioco, el hijo pequeño de su tío Juan Antonio. En una página de Canarias 7, los dos nombres aparecen junto a los de otros seis hermanos.',
+      'El 13 de mayo de 2004 el periódico publicó la esquela del inspector. Después de Montse y Félix venían Lydia y Teresita. Seguían José Jorge, Manuel y Jonay. Cerraba la lista Bioko, escrito con k.',
+      'El nombre de Manuel se repite más abajo, entre los hermanos del inspector. Es el tío Manolo de Diego. El que aparece junto a Jonay y José Jorge era su sobrino.',
+      'Al comparar la esquela con la que había salido el día anterior en El Día, se reconocen otros nombres de casa. Rosario es Saro. A José, el padre de Diego, lo llaman Pepe. En casa llaman Piede a Piedad Ríos Martín.',
+      'La esquela del abuelo, publicada tres años antes, permite leer los dos apellidos que Juan Antonio compartía con su padre, el maestro Juan Ríos Martín, viudo de Piedad Martín Sosa.'
+    ],prensaRios+' El orden de los hijos corresponde al de la esquela. El segundo apellido de Félix procede de su ficha universitaria y de la identificación de Diego.');
+  const primosJuan=historiaDe('hijosInspector');
+  primosJuan.fotos=[];
+  primosJuan.esquema={titulo:'La familia de Juan Antonio',ramas:[
+    ['Los padres de Juan Antonio','juanRios','piedadM'],['Los hijos de Juan Antonio',...idsDeJuan]
+  ],portada:['juanRioHijo','felixRios','bioco']};
+  const hijosJuanPadre='juanRioHijo hermanoE piede estela saro manoloRios';
+  documento('esquelaJuan00','juanRios','juanRios piedadM '+hijosJuanPadre+' anaMari alberto','registro','Las Palmas · 26 de diciembre de 2000',
+    'Juan Ríos Martín, viudo de Piedad Martín Sosa','Canarias 7 · 3 de enero de 2001 · pág. 75 · Hemeroteca ULL',
+    'La esquela da el 26 de diciembre de 2000, Las Palmas de Gran Canaria y una edad de 90 años. Entre los hijos se lee el nombre de José y entre los hijos políticos, los de Ana María Sánchez y Alberto Ramos. Lectura de fragmentos del índice de prensa.',hemerotecaULL('0000466491'));
+  documento('inspectorElDia','hijosInspector',hijosJuanPadre,'registro','Tenerife · mayo de 2004',
+    'Los nombres familiares de los hermanos','El Día · 12 de mayo de 2004 · pág. 64 · Hemeroteca ULL',
+    'En el aviso del inspector de Educación se leen 69 años y el 4 de mayo. La fecha exacta se conserva como lectura del periódico, pendiente de revisar la página. Entre sus hermanos aparecen Lola, Saro, Manolo y Pepe.',hemerotecaULL('0003373977'));
+  documento('hijosInspector','hijosInspector',hijosJuanPadre+' '+idsDeJuan.join(' '),'registro','Mayo de 2004 · familia Ríos',
+    'Los ocho nombres de la esquela de Juan Antonio','Canarias 7 · 13 de mayo de 2004 · pág. 96 · Hemeroteca ULL',
+    'El texto indexado enumera a ocho hijos y distingue expresamente a los hermanos del fallecido. Nombra además a una tía, Rosario Martín Sosa. La página completa es de consulta presencial.',hemerotecaULL('0000593115'));
+  primosJuan.acceso='hijosInspector';
+  primosJuan.fuentes.push('esquelaJuan00');
+  F.riosMartin.fuente='esquelaJuan00';
+  for(const id of ['piede','saro','manoloRios','hermanoE','estela'])F.riosMartin.porHijo[id]='esquelaJuan00';
+  const datosJuan=archivo.cotejos.find(c=>c.titulo==='La familia de Juan y Piedad');
+  datosJuan.fuentes.push('esquelaJuan00','inspectorElDia','hijosInspector');
+  datosJuan.texto='El aviso de Canarias 7 identifica al viudo de Piedad Martín Sosa. Las dos esquelas de 2004 distinguen a su hijo, el inspector, y a la generación de los nietos. Falta la partida de nacimiento del maestro.';
+  juan.fuentes.push('hijosInspector','inspectorElDia');
+  juan.parrafos.push('El 3 de enero de 2001, Canarias 7 publicó la esquela de Juan Ríos Martín, viudo de Piedad Martín Sosa. Había muerto el 26 de diciembre en Las Palmas de Gran Canaria, a los 90 años.','Con esa edad, el maestro habría nacido entre el 27 de diciembre de 1909 y el 26 de diciembre de 1910. Cuando nació Juan Antonio, su hijo mayor, él tendría 23 o 24 años.');
+  juan.nota=[juan.nota,prensaRios].filter(Boolean).join(' ');
+  ocho.fuentes.push('esquelaJuan00','inspectorElDia','hijosInspector');
+  dosIslas.fuentes.push('inspectorElDia','hijosInspector');
+  ocho.parrafos.push('En la prensa se leen dos versiones de algunos nombres de la familia. En El Día aparecen Saro, Manolo y Pepe. En Canarias 7, Rosario, Manuel y José. En ambos periódicos figura también una hermana llamada Dolores o Lola. Sigue por aclarar cómo encaja con Carmen, a quien recuerda Diego.');
+  dosIslas.parrafos.push('Juan Antonio murió en mayo de 2004. Tenía 69 años. Las dos esquelas de aquellos días permiten seguir la historia por la generación de sus ocho hijos.');
+  for(const id of ['juanRios','ochoRios','inspectorFilologia'])vincularHistoria(id,['hijosInspector']);
+  vincularHistoria('hijosInspector',['inspectorFilologia','ochoRios','juanRios']);
+  hito(2000,0,'La despedida del maestro Juan Ríos','El 26 de diciembre murió en Las Palmas de Gran Canaria Juan Ríos Martín. Según Canarias 7 tenía 90 años y era viudo de Piedad Martín Sosa.','juanRios piedadM','palmas','esquelaJuan00','canteras','Esquela de prensa');
+  archivo.hitos.at(-1).historia='juanRios';
+  hito(2004,0,'Los nombres de los hijos de Juan Antonio','En mayo murió el inspector de Educación. La esquela de Canarias 7 nombra a sus ocho hijos.','juanRioHijo '+idsDeJuan.join(' '),'','hijosInspector','juan-antonio-1974-gomera-hierro','Esquela de prensa');
+  Object.assign(archivo.hitos.at(-1),{historia:'hijosInspector',otras:['inspectorElDia']});
+  archivo.historias.splice(1,0,archivo.historias.pop());
+  ordenarHitos();
 }
