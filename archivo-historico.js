@@ -3536,6 +3536,137 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   Object.assign(archivo.hitos.at(-1),{historia:bandaCalle.id,mes:9,dia:28,otras:['bandaPleno59','bandasNorma59','solfeo']});
   hito(1963,0,'La banda sale a la calle','Una fotografía fechada el 8 de diciembre muestra la banda municipal bajo la dirección de Venturita, antiguo alumno de Ana María Barrionuevo.','ana','aldea','bandaDespues63','banda-1963','Fotografía de época');
   Object.assign(archivo.hitos.at(-1),{historia:bandaCalle.id,mes:12,dia:8,otras:['bandaPlaza59','solfeo']});
+
+  // Las fichas individuales se siguen buscando. El formulario es el impreso de la época.
+  relato('quintasRios','Dos maestros y un renglón en blanco','Juan Ríos y Bibiano Sánchez · Las quintas de 1930 y 1931',
+    'filiacion-quintas-1925 censo-1910-indice censo-1910-fecha censo-1920-fecha',
+    'juanRios bibiano piedadM juanRioHijo diego','esquelaJuan00 titulo44 padres41 reemplazo1909 padresRios',[
+      'En la primera línea del formulario de quintas hay tres huecos antes del nombre del pueblo. Uno para el muchacho y dos para sus padres. Si se conservan las hojas de los abuelos de Diego, en esos renglones podrían leerse juntos los nombres de tres personas de cada casa.',
+      'Bibiano Sánchez Ojeda nació el 1 de diciembre de 1909. Cumplió veintiún años en 1930. La lista del Magisterio da su fecha de nacimiento y un documento del Ayuntamiento de San Nicolás identifica a sus padres como Pedro y Dolores.',
+      'Para Juan Ríos Martín, esposo de Piedad Martín Sosa y padre del inspector Juan Antonio Ríos Martín, hay que abrir dos años del índice. Su esquela dice que murió el 26 de diciembre de 2000, a los noventa años. Si la edad era exacta, pudo nacer en los últimos cinco días de 1909 o entre el 1 de enero y el 26 de diciembre de 1910. En el primer caso le correspondería el reemplazo de 1930, en el segundo el de 1931.',
+      'La búsqueda puede empezar incluso un verano antes. En agosto y septiembre los jueces municipales enviaban la relación de quienes alcanzarían la edad de quintas al año siguiente. Debían indicar dónde había nacido cada uno. Al llegar enero, los ayuntamientos cotejaban esos nombres con el padrón.',
+      'El lugar de alistamiento podía ser distinto del de nacimiento. Contaba primero la residencia del padre o, en su defecto, la de la madre. Después venía la del joven y, en último lugar, su pueblo natal. Las hojas que recibían las cajas de recluta anotaban los dos lugares y se ordenaban por apellidos.',
+      'En la capital grancanaria, los volúmenes del padrón empiezan por otro orden. En 1910 el escribiente abrió el tomo con una lista de calles y el número de la hoja donde encontrar cada una. En Santa Ana empezaba por el folio primero. El encabezado precisa la noche del recuento, del 31 de diciembre al 1 de enero.',
+      'En la noche del censo de 1910, Bibiano tenía un año y un mes escaso. Juan tendría a lo sumo un año y cuatro días. Diez años después, cuando los empadronadores volvieron a llamar a las puertas, los dos estaban en edad escolar.'
+    ]);
+  const quintasDeJuan=historiaDe('quintasRios');
+  const GMD1925='https://www.boe.es/gazeta/dias/1925/03/06/pdfs/GMD-1925-65.pdf#page=';
+  for(const [pag,ref,archivoLocal,titulo,nota] of [
+    [9,'quintasJueces25','jueces-quintas-1925','Los nombres que mandaban los jueces','Los artículos 90 a 92 describen las relaciones de agosto y septiembre, la posible colaboración de los párrocos y el trabajo de enero con el padrón.'],
+    [10,'quintasEdad25','edad-quintas-1925','La edad y el pueblo de alistamiento','Los artículos 94 a 96 establecían el año en que se cumplían veintiún años y el orden de preferencia entre residencia familiar, residencia propia y naturaleza.'],
+    [27,'quintasOrden25','orden-quintas-1925','Las filiaciones por orden alfabético','El apartado séptimo del artículo 250 pide los nombres de los padres y distingue el pueblo natal del pueblo en que se alistó el joven.'],
+    [64,'quintasHoja25','filiacion-quintas-1925','El renglón reservado a los padres','El formulario número 11 del reglamento de 1925 deja espacio para los padres, la parroquia, el municipio natal, el lugar del alistamiento, la fecha de nacimiento y el oficio.']
+  ]){
+    documento(ref,quintasDeJuan.id,'juanRios bibiano','registro','España · 6 mar 1925',titulo,
+       'Gaceta de Madrid n.º 65 · Reglamento de reclutamiento · pág. '+(1076+pag),nota,GMD1925+pag);
+    const rec=facsimil(archivoLocal,ref,quintasDeJuan.id,'juanRios bibiano',nota,archivoLocal+'-hoja');
+    if(pag===64)recorteEnAlbum(rec,quintasDeJuan.id,'Hoja de filiación sin rellenar','1925','Gaceta de Madrid · pág. 1140');
+  }
+  for(const [ref,nombre,lugar,titulo,ed,nota,url] of [
+    ['quintasCapital','inventarios-padron-quintas','Las Palmas de Gran Canaria','Quintas y población en el Archivo Histórico Provincial','Ayuntamiento de Las Palmas de Gran Canaria · cuadro de fondos · pág. 3','El inventario 18 incluye las quintas de 1923 a 1942. El 208 corresponde al padrón general de habitantes.','https://sedeelectronica.laspalmasgc.es/textos/2/doc/Inventario_Admon_Local_AHPLP.pdf#page=3'],
+    ['reclutasPalmas','guadalajara-las-palmas','Guadalajara','La zona de reclutamiento de Las Palmas','Archivo General Militar de Guadalajara · cuadro de fondos de 2022 · pág. 13','La serie 2.2.35 comprende 2.154 unidades de instalación entre 1880 y 2000. En la misma página se encuentra Santa Cruz de Tenerife, serie 2.2.38. Es una descripción del fondo, sin índice personal.','https://ejercito.defensa.gob.es/eu/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/20220707-agm-guadalajara-fondos.pdf#page=13'],
+    ['padronesCapital','volumenes-padron-1910','Las Palmas de Gran Canaria','Los padrones de 1910 y 1920','Archivo Histórico Provincial de Las Palmas · inventario 208 · pág. 2','El inventario señala los tres volúmenes de cada año como digitalizados. El catálogo los distribuye en cinco archivos de 1910 y seis de 1920.','https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/208-Padron_General_habitantes_LPGC.pdf#page=2']
+  ]){
+    documento(ref,quintasDeJuan.id,'juanRios bibiano','registro',lugar,titulo,ed,nota,url);
+    facsimil(nombre,ref,quintasDeJuan.id,'juanRios bibiano',nota,nombre+'-hoja');
+  }
+  const padronLuz10='https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDocumentos/1a25df00026a10000000000000001c03';
+  const padronLuz20='https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDocumentos/1a244fc0e7f380000000000000001bff';
+  for(const [ref,nombre,anio,hoja,titulo,pie] of [
+    ['indiceCiudad10','censo-1910-indice',1910,1,'Santa Ana, folio primero','El tomo empieza con las calles de la primera sección. Junto al nombre de Santa Ana se lee el folio 1.'],
+    ['nocheCiudad10','censo-1910-fecha',1910,13,'La noche del 31 de diciembre de 1910','El encabezado distingue a los residentes presentes, los ausentes y los transeúntes. Entre las columnas están la edad, el parentesco y el lugar de nacimiento.'],
+    ['nocheCiudad20','censo-1920-fecha',1920,5,'La noche del 31 de diciembre de 1920','El siguiente recuento se hizo diez años después, de nuevo entre el 31 de diciembre y el 1 de enero.']
+  ]){
+    const ficha='Padrón de '+anio+' · archivo 001 · imagen '+hoja;
+    documento(ref,quintasDeJuan.id,'juanRios bibiano','registro','Las Palmas de Gran Canaria · '+anio,titulo,
+       'Archivo Histórico Provincial de Las Palmas · Ayuntamiento de Las Palmas de Gran Canaria · '+ficha,
+       pie,anio===1910?padronLuz10:padronLuz20);
+    const pieza=facsimil(nombre,ref,quintasDeJuan.id,'juanRios bibiano',pie);
+    recorteEnAlbum(pieza,quintasDeJuan.id,titulo,String(anio),ficha);
+  }
+  quintasDeJuan.acceso='quintasHoja25';
+  quintasDeJuan.serieFotos={titulo:'Cómo se ordenaba el padrón',posicion:5,
+    fotos:['censo-1910-indice','censo-1910-fecha','censo-1920-fecha'],fechas:['Calles','1910','1920']};
+  quintasDeJuan.piezas={2:['edad-quintas-1925'],3:['jueces-quintas-1925'],4:['orden-quintas-1925']};
+  quintasDeJuan.mencionesRevisadas={
+    1:{'Bibiano Sánchez Ojeda':'bibiano',Pedro:'donPedro',Dolores:'doloresO'},
+    2:{'Juan Ríos Martín':'juanRios','Piedad Martín Sosa':'piedadM','Juan Antonio Ríos Martín':'juanRioHijo'},6:{Juan:'juanRios',Bibiano:'bibiano'}
+  };
+  quintasDeJuan.consulta={titulo:'Las hojas que faltan',
+    texto:'Los dos censos son de la capital. Para encontrar a Juan y a sus padres falta saber en qué municipio vivía la familia. En Guadalajara, los expedientes de tropa se consultan por zona de reclutamiento. Estos índices señalan dónde buscar la hoja de cada abuelo.',
+    enlaces:[['quintasCapital','La capital · Quintas de 1923 a 1942'],['reclutasPalmas','Las Palmas y Santa Cruz de Tenerife'],['padronesCapital','Los seis tomos del padrón']]};
+  vincularHistoria(quintasDeJuan.id,['juanRios','padresBibiano','firmaJuan','antesRamos','istmo']);
+  for(const id of ['juanRios','padresBibiano','firmaJuan','servicios','istmo'])vincularHistoria(id,[quintasDeJuan.id]);
+
+  // Solo se muestra la columna de lugares. Los originales a doble página se conservan aparte.
+  relato('callesIsleta','La Isleta, calle a calle','El Puerto en la Nochevieja de 1910',
+    'istmo censo-santa-catalina censo-canteras censo-chozas-isleta censo-camino-faro censo-las-arenas',
+    'bibiano diego carmela padreC anaMari','istmoFamilia istmoCarta istmoBarrio nocheCiudad10',[
+      'Papá Juan recordaba la arena entre Las Palmas y La Isleta. En el padrón que se hizo cuando él tenía un año, la ciudad cabe en unas pocas columnas. Una de ellas, muy estrecha, se reservó al nombre de la calle, la plaza o el caserío.',
+      'En el cuarto archivo del censo se lee Santa Catalina. Unas hojas más allá aparece Las Canteras. A veces el escribiente repetía el nombre de la calle al cambiar de página. Para los vecinos de la misma calle le bastaban dos rayitas.',
+      'En la siguiente parte del libro hay un rótulo que ocupa todo el ancho de la casilla. Es «Chozas-Isleta». Más adelante se llega al Camino del Faro. Esas dos palabras, chozas y camino, cuentan algo de aquel barrio que en una fotografía lejana apenas se alcanza a ver.',
+      'Años después, en casa de Diego, La Isleta también era el barrio de Carmela. Su padre se ganaba la vida con el cambullón en el Puerto de La Luz y se hizo una casa allí. Ana María Sánchez Ramos, la madre de Diego, recordaba haber pasado una temporada en esa casa.'
+    ]);
+  const isletaCalles=historiaDe('callesIsleta');
+  for(const [numero,img,clave,ref,titulo,nota] of [
+    [4,110,'censo-las-arenas','arenasPadron10','Las Arenas','La arena también aparece en el nombre escrito al principio de la columna.'],
+    [4,145,'censo-santa-catalina','santaCatalina10','Santa Catalina','La denominación de Santa Catalina aparece abreviada en la columna de calles.'],
+    [4,155,'censo-canteras','canterasPadron10','Las Canteras','El escribiente anotó Las Canteras en la primera línea y usó comillas en los renglones siguientes.'],
+    [5,111,'censo-chozas-isleta','chozasIsleta10','Chozas de La Isleta','El padrón agrupaba bajo el rótulo «Chozas-Isleta» las viviendas de este tramo.'],
+    [5,287,'censo-camino-faro','caminoFaro10','Camino del Faro','El nombre del camino sirve de dirección en las hojas de la zona portuaria.']
+  ]){
+    const ficha='Padrón de 1910 · archivo 00'+numero+' · imagen '+img;
+    documento(ref,isletaCalles.id,'bibiano padreC carmela','registro','El Puerto · 1910',titulo+' en el padrón de 1910',
+      'Archivo Histórico Provincial de Las Palmas · Ayuntamiento de Las Palmas de Gran Canaria · '+ficha,nota,padronLuz10);
+    const rec=facsimil(clave,ref,isletaCalles.id,'bibiano padreC carmela',nota);
+    recorteEnAlbum(rec,isletaCalles.id,titulo,'31 dic 1910',ficha);
+  }
+  isletaCalles.serieFotos={titulo:'En la columna de las calles',posicion:2,fechas:['Santa Catalina','Canteras','Chozas','Faro','Arenas'],
+    fotos:['censo-santa-catalina','censo-canteras','censo-chozas-isleta','censo-camino-faro','censo-las-arenas']};
+  isletaCalles.acceso='chozasIsleta10';
+  isletaCalles.nota='Los recortes documentan nombres de lugar. La casa del padre de Carmela se conoce por la memoria de Ana María. La familia aún no ha identificado su calle en el padrón.';
+  isletaCalles.mencionesRevisadas={0:{'Papá Juan':'bibiano'},3:{Carmela:'carmela','Ana María Sánchez Ramos':'anaMari',Diego:'diego'}};
+  vincularHistoria(isletaCalles.id,['istmo','carmela',quintasDeJuan.id]);
+  for(const id of ['istmo','carmela',quintasDeJuan.id])vincularHistoria(id,[isletaCalles.id]);
+  const istmoRios=historiaDe('istmo');
+  for(const [pag,ref,clave,serie,fig] of [
+    [10,'lluviasCanteras','mapa-lluvias-1869','1869–1914',2],[11,'lluviasGuanarteme','mapa-lluvias-1915','1915–1949',3]
+  ]){
+    const nota='El sombreado distingue las áreas inundadas, las flechas indican por dónde corrió el agua y las tramas muestran las edificaciones. El estudio recoge los efectos de lluvias de más de 30 mm en un día.';
+    const titulo='Lluvias e inundaciones en Las Palmas, '+serie;
+    documento(ref,'istmo','bibiano','registro','Las Palmas de Gran Canaria · '+serie,titulo,
+      'Pablo Máyer Suárez · Investigaciones Geográficas n.º 28 · 2002 · pág. '+(144+pag)+' · figura '+fig,nota,
+      'https://dialnet.unirioja.es/descarga/articulo/250569.pdf#page='+pag);
+    const rec=facsimil(clave,ref,'istmo','bibiano',nota,clave+'-hoja');
+    recorteEnAlbum(rec,'istmo','La ciudad bajo la lluvia',serie,'Pág. '+(144+pag)+' · figura '+fig);
+  }
+  istmoRios.parrafos.push('La arena también se movía con el viento. El geógrafo Pablo Máyer Suárez explica que los alisios arrastraban los granos desde Las Canteras hacia Las Alcaravaneras. Sobre aquel campo de dunas crecieron Guanarteme, Santa Catalina y otros barrios. En los dos mapas que dibujó para estudiar las lluvias se puede seguir el avance de las casas hacia el puerto. Las manchas señalan inundaciones por lluvia. El agua que recordaba Papá Juan venía del mar.');
+  istmoRios.serieFotos={titulo:'Las casas y el agua de lluvia',posicion:istmoRios.parrafos.length-1,
+    fotos:['mapa-lluvias-1869','mapa-lluvias-1915'],fechas:['1869–1914','1915–1949']};
+  (istmoRios.mencionesRevisadas||={})[istmoRios.parrafos.length-1]={'Papá Juan':'bibiano','Pablo Máyer Suárez':null};
+
+  const falloMaestro=historiaDe('sancion');
+  documento('nueveDocentes','sancion','bibiano','registro','Canarias · 7 jun 1940','Los nueve maestros de Las Palmas',
+    'Eco del Magisterio Canario · n.º 1915 · 7 jun 1940 · pág. 7 · Memoria de Madrid',
+    'La noticia publica el recuento por sanción. A nueve docentes se les impusieron dos años de inhabilitación. Los nombres se leen en Escuela Azul.',
+    'https://www.memoriademadrid.es/file/405297/content#page=7');
+  documento('seccionesDatos41','sancion','bibiano','registro','Madrid · 19 abr 1941','La información que pedían las secciones de enseñanza',
+    'BOE n.º 109 · 19 abr 1941 · pág. 2650',
+    'Para el concurso de traslados se dispuso que las comisiones depuradoras diesen los antecedentes necesarios a las secciones administrativas.',
+    'https://www.boe.es/gazeta/dias/1941/04/19/pdfs/BOE-1941-109.pdf#page=14');
+  documento('archivosDepuracion','sancion','bibiano','registro','Las Palmas · 2009','Dos archivos para seguir la depuración del magisterio',
+    'Olegario Negrín Fajardo · El Guiniguada n.º 18 · 2009 · pág. 103',
+    'El autor distingue los expedientes de la Administración educativa en Alcalá de Henares de la documentación del Tribunal Regional de Responsabilidades Políticas en Las Palmas.',
+    'https://ojsspdc.ulpgc.es/ojs/index.php/ElGuiniguada/article/download/539/480/2100#page=3');
+  for(const [nom,pie] of [
+    ['escuela-abril-1940','En el encabezado del texto de Escuela Azul se lee Las Palmas, 24 de abril, fecha de la orden ministerial.'],
+    ['bibiano-dos-anos-1940','El apartado quinto empieza al final de la columna izquierda. El último nombre de esa columna es el de Bibiano Sánchez Ojeda.'],
+    ['bibiano-san-nicolas-1940','En lo alto de la segunda columna termina «San Nicolás». A continuación se leen los cuatro nombres que completan la lista.']
+  ])facsimil(nom,'depura','sancion','bibiano',pie,'ull-0004462143-p6');
+  facsimil('comisiones-depuradoras-1941','seccionesDatos41','sancion','bibiano','La instrucción precisaba cómo debían colaborar las comisiones y las secciones administrativas.','comisiones-depuradoras-1941-hoja');
+  falloMaestro.parrafos[6]='Hay que seguir dos columnas para leer lo que pasó con Bibiano en el Magisterio. En la primera, Escuela Azul publicó la orden del 24 de abril de 1940. El apartado quinto impuso dos años de inhabilitación para ejercer en escuelas. El último nombre al pie de la columna dice «Bibiano Sánchez Ojeda, de San». La primera palabra de la columna siguiente es «Nicolás». Le siguen otros cuatro nombres. Al contarlos salen nueve, los mismos que registró el Eco del Magisterio Canario el 7 de junio. La ley permitía tramitar por separado la depuración de los funcionarios y las responsabilidades políticas.';
+  falloMaestro.piezas[6]=['escuela-abril-1940','bibiano-dos-anos-1940','bibiano-san-nicolas-1940'];
+  falloMaestro.nota=[falloMaestro.nota,'El 24 de abril es la fecha atribuida a la orden que Escuela Azul publicó el 30 de mayo. En 1941 las comisiones debían facilitar antecedentes a las secciones administrativas para el concurso de traslados.'].filter(Boolean).join(' ');
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

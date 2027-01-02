@@ -1275,4 +1275,11 @@
   const escuelaDelCamino=historiaDe('escuelaEspinos');
   archivo.historias.splice(archivo.historias.indexOf(escuelaDelCamino),1);
   archivo.historias.splice(2,0,escuelaDelCamino);
+
+  vincularHistoria('ochoRios',['quintasRios']);
+  for(const id of ['callesIsleta','quintasRios']){
+    const h=historiaDe(id);
+    archivo.historias.splice(archivo.historias.indexOf(h),1);
+    archivo.historias.unshift(h);
+  }
 }

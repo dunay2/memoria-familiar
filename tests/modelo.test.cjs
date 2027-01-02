@@ -76,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,113);
+assert.equal(a.historias.length,115);
 assert.equal(a.hitos.length,200);
-assert.equal(Object.keys(a.fotos).length,322);
-assert.equal(Object.keys(a.fuentes).length,923);
-assert.equal(a.documentos.length,799);
-assert.equal(a.recortes.length,505);
+assert.equal(Object.keys(a.fotos).length,333);
+assert.equal(Object.keys(a.fuentes).length,943);
+assert.equal(a.documentos.length,819);
+assert.equal(a.recortes.length,526);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -96,7 +96,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es','www.bienmesabe.org'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es','www.bienmesabe.org','dialnet.unirioja.es'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -110,6 +110,11 @@ for(const c of a.recortes){
   else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
   else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
+  else if(c.ref==='quintasCapital')assert.equal(a.fuentes[c.ref][3],'https://sedeelectronica.laspalmasgc.es/textos/2/doc/Inventario_Admon_Local_AHPLP.pdf#page=3');
+  else if(c.ref==='reclutasPalmas')assert.equal(a.fuentes[c.ref][3],'https://ejercito.defensa.gob.es/eu/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/20220707-agm-guadalajara-fondos.pdf#page=13');
+  else if(c.ref==='padronesCapital')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/208-Padron_General_habitantes_LPGC.pdf#page=2');
+  else if(c.ref==='lluviasCanteras')assert.equal(a.fuentes[c.ref][3],'https://dialnet.unirioja.es/descarga/articulo/250569.pdf#page=10');
+  else if(c.ref==='lluviasGuanarteme')assert.equal(a.fuentes[c.ref][3],'https://dialnet.unirioja.es/descarga/articulo/250569.pdf#page=11');
   else if(c.ref==='guiaFicheros')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=13'));
   else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
@@ -465,6 +470,14 @@ assert.equal(textoRevisado(a.historias.find(h=>h.id==='escuelaEspinos'),5).map(m
 assert.ok(a.recortes.find(c=>c.ref==='caminoEspinos54')?.pendiente);
 assert.ok(a.recortes.find(c=>c.ref==='sixtoPino59')?.pendiente);
 assert.ok(a.recortes.find(c=>c.ref==='inspeccionTasarte52').pie.includes('sin nombres'));
+const alistamiento=a.historias.find(h=>h.id==='quintasRios');
+assert.equal(alistamiento.serieFotos.fechas.join('|'),'Calles|1910|1920');
+assert.equal(a.fuentes.nocheCiudad10[3],'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDocumentos/1a25df00026a10000000000000001c03');
+assert.equal(a.fuentes.nocheCiudad20[3],'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDocumentos/1a244fc0e7f380000000000000001bff');
+assert.ok(enlacesRelato('quintasRios').some(m=>m.id==='juanRios'));
+assert.ok(!enlacesRelato('quintasRios').some(m=>m.id==='juan'||m.id==='pedroCris'));
+assert.ok(a.fuentes.seccionesDatos41[1].includes('2650'));
+assert.equal(a.historias.find(h=>h.id==='sancion').piezas[6].join('|'),'escuela-abril-1940|bibiano-dos-anos-1940|bibiano-san-nicolas-1940');
 const bandaCalle=a.historias.find(h=>h.id==='bandaCalle');
 assert.equal(bandaCalle.serieFotos.fechas.join('|'),'1930–31|1934|1984|2008');
 assert.equal(bandaCalle.piezas[3].join('|'),'direccion-banda-septiembre-1959|banda-plaza-1959');
