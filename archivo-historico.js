@@ -1503,7 +1503,7 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
     ['elenaSep36','elena-cambalud-1936','Cambalud · septiembre de 1936','Elena Ramos en la escuela de Cambalud','Gaceta de Madrid · 29 de septiembre de 1936 · pág. 2052',
       'En Firgas, entre las entradas del Cerrillo y de Barranco de la Montaña, se lee Elena Ramos. La relación ofrece un único apellido.','https://www.boe.es/gazeta/dias/1936/09/29/pdfs/GMD-1936-273.pdf#page=12'],
     ['elenaAscenso','elena-ascenso-1958','Las Palmas · octubre de 1958','Un ascenso en Las Palmas','BOE · 23 de febrero de 1959 · pág. 3115',
-      'Entre las resultas del 12 de octubre de 1958, Elena Ramos León figura con el número 5.137. Falta un documento que enlace este número con el 10.116.','https://www.boe.es/gazeta/dias/1959/02/23/pdfs/BOE-1959-46.pdf#page=19']
+      'Entre las resultas del 12 de octubre de 1958, Elena Ramos León figura con el número 5.137. En la columna izquierda se encuentra la maestra que lleva el 5.136, Inocencia Alayón Martín.','https://www.boe.es/gazeta/dias/1959/02/23/pdfs/BOE-1959-46.pdf#page=19']
   ];
   for(const [ref,fichero,lugar,titulo,origen,nota,url] of documentosElena){
     documento(ref,'elenaDocente','elena','registro',lugar,titulo,origen,nota,url);
@@ -2241,6 +2241,67 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   vincularHistoria('planoBibiano',['sancion','gestora36','aulaTasarte','septiembre36']);
   for(const id of ['sancion','gestora36','aulaTasarte','septiembre36','padresBibiano'])vincularHistoria(id,['planoBibiano']);
   archivo.historias.unshift(archivo.historias.pop());
+
+  const noticiasDeElena=prensaAbierta('elenaDocente',[
+    ['0004773065',1,'elena-exclusion-1920','elenaNo20','elena','3 de junio de 1920','Cuando aún le faltaba el título','La Prensa · 3 de junio de 1920 · portada','El diario dice que dos aspirantes, entre ellas Elena Ramos León, habían quedado fuera de las oposiciones porque no habían terminado la carrera ni tenían el título.',true],
+    ['0004774026',1,'elena-titulo-1922','elenaTitulo22','elena','La Laguna · 9 de septiembre de 1922','El título espera en la secretaría','La Prensa · 9 de septiembre de 1922 · portada','En el segundo tramo de la lista de nuevas maestras aparece Elena Ramos León.',true],
+    ['0000295217',9,'elena-titulo-1923','elenaPalmas23','elena','Gran Canaria · mayo de 1923','El título en la sección de Gran Canaria','Voz del Magisterio Canario · 8 de mayo de 1923 · pág. 9','La sección administrativa de Primera Enseñanza recibió los títulos de Luisa González Vega y de Elena Ramos León.',true],
+    ['0004226989',2,'elena-llegada-1923','elenaViaje23','elena','30 de septiembre de 1923','Dos maestras en las noticias de viajeros','La Prensa · 30 de septiembre de 1923 · pág. 2','La noticia nombra a María Pérez Caballero y a Elena Ramos León con motivo de las oposiciones en La Laguna.',true],
+    ['0000295523',8,'elena-oposiciones-octubre','elenaPrueba23','elena','La Laguna · 6 de octubre de 1923','Entre quienes se examinaban en La Laguna','Voz del Magisterio Canario · 6 de octubre de 1923 · pág. impresa 6 · imagen 8','La columna de sociedad incluye a Elena Ramos León entre las personas que participaban en los ejercicios de la oposición.',true],
+    ['0000018675',5,'elena-escrito-1926','escrito26','elena','30 de abril de 1926','El ejercicio escrito de 1926','Eco del Magisterio Canario · 30 de abril de 1926 · pág. 5','La relación de aprobadas en el ejercicio escrito sitúa a Elena Ramos León en el puesto 11 con 217 puntos. Es un resultado parcial de la oposición.',true]
+  ]);
+  otroRecorte(noticiasDeElena.elenaTitulo22,'elena-normal-1922','Nuevas maestras. La secretaría de la Normal de La Laguna anuncia que los títulos están a disposición de las interesadas.');
+  recorteEnAlbum(noticiasDeElena.elenaTitulo22,'elenaDocente','La lista de nuevas maestras','9 de septiembre de 1922','Portada');
+  recorteEnAlbum(noticiasDeElena.escrito26,'elenaDocente','El escrito de las oposiciones','30 de abril de 1926','Pág. 5');
+  for(const [ref,nombre,fecha,titulo,origen,pie,url,individual] of [
+    ['elenaOrden45','elena-1945','9 de agosto de 1945','Inocencia y Elena en dos renglones','BOE · 9 de agosto de 1945 · pág. 1031','Filas 739 y 740. A Inocencia Alayón Martín y Elena Ramos León les correspondían los números 10.115 y 10.116. Las dos figuran en Las Palmas.','https://www.boe.es/gazeta/dias/1945/08/09/pdfs/BOE-1945-221.pdf#page=15',true],
+    ['elenaCuarta54','elena-1954','1 de abril de 1954','Un ascenso a cuarta categoría','BOE · 1 de abril de 1954 · pág. 2031','Filas 1.514 y 1.515. Inocencia Alayón Martín, número 7.357, y Elena Ramos León, número 7.358. La lista no indica la escuela.','https://www.boe.es/gazeta/dias/1954/04/01/pdfs/BOE-1954-91.pdf#page=27',true],
+    ['escalafon57','escalafon-mixto-1957','28 de diciembre de 1957','Una única plantilla para maestros y maestras','BOE · 28 de diciembre de 1957 · pág. 1453 · artículo tercero','La ley dispuso que maestros y maestras se intercalaran respetando el orden que tenían en sus respectivas listas.','https://www.boe.es/gazeta/dias/1957/12/28/pdfs/BOE-1957-324.pdf#page=23',false],
+    ['escalafon58','escalafon-mixto-1958','21 de febrero de 1958','El cambio de escalafón','BOE · 21 de febrero de 1958 · pág. 1656','La orden de 10 de febrero dispone la refundición con efectos desde el primero de enero de 1958.','https://www.boe.es/gazeta/dias/1958/02/21/pdfs/BOE-1958-45.pdf#page=12',false],
+    ['elenaNorma60','elena-orden-1960','10 de diciembre de 1960','Qué numeración se utilizó en 1960','BOE · 10 de diciembre de 1960 · pág. 16977','El encabezamiento de la resolución indica que los números pertenecen al escalafón refundido cerrado el 1 de enero de 1958.','https://www.boe.es/boe/dias/1960/12/10/pdfs/A16977-16988.pdf#page=1',false],
+    ['inocencia60','elena-alayon-1960','14 de octubre de 1960','Inocencia, dos números antes','BOE · 10 de diciembre de 1960 · pág. 16983','En la columna derecha, Inocencia Alayón Martín figura en Las Palmas con el número 9.861. El ascenso tiene fecha de 14 de octubre.','https://www.boe.es/boe/dias/1960/12/10/pdfs/A16977-16988.pdf#page=7',false],
+    ['elenaDos60','elena-1960','16 de octubre de 1960','Elena en el escalafón refundido','BOE · 10 de diciembre de 1960 · pág. 16984','El ascenso del 16 de octubre reconoce a Elena Ramos León, número 9.863, un sueldo de 30.480 pesetas. La provincia vuelve a ser Las Palmas.','https://www.boe.es/boe/dias/1960/12/10/pdfs/A16977-16988.pdf#page=8',true]
+  ]){
+    documento(ref,'elenaDocente','elena','registro',fecha,titulo,origen,pie,url);
+    recorteDeArchivo(nombre,ref,'elenaDocente','elena',pie,individual);
+  }
+  recorteDeArchivo('elena-alayon-1942','elenaPlantilla','elenaDocente','elena','Inocencia Alayón Martín aparece inmediatamente antes de Elena Ramos León. Dos puestos después está Raimunda Mir Jovells.',true);
+  recorteDeArchivo('elena-1954-orden','elenaCuarta54','elenaDocente','elena','La orden de 27 de febrero de 1954 fijaba 17.000 pesetas anuales y dos mensualidades extraordinarias para la cuarta categoría.',true);
+  recorteDeArchivo('elena-alayon-1959','elenaAscenso','elenaDocente','elena','El número 5.136 de Inocencia Alayón Martín se encuentra en la columna izquierda, bajo las resultas de las vacantes anteriores.');
+  recorteDeArchivo('elena-mir-1960','elenaDos60','elenaDocente','elena','Raimunda Mir Jovells, en la misma página, lleva el número 9.865. Su apellido ya estaba cerca del de Elena en 1942, 1945 y 1954.');
+  for(const [ref,pagina] of Object.entries({elenaPlantilla:'1942-10',elenaOrden45:'1945-15',elenaCuarta54:'1954-27',elenaAscenso:'1959-19',inocencia60:'1960-7',elenaDos60:'1960-8'}))
+    for(const c of archivo.recortes)if(c.ref===ref)Object.assign(c,{completa:'boe-elena-'+pagina,formatoPagina:'jpg'});
+
+  historiaElena.fecha='La Laguna y Firgas · 1920–1960';
+  historiaElena.parrafos.splice(1,1,
+    'En junio de 1920 La Prensa publicó que dos aspirantes se habían quedado fuera de las oposiciones. Aún no habían terminado la carrera. Una de ellas se llamaba Elena Ramos León.',
+    'Dos años después, el mismo diario le reservaba un sitio muy distinto en la portada. Bajo el rótulo «Nuevas maestras», la Escuela Normal de La Laguna avisaba de que ya podían pasar a recoger sus títulos. Entre los nombres de la lista estaban Luisa González Vega y Elena Ramos León. En mayo de 1923 la sección de Gran Canaria anunció que tenía allí los títulos de las dos.',
+    'En agosto de 1923 Elena figuraba en sexto lugar entre las aspirantes que presentaron los papeles ante el tribunal de La Laguna. En octubre, la prensa del magisterio la situó entre quienes se examinaban. En otra convocatoria, en 1926, aprobó el escrito con 217 puntos.',
+    'En 1932 su nombre se lee en dos listas de once maestras de Las Palmas. En la de agosto ocupa el tercer lugar y en la de octubre, el segundo.');
+  historiaElena.parrafos.splice(-2,2,
+    'En abril de 1936 Elena Ramos León tenía el número 10.116 en el escalafón de maestras. Conservaba ese número en 1942 y en 1945. Se puede seguir su rastro incluso cuando cambia la numeración. Basta con mirar el renglón anterior.',
+    'En 1942 y en 1945, justo antes de Elena figura Inocencia Alayón Martín, la número 10.115. En 1954, al ascender las dos a cuarta categoría, Inocencia lleva el 7.357 y Elena el 7.358. En el boletín de febrero de 1959 ya no ocupan dos renglones seguidos. Una aparece en cada columna de la misma página, con los números 5.136 y 5.137.',
+    'Al reunir en una sola lista a maestros y maestras, el Ministerio intercaló los nombres de ambos escalafones. En octubre de 1960, Inocencia y Elena quedaron a dos puestos de distancia, con los números 9.861 y 9.863. Un poco más abajo vuelve a aparecer Raimunda Mir Jovells, otra maestra cuyo nombre ya estaba cerca del de Elena en 1942.',
+    'La última anotación de Elena vuelve a decir «Las Palmas». En los boletines esa casilla era la de la provincia. Para saber si más tarde dio clase en Lanzarote o en Fuerteventura, como recuerda Diego, aún nos falta el nombre de la escuela.');
+  historiaElena.nota='El nombre, los números y las maestras que la rodean permiten relacionar las listas. Falta un documento del magisterio que nombre a los padres de Elena para identificarla con la hermana de Faustina.';
+  historiaElena.juntoAlParrafo={6:'elena-cambalud-1936'};
+  historiaElena.piezas={1:['elena-exclusion-1920'],2:['elena-normal-1922','elena-titulo-1922','elena-titulo-1923'],3:['elena-llegada-1923','elena-oposiciones-octubre','elena-escrito-1926'],4:['elena-1932','elena-octubre-1932'],5:['elena-destino-1933','elena-firgas-1933'],7:['elena-escalafon-1936','elena-alayon-1942'],8:['elena-1945','elena-1954'],9:['elena-orden-1960','elena-mir-1960']};
+  historiaElena.cotejoListas={
+    posicion:8,titulo:'Las dos maestras en el BOE',ayuda:'Cada número abre el renglón donde aparece ese nombre. El año corresponde a la publicación.',
+    nombres:['Inocencia Alayón Martín','Elena Ramos León'],
+    filas:[
+      [1942,['10.115','elena-alayon-1942'],['10.116','elena-1942']],
+      [1945,['10.115','elena-1945'],['10.116','elena-1945']],
+      [1954,['7.357','elena-1954'],['7.358','elena-1954']],
+      [1959,['5.136','elena-alayon-1959'],['5.137','elena-ascenso-1958']],
+      [1960,['9.861','elena-alayon-1960'],['9.863','elena-1960']]
+    ]
+  };
+  P.elena.biografia+=' En los boletines, Inocencia Alayón Martín aparece inmediatamente antes de Elena en 1942, 1945 y 1954. La comparación de sus números permite seguir a las dos maestras hasta 1960.';
+  hito(1922,0,'El título de una maestra','El 9 de septiembre, La Prensa anuncia que el título de Elena Ramos León está en la Escuela Normal de La Laguna.','elena','tenerife','elenaTitulo22','elena-titulo-1922','Identificación pendiente');
+  Object.assign(archivo.hitos.at(-1),{historia:'elenaDocente',otras:['elenaNo20','elenaPalmas23']});
+  hito(1926,0,'El examen escrito','En abril se publican las calificaciones de las oposiciones. Una aspirante llamada Elena Ramos León obtiene 217 puntos.','elena','','escrito26','elena-escrito-1926','Identificación pendiente');
+  archivo.hitos.at(-1).historia='elenaDocente';
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -2263,7 +2324,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['planoBibiano','firmaRamos','despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
+const destacados=['elenaDocente','planoBibiano','firmaRamos','despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 function ordenarHitos(){
   archivo.hitos.sort((a,b)=>a.inicio-b.inicio);

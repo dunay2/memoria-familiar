@@ -66,11 +66,11 @@ assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,89);
-assert.equal(a.hitos.length,159);
-assert.equal(Object.keys(a.fotos).length,205);
-assert.equal(Object.keys(a.fuentes).length,619);
-assert.equal(a.documentos.length,494);
-assert.equal(a.recortes.length,255);
+assert.equal(a.hitos.length,161);
+assert.equal(Object.keys(a.fotos).length,207);
+assert.equal(Object.keys(a.fuentes).length,632);
+assert.equal(a.documentos.length,507);
+assert.equal(a.recortes.length,273);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -123,6 +123,18 @@ for(const [ref,id] of [['prensa15','0004791773'],['gaceta15','0003991495'],['pre
 for(const ref of ['notasPaco10','interinoPaco11','tituloPaco13','secretarioPaco14'])assert.ok(a.recortes.find(c=>c.ref===ref)?.pendiente);
 // Las piezas insertadas en el texto deben tener un original local y una fuente.
 for(const h of a.historias){
+  if(h.cotejoListas){
+    const c=h.cotejoListas;
+    assert.ok(c.posicion>0&&h.parrafos[c.posicion]);
+    for(const [anio,...campos] of c.filas){
+      assert.equal(campos.length,c.nombres.length);
+      for(const [valor,clave] of campos){
+        const pieza=a.recortes.find(x=>x.fichero===clave);
+        assert.ok(valor&&pieza&&pieza.historia===h.id&&pieza.completa);
+        assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
+      }
+    }
+  }
   const intercaladas=Object.values(h.piezas||{}).flat();
   assert.equal(new Set(intercaladas).size,intercaladas.length,h.id);
   for(const [i,ids] of Object.entries(h.piezas||{})){

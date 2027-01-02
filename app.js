@@ -1451,6 +1451,18 @@ function contrasteDocumental(){
     ${archivo.cotejos.map(c=>`<details class="${c.estado}"><summary><span>${rotulos[c.estado]}</span>${c.titulo}</summary>
       <p>${c.texto}</p>${c.fuentes.map(k=>citation(k)).join('')}</details>`).join('')}</section>`;
 }
+function cotejoListas({titulo,ayuda,nombres,filas}){
+  return `<section class="serie-boletin">
+    <h3>${titulo}</h3>
+    <p>${ayuda}</p>
+    <table aria-label="${titulo}">
+      <thead><tr><th scope="col">Año</th>${nombres.map(n=>`<th scope="col">${n}</th>`).join('')}</tr></thead>
+      <tbody>${filas.map(([anio,...celdas])=>`<tr><th scope="row">${anio}</th>${celdas.map(([n,rec],i)=>
+        `<td><button data-recorte="${rec}" aria-label="Leer el número ${n} de ${nombres[i]} en ${anio}">${n} ${icon('book',15)}</button></td>`
+      ).join('')}</tr>`).join('')}</tbody>
+    </table>
+  </section>`;
+}
 function trayectoriaDocente(r,narrar,muestras){
   const porRef=new Map(muestras.map(c=>[c.ref,c]));
   const etapas=r.carrera.map(([fecha,titulo,relato,fuentes])=>{
@@ -1476,6 +1488,8 @@ function renderStories(){
   const [a,b]=r.fotos.map(k=>photos[k]);
   const contiguas=Object.values(r.juntoAlParrafo||{});
   const recortesDelTexto=Object.values(r.piezas||{}).flat();
+  if(r.cotejoListas)for(const [, ...campos] of r.cotejoListas.filas)
+    recortesDelTexto.push(...campos.map(([,rec])=>rec));
   const galeria=r.fotos.slice(2).filter(id=>!r.ilustraciones?.includes(id)&&!contiguas.includes(id)&&!recortesDelTexto.includes(id));
   const orden=d=>r.fuentes.includes(d.ref)?r.fuentes.indexOf(d.ref):Infinity;
   const documentos=archivo.documentos.filter(d=>d.historia===r.id).sort((a,b)=>orden(a)-orden(b));
@@ -1497,9 +1511,9 @@ function renderStories(){
   const copiaLocal=r.fichaDocumento||archivo.recortes.find(c=>refs[c.ref]===acceso)?.fichero;
   const pieDeArchivo=i=>{
     const piezas=r.piezas?.[i]||[];
-    if(!piezas.length)return '';
+    const cuadro=r.cotejoListas?.posicion===i?cotejoListas(r.cotejoListas):'';
     const html=piezas.map(id=>recorte(archivo.recortes.find(c=>c.fichero===id))).join('');
-    return piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html;
+    return (piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html)+cuadro;
   };
   const cuaderno=()=>muestras.length<=3?muestras.map(recorte).join(''):
     `<details class="evidence documentos-relato"><summary>Más documentos para leer aquí (${muestras.length})</summary>${muestras.map(recorte).join('')}</details>`;
