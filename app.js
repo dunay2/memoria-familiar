@@ -1501,7 +1501,7 @@ function trayectoriaDocente(r,narrar,muestras){
 function renderStories(){
   const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
   const [a,b]=r.fotos.map(k=>photos[k]);
-  const contiguas=Object.values(r.juntoAlParrafo||{});
+  const contiguas=[...Object.values(r.juntoAlParrafo||{}),...(r.compararFotos?.fotos||[])];
   const recortesDelTexto=Object.values(r.piezas||{}).flat();
   if(r.cotejoListas)for(const [, ...campos] of r.cotejoListas.filas)
     recortesDelTexto.push(...campos.map(([,rec])=>rec));
@@ -1528,8 +1528,16 @@ function renderStories(){
     const piezas=r.piezas?.[i]||[];
     const cuadro=r.cotejoListas?.posicion===i?cotejoListas(r.cotejoListas):
       r.tablaDeNombres?.posicion===i?tablaDeNombres(r.tablaDeNombres):'';
+    const comp=r.compararFotos;
+    const fotos=comp?.posicion===i?`<section class="dos-copias">
+      <h3>${comp.titulo}</h3>
+      <label><input type="checkbox" aria-controls="segunda-copia">${comp.control}</label>
+      <div>${figure(photos[comp.fotos[0]])}</div>
+      <div id="segunda-copia">${figure(photos[comp.fotos[1]])}</div>
+      <small>${comp.nota}</small>
+    </section>`:'';
     const html=piezas.map(id=>recorte(archivo.recortes.find(c=>c.fichero===id))).join('');
-    return (piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html)+cuadro;
+    return (piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html)+cuadro+fotos;
   };
   const cuaderno=()=>muestras.length<=3?muestras.map(recorte).join(''):
     `<details class="evidence documentos-relato"><summary>Más documentos para leer aquí (${muestras.length})</summary>${muestras.map(recorte).join('')}</details>`;

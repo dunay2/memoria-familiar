@@ -444,3 +444,12 @@
   .nombres-prensa thead th {font-size:.8rem}
   .nombres-prensa thead th:last-child {width:29%}
 }
+.historias .dos-copias {clear:both;margin:1.75rem 0 2.4rem;padding:clamp(12px,3cqi,26px);background:#f7f5ef;border-block:1px solid #dcd5c7}
+.dos-copias h3 {margin:0 0 .4rem;font-size:clamp(22px,3cqi,31px);line-height:1.2}
+.dos-copias label {display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:650;line-height:1.4;min-height:44px;color:#185752;cursor:pointer}
+.dos-copias input {width:20px;height:20px;margin:0;accent-color:#236b65}
+.historias .dos-copias figure {margin:.75rem 0 1.25rem}
+.historias .dos-copias .storypic {aspect-ratio:auto;background:#ede8dc;box-shadow:none}
+.historias .dos-copias .storypic img {position:static;width:100%;height:auto;max-height:none;object-fit:contain;display:block}
+.historias .dos-copias:has(input:checked) #segunda-copia .storypic img {transform:scaleX(-1)}
+.dos-copias small {display:block;font-size:.92rem;line-height:1.45;color:#435b60}

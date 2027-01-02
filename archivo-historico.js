@@ -2691,6 +2691,75 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   ]);
   donPacoCalle.parrafos.push('Hay un don Paco Ramos que también se cuela en los cuentos de Los Espinos. Carmen Ramos contó a los escolares del instituto que, en Guguy, un cuervo custodiaba el dinero de un inglés. Un día salieron varios vecinos, con el alcalde entre ellos, dispuestos a acabar con el animal. El día estaba en calma hasta que un remolino levantó las aulagas. Volvieron todos a La Aldea sin disparar un tiro. Así quedó la leyenda en la revista que la publicó en 2002.');
   donPacoCalle.piezas={[donPacoCalle.parrafos.length-1]:[cuervoPaco.cuervoPaco.fichero]};
+
+  // Las dos panorámicas están en sentidos opuestos en la propia fototeca.
+  // El visor puede invertir una vista, conservando los cinco ficheros originales.
+  relato('espejoCharco','El bastón que cambió de orilla','Cinco copias de Luis Ojeda Pérez · hacia 1900',
+    'fedac-charco-089790 fedac-charco-089791 fedac-charco-020473 fedac-charco-020470 fedac-charco-020472',
+    'antonioS bibiano','charcoTresEpocas alumno',[
+    'Los que esperan el comienzo de la pesca están vestidos y de pie, formando una fila que bordea El Charco. En otra instantánea ya se han metido en el agua. La fotografía que abre esta historia recoge ese segundo momento de la fiesta. La hizo Luis Ojeda Pérez hacia 1900.',
+    'Entre las copias del Archivo de Fotografía Histórica de Canarias hay dos panorámicas que a primera vista podrían haberse tomado desde puntos opuestos. Para orientarse basta con buscar un bastón. En una imagen asoma a la izquierda, en la otra a la derecha.',
+    'Al poner las dos vistas en el mismo sentido coinciden la silueta de las cumbres, el paraguas, el bastón y hasta la figura del niño que está en el agua. El pliegue que cruza el centro del cartón también cae en el mismo lugar. Lo que cambia de lado es la imagen entera.',
+    'El archivo conserva además dos vistas más cerradas. En una, el niño queda en primer plano, separado de la gente de la orilla. En la otra, el bastón apunta hacia el centro de la charca y por encima de las cabezas se distingue una sombrilla oscura.',
+    'Aquel lugar servía para más cosas que para pescar una vez al año. En diciembre de 1919, al defenderlo en el Ayuntamiento, un concejal habló de los animales que acudían a beber y de los vecinos que aprovechaban el agua. Temía que una captación cercana dejara seco El Charco. El pleno acordó presentar una protesta.',
+    'El verano siguiente, los niños que llevaron la burra hasta allí buscaban hierba. Iba con ellos Antonio Sánchez, hermano de Bibiano. Las fotografías de la fiesta son de unos veinte años antes de aquella tarde de agosto de 1920.'
+  ]);
+  const espejoCharco=historiaDe('espejoCharco');
+  const fichasDeCharco={"089791":"https://www.fotosantiguascanarias.org/oaistore/opac/ficha.php?informatico=00083539MO&suposi=6&codopac=OP003&idpag=1427077840","020473":"https://www.fotosantiguascanarias.org/oaistore/opac/ficha.php?informatico=00020463MO&suposi=7&codopac=OP003&idpag=1427077840","020472":"https://www.fotosantiguascanarias.org/oaistore/opac/ficha.php?informatico=00020462MO&suposi=8&codopac=OP003&idpag=1427077840","089790":"https://www.fotosantiguascanarias.org/oaistore/opac/ficha.php?informatico=00083716MO&suposi=9&codopac=OP003&idpag=1427077840","020470":"https://www.fotosantiguascanarias.org/oaistore/opac/ficha.php?informatico=00020460MO&suposi=13&codopac=OP003&idpag=1427077840"};
+  for(const [numero,tit,coleccion,soporte,pie] of [
+    ['089791','El Charco con el bastón a la izquierda','José A. Pérez Cruz','Albúmina sobre papel montada en cartón, 15,5 × 34,5 cm','El cartón conserva una junta vertical. El bastón entra en la escena por la izquierda y el niño queda a la derecha del centro.'],
+    ['020473','El Charco con el bastón a la derecha','FEDAC','Gelatina sobre papel','La panorámica está invertida respecto a la copia 089791. El niño queda a la izquierda y el bastón a la derecha.'],
+    ['020470','El niño en el agua','FEDAC','Gelatina sobre papel, 22 × 35 cm','La línea del agua separa al niño de la fila de espectadores de la orilla.'],
+    ['020472','El bastón y la sombrilla','FEDAC','Gelatina sobre papel','En primer plano una persona sostiene un largo bastón. Al fondo se ve una sombrilla oscura.'],
+    ['089790','La pesca en plena fiesta','José A. Pérez Cruz','Albúmina sobre papel montada en cartón, 16 × 21 cm','Varios grupos pescan dentro del agua. Esta escena es diferente de la que muestran las dos panorámicas.']
+  ]){
+    const ref='ojedaCharco'+numero,id='fedac-charco-'+numero;
+    documento(ref,espejoCharco.id,'antonioS bibiano','foto','El Charco · hacia 1900',tit,
+      'Archivo de Fotografía Histórica de Canarias · n.º '+numero+' · colección '+coleccion,soporte+'. '+pie,fichasDeCharco[numero]);
+    imagenPublicada(id+'.jpg',ref,'Ficha '+numero,espejoCharco.id,tit,'Hacia 1900','Luis Ojeda Pérez · colección '+coleccion,pie);
+    P.antonioS.fotos.push(id);
+  }
+  espejoCharco.compararFotos={posicion:1,fotos:['fedac-charco-089791','fedac-charco-020473'],titulo:'Las dos panorámicas',control:'Ver la segunda en espejo',nota:'Al ampliar se abre la copia tal como la conserva la fototeca.'};
+  espejoCharco.ilustraciones=['fedac-charco-020470','fedac-charco-020472'];
+  const protestaCharco=paginasDeActas(espejoCharco.id,[
+    [35561,20,'aguas-charco-1919','alegacionCharco19','antonioS bibiano','San Nicolás · 14 dic 1919','El peligro de perder El Charco','El concejal Francisco Bautista Álamo advirtió de las consecuencias que podía tener para El Charco la petición de alumbramiento de aguas.'],
+    [35561,21,'aguas-protesta-1919','protestaCharco19','antonioS bibiano','San Nicolás · 14 dic 1919','Una fiesta y un abrevadero','La protesta recordaba el uso del agua por los vecinos y los animales, además de la fiesta del patrono. El Ayuntamiento decidió remitir el acuerdo al delegado del Gobierno.']
+  ]);
+  espejoCharco.acceso='ojedaCharco089791';
+  espejoCharco.piezas={4:['aguas-charco-1919','aguas-protesta-1919']};
+  recorteEnAlbum(protestaCharco.protestaCharco19,'espejoCharco','La defensa de El Charco','14 de diciembre de 1919','Libro 16 · pág. 338');
+  P.bibiano.fotos.push('fedac-charco-089791');
+  hito(1919,0,'Los vecinos defienden El Charco','El 14 de diciembre el pleno acordó protestar por una captación de agua que podía dejar a los vecinos sin la charca.','antonioS bibiano','aldea','protestaCharco19','fedac-charco-089791','Contexto histórico');
+  Object.assign(archivo.hitos.at(-1),{historia:espejoCharco.id,otras:['alegacionCharco19','ojedaCharco089791']});
+  const hermanoAntonio=historiaDe('antonioCharco');
+  const libroDefunciones=paginasDeActas(hermanoAntonio.id,[
+    [35560,280,'defunciones-libro-1918','libroCivil18','antonioS','San Nicolás · 20 oct 1918','Un libro para las defunciones de San Nicolás','El Juzgado Municipal pidió un libro para inscribir las defunciones en el Registro Civil. El oficio era del día 18 de octubre.'],
+    [35560,281,'defunciones-pago-1918','libroPrecio18','antonioS','San Nicolás · 20 oct 1918','Dieciséis pesetas y ochenta céntimos','Al no figurar una partida específica, los concejales acordaron librar el importe del libro con cargo a imprevistos.'],
+    [35561,52,'pleno-antes-antonio','charcoAgosto08','antonioS','San Nicolás · 8 ago 1920','El domingo anterior al accidente','El libro de plenos de San Nicolás sitúa esta sesión dos días antes de la fecha dada por el cronista.'],
+    [35561,53,'pleno-despues-antonio','charcoAgosto15','antonioS','San Nicolás · 15 y 22 ago 1920','Los dos domingos siguientes','En la hoja están las sesiones del 15 y del 22 de agosto. La del 15 termina tras la lectura y aprobación del acta anterior.'],
+    [35561,54,'pleno-fin-agosto-1920','charcoAgosto29','antonioS','San Nicolás · 29 ago 1920','El cierre del mes','La sesión del último domingo de agosto no menciona el accidente de Antonio. Estas actas son de plenos municipales. Las defunciones se inscribían en un libro distinto.']
+  ]);
+  hermanoAntonio.parrafos.push(
+    'Casi dos años antes del accidente, en octubre de 1918, el Juzgado Municipal pidió al Ayuntamiento un libro para el Registro Civil. Costaba dieciséis pesetas y ochenta céntimos. Los concejales acordaron pagarlo con el dinero de los imprevistos.',
+    'El 10 de agosto de 1920 fue martes. El domingo anterior, el 8, los concejales se habían reunido. Volvieron el 15. El secretario leyó el acta de la sesión anterior, se aprobó y se levantó la sesión sin más asuntos. Los cuatro plenos de aquel agosto guardan silencio sobre el accidente.',
+    'Otro camino sale de La Aldea hacia Guía. Suárez Moreno cuenta que, cuando era necesaria una autopsia, durante años hubo que hacer el traslado a la cabecera del partido judicial. En 1905, tras el accidente de un trabajador en Guguy, quedaron dos asientos en Guía. El cronista da el tomo del Registro Civil y el de la parroquia de Santa María.',
+    'El cambio llegó en 1929, cuando los médicos pudieron realizar esas diligencias en La Aldea. Para saber dónde se inscribió la muerte de Antonio en 1920 hay, por tanto, un segundo lugar donde mirar. De aquel niño todavía falta la partida.');
+  for(const [pag,nom,ref,tit,pie] of [
+    [227,'defunciones-guia-1905','casoGuia05','El Registro Civil y la parroquia de Guía','La nota 12 remite al tomo XXIII, folio 47 vuelto de la sección tercera del Registro de Guía y al tomo XI de defunciones de Santa María. Es el caso de 1905, distinto del de Antonio.'],
+    [229,'traslados-guia','antesForense29','Los traslados por caminos de herradura','Al terminar la página 227 comienza el apartado sobre los cambios en la práctica forense.'],
+    [230,'forense-1929','forenseGuia29','El cambio de 1929','La fecha se lee en la primera línea, continuación de la página anterior. El autor describe el cambio de procedimiento en La Aldea y después en Mogán.'],
+    [252,'registro-guia-libros','fuentesGuia','Los archivos judiciales que consultó el cronista','El autor diferencia los asientos de defunciones del Juzgado de Primera Instancia de Guía y los papeles del Juzgado de Paz de La Aldea.']
+  ]){
+    documento(ref,'antonioCharco','antonioS','registro','La Aldea y Guía',tit,'Francisco Suárez Moreno · La muerte en la sociedad tradicional · pág. '+(pag-2),pie,libroMuerte+'#page='+pag);
+    Object.assign(recorteDeArchivo(nom,ref,'antonioCharco','antonioS',pie),{completa:'suarez-muerte-'+pag,formatoPagina:'jpg'});
+  }
+  documento('guiaCausas','antonioCharco','antonioS','registro','Santa María de Guía · 1916–1985','El fondo de causas penales de Guía','Archivo Histórico Provincial de Las Palmas · Audiencia Provincial · sección penal','La serie abarca 1920 y 1936. El inventario informa de las fechas que cubre. No identifica un procedimiento individual de Antonio.','https://www.gobiernodecanarias.org/cultura/archivo_historico_lp/fondos/');
+  hermanoAntonio.piezas={6:['defunciones-libro-1918','defunciones-pago-1918'],7:['pleno-antes-antonio','pleno-despues-antonio','pleno-fin-agosto-1920'],8:['defunciones-guia-1905','registro-guia-libros'],9:['traslados-guia','forense-1929']};
+  recorteEnAlbum(libroDefunciones.libroCivil18,hermanoAntonio.id,'La petición del libro de defunciones','20 de octubre de 1918','Libro 16 · pág. 274');
+  hermanoAntonio.consulta.texto='El primer lugar de búsqueda es el Registro Civil de San Nicolás de Tolentino, desde el 10 de agosto de 1920. Si hubo traslado o diligencias fuera del pueblo, interesan también Guía y su parroquia de Santa María. El artículo 79 de la ley de 1870 preveía anotar los datos de los padres cuando se conocieran.';
+  hermanoAntonio.consulta.enlaces.push(['guiaCausas','El inventario de causas penales de Guía']);
+  for(const r of ['antonioCharco','excursion','padresBibiano'])vincularHistoria(r,[espejoCharco.id]);
+  vincularHistoria(espejoCharco.id,['antonioCharco','excursion','padresBibiano']);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,97);
-assert.equal(a.hitos.length,176);
-assert.equal(Object.keys(a.fotos).length,232);
-assert.equal(Object.keys(a.fuentes).length,743);
-assert.equal(a.documentos.length,619);
-assert.equal(a.recortes.length,368);
+assert.equal(a.historias.length,98);
+assert.equal(a.hitos.length,177);
+assert.equal(Object.keys(a.fotos).length,239);
+assert.equal(Object.keys(a.fuentes).length,760);
+assert.equal(a.documentos.length,636);
+assert.equal(a.recortes.length,379);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -102,6 +102,10 @@ for(const c of a.recortes){
   else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos','ordenesCura','serieSeminario','cajasSeminario','partidaSeminario','retrato'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
+  else if(['casoGuia05','antesForense29','forenseGuia29','fuentesGuia'].includes(c.ref)){
+    const rutaMuerte='https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=';
+    assert.equal(a.fuentes[c.ref][3],rutaMuerte+c.completa.replace('suarez-muerte-',''));
+  }
   else if(c.ref==='correctoresEcca'){
     assert.equal(a.fuentes[c.ref][3],'https://ecca.edu.es/wp-content/uploads/2024/12/Radio-ECCA.-Centro-docente.pdf#page=115');
     assert.ok(c.pendiente);
@@ -138,6 +142,15 @@ for(const h of a.historias){
         assert.ok(valor&&pieza&&pieza.historia===h.id&&pieza.completa);
         assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
       }
+    }
+  }
+  if(h.compararFotos){
+    const c=h.compararFotos;
+    assert.ok(h.parrafos[c.posicion]&&c.titulo&&c.control);
+    assert.equal(new Set(c.fotos).size,2);
+    for(const foto of c.fotos){
+      assert.ok(h.fotos.slice(1).includes(foto));
+      assert.ok(h.fuentes.includes(a.fotos[foto].ref));
     }
   }
   if(h.tablaDeNombres){
@@ -614,7 +627,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org',
-      'www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk'].includes(new URL(p.url).hostname));
+      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));
