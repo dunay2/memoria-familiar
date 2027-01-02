@@ -572,11 +572,10 @@
   for(const [dia,id,motivo] of [[6,'0004832197','una nueva concepción de la educación'],[13,'0004832544','una educación democrática'],[21,'0004832884','Los profesores piden claridad']]){
     documento('firmaInspector'+dia,'inspectorFilologia','juanRioHijo','registro','Tenerife · agosto de 1987',
       dia===21?motivo:'Una firma en la página de opinión del día '+dia,'Diario de Avisos · '+dia+' de agosto de 1987 · pág. 3 · Hemeroteca ULL',
-      'En el fragmento del índice se lee «'+motivo+'» junto al nombre de Juan Antonio Ríos Martín. La coincidencia del nombre y del tema es una pista de autoría.',hemerotecaULL(id));
+      'El índice reúne «'+motivo+'», la firma de Juan Antonio Ríos Martín y el cargo de inspector de Educación Básica.'+(dia===21?' En esta página la firma y la nota del cargo llevan asterisco.':''),hemerotecaULL(id));
   }
   dosIslas.parrafos[3]+=' Entre ambas convocatorias, en 1980, fue primer vocal de otro tribunal. En mayo de aquel año, el Diario de Avisos anunció una conferencia suya en La Gomera por los quince años de Radio ECCA.';
-  dosIslas.parrafos.push('En agosto de 1987, el nombre de Juan Antonio Ríos Martín se repite tres veces en la página 3 del Diario de Avisos. Las tres veces se escribe sobre enseñanza. El día 21, junto a la firma, se lee «Los profesores piden claridad».');
-  dosIslas.nota=[dosIslas.nota,prensaRios,'Los fragmentos de 1987 no incluyen el cargo del firmante.'].filter(Boolean).join(' ');
+  dosIslas.nota='De los artículos de 1987 se han cotejado los fragmentos públicos del índice de la Universidad de La Laguna. Las páginas completas se consultan en la hemeroteca.';
   P.juanRioHijo.biografia+='\n\nEn 1980, Radio ECCA cumplía quince años. El Diario de Avisos anunció una conferencia de Juan Antonio en La Gomera. El periódico lo presentaba como inspector de la zona de La Gomera y El Hierro.';
   hito(1980,0,'Los quince años de Radio ECCA','El 15 de mayo, el Diario de Avisos anunció una conferencia del inspector Juan Antonio Ríos Martín en La Gomera.','juanRioHijo','','charlaInspector','juan-antonio-1974-gomera-hierro','Anuncio de prensa');
   archivo.hitos.at(-1).historia='inspectorFilologia';
@@ -841,4 +840,40 @@
     2:{'Pedro Sánchez Ojeda':null,'Juan León Martín':null},
     3:{'Francisco Ramos Barrionuevo':null,Bebito:'bebito'}
   };
+
+  const hogarCanario=prensaAbierta('inspectorFilologia',[
+    ['0005806391',20,'hogar-madrid-1972','contadorMadrid72','juanRioHijo','Madrid · enero de 1972','La contabilidad del Hogar Canario','Canarias Gráfica · n.º 114 · enero de 1972 · pág. 20','La junta presidida por Manuel Cerviá Cabrera tenía un contador llamado Juan Antonio Ríos Martín. El anuncio no da su profesión ni su procedencia.',true],
+    ['0005807686',13,'hogar-madrid-1974','vocalMadrid74','juanRioHijo','Madrid · enero de 1974','La junta se renueva','Canarias Gráfica · enero de 1974 · pág. 13','Juan Antonio Ríos Martín figura como quinto vocal de la junta directiva del Hogar Canario de Madrid, con el mismo presidente de 1972.',true]
+  ]);
+  documento('asteriscoInspector87','inspectorFilologia','juanRioHijo','registro','Tenerife · agosto de 1987',
+    'La firma y el asterisco','Diario de Avisos · 6, 13 y 21 de agosto de 1987 · pág. 3 · índice ULL',
+    'La búsqueda por nombre y cargo devuelve las mismas tres páginas. La firma del 21 termina en asterisco y la mención del cargo comienza con ese signo.',
+    'https://veda.bbtk.ull.es/results.vm?o=&w=%22Juan+Antonio+R%C3%ADos%22+%22Inspector+de+Educaci%C3%B3n+B%C3%A1sica%22&lang=es&view=general&f=');
+  for(const [ref,id,fecha,titulo,nota] of [
+    ['zonaMayo79','0005715744','2 de mayo de 1979 · pág. 10','La intervención del inspector de zona','Un Juan Antonio Ríos interviene en calidad de inspector de EGB. El fragmento no da el segundo apellido.'],
+    ['visitaAgosto82','0005307646','18 de agosto de 1982 · pág. 11','Una visita a un colegio','La crónica menciona a un inspector llamado Juan Antonio Ríos. En la parte accesible del texto falta el segundo apellido.']
+  ])documento(ref,'inspectorFilologia','juanRioHijo','registro','Santa Cruz de Tenerife · '+fecha.split(' · ')[0],titulo,'Diario de Avisos · '+fecha+' · índice ULL',nota,hemerotecaULL(id));
+  // Conservamos los documentos junto al párrafo del que proceden.
+  const madridPosible='En los años de las oposiciones aparece una pista en Madrid. En enero de 1972, Canarias Gráfica publicó la lista de quienes llevaban el Hogar Canario de la capital. El contador se llamaba Juan Antonio Ríos Martín. Dos años después, con el mismo presidente, un hombre de ese nombre era el quinto vocal. La revista no dice si era maestro.';
+  const firmaOpinion='En agosto de 1987 la escuela llegó a la página de opinión del Diario de Avisos. Los días 6, 13 y 21 se lee la firma de Juan Antonio Ríos Martín en la página 3. El día 21 un asterisco al final de su nombre remite al cargo de inspector de Educación Básica. El título de esa colaboración era «Los profesores piden claridad».';
+  dosIslas.parrafos.splice(4,0,firmaOpinion);
+  dosIslas.parrafos.splice(2,0,madridPosible);
+  dosIslas.mencionesRevisadas={2:{'Juan Antonio Ríos Martín':null}};
+  dosIslas.juntoAlParrafo={3:'juan-antonio-1974-gomera-hierro'};
+  dosIslas.piezas={1:dosIslas.piezas[1],2:[hogarCanario.contadorMadrid72.fichero,hogarCanario.vocalMadrid74.fichero],
+    4:dosIslas.piezas[3],7:dosIslas.piezas[5],8:dosIslas.piezas[6],9:dosIslas.piezas[7]};
+  P.juanRioHijo.biografia+=' Siete años después, en la página de opinión del Diario de Avisos, su firma llevaba un asterisco que remitía a su oficio de inspector.';
+  hito(1987,0,'La firma de Juan Antonio en el periódico','El 21 de agosto, la firma y el cargo de inspector de Educación Básica comparten un asterisco en la página de opinión del Diario de Avisos.','juanRioHijo','tenerife','firmaInspector21','juan-antonio-1974-gomera-hierro','Índice de prensa');
+  Object.assign(archivo.hitos.at(-1),{historia:'inspectorFilologia',otras:['firmaInspector6','firmaInspector13','asteriscoInspector87']});
+
+  ordenarHitos();
+  documento('churchGlos38','pistasInglesas','carmenRios lolaRios','registro','Gloucestershire · julio de 2026',
+    'Hasta dónde llegan los libros parroquiales en línea','Gloucestershire Archives · Marriage indexes after 1837 · pág. 1',
+    'La colección digital de libros matrimoniales de la Iglesia de Inglaterra que conserva el condado llega hasta 1938. Las dos inscripciones que buscamos son posteriores.',
+    'https://www.gloucestershire.gov.uk/media/elkllvby/gloucestershire-marriage-indexes-after-1837-updated-july-2026.pdf#page=1');
+  documento('viajesUK60','pistasInglesas','carmenRios lolaRios','registro','Reino Unido · listas de pasajeros',
+    'Los viajes que quedaron fuera de los registros','The National Archives · Passenger lists',
+    'Las listas de barcos que conserva este archivo llegan a 1960. La guía señala también que no se han conservado en él listas de pasajeros de avión. Ninguna ausencia en esas series permite fechar el viaje de las hermanas.',
+    'https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/passengers/');
+  P.carmenRios.biografia=P.carmenRios.biografia.replace('El apellido aparece también en la esquela de su padre.','En la esquela de Juan Ríos Martín figura Toni Hoyle.');
 }
