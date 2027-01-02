@@ -1246,8 +1246,10 @@
   }
   function recorteEnAlbum(c,historia,titulo,fecha,pagina,primerPlano=[]){
     const id=c.fichero;
-    imagenPublicada(id+'.png',c.ref,pagina,historia,titulo,fecha,archivo.fuentes[c.ref][1],c.pie,'Recorte');
-    archivo.fotos[id].src='documentos/'+id+'.png';
+    const nombreArchivo=id+'.'+(c.ext||'png');
+    const autor=archivo.fuentes[c.ref][1].replace(/ · (?:págs?\.|folio|fila |imagen ).*$/i,'');
+    imagenPublicada(nombreArchivo,c.ref,pagina,historia,titulo,fecha,autor,c.pie,'Recorte');
+    archivo.fotos[id].src='documentos/'+nombreArchivo;
     c.foto=id;
     for(const persona of c.personas){
       const fotos=P[persona].fotos;
@@ -1597,6 +1599,73 @@
   recorteDeArchivo('jose-plazas-1975','ingresoJose','jose','hermanoE','Los apartados octavo y noveno contemplaban el reparto entre provincias y los destinos en propiedad en núcleos de hasta cinco mil habitantes, salvo barrios y anejos de capitales.');
   const promocionJose=historiaDe('jose');
   promocionJose.parrafos.splice(2,0,'A quienes aún esperaban una escuela les interesaba sobre todo el lunes 20 de enero de 1975. Ese día las delegaciones provinciales debían hacer el primer reparto de plazas. La orden fijaba el 1 de febrero para tomar posesión y daba la opción de aplazarla un mes. El número 10 de José indica su puesto en el tribunal de Las Palmas. Para formar la lista de toda la promoción se hacía un cálculo distinto.');
+
+  // Cada cita conserva el enlace a la imagen concreta del original. Una
+  // diligencia puede constar de varios recortes y de más de una página.
+  const rollo215=(tomo,pagina)=>'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV0000000000000000000000000'+(34867+tomo)+'#page='+pagina;
+  function facsimil(fichero,ref,historia,ids,pie,completa='',pendiente=false){
+    const c=recorteDeArchivo(fichero,ref,historia,ids,pie,pendiente);
+    c.ext='jpg';
+    if(completa)c.completa=completa;
+    return c;
+  }
+  function vincularHistoria(id,otros){
+    const h=historiaDe(id);
+    h.relacionados=[...new Set([...otros,...(h.relacionados||[])])];
+  }
+  function enPortada(h,c,titulo,fecha,pie,personas=[]){
+    recorteEnAlbum(c,h.id,titulo,fecha,pie,personas);
+    h.fotos=[c.fichero,...h.fotos.filter(k=>k!==c.fichero)];
+  }
+
+  const nombresDelFolio=historiaDe('padresBibiano');
+  const familiaBibiano='bibiano donPedro doloresO';
+  documento('padres41','padresBibiano',familiaBibiano,'registro','San Nicolás · 30 de enero de 1941',
+    'Pedro y Dolores en el renglón de Bibiano','Ayuntamiento de San Nicolás · folio 105 · fila 3',
+    'El Ayuntamiento anotó Pedro y Dolores bajo los encabezados de padre y madre de Bibiano Sánchez Ojeda. Los nombres Pedro Sánchez y María Dolores Ojeda proceden de la memoria familiar. El folio no da los apellidos de los padres. AHPLP, rollo 215/1940, expediente 115, tomo 5, imagen 23.',rollo215(5,23));
+  documento('solicitudPadres41','padresBibiano',familiaBibiano,'registro','Las Palmas · 20 de enero de 1941',
+    'La pregunta del tribunal','AHPLP · Tribunal Regional de Responsabilidades Políticas de Canarias · rollo 215/1940 · tomo 1, imagen 25',
+    'La providencia devuelve el expediente al instructor para que acredite cómo se llamaban los padres de cada encausado.',rollo215(1,25));
+  documento('oficioPadres41','padresBibiano',familiaBibiano,'registro','San Nicolás · 30 de enero de 1941',
+    'La carta del alcalde de San Nicolás','AHPLP · expediente 115 · folio 104 · tomo 5, imagen 21',
+    'El alcalde remite la relación nominal al instructor. El oficio cita tanto el expediente 115 como el rollo 215 de 1940. La tabla que acompaña al escrito se conserva en el folio siguiente.',rollo215(5,21));
+  documento('tribunal215','padresBibiano','bibiano','registro','Las Palmas · 1940–1947',
+    'El expediente de Bibiano en e-Speria','Archivo Histórico Provincial de Las Palmas · ES.05.AHPLP/TRRPC.AHPLP-0295//003015574 · signatura 000001140/7',
+    'El catálogo encabeza el rollo 215/1940 con el nombre de Isidro Sosa Sánchez. En la lista de interesados aparece Bibiano Sánchez Ojeda. La descripción abarca del 30 de abril de 1940 al 20 de octubre de 1947.',
+    'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/17edd4b67a40a0000000000000001a95');
+  const lineaPadres=facsimil('bibiano-filiacion-1941','padres41','padresBibiano',familiaBibiano,
+    'Tercera línea del folio 105. En la columna del padre de Bibiano Sánchez Ojeda se lee Pedro y en la de la madre, Dolores.');
+  facsimil('bibiano-filiacion-cabecera','padres41','padresBibiano',familiaBibiano,
+    'El encabezamiento del folio 105 distingue el nombre del padre del nombre de la madre. El apellido del hijo se lee en la primera columna.');
+  facsimil('bibiano-orden-1941','solicitudPadres41','padresBibiano',familiaBibiano,
+    'El 20 de enero de 1941 el tribunal pidió que se completasen los nombres de los padres.','tribunal-215-t1-p25');
+  const oficioMunicipal=facsimil('bibiano-alcalde-1941','oficioPadres41','padresBibiano',familiaBibiano,
+    'El 30 de enero de 1941 el alcalde de San Nicolás remitió la lista con los nombres.','tribunal-215-t5-p21');
+  enPortada(nombresDelFolio,oficioMunicipal,'El alcalde envía la lista de los padres','30 ene 1941','Folio 104 · tomo 5, imagen 21',['donPedro','doloresO']);
+  recorteEnAlbum(lineaPadres,'padresBibiano','Bibiano Sánchez Ojeda, hijo de Pedro y Dolores','30 ene 1941','Folio 105 · tomo 5, imagen 23');
+  nombresDelFolio.fotos=nombresDelFolio.fotos.filter(k=>k!=='bibiano-filiacion-1941');
+  nombresDelFolio.fotos.splice(1,0,'bibiano-filiacion-1941');
+  nombresDelFolio.fichaDocumento='bibiano-filiacion-1941';
+  nombresDelFolio.acceso='padres41';
+  nombresDelFolio.titulo='Pedro y Dolores en el renglón de Papá Juan';
+  nombresDelFolio.fecha='San Nicolás · 30 de enero de 1941';
+  nombresDelFolio.parrafos.unshift('Al expediente de Bibiano Sánchez Ojeda le faltaban dos nombres. El 20 de enero de 1941 el tribunal devolvió los papeles al instructor. Quería saber cómo se llamaban el padre y la madre de cada una de las seis personas que figuraban en la causa.',
+    'Diez días después, el alcalde de San Nicolás firmó la respuesta. A la carta la acompañaba una tabla. En la tercera fila, después de los dos apellidos de Bibiano, el funcionario escribió Pedro en la casilla del padre y Dolores en la de la madre.');
+  nombresDelFolio.parrafos[2]=nombresDelFolio.parrafos[2].replace('En casa de Bibiano Sánchez Ojeda y Faustina Ramos León, los nombres de los abuelos volvieron a oírse cuando nacieron los nietos.','En la casa de Bibiano y Faustina Ramos León, los nombres de los abuelos pasaron a la siguiente generación.');
+  nombresDelFolio.nota='El folio 105 documenta los nombres de pila. La familia aporta los apellidos Sánchez y Ojeda y recuerda que a Dolores la llamaban María Dolores. La identificación del padre con Pedro Sánchez Rodríguez sigue abierta.';
+  P.donPedro.biografia='Pedro es el nombre que dejó escrito el Ayuntamiento de San Nicolás el 30 de enero de 1941 en la casilla del padre de Bibiano. '+P.donPedro.biografia;
+  P.doloresO.biografia='En el folio 105 del expediente de su hijo, el Ayuntamiento de San Nicolás escribió Dolores. En la familia se conservó su nombre completo de pila, María Dolores. '+P.doloresO.biografia;
+  P.bibiano.biografia=P.bibiano.biografia.replace('La familia lo recuerda como el hijo mayor de Pedro Sánchez y María Dolores Ojeda.','Era el hijo mayor de Pedro Sánchez y María Dolores Ojeda. En la relación que firmó el alcalde de San Nicolás en enero de 1941, sus padres figuran como Pedro y Dolores.');
+  archivo.familias.ojeda.porHijo={bibiano:'padres41'};
+  archivo.familias.ojeda.fuenteHermanos='hermanosS';
+  for(const id of familiaBibiano.split(' ')){
+    const p=P[id];
+    p.fuentes=['padres41','hermanosS','oficioPadres41','solicitudPadres41',...p.fuentes.filter(k=>!['padres41','hermanosS','oficioPadres41','solicitudPadres41'].includes(k))];
+  }
+  serviciosBibiano.fuentes.push('padres41','solicitudPadres41','oficioPadres41','tribunal215');
+  serviciosBibiano.consultas[0]=['Los padres de Bibiano','En una relación municipal del 30 de enero de 1941 los nombres de los padres son Pedro y Dolores. La partida de nacimiento o el bautismo de diciembre de 1909 podrían añadir sus apellidos y los nombres de los abuelos.','padres41 solicitudPadres41 oficioPadres41 hermanosS titulo44 registroAldea parroquiaSanN archivoDiocesano'];
+  hito(1941,0,'El alcalde escribe los nombres de Pedro y Dolores','El 30 de enero, al completar la filiación de Bibiano Sánchez Ojeda, el Ayuntamiento de San Nicolás anota los nombres de sus padres.','bibiano donPedro doloresO','aldea','padres41','bibiano-filiacion-1941','Documento municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:'padresBibiano',otras:['oficioPadres41','solicitudPadres41','hermanosS']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1619,7 +1688,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

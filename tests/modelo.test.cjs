@@ -36,9 +36,10 @@ assert.equal(a.personas.elena.profesion,'Maestra');
 assert.ok(a.personas.elena.fuentes.includes('elenaMemoria'));
 assert.ok(!a.personas.elena.lugar);
 for(const c of a.recortes.filter(c=>c.completa)){
-  assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.completa+'.png')).size>10000);
+  assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.completa+'.'+(c.ext||'png'))).size>10000);
 }
-assert.equal(a.recortes.filter(c=>c.completa).length,3);
+assert.equal(a.recortes.filter(c=>c.completa&&c.completa.startsWith('gaceta-1936-')).length,3);
+assert.ok(a.recortes.some(c=>c.ref==='solicitudPadres41'&&c.completa));
 assert.ok(a.personas.juanRios.fuentes.includes('tasarteMemoria'));
 assert.ok(!a.personas.bibiano.fuentes.includes('tasarteMemoria'));
 assert.ok(!/Tasart/.test(a.personas.bibiano.biografia));
@@ -65,11 +66,11 @@ assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,80);
-assert.equal(a.hitos.length,129);
-assert.equal(Object.keys(a.fotos).length,175);
-assert.equal(Object.keys(a.fuentes).length,462);
-assert.equal(a.documentos.length,340);
-assert.equal(a.recortes.length,101);
+assert.equal(a.hitos.length,130);
+assert.equal(Object.keys(a.fotos).length,177);
+assert.equal(Object.keys(a.fuentes).length,466);
+assert.equal(a.documentos.length,344);
+assert.equal(a.recortes.length,105);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -82,9 +83,11 @@ for(const c of a.recortes){
   assert.ok(doc&&c.personas.every(id=>doc.personas.includes(id)));
   if(c.foto){
     const p=a.fotos[c.foto];
-    assert.equal(p.src,'documentos/'+c.fichero+'.png');
+    assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
+  }else if(c.ext==='jpg'&&a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
+    assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=dV\d+#page=\d+$/);
   }else if(/^(notasPaco10|interinoPaco11|tituloPaco13|secretarioPaco14|culturaAgosto20|escuelasCuba20|culturaOctubre20|marti20|sociedadCanarias24|pilarSaavedra24|libroCanario24)$/.test(c.ref)){
     assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   }else if(['leonActa10','leonLista11','leonEdicto11','joseMoya23','leonMoya27','pedroAldea27'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
@@ -97,7 +100,7 @@ for(const c of a.recortes){
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');
   else if(c.ref==='cursillos31')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0000293028&view=hemeroteca#page=1');
   else assert.ok(a.fuentes[c.ref][3].startsWith('https://www.boe.es/'));
-  assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.fichero+'.png')).size>1000);
+  assert.ok(fs.statSync(path.join(__dirname,'..','documentos',c.fichero+'.'+(c.ext||'png'))).size>1000);
 }
 assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
 assert.equal(new Set(a.recortes.map(c=>c.fichero)).size,a.recortes.length);
@@ -346,7 +349,11 @@ for(const h of a.historias){
 }
 for(const id of ['donPedro','doloresO']){
   const padre=g.relaciones('bibiano').find(x=>x.id===id);
-  assert.equal(padre.fuente,'hermanosS');
+  assert.equal(padre.fuente,'padres41');
+  assert.equal(g.relaciones(id).find(x=>x.id==='bibiano').fuente,'padres41');
+  assert.equal(g.relaciones(id).find(x=>x.id==='marcos').fuente,'hermanosS');
+  assert.ok(a.personas[id].fuentes.includes('hermanosS'));
+  assert.ok(a.fuentes.padres41[3].endsWith('34872#page=23'));
   assert.match(a.fuentes[padre.fuente][2],/Pedro Sánchez y María Dolores Ojeda/);
   assert.ok(a.personas[id].fuentes.includes('parroquiaSanN'));
 }
@@ -447,7 +454,7 @@ for(const [k,p] of Object.entries(a.fotos)){
     assert.ok(['oldpik.com','www.bienmesabe.org','infonortedigital.com','revistaelpajar.com',
       'mdc.ulpgc.es','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','dialnet.unirioja.es',
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
-      'www.saltodelpastorcanario.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
+      'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es',
       'www.realacademiasantelmo.org','artevirgo.blogia.com'].includes(new URL(p.url).hostname));

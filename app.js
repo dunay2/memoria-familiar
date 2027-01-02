@@ -208,7 +208,7 @@ function conEnlaces(texto,ids,fuentes,propia='') {
       const recorte=archivo.recortes.find(c=>c.ref===ref);
       const foto=ref==='casaFoto'&&texto.includes('terminada')?'casa-columnas-fachada':fotosDeFuente(ref)[0];
       if(recorte||foto){
-        const src=recorte?new URL('documentos/'+recorte.fichero+'.png',carpetaWeb):photos[foto].src;
+        const src=recorte?rutaRecorte(recorte):photos[foto].src;
         const accion=recorte?`data-recorte="${recorte.fichero}"`:`data-zoomphoto="${foto}"`;
         return `<a class="mencion fuente-texto" href="${src}" ${accion} title="Ver en el archivo · ${refs[ref][0]}">${texto.slice(0,corte)}<span>${texto.slice(corte)}${icon(recorte?'book':'photo',12)}</span></a>`;
       }
@@ -747,9 +747,13 @@ function paginaGuardada(id,entera=false){
   return `<button class="inline ver-pagina" data-recorte="${id}" ${entera?'':'data-entera'}>
     ${icon(entera?'left':'book',16)}${entera?'Volver al recorte':'Ver la página completa'}</button>`;
 }
-function recorte({fichero,ref,pie,pendiente}){
+function rutaRecorte(c,entera=false){
+  return new URL('documentos/'+(entera&&c.completa?c.completa:c.fichero)+'.'+(c.ext||'png'),carpetaWeb);
+}
+function recorte(c){
+  const {fichero,ref,pie,pendiente}=c;
   const [,origen,,url]=refs[ref];
-  const src=new URL('documentos/'+fichero+'.png',carpetaWeb);
+  const src=rutaRecorte(c);
   return `<figure class="recorte">
     <button class="abrir-recorte" data-recorte="${fichero}" aria-label="Leer el recorte. ${pie}">
       <img src="${src}" loading="lazy" alt="${pie}">
@@ -760,6 +764,23 @@ function recorte({fichero,ref,pie,pendiente}){
     </figcaption>
   </figure>`;
 }
+function lecturaFolio(breve=false){
+  const pieza=photos['bibiano-filiacion-1941'];
+  return `<figure class="lectura-folio${breve?' breve':''}">
+    <figcaption><span>San Nicolás · 30 ene 1941</span>Folio 105</figcaption>
+    <button class="linea-original" data-recorte="${pieza.id}" aria-label="Leer el renglón de Bibiano en el folio 105">
+      <img src="${pieza.src}" alt="3. Bibiano Sánchez Ojeda. Padre, Pedro. Madre, Dolores.">
+    </button>
+    <div class="lectura-columnas">
+      ${[['bibiano','Nombre y apellidos','Bibiano Sánchez Ojeda'],['donPedro','Padre','Pedro'],['doloresO','Madre','Dolores']].map(([id,campo,nombre])=>
+        `<button data-person="${id}" title="Ver ficha de ${g.nombre(id)}"><small>${campo}</small><b>${nombre}</b></button>`).join('')}
+    </div>
+    <div class="lectura-notas">
+      <button class="inline" data-recorte="bibiano-filiacion-cabecera">${icon('book',15)} Ver encabezado</button>
+      ${breve?'<button class="inline" data-story="padresBibiano">Leer la historia</button>':externo(pieza.url,'AHPLP · tomo 5, imagen 23')}
+    </div>
+  </figure>`;
+}
 function renderSheet(){
   const id=state.id,p=P[id],keys=p.fotos;
   const ph=photos[keys[pic]||keys[0]];
@@ -768,7 +789,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({juanRios:'aulaTasarte',elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({juanRios:'aulaTasarte',elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'padresBibiano',donPedro:'padresBibiano',doloresO:'padresBibiano',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -828,8 +849,8 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const avisoFecha=id==='juanRioHijo'?'<button class="revisar-dato" data-story="juanRios">Padre e hijo con el mismo nombre · Ver documentos</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato" data-story="padresBibiano">Padres de Bibiano · Testimonio familiar</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
-  const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
+  const avisoFecha=id==='juanRioHijo'?'<button class="revisar-dato" data-story="juanRios">Padre e hijo con el mismo nombre · Ver documentos</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
+  const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${['bibiano','donPedro','doloresO'].includes(id)?lecturaFolio(true):''}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
    <button class="inline" data-tab="familia">Ver familia ${icon('right',15)}</button>`;
@@ -958,7 +979,7 @@ function renderDocuments(){
       return `<article class="card docitem ${d.tipo}">
         <div class="doclabel">${icon(d.tipo==='foto'?'photo':d.tipo==='voz'?'people':'book',17)}${labels[d.tipo]}<span>${d.lugar}</span></div>
         <h2><a href="${url}" rel="noopener noreferrer" target="_blank">${title}</a></h2>${imagenesDeFuente(d.ref)}<p>${d.nota}</p><small>${origin}</small>
-        ${archivo.recortes.filter(c=>c.ref===d.ref&&!c.foto).map(c=>`<button class="abrir-recorte doc-recorte" data-recorte="${c.fichero}"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${new URL('documentos/'+c.fichero+'.png',carpetaWeb)}"><span class="corner">${icon('expand',16)}</span></button>`).join('')}
+        ${archivo.recortes.filter(c=>c.ref===d.ref&&!c.foto).map(c=>`<button class="abrir-recorte doc-recorte" data-recorte="${c.fichero}"><img loading="lazy" alt="${c.pendiente?'Identificación pendiente. ':''}${c.pie}" src="${rutaRecorte(c)}"><span class="corner">${icon('expand',16)}</span></button>`).join('')}
         <div class="tags">${d.personas.map(id=>`<button data-person="${id}">${g.etiqueta(id)}</button>`).join('')}</div>
         <div class="doclinks">${externo(url,'Ver original')}<button class="inline" data-story="${d.historia}">Leer historia ${icon('right',14)}</button></div>
       </article>`;
@@ -1004,7 +1025,7 @@ function abrirRecorte(fichero,entera=false){
   const c=archivo.recortes.find(x=>x.fichero===fichero);
   if(!c)return;
   const [titulo,origen,,url]=refs[c.ref];
-  const src=new URL('documentos/'+(entera&&c.completa?c.completa:c.fichero)+'.png',carpetaWeb);
+  const src=rutaRecorte(c,entera);
   const relato=stories.find(r=>r.id===(c.historia||archivo.documentos.find(d=>d.ref===c.ref)?.historia));
   openDialog('visor-recorte',`<div class="modalhead"><h2 id="modal-heading">${titulo}</h2>${closeButton}</div>
     <div class="lienzo-recorte" tabindex="0" aria-label="Recorte de ${origen}">
@@ -1433,12 +1454,12 @@ function renderStories(){
         <small class="eyebrow">${r.fecha}</small><h2>${r.titulo}</h2>
         <p>${narrar(r.parrafos[0])}</p>
         <div class="tags">${(r.esquema?.portada||r.personas.slice(0,3)).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.etiqueta(i)}</button>`).join('')}</div>
-        ${acceso?`<div class="doc-access">${icon(!r.acceso&&pieza?.tipo==='foto'?'photo':'book',17)} ${externo(acceso[3],acceso[0])}</div>`:''}
+        ${acceso?`<div class="doc-access">${icon(!r.acceso&&pieza?.tipo==='foto'?'photo':'book',17)} ${r.fichaDocumento?`<button class="inline" data-recorte="${r.fichaDocumento}">${acceso[0]}</button>`:externo(acceso[3],acceso[0])}</div>`:''}
       </div>
     </div>
     <div class="narration">
       <p>${narrar(r.parrafos[1])}</p>
-      ${b&&!contiguas.includes(b.id)?`<div class="sidephoto">${figure(b)}</div>`: ''}
+      ${r.fichaDocumento?lecturaFolio():b&&!contiguas.includes(b.id)?`<div class="sidephoto">${figure(b)}</div>`: ''}
       ${r.parrafos.slice(2).map((p,i)=>{
         const id=r.juntoAlParrafo?.[i+2];
         return (id?`<div class="sidephoto integrada">${figure(photos[id])}</div>`:'')+`<p>${narrar(p)}</p>`;

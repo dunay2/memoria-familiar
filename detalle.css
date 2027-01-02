@@ -497,3 +497,28 @@ body {
 .historias .opening .storypic:has([src$="elena-laguna-1923.png"]){aspect-ratio:176/118}
 .historias .sidephoto .storypic:has([src$="espinos-barrio-1936.png"]){aspect-ratio:174/55}
 .historias .sidephoto .storypic:has([src$="elena-cambalud-1936.png"]){aspect-ratio:169/78}
+/* Lectura de la fila 3 del folio municipal y vínculos a los tres nombres. */
+.lectura-folio{clear:both;display:block;margin:27px 0 34px;background:#faf6ec;border:1px solid #d6c9ac;border-radius:12px;padding:18px;color:#213b42;overflow:hidden}
+.lectura-folio.breve{padding:10px 12px;margin:12px 0 20px}
+.lectura-folio figcaption,.lectura-folio .lectura-notas{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;line-height:1.55;color:#665331}
+.lectura-folio figcaption{font-weight:680;letter-spacing:.025em;margin:0 0 12px}
+.lectura-folio .linea-original{display:block;width:100%;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:zoom-in}
+.lectura-folio .linea-original img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.lectura-columnas{display:grid;grid-template-columns:52% 21% 27%;border-bottom:1px solid #d6c9ac;margin:0 0 9px}
+.lectura-columnas button{padding:10px 8px 13px 10px;display:grid;align-content:start;text-align:left;background:none;border:0;gap:3px;color:#155d56;min-width:0;font:inherit;line-height:1.28}
+.lectura-columnas button:first-child{padding-left:0}
+.lectura-columnas button+button{border-left:1px solid #d6c9ac}
+.lectura-columnas small{color:#615746;font-size:13px}
+.lectura-columnas button:hover b{text-decoration:underline}
+.lectura-folio .lectura-notas .inline{font-size:inherit;margin:0;padding:4px 0}
+.lectura-folio.breve .lectura-columnas button{font-size:14px;padding:8px 2px 8px 5px}
+.lectura-folio.breve .lectura-columnas small,.lectura-folio.breve figcaption,.lectura-folio.breve .lectura-notas{font-size:12px}
+@media(max-width:550px){
+ .lectura-folio{padding:10px}
+ .lectura-columnas button{font-size:14px;padding:8px 2px 8px 4px}
+ .lectura-columnas small,.lectura-folio figcaption,.lectura-folio .lectura-notas{font-size:12px}
+}
+@media(max-width:365px){.lectura-columnas button,.lectura-folio.breve .lectura-columnas button{font-size:12px}}
+.historias .reading figure.lectura-folio{display:block;margin:24px 0 28px}
+.historias .lectura-columnas button{justify-content:start}
+.historias .doc-access button.inline{font:inherit;padding:0;text-align:left;color:inherit;line-height:inherit}

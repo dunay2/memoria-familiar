@@ -96,7 +96,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     function add(otro, masculino, femenino, fuente, tipo) {
       if(otro!==id) out.set(otro,{id:otro,tipo,fuente,rol:personas[otro].genero==='x'?masculino+'/a':personas[otro].genero==='m'?masculino:femenino});
     }
-    for (const {padres,hijos,fuente,porHijo={},gemelas,union} of Object.values(familias)) {
+    for (const {padres,hijos,fuente,porHijo={},fuenteHermanos,gemelas,union} of Object.values(familias)) {
       if(padres.includes(id)) {
         const pareja=union==='pareja'||['gonzalez','anaMari','juanRios'].includes(padres[0]);
         padres.forEach(p=>add(p,pareja?'Pareja':'Esposo',pareja?'Pareja':'Esposa',fuente,'pareja'));
@@ -104,7 +104,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       }
       if(hijos.includes(id)) {
         padres.forEach(p=>add(p,'Padre','Madre',porHijo[id]||fuente,'padre'));
-        hijos.forEach(p=>add(p,'Hermano',gemelas?'Hermana gemela':'Hermana',porHijo[id]||porHijo[p]||fuente,'hermano'));
+        hijos.forEach(p=>add(p,'Hermano',gemelas?'Hermana gemela':'Hermana',fuenteHermanos||porHijo[id]||porHijo[p]||fuente,'hermano'));
       }
     }
     for(const [a,b,fuente,lado] of hermandad) if([a,b].includes(id)) add(a===id?b:a,'Hermano',lado==='materna'?'Hermana por parte de madre':'Hermana',fuente,'hermano');
@@ -145,7 +145,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
-    elenaLaguna:['tribunal de La Laguna'],elenaFirgas:['Cabalud-Firgas'],elenaFebrero:['Calatayud-Firgas'],
+    padres41:['tercera fila','folio 105'],solicitudPadres41:['20 de enero de 1941'],elenaLaguna:['tribunal de La Laguna'],elenaFirgas:['Cabalud-Firgas'],elenaFebrero:['Calatayud-Firgas'],
     elenaSep36:['Cambalud al lado','En Firgas'],elenaEscalafon:['10.116'],elenaAscenso:['5.137'],
     decretoMaestros36:['segundo artículo del decreto'],espinosBarrio36:['página 2054','Gaceta de septiembre de 1936'],
     arona23:['centro cultural de El Fraile','Santa Brígida'],arona10:['plantilla del Patronato de Cultura'],
