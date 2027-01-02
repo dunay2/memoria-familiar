@@ -145,6 +145,31 @@
   P.diego.biografia+=' Su hermano Daniel tiene una hija, Laura Ríos.';
   for(const id of ['anaHija','juliaHija','diego','daniel','raquel','anaMari','hermanoE'])apuntar(id,'primasRios');
 
+  memoria('oficiosRios','El piano, el periodismo y la ingeniería de software',
+    'Diego Javier Ríos Sánchez es ingeniero de software. Su mujer, Raquel Quiñones Pereira, es periodista. Su hermano Daniel Ríos Sánchez es pianista y profesor de piano.');
+  for(const [id,profesion] of [['daniel','Pianista y profesor de piano'],['raquel','Periodista'],['diego','Ingeniero de software']]){
+    Object.assign(P[id],{profesion,fecha:profesion});
+    apuntar(id,'oficiosRios');
+  }
+  P.raquel.biografia='Raquel Quiñones Pereira es periodista. Está casada con Diego Javier Ríos Sánchez, ingeniero de software. Sus hijas son Ana Ríos Quiñones y Julia Ríos Quiñones.';
+  P.daniel.biografia='Daniel Ríos Sánchez es pianista y profesor de piano. '+P.daniel.biografia;
+  P.diego.biografia='Diego Javier Ríos Sánchez es ingeniero de software. '+P.diego.biografia.replace('Hijo de José','Es hijo de José');
+
+  memoria('riosTenerife','Los Ríos en Tenerife',
+    'Diego confirma que su hermano Daniel es el profesor de piano de Arona. También recuerda que en Tenerife viven Félix y otros hijos de su tío Juan Ríos, hermano mayor de José.');
+  memoria('emisorasRaquel','Las emisoras de Raquel',
+    'Diego confirma que su esposa, la periodista Raquel Quiñones Pereira, trabajó en Onda Cero y en Canarias Radio.');
+  ficha('felixRios','Félix','','m',5,'Hijo de Juan Ríos','riosTenerife ochoRios',
+    'Félix es hijo de Juan Ríos, el hermano mayor de José. Es primo de Diego y Daniel y nieto de Juan Ríos Martín y Piedad Martín Sosa. En Tenerife coincide una parte de las dos familias.','canteras bahia','Félix de Juan · Ríos · Tenerife');
+  proponer(['felixRios'],'Ríos','El apellido se propone a partir de su padre, Juan Ríos. Diego ha dado su nombre de pila.');
+  F.hijosJuanRios={titulo:'Juan y su hijo Félix',padres:['juanRioHijo'],hijos:['felixRios'],fuente:'riosTenerife'};
+  P.juanRioHijo.apellidos='Ríos';
+  P.juanRioHijo.propuesta={forma:'Martín',motivo:'Diego ha confirmado Juan Ríos. Martín es el primer apellido de su madre, Piedad Martín Sosa.'};
+  P.juanRioHijo.biografia+=' Entre sus hijos está Félix. Parte de esta rama de los Ríos vive en Tenerife.';
+  P.daniel.biografia+=' Su primo Félix es hijo de su tío Juan Ríos. Parte de la familia de ambos vive en Tenerife.';
+  for(const id of ['daniel','diego','juanRioHijo','hermanoE','juanRios','piedadM'])apuntar(id,'riosTenerife');
+  apuntar('raquel','emisorasRaquel');
+
   // Para recorrer los primos y tíos de las nuevas ramas conservamos primero
   // las relaciones ya atestiguadas, en especial el parentesco doble.
   archivo.fuentes.primosFamilia=['Los primos de las dos ramas','Parentesco deducido',
@@ -186,12 +211,13 @@
       'A Pedro Alfonso Sánchez Ramos y a su mujer, Marina, les corresponde otra rama de los primos. Su hija se llama Olivia. Pedro y sus hermanos Mari Lola, Juan, Ana María, Gloria y Teresa son los seis hijos de Bibiano Sánchez Ojeda y Faustina Ramos León.'
     ]);
   relato('ochoRios','Los ocho hermanos Ríos','La familia de Juan y Piedad','canteras bahia',
-    'juanRios piedadM juanRioHijo hermanoE piede carmenRios estela saro manoloRios aliciaRios diego daniel alberto estelita albertoH albertoEstelita aliciaEstelita anaMari raquel anaHija juliaHija lauraRios',
-    'padresRios ochoRios hijosRios familiaRios hijosEstelita familiaDiego primasRios',[
+    'juanRios piedadM juanRioHijo hermanoE piede carmenRios estela saro manoloRios aliciaRios diego daniel alberto estelita albertoH albertoEstelita aliciaEstelita anaMari raquel anaHija juliaHija lauraRios felixRios',
+    'padresRios ochoRios hijosRios familiaRios hijosEstelita familiaDiego primasRios riosTenerife',[
       'Diego recuerda a dos Juan en la familia de su padre. Uno era su abuelo, Juan Ríos Martín, maestro de escuela. El otro era su tío Juan, hermano mayor de José. También había dos Piedades. La abuela se llamaba Piedad Martín Sosa. A su hija, la tía de Diego, la llaman Piede.',
       'La lista de los ocho hermanos se completa con Carmen, Estela, Saro, Manolo y Alicia. Diego recuerda a Alicia como la hermana que falleció.',
       'Estela se casó con el músico Alberto Ramos Barrionuevo. A su hija Estela Marina, prima de Diego y Daniel, la llaman Estelita. Ella tiene dos hijos, Alberto y Alicia. Ese Alberto comparte nombre con su abuelo y con uno de sus tíos. Alicia lo comparte con la hermana de su abuela.',
-      'Por la rama de José y Ana María están las tres primas Ríos. Diego y Raquel Quiñones Pereira son los padres de Ana Ríos Quiñones y Julia Ríos Quiñones. Daniel, el hermano de Diego, es el padre de Laura Ríos. Las tres son bisnietas de Juan Ríos Martín y Piedad Martín Sosa.'
+      'Por la rama de José y Ana María están las tres primas Ríos. Diego y Raquel Quiñones Pereira son los padres de Ana Ríos Quiñones y Julia Ríos Quiñones. Daniel, el hermano de Diego, es el padre de Laura Ríos. Las tres son bisnietas de Juan Ríos Martín y Piedad Martín Sosa.',
+      'Dos ramas de los hermanos Ríos llevan hasta Tenerife. Una pasa por José, cuyo hijo Daniel enseña piano en Arona. La otra pasa por su hermano mayor, Juan. Entre los hijos de Juan que viven en la isla está Félix, primo de Daniel.'
     ]);
   relato('dosGemelas','Dos generaciones de gemelas','Las hijas y las nietas de Teresa','guanarteme paseo',
     'teresaS pepin toni yurena desire raquelGarcia paula victoria ines','seis tresHijasTeresa nietasTeresa',[
@@ -199,5 +225,12 @@
       'La historia empieza con Teresa Sánchez Ramos, la pequeña de los seis hijos de Bibiano Sánchez Ojeda y Faustina Ramos León. Con Pepín, su primera pareja, tuvo a Yurena y a Desire. Más adelante, con Toni, tuvo a Raquel García Sánchez, hermana de las dos por parte de madre.',
       'Desire tuvo a Inés. Para Paula y Victoria, Inés es su prima. Para Teresa, las tres son sus nietas. Así se repite en casa de su hija Yurena lo que Teresa vivió al nacer las dos primeras.'
     ]);
+  const juan=historiaDe('juanRios');
+  juan.parrafos[0]=juan.parrafos[0].replace('la familia de la que vienen José y Estela','una familia de ocho hermanos, entre ellos Juan, José y Estela');
+  juan.fuentes.push('ochoRios');
+  const rios=historiaDe('rios');
+  rios.parrafos[1]=rios.parrafos[1].replace('tuvieron a José y a Estela.', 'tuvieron ocho hijos. Dos de ellos, José y Estela, unen las dos ramas de esta historia.');
+  rios.parrafos[2]=rios.parrafos[2].replace('Los seis primos','Estos seis primos');
+  rios.fuentes.push('ochoRios');
   archivo.historias.unshift(...archivo.historias.splice(-3));
 }

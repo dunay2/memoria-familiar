@@ -31,7 +31,7 @@ assert.equal(ancestros('anaHija',g).niveles,5);
 assert.equal(ancestros('anaHija',g).nodos.length,15);
 assert.deepEqual(Array.from(ancestros('anaHija',g,false,false,2).nodos,n=>n.id),['anaHija','diego','hermanoE','anaMari','raquel']);
 assert.deepEqual(Array.from(ancestros('pedroCris',g).nodos,n=>n.id),['pedroCris','cristinaIsa','javier','joseLeonP','luisaSosa','chari']);
-assert.equal(ids.length,125);
+assert.equal(ids.length,126);
 assert.ok(a.personas.juanRios.fuentes.includes('tasarteMemoria'));
 assert.ok(!a.personas.bibiano.fuentes.includes('tasarteMemoria'));
 assert.ok(!/Tasart/.test(a.personas.bibiano.biografia));
@@ -60,7 +60,7 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,75);
 assert.equal(a.hitos.length,116);
 assert.equal(Object.keys(a.fotos).length,164);
-assert.equal(Object.keys(a.fuentes).length,409);
+assert.equal(Object.keys(a.fuentes).length,412);
 assert.equal(a.documentos.length,294);
 assert.equal(a.recortes.length,62);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
@@ -505,7 +505,7 @@ for(let mascara=0;mascara<2**llaves.length;mascara++){
   }
 }
 const ramaCompleta=[...llaves,'juanRosadelia','pedroMarina','gloriaPepe','familiaTeresa',
-  'yurena','desire','gustavo','hijosEstelita','hijaDaniel'];
+  'yurena','desire','gustavo','hijosEstelita','hijaDaniel','hijosJuanRios'];
 let pruebasNuevas=0;
 for(const rama of ['general','sanchez','abuelos','familiaAna','familiaJose','familiaTeresa','navas','riosMartin','estela','hijasDiego','rios']){
   for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
@@ -543,6 +543,13 @@ for(const rama of ['general','sanchez','abuelos','familiaAna','familiaJose','fam
 assert.equal(g.nombreVisible('anaHija'),'Ana Ríos Quiñones');
 assert.equal(g.nombreVisible('juliaHija'),'Julia Ríos Quiñones');
 assert.equal(g.nombreVisible('lauraRios'),'Laura Ríos');
+for(const [id,oficio] of [['diego','ingeniero de software'],['daniel','profesor de piano'],['daniel','pianista'],['raquel','periodista']]){
+  assert.ok(g.buscar(oficio).includes(id));
+  assert.ok(a.personas[id].profesion.toLowerCase().includes(oficio));
+  assert.ok(a.personas[id].fuentes.includes('oficiosRios'));
+}
+for(const id of ['anaHija','juliaHija','lauraRios'])assert.ok(!a.personas[id].nacimiento);
+assert.ok(!a.fuentes.mesesPrimas);
 assert.equal(g.buscar('Laura Rios')[0],'lauraRios');
 assert.deepEqual([...g.buscar('rios quinones')].sort(),['anaHija','juliaHija']);
 assert.deepEqual([...g.relaciones('lauraRios')].filter(r=>r.tipo==='padre').map(r=>r.id),['daniel']);

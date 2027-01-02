@@ -6,13 +6,14 @@ const vistasFamilia={
   sanchez:{base:'sanchez'}, abuelos:{base:'sanchez'},
   familiaAna:{base:'sanchez',inicial:['rios','hijasDiego','hijaDaniel']},
   rios:{base:'rios'}, hijasDiego:{base:'rios',inicial:['hijasDiego','hijaDaniel']},
-  familiaJose:{base:'riosMartin',inicial:['rios','estela','hijosEstelita']},
+  familiaJose:{base:'riosMartin',inicial:['hijosJuanRios','rios','estela','hijosEstelita']},
   riosMartin:{base:'riosMartin'}, estela:{base:'estela',inicial:['hijosEstelita']},
   navas:{origen:'marilola',inicial:['gustavo']}, juanRosadelia:{origen:'juanS'},
   pedroMarina:{origen:'pedroS'}, gloriaPepe:{origen:'gloriaS'},
   familiaTeresa:{origen:'teresaS',inicial:['yurena','desire']}
 };
 const rutaFicha=Object.fromEntries(Object.entries({
+  familiaJose:['felixRios'],
   hijasDiego:['lauraRios','daniel','anaHija','juliaHija','raquel'],
   navas:['navas','franciscoNavas','gustavo','marisa','aliciaNavas','carlosNavas'],
   juanRosadelia:['rosadelia','rosadeliaHija','ricardoJuan'], pedroMarina:['marinaPedro','olivia'],
@@ -21,7 +22,7 @@ const rutaFicha=Object.fromEntries(Object.entries({
   estela:['albertoEstelita','aliciaEstelita']
 }).flatMap(([rama,ids])=>ids.map(id=>[id,rama])));
 const despliegues={
-  marilola:{clave:'navas'}, juanS:{clave:'juanRosadelia'}, pedroS:{clave:'pedroMarina'},
+  juanRioHijo:{clave:'hijosJuanRios'}, marilola:{clave:'navas'}, juanS:{clave:'juanRosadelia'}, pedroS:{clave:'pedroMarina'},
   anaMari:{clave:'rios'}, hermanoE:{clave:'rios',izquierda:true}, gloriaS:{clave:'gloriaPepe'},
   teresaS:{clave:'familiaTeresa'}, gustavo:{clave:'gustavo',familia:'hijosGustavo',union:'matrimonioGustavo'},
   diego:{clave:'hijasDiego',izquierda:true}, daniel:{clave:'hijaDaniel'}, yurena:{clave:'yurena'}, desire:{clave:'desire'},
@@ -79,7 +80,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     const exacto=id=>[personas[id].nombre,nombre(id),personas[id].alias.split(' · ')[0]]
       .some(n=>normalizar(n)===consulta||normalizar(n).startsWith(consulta+' '));
     return miembros('general').filter(id => {
-      const texto=normalizar(nombreVisible(id)+' '+personas[id].alias);
+      const texto=normalizar([nombreVisible(id),personas[id].alias,personas[id].profesion,personas[id].nacimiento].join(' '));
       return palabras.every(p=>texto.includes(p));
     }).sort((a,b)=>exacto(b)-exacto(a));
   };
@@ -244,6 +245,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       locales({Pepe:'pepeLlinas',Pablo:'pablo'});
       if(/(?:tuvieron a|hijos son|hermana es|Pablo y) Gloria/.test(texto))destinos.set('Gloria','gloriaHija');
     }
+    if(refs.includes('riosTenerife'))locales({Félix:'felixRios','Juan Ríos':'juanRioHijo'});
     if(refs.includes('ochoRios')){
       locales({Piede:'piede',Carmen:'carmenRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
         'tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',

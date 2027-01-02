@@ -517,7 +517,7 @@ function conservarEncuadre({clave,abre,ancla,teclado}){
   const primero=({diaz:'carmenDiaz',leon:'alfonsoR',sanchez:'teresaS',barrionuevo:'bebito',
     rios:'diego',navas:'navas',hijasDiego:'anaHija',hijaDaniel:'lauraRios',hector:'cronista',lorenza:'carlos',estela:'albertoH',
     juanRosadelia:'rosadeliaHija',pedroMarina:'olivia',gloriaPepe:'gloriaHija',familiaTeresa:'desire',
-    gustavo:'aliciaNavas',yurena:'paula',desire:'ines',hijosEstelita:'albertoEstelita'})[clave];
+    hijosJuanRios:'felixRios',gustavo:'aliciaNavas',yurena:'paula',desire:'ines',hijosEstelita:'albertoEstelita'})[clave];
   const destino=$('#graph [data-person="'+primero+'"]');
   if(destino)surface.asomar(destino);
 }
@@ -827,7 +827,7 @@ function renderSheet(){
    </div>
    <div class="sheetbody">
     <div class="identity"><h2>${g.nombreVisible(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
-    <div class="facts">${/^\d|^†/.test(p.fecha)?icon('calendar',15):''} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
+    <div class="facts">${/^\d|^†/.test(p.fecha)||p.nacimiento?icon('calendar',15):''} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
     ${state.v==='arbol'?explorador.ficha(id):''}
     ${notaNombre}
     ${tabs([['historia','Historia'],['familia','Familia'],['fuentes','Fuentes · '+claves.length]],tab,'tab')}
@@ -1312,7 +1312,7 @@ render();
 function storyButton(r) {
   return `<button data-story="${r.id}" class="storylink" ${state.v==='historias'&&state.story===r.id?'aria-current="page"':''}>
     <img alt="" src="${photos[r.fotos[0]].src}">
-    <span><b>${r.titulo}</b><small>${r.fecha}</small></span>${icon('right',16)}</button>`;
+    <span><b>${r.titulo}</b> <small>${r.fecha}</small></span>${icon('right',16)}</button>`;
 }
 function contrasteDocumental(){
   const rotulos={documentado:'Coincidencia documental',probable:'Relación probable',pendiente:'Por verificar',familiar:'Testimonio familiar'};
