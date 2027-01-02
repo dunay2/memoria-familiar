@@ -1395,7 +1395,7 @@
   documento('basesJose','jose','hermanoE','registro','18 mar 1974','La convocatoria de José para EGB','BOE · 18 de marzo de 1974 · págs. 5562–5564',
     'La base quinta enumera los títulos admitidos. Los apartados 35 y 37 describen la acreditación del nacimiento y contemplan excepciones para quienes ya fueran funcionarios.',
     'https://www.boe.es/boe/dias/1974/03/18/pdfs/A05562-05568.pdf#page=1');
-  documento('ingresoJose','jose','hermanoE','registro','23 dic 1974','Cuándo ingresó José en el cuerpo de EGB','BOE · 9 de enero de 1975 · pág. 439 · apartados 4.º a 6.º',
+  documento('ingresoJose','jose','hermanoE','registro','23 dic 1974','Cuándo ingresó José en el cuerpo de EGB','BOE · 9 de enero de 1975 · pág. 439 · apartados 4.º a 9.º',
     'La orden reconoce el ingreso con fecha de 23 de diciembre de 1974. Parte de los nuevos profesores podían continuar en la misma escuela en la que ya trabajaban como interinos.',
     'https://www.boe.es/boe/dias/1975/01/09/pdfs/A00438-00464.pdf#page=2');
   documento('listaEGB75','jose','hermanoE','registro','15 jul 1975','La lista definitiva de la promoción de José','BOE · 15 de julio de 1975 · pág. 15254 · apartado cuarto',
@@ -1461,7 +1461,7 @@
       'La resolución desestima una reclamación sobre la posición en el escalafón. El mismo número y nombre se leen en la plantilla de 1942.','https://www.boe.es/gazeta/dias/1936/04/11/pdfs/GMD-1936-102.pdf#page=19'],
     ['elenaSep36','elena-cambalud-1936','Cambalud · septiembre de 1936','Elena Ramos en la escuela de Cambalud','Gaceta de Madrid · 29 de septiembre de 1936 · pág. 2052',
       'En Firgas, entre las entradas del Cerrillo y de Barranco de la Montaña, se lee Elena Ramos. La relación ofrece un único apellido.','https://www.boe.es/gazeta/dias/1936/09/29/pdfs/GMD-1936-273.pdf#page=12'],
-    ['elenaAscenso','elena-ascenso-1958','Las Palmas · octubre de 1958','Un ascenso en Las Palmas','BOE · 23 de febrero de 1959 · pág. 3118',
+    ['elenaAscenso','elena-ascenso-1958','Las Palmas · octubre de 1958','Un ascenso en Las Palmas','BOE · 23 de febrero de 1959 · pág. 3115',
       'Entre las resultas del 12 de octubre de 1958, Elena Ramos León figura con el número 5.137. Falta un documento que enlace este número con el 10.116.','https://www.boe.es/gazeta/dias/1959/02/23/pdfs/BOE-1959-46.pdf#page=19']
   ];
   for(const [ref,fichero,lugar,titulo,origen,nota,url] of documentosElena){
@@ -1527,6 +1527,76 @@
     'El inventario acota las actas de toma de posesión y cese a 1915–1964. La fecha final de 1989 corresponde al conjunto de la sección de Recursos Humanos.','https://atom.ulpgc.es/index.php/en-2');
   documento('expedientesNormal','juanRios','juanRios','registro','Las Palmas · Escuela Normal','Expedientes de personal de la Escuela Normal','Servicio de descripción archivística de la ULPGC · EN-2-2.3',
     'Los expedientes abarcan hasta 1989. El inventario no especifica si incluye al profesorado de la Aneja ni ofrece nombres.','https://atom.ulpgc.es/index.php/en-2-3');
+
+  // La fotografía documenta el aula. La adscripción del abuelo a una de las
+  // dos escuelas procede de la memoria oral y no se deduce de una vacante.
+  relato('aulaTasarte','Una escuela en la sala de una vecina','Tasarte y Tasartico · 1923–1959',
+    'tasarte-escuela-mixta tasarte-segundo tasarte-miguel-santiago','juanRios diego','tasarteMemoria espinos24 tasarte35 tasarte50 tasarte57 tasartico59',[
+      'Una niña de Tasarte se acordaba del día en que se pusieron todos delante de la cámara. Se llamaba Juana Moreno Alfonso. Años después tuvo delante la foto y, por más que miraba a los escolares, no se encontraba. A Juan Déniz, otro de los niños de la imagen, aún le llamaba la atención lo pequeña que era la máquina que había traído el maestro.',
+      'A Diego le quedaron dos nombres al pensar en las clases que daba su abuelo paterno, Juan Ríos Martín. Uno era Tasarte. El otro, Tasartico. En 1941 las dos escuelas ocupaban renglones contiguos en el boletín. El primero daba 316 habitantes para Tasarte. El siguiente, 118 para Tasartico.',
+      'En Tasarte, mientras se terminaba el edificio de la escuela, las clases se daban en la sala de una vecina. Allí cabían unos veinte escolares. Para quienes tenían que ayudar a la familia o cuidar el ganado por la mañana, había clase de noche.',
+      'Los vecinos recordaban a Miguel Santiago como el primer maestro. Al pie de su retrato se lee 1923. El instituto de La Aldea lo recuerda allí en 1924, el año en que la Gaceta publicó la creación definitiva de la escuela. En la misma página se encuentra la de Los Espinos, donde años más tarde enseñaría Bibiano Sánchez Ojeda, el otro abuelo de Diego.',
+      'Cristina Moreno Umpiérrez recordaba los pupitres nuevos con dos tinteros, uno para cada escolar. En cada banco llegaban a sentarse tres. Cuando faltaba sitio, los más pequeños se acomodaban en cajones y otros acababan en el suelo.',
+      'El maestro de la fotografía de la escuela mixta era Salvador Piñeiro. En los papeles de Tasartico se puede leer el nombre de Benigna Alejos López en 1934. En los de Tasarte aparece otro Juan en 1959. Basta seguir el renglón para leer el nombre completo del maestro que llegó de La Montaña, Juan Álamo Sosa.'
+    ]);
+  const escuelaTasarte=historiaDe('aulaTasarte');
+  escuelaTasarte.juntoAlParrafo={2:'tasarte-segundo',4:'tasarte-miguel-santiago'};
+  escuelaTasarte.relacionados=['juanRios','ochoRios','septiembre36'];
+  escuelaTasarte.personas.push('bibiano');
+  escuelaTasarte.fuentes.push('espinosBarrio36');
+  documento('tasartePajar','aulaTasarte','juanRios','foto','Tasarte · marzo de 2004',
+    'Los mayores de Tasarte cuentan cómo era la escuela','Yudeina García Sarmiento, Guayarmina Suárez Miranda y Victoria González García · El Pajar n.º 17 · págs. 163–164',
+    'En «Tasarte. A través de la fotografía y de su gente mayor», las autoras recogen la voz de antiguos alumnos y publican tres fotografías de la escuela y de sus maestros.',
+    'https://www.saltodelpastorcanario.org/web/wp-content/uploads/2026/06/ElPajarCuadEtnogCanariaN%C2%BA17MuseosEtnogPatrIdent-ACPinolerePryCultVVAA2004-RevistaElPajar.com-II%C3%89poca178Pg-ArchDocFSPC-CanariasMz2004..pdf#page=164');
+  documento('tasarteIES','aulaTasarte','juanRios','registro','La Aldea · abril de 2023',
+    'Homenaje a Miguel Santiago, maestro de Tasarte','IES La Aldea de San Nicolás · 23 de abril de 2023',
+    'La crónica del instituto sitúa a Miguel Santiago en Tasarte en 1924. El pie de la revista lleva la fecha de 1923 y el testimonio de Juan Déniz abarca el curso 1923–1924.','https://www3.gobiernodecanarias.org/medusa/edublog/ieslaaldeadesannicolas/2023/04/23/el-alumnado-de-1o-bachillerato-asiste-al-acto-con-el-que-se-rindio-homenaje-a-d-miguel-santiago-maestro-de-tasarte-y-bibliotecario/');
+  imagenPublicada('tasarte-escuela-mixta.png','tasartePajar','Pág. 164 · foto inferior derecha','aulaTasarte','La escuela mixta de Tasarte con don Salvador','Segunda República','Juan Déniz · El Pajar n.º 17',
+    'Juan Déniz se reconoce entre los niños. Recuerda que el maestro Salvador Piñeiro llevó una cámara pequeña. Juana Moreno Alfonso se acordaba de posar aquel día.');
+  imagenPublicada('tasarte-segundo.png','tasartePajar','Pág. 164 · foto inferior izquierda','aulaTasarte','Las niñas y los niños de Tasarte con don Segundo','Hacia 1930','Postal de autor desconocido · El Pajar n.º 17',
+    'La postal original, en cartón y en tono sepia, reúne al párroco Segundo Vega con los escolares de Tasarte. La revista la sitúa a finales de los años veinte o principios de los treinta.');
+  imagenPublicada('tasarte-miguel-santiago.png','tasartePajar','Pág. 164 · fotografía superior','aulaTasarte','Miguel Santiago, primer maestro de Tasarte','1923 según el pie','Autor desconocido · El Pajar n.º 17',
+    'El retrato que acompaña a los testimonios de «La escuela de antes». Los vecinos de Tasarte recordaban que don Miguel era de Guía.');
+  P.juanRios.fotos.splice(1,0,...escuelaTasarte.fotos);
+  const registrosTasarte=[
+    ['tasartico33','tasartico-1933','San Nicolás · 1933','Las dos escuelas mixtas del anuncio','Gaceta de Madrid · 26 de diciembre de 1933 · pág. 2162','El número 42 dice «Tasartivo», San Nicolás, 118 habitantes. En el mismo anuncio, el número 32 corresponde a Los Espinos.','https://www.boe.es/gazeta/dias/1933/12/26/pdfs/GMD-1933-360.pdf#page=18'],
+    ['tasartico34','tasartico-1934','Tasartico · 1934','El nombre de la maestra y la cifra de habitantes','Gaceta de Madrid · 7 de abril de 1934 · pág. 163','La entrada 326 adjudica a Benigna Alejos López la vacante 362. La localidad figura como «Tasártico» y la cifra vuelve a ser de 118 habitantes.','https://www.boe.es/gazeta/dias/1934/04/07/pdfs/GMD-1934-97.pdf#page=19'],
+    ['dosEscuelas41','tasarte-tasartico-1941','San Nicolás · 1941','Tasarte y Tasartico, línea por línea','BOE · 21 de septiembre de 1941 · pág. 7295','Dos vacantes distintas en el mismo municipio. Las cifras de 316 y 118 son habitantes de cada población.','https://www.boe.es/gazeta/dias/1941/09/21/pdfs/BOE-1941-264.pdf#page=15'],
+    ['tasarte56','tasarte-1956','Tasarte · 1956','Una unitaria en Tasarte','BOE · 13 de junio de 1956 · pág. 3822','El anuncio de la vacante identifica localidad, municipio y tipo de escuela. La línea no da el nombre de quien ocupó la plaza.','https://www.boe.es/gazeta/dias/1956/06/13/pdfs/BOE-1956-165.pdf#page=26'],
+    ['tasarte59','tasarte-1959','Tasarte · 1959','El maestro de La Montaña que pasó a Tasarte','BOE · 14 de agosto de 1959 · pág. 10954','El maestro al que se adjudica la unitaria de Tasarte figura como Juan Alamo Sosa. Procedía de La Montaña, en Las Palmas.','https://www.boe.es/gazeta/dias/1959/08/14/pdfs/BOE-1959-194.pdf#page=10']
+  ];
+  for(const [ref,nombre,lugar,titulo,origen,nota,url] of registrosTasarte){
+    documento(ref,'aulaTasarte',ref==='tasartico33'?'juanRios bibiano':'juanRios','registro',lugar,titulo,origen,nota,url);
+    recorteDeArchivo(nombre,ref,'aulaTasarte','juanRios',nota);
+  }
+  recorteDeArchivo('espinos-1933','tasartico33','aulaTasarte','bibiano','La mixta de Los Espinos aparece con el número 32. Se cuentan 377 habitantes en el lugar.');
+  const escuelaDeJuan=historiaDe('juanRios');
+  escuelaDeJuan.relacionados=['aulaTasarte',...(escuelaDeJuan.relacionados||[])];
+  escuelaDeJuan.fuentes.push('tasartePajar',...registrosTasarte.map(([ref])=>ref));
+  const destinosJuan=escuelaDeJuan.parrafos.findIndex(t=>t.includes('Fernando Poch'));
+  escuelaDeJuan.parrafos[destinosJuan]=escuelaDeJuan.parrafos[destinosJuan].replace('En 1978','Dos años después la plaza se adjudicó a Juan Álamo Sosa. En 1978');
+  hito(1941,0,'Dos escuelas, dos pueblos','En el concurso de escuelas aparecen juntas las vacantes de Tasarte y Tasartico, los dos lugares que Diego recuerda al hablar de su abuelo Juan.','juanRios','aldea','dosEscuelas41','tasarte-escuela-mixta','Contexto escolar');
+  Object.assign(archivo.hitos.at(-1),{historia:'aulaTasarte',otras:['tasarteMemoria','tasartePajar']});
+
+  const boletinesDeLosHermanos=[
+    ['pedroReserva90','pedro-reserva-1990','pedroS','Las Palmas · febrero de 1990','La reserva de plaza de Pedro Alfonso','BOC n.º 25 · 26 de febrero de 1990 · pág. 592',
+      'La resolución de 14 de febrero incluye a Pedro-Alfonso Sánchez Ramos en el apartado c) y señala Las Palmas de Gran Canaria.','https://www.gobiernodecanarias.org/boc/1990/025/boc-1990-025-005.pdf#page=1'],
+    ['pedroConcurso90','pedro-concurso-1990','pedroS','Canarias · mayo de 1990','La rectificación del concurso','BOC n.º 60 · 14 de mayo de 1990 · pág. 1414 · anexo III A',
+      'Al lado de Pedro Alfonso Sánchez Ramos dice «Causa baja en el concurso». El apunte afecta a ese concurso de traslados.','https://www.gobiernodecanarias.org/boc/1990/060/boc-1990-060-005.pdf#page=18'],
+    ['anaMusica95','ana-musica-1995','anaMari','Canarias · agosto de 1995','El nombre de Ana María en una lista de Música','BOC n.º 112 · 28 de agosto de 1995 · págs. 9256–9257',
+      'En el anexo de los cursos de especialización de Infantil y Primaria, entre quienes superaron Artística-Música figura una Ana María Sánchez Ramos. La lista no indica su centro ni su isla.','https://www.gobiernodecanarias.org/boc/1995/112/boc-1995-112-033.pdf#page=2']
+  ];
+  for(const [ref,nombre,id,lugar,titulo,origen,nota,url] of boletinesDeLosHermanos){
+    documento(ref,'seis',id,'registro',lugar,titulo,origen,nota,url);
+    recorteDeArchivo(nombre,ref,'seis',id,nota,ref==='anaMusica95');
+  }
+  historiaDe('seis').parrafos.push('En 1990 el nombre de Pedro Alfonso Sánchez Ramos volvió a los boletines. En febrero le reservaron plaza en Las Palmas de Gran Canaria. Tres meses después, junto a su nombre se lee «Causa baja en el concurso». El concurso era el de traslados de los maestros.');
+  historiaDe('seis').consulta={titulo:'Una coincidencia en la lista de Música',texto:'En agosto de 1995, entre quienes aprobaron el curso de Artística-Música aparece una maestra llamada Ana María Sánchez Ramos. ¿Sería la madre de Diego y Daniel? En la lista solo se imprimieron nombres y apellidos.',enlaces:[['anaMusica95','Consultar la lista de 1995']]};
+  recorteDeArchivo('jose-orden-1974','basesJose','jose','hermanoE','La base 43 ordena la lista general con un cálculo por tribunal. Para resolver empates se contaban los servicios docentes y en último término la edad.');
+  recorteDeArchivo('jose-destinos-1975','ingresoJose','jose','hermanoE','El apartado séptimo fijó el 20 de enero para la asignación y el 1 de febrero para la toma de posesión, que podía aplazarse un mes.');
+  recorteDeArchivo('jose-plazas-1975','ingresoJose','jose','hermanoE','Los apartados octavo y noveno contemplaban el reparto entre provincias y los destinos en propiedad en núcleos de hasta cinco mil habitantes, salvo barrios y anejos de capitales.');
+  const promocionJose=historiaDe('jose');
+  promocionJose.parrafos.splice(2,0,'A quienes aún esperaban una escuela les interesaba sobre todo el lunes 20 de enero de 1975. Ese día las delegaciones provinciales debían hacer el primer reparto de plazas. La orden fijaba el 1 de febrero para tomar posesión y daba la opción de aplazarla un mes. El número 10 de José indica su puesto en el tribunal de Las Palmas. Para formar la lista de toda la promoción se hacía un cálculo distinto.');
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1549,7 +1619,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

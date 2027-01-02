@@ -64,12 +64,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,79);
-assert.equal(a.hitos.length,128);
-assert.equal(Object.keys(a.fotos).length,172);
-assert.equal(Object.keys(a.fuentes).length,452);
-assert.equal(a.documentos.length,330);
-assert.equal(a.recortes.length,89);
+assert.equal(a.historias.length,80);
+assert.equal(a.hitos.length,129);
+assert.equal(Object.keys(a.fotos).length,175);
+assert.equal(Object.keys(a.fuentes).length,462);
+assert.equal(a.documentos.length,340);
+assert.equal(a.recortes.length,101);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -91,7 +91,7 @@ for(const c of a.recortes){
   else if(['joseTelde','prensaPedro'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'pandora02.bbtk.ull.es');
   else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
   else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
-  else if(['raquel05','raquel07'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
+  else if(['raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');
@@ -225,6 +225,15 @@ const juanes=g.menciones(ochoHermanos.parrafos[0],ochoHermanos.personas,ochoHerm
 assert.equal(juanes.map(m=>m.id).join('/'),'juanRios/juanRioHijo');
 assert.equal(g.relaciones('bioco').filter(r=>r.tipo==='padre').map(r=>r.id).join('/'),'juanRioHijo');
 assert.ok(!g.menciones('Un maestro de San Mateo llamado Juan Ríos Martín.',['juanRios'],[]).some(m=>m.id));
+const claseTasarte=a.historias.find(h=>h.id==='aulaTasarte');
+const mencionesAula=claseTasarte.parrafos.flatMap(t=>g.menciones(t,claseTasarte.personas,claseTasarte.fuentes)).filter(m=>m.id);
+assert.ok(mencionesAula.some(m=>m.id==='juanRios'&&m.texto==='Juan Ríos Martín'));
+assert.ok(!mencionesAula.some(m=>['cristinaIsa','juanRioHijo'].includes(m.id)));
+assert.equal(g.menciones('Cristina Moreno Umpiérrez y Cristina, hermana de Isa.',['isabel'],[]).filter(m=>m.id).map(m=>m.id).join('/'),'cristinaIsa/isabel');
+assert.ok(!g.menciones('Pedro Rodríguez vivía en La Aldea.',hLL.personas,hLL.fuentes).some(m=>m.id));
+assert.ok(g.menciones('Pedro volvió a Mogán.',hLL.personas,hLL.fuentes).some(m=>m.id==='pedroLL'));
+assert.ok(claseTasarte.fotos.every(id=>a.personas.juanRios.fotos.includes(id)&&a.fotos[id].ref==='tasartePajar'));
+assert.equal(a.recortes.find(c=>c.ref==='anaMusica95').pendiente,true);
 const linksLL=hLL.parrafos.flatMap(t=>g.menciones(t,hLL.personas,hLL.fuentes)).filter(m=>m.id);
 assert.equal(linksLL.filter(m=>m.texto==='Pedro'&&m.id==='pedroLL').length,4);
 assert.ok(!linksLL.some(m=>m.id==='pedroCris'||m.id==='juliaCris'));
@@ -438,7 +447,7 @@ for(const [k,p] of Object.entries(a.fotos)){
     assert.ok(['oldpik.com','www.bienmesabe.org','infonortedigital.com','revistaelpajar.com',
       'mdc.ulpgc.es','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','dialnet.unirioja.es',
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
-      'www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
+      'www.saltodelpastorcanario.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es',
       'www.realacademiasantelmo.org','artevirgo.blogia.com'].includes(new URL(p.url).hostname));

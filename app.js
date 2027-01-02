@@ -263,13 +263,8 @@ function render() {
     historias:`${icon('book',16)} ${stories.length} relatos <em></em> Canarias, Cuba y Londres`,
     archivo:`${icon('photo',16)} ${allPhotos.length} imágenes <em></em> ${icon('book',16)} ${Object.keys(refs).length} referencias`
   }[v];
-  const recientes=$('#recientes');
-  recientes.hidden=v!=='arbol';
-  if(!recientes.hidden){
-    const novedades=stories.slice(0,4).map(h=>h.id);
-    recientes.innerHTML=`<div class="encabezado-recientes"><h2>Historias del archivo</h2><button class="inline" data-story="${stories[0].id}">Ver las ${stories.length} historias ${icon('right',16)}</button></div>
-      <div class="seleccion-recientes">${novedades.map(id=>storyButton(stories.find(h=>h.id===id))).join('')}</div>`;
-  }
+  $('#recientes').hidden=v!=='arbol';
+  if(v==='arbol')historiasParaFicha(id);
   disponerPortada(v==='arbol');
   $('#actions').innerHTML='';
   if(v==='arbol'){
@@ -647,7 +642,22 @@ function buildGraph(continuar) {
 }
 function revealNode(n) {if(n)surface.reveal(n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight)}
 function revealSelected() {revealNode($('#graph .node.on'))}
+// Actualiza los relatos también al elegir otro nodo del mismo dibujo, sin
+// volver a construir la superficie y sin mover ni cerrar la rama abierta.
+function historiasParaFicha(id){
+  const recientes=$('#recientes');
+  if(recientes.dataset.ficha===id)return;
+  const propias=stories.filter(h=>h.personas.includes(id));
+  const preferidas=propias.filter(h=>h.personas[0]===id);
+  const vinculadas=[...new Set([...preferidas,...propias])].slice(0,2);
+  const ilustradas=stories.filter(h=>!h.esquema);
+  const seleccion=[...new Set([...vinculadas,...ilustradas,...stories])].slice(0,4);
+  recientes.dataset.ficha=id;
+  recientes.innerHTML=`<div class="encabezado-recientes"><h2>Historias del archivo</h2><button class="inline" data-story="${stories[0].id}">Ver las ${stories.length} historias ${icon('right',16)}</button></div>
+    <div class="seleccion-recientes">${seleccion.map(storyButton).join('')}</div>`;
+}
 function syncTree(){
+  historiasParaFicha(state.id);
   const titulo=$('#page-title');
   const familia=g.tituloFamilia(state.id);
   if(titulo.textContent!==familia)titulo.textContent=familia;
@@ -758,7 +768,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({juanRios:'aulaTasarte',elena:'elenaDocente',juanRioHijo:'ochoRios',bioco:'ochoRios',felixRios:'ochoRios',daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -1422,7 +1432,7 @@ function renderStories(){
       <div class="lead">
         <small class="eyebrow">${r.fecha}</small><h2>${r.titulo}</h2>
         <p>${narrar(r.parrafos[0])}</p>
-        <div class="tags">${(r.esquema?.portada||r.personas.slice(0,3)).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.nombre(i)}</button>`).join('')}</div>
+        <div class="tags">${(r.esquema?.portada||r.personas.slice(0,3)).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.etiqueta(i)}</button>`).join('')}</div>
         ${acceso?`<div class="doc-access">${icon(!r.acceso&&pieza?.tipo==='foto'?'photo':'book',17)} ${externo(acceso[3],acceso[0])}</div>`:''}
       </div>
     </div>

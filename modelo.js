@@ -133,14 +133,14 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const nombresTexto=new Map(todas.filter(id=>personas[id].apellidos&&id!=='barrionuevoPadre')
     .map(id=>[nombre(id),repeticiones.has(nombre(id))?null:id]));
   const apodos={
-    bibiano:['Bibiano','Papá Juan'],faustina:['Faustina','Mamá Faustina'],
+    bibiano:['Bibiano','Bibiano Sánchez','don Juan Sánchez Ojeda','Papá Juan'],faustina:['Faustina','Mamá Faustina'],
     marcos:['Marcos Sánchez Ojeda','Pepito Sánchez','Pepe Sánchez','Pepito'],marilola:['Mari Lola'],marina:['Marinita','Titi Marina'],
     juan:['cura León'],magdalena:['María Magdalena'],carmen:['Titi Carmen'],
     hector:['Héctor Cubaldo'],ana:['Ana María Barrionuevo'],paco:['Paco Ramos León'],estelita:['Estela Marina','Estelita'],
     piedad:['Piedad Desire','Piedad Desiré'],diego:['Diego Javier','Diego'],raquel:['Raquel'],daniel:['Daniel'],
-    padreLeon:['Miguelito León','Miguelito'],nestor:['Néstor León','Néstor'],rayko:['Rayko','Raico'],
+    padreLeon:['Miguelito León','Miguelito'],nestor:['Néstor José León Ojeda','Néstor José León','Néstor León','Néstor'],rayko:['Rayko','Raico'],
     hermanaRayko:['Ithaysa'],isabel:['Isa'],cristinaIsa:['Cris','Cristina'],chari:['Chari'],daniIsa:['Dani'],
-    carmela:['Carmela'],lidia:['Lidia'],pedrin:['Pedrín'],loli:['Loli'],lali:['Lali'],
+    carmela:['Carmela'],lidia:['Lidia','Lidia Sánchez'],pedrin:['Pedrín'],loli:['Loli'],lali:['Lali'],
     lorenza:['Lorenza'],maruca:['Maruca','Mary Cubaldo'],bebito:['Bebito']
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
@@ -271,7 +271,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(refs.includes('riosTenerife')||refs.includes('biocoFamilia'))locales({Félix:'felixRios','Juan Ríos':'juanRioHijo',Bioco:'bioco'});
     if(refs.includes('ochoRios')){
       locales({Piede:'piede',Carmen:'carmenRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
-        'tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',
+        'tío Juan Ríos':'juanRioHijo','tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',
         'tía Piedad':'piede',Alicia:'aliciaRios'});
       if(/Piedad, Carmen|Juan, José, Piedad/.test(texto)&&propia!=='piedadM')destinos.set('Piedad','piede');
       if(['juanRios','piedadM','hermanoE','estela','saro','carmenRios','manoloRios'].includes(propia))destinos.set('Juan','juanRioHijo');
@@ -309,7 +309,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         else if(/(?:hijo de |tío |primer hijo también se llamaba |tío Juan de Diego también se llamaba |hijo mayor se llamaba también )$/iu.test(antes)
           && !despues.startsWith(' y Piedad Martín Sosa') && (propia==='bioco'||antes.includes('también')||antes.endsWith('tío ')))id='juanRioHijo';
         else if(despues.startsWith(' y Piedad Martín Sosa')||despues.startsWith(', maestro de escuela')||
-          /(?:maestro |padre de José, |su abuelo, |El abuelo de Diego, )$/u.test(antes))id='juanRios';
+          /(?:maestro |padre de José, |su abuelo, |su abuelo paterno, |El abuelo de Diego, )$/u.test(antes))id='juanRios';
         else id=null;
       }
       if(forma==='Gloria'&&despues.startsWith(' Esther Sánchez Ramos'))id=null;
@@ -324,6 +324,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
         if(antes.endsWith('Se casó con ')||antes.endsWith('Juan Sánchez Ramos y '))id='rosadelia';
         if(/(?:dos hijos, |se llama )$/.test(antes))id='rosadeliaHija';
       }
+      // Si sigue otro apellido, un nombre parcial no identifica a la persona.
+      // Así «Cristina Moreno Umpiérrez» no hereda la ficha de Cristina León.
+      if(id&&/^\s+\p{Lu}[\p{Ll}\p{M}]{1,}(?!\p{L})/u.test(despues))continue;
       if(id===null||vistos.has(id||ref))continue;
       if(inicio<index)partes.push({texto:texto.slice(inicio,index)});
       partes.push({texto:forma,id,ref});
