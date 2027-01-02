@@ -3013,6 +3013,87 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   }
   vincularHistoria('receptor',['despedida','cuarentena','pepito','almacen']);
   for(const id of ['despedida','cuarentena','pepito','almacen'])vincularHistoria(id,['receptor']);
+
+  relato('plazaMusica','El piano se quedaba abajo','La Alameda de La Aldea · 1935–2021',
+    'plaza-iglesia quiosco-1935 alameda-1966 quiosco-2021','ana alberto juan padreLeon','orquestas araujo solfeo plazaHelados simeon',[
+      'Desde la puerta de la iglesia de San Nicolás se ve el quiosco de la música. Tiene dos pisos. La banda podía tocar en lo alto, pero cuando había baile la orquesta se instalaba abajo. Así los músicos tenían a la gente a dos pasos y nadie tenía que subir el piano.',
+      'En 1935 el Ayuntamiento encargó el quiosco a Francisco Rodríguez Suárez, a quien en el pueblo llamaban Pancho Rosales. Había aprendido el oficio en Cuba con su padre, Simeón Rodríguez, el maestro que levantó la Casa de las Columnas. El quiosco de Pancho tenía ocho lados y medía ocho metros de alto.',
+      'Los vecinos daban vueltas a su alrededor. Unos paseaban por el centro de La Alameda. Otros preferían el borde de la plaza o las calles de fuera. Antes del cine de las siete llegaba a faltar sitio. Cuando callaba la banda, por los altavoces se oían los discos que los vecinos se dedicaban unos a otros.',
+      'El cura Juan León Llarena había impulsado la primera banda del pueblo en 1907. Años más tarde, Ana María Barrionuevo Roig enseñó solfeo a un muchacho al que llamaban Venturita. Con el tiempo, Buenaventura Araújo dirigió la banda y tocó el piano con su propia orquesta.',
+      'El 3 de junio de 1948, al empezar una sesión extraordinaria, el alcalde habló de la música. El sostenimiento de la banda pesaba en las cuentas municipales. La comisión nombró a un concejal para que, junto al director, preparara unas reglas de funcionamiento.',
+      'En las fotografías de la Orquesta Araújo se distinguen dos escenarios. Una, de los años cuarenta, está tomada en La Sociedad. El pie llama Alberto Ramos al músico del saxofón bajo. En la otra, de mediados de los cincuenta, Buenaventura está al piano en los bajos del quiosco. A su lado hay trompeta, trombón, batería y un cantante.',
+      'A dos pasos de los músicos había otras tentaciones. En La Alameda los niños podían gastar sus pesetas en caramelos. A la vuelta de la iglesia les esperaban los helados de Miguelito León.',
+      'En agosto de 1966 llegó el tractor. Desaparecieron la antigua plaza y su quiosco. En 2018 se recuperó el templete, esta vez a un lado de la plaza. Si se comparan las imágenes, las columnas ofrecen una pista para reconocer el diseño de Pancho Rosales.'
+    ]);
+  const musicaPlaza=historiaDe('plazaMusica');
+  const progAlameda='https://ea8rcb.es/wp-content/uploads/2024/08/Programa-La-Aldea-2024-final-b.pdf#page=';
+  for(const [pag,ref,titulo,nota] of [
+    [12,'templeteHoy','La Alameda y la iglesia','José Luis Sosa fotografió el quiosco reconstruido junto a la iglesia. La imagen abre el artículo de Francisco Suárez Moreno.'],
+    [16,'templete35','El quiosco de Pancho Rosales','La foto de Rubén Díaz y la descripción de las obras de 1935 conservan la forma del templete y el recuerdo de los bailes a pie de calle.'],
+    [17,'templete66','De la demolición a la nueva Alameda','La foto del tractor es de agosto de 1966. La reconstrucción se hizo en 2018 y Fernando León la fotografió en 2021.']
+  ])documento(ref,'plazaMusica','ana alberto padreLeon','foto','La Aldea · La Alameda',titulo,'Francisco Suárez Moreno · El quiosco de La Alameda de La Aldea · Fiestas 2024 · pág. '+pag,nota,progAlameda+pag);
+  documento('orquestaBajo','plazaMusica','ana alberto','foto','La Alameda · años cincuenta',
+    'Buenaventura Araújo al piano en los bajos del quiosco','Francisco Suárez Moreno · Fiestas de La Aldea 2025 · pág. 13',
+    'El pie identifica en la planta baja a Paco Ruiz, Benjamín Ojeda, Marcos Suárez, Buenaventura Araújo y Otilio Afonso. La foto de Alberto Ramos con el saxofón se tomó en La Sociedad.',
+    'https://laaldeasanicolas.es/wp-content/uploads/programa-2025-VERSION-FINAL-R-1.pdf#page=13');
+  const acuerdoBanda=paginasDeActas('plazaMusica',[
+    [35536,4,'banda-fondos-1948','bandaJunio48','ana alberto','3 de junio de 1948','El coste de mantener la banda','Al comienzo de la sesión extraordinaria, presidida por Juan León Martín, se planteó la necesidad de reorganizar la banda.'],
+    [35536,5,'banda-inspector-1948','bandaReglas48','ana alberto','3 de junio de 1948','Un reglamento para los músicos','El concejal inspector delegado y el maestro director debían preparar el reglamento de la banda. El acta menciona a José Velázquez Sarmiento.']
+  ]);
+  musicaPlaza.acceso='bandaJunio48';
+  musicaPlaza.serieFotos={titulo:'El quiosco en tres momentos',posicion:2,fechas:['1935','1966','2021'],fotos:['quiosco-1935','alameda-1966','quiosco-2021']};
+  musicaPlaza.piezas={4:[acuerdoBanda.bandaJunio48.fichero,acuerdoBanda.bandaReglas48.fichero]};
+  musicaPlaza.mencionesRevisadas={
+    1:{'Francisco Rodríguez Suárez':null,'Simeón Rodríguez':null},
+    3:{'Juan León Llarena':'juan','Ana María Barrionuevo Roig':'ana','Buenaventura Araújo':null},
+    5:{'Alberto Ramos':null},6:{'Miguelito León':'padreLeon'}
+  };
+  musicaPlaza.nota='El pie de la foto de La Sociedad da un nombre y un apellido. Alberto Ramos Barrionuevo tocaba el saxofón. La identificación del músico de esa foto sigue abierta.';
+  const fotosCana=historiaDe('excursion');
+  const libroAzucar='https://www.bienmesabe.org/uploads/publicaciones/libro_procesos.pdf#page=';
+  for(const [pg,ref,titulo,nota] of [
+    [42,'cronicaRon42','Del cultivo de la caña al tomate','Durante la Segunda Guerra Mundial la caña fue una alternativa al tomate. Al volver los agricultores a las tomateras hubo que traer caña de fuera.'],
+    [43,'botellaRon43','La etiqueta de Tres Cañas','La botella conserva los dos nombres que figuran en la etiqueta de Ron del Charco.'],
+    [44,'molinoRon44','La molienda y la embotelladora','La lámina reúne el molino de tres mazos y una fotografía del envasado manual a finales de los años cincuenta.']
+  ])documento(ref,'excursion','bibiano',pg===42?'registro':'foto','La Aldea · El Charco',titulo,'Francisco Suárez Moreno · Procesos y artilugios para fabricar ron en las islas atlánticas · 2015 · pág. '+pg,nota,libroAzucar+pg);
+  facsimil('fabrica-42','cronicaRon42','excursion','bibiano','La fábrica empezó en 1936. La caña llegaba del valle, hasta que el regreso de los cultivos de tomate cambió el abastecimiento de la destilería.','fabrica-42-hoja');
+  const imagenesLaAldea=[
+    ["embotelladora-1950.png","molinoRon44","La embotelladora manual de El Alambique","Finales de los años cincuenta","Lámina con créditos a Francisco Suárez y Yuri Millares","Un trabajador llena una botella a mano. El pie de la imagen no da su nombre.","El Alambique · pág. 44","excursion","De época"],
+    ["molino-tres-mazos.png","molinoRon44","Molino de tres mazos de El Alambique","Publicada en 2015","Francisco Suárez y Yuri Millares, crédito de la lámina","Dos vistas del molino de caña. El pie indica que funcionó primero con un motor Ruston y después con un Kiel.","El Alambique · pág. 44","excursion","Del lugar"],
+    ["ron-del-charco.png","botellaRon43","Ron del Charco, Tres Cañas","Publicada en 2015","Francisco Suárez Moreno, autor de la publicación","La etiqueta roja y amarilla conserva los nombres Ron del Charco y Tres Cañas.","El Alambique · pág. 43","excursion","De época"],
+    ["quiosco-1935.jpg","templete35","El quiosco de la música de La Alameda","1935","Rubén Díaz","Rubén Díaz fotografió el quiosco en el centro de la plaza en 1935. En la planta baja tocaban las orquestas, a la altura de la pista de baile.","Fiestas de La Aldea · pág. 16","plazaMusica","De época"],
+    ["alameda-1966.jpg","templete66","El último verano de La Alameda","Agosto de 1966","Fotógrafo sin identificar","En agosto de 1966, un tractor de orugas entró en La Alameda. A la derecha de la imagen se ven las primeras obras para sustituir la antigua plaza.","Fiestas de La Aldea · pág. 17","plazaMusica","De época"],
+    ["quiosco-2021.jpg","templete66","El quiosco reconstruido","2021","Fernando León","La reconstrucción de 2018 recuperó las columnas, la balaustrada y las liras del quiosco de la música. Detrás se ve la torre de la iglesia.","Fiestas de La Aldea · pág. 17","plazaMusica","Del lugar"],
+    ["plaza-iglesia.jpg","templeteHoy","El quiosco y la iglesia de San Nicolás","Publicada en 2024","José Luis Sosa","El quiosco reconstruido en La Alameda y el frontis de la iglesia de San Nicolás de Tolentino. La fotografía abre el artículo del cronista municipal.","Fiestas de La Aldea · pág. 12","plazaMusica","Del lugar"]
+  ];
+  for(const [file,ref,titulo,fecha,autor,nota,pagina,historia,tipo] of imagenesLaAldea){
+    imagenPublicada(file,ref,pagina,historia,titulo,fecha,autor,nota,tipo);
+    const id=file.split('.')[0];
+    const h=historiaDe(historia);
+    if(!h.fotos.includes(id))h.fotos.push(id);
+    for(const persona of historia==='excursion'?['bibiano']:['padreLeon','alberto','ana']){
+      if(!P[persona].fotos.includes(id))P[persona].fotos.push(id);
+    }
+  }
+  fotosCana.parrafos.splice(3,0,
+    'El bagazo era la fibra que quedaba después de pasar la caña entre los rodillos del molino. En la fábrica se aprovechaba el jugo recién exprimido, el guarapo. Los niños, muertos de sed, encontraron en la fibra algo de aquel jugo dulce.',
+    'Durante la guerra en Europa, con los mercados del tomate cerrados, las cañas habían ganado terreno en el valle. Cuando los escolares hicieron la excursión, los agricultores volvían a plantar tomates. A la fábrica de Ron del Charco le costaba ya conseguir caña en el pueblo. En una fotografía de aquellos años, un trabajador sentado junto a la máquina llena las botellas una a una.');
+  fotosCana.juntoAlParrafo={3:'molino-tres-mazos',4:'embotelladora-1950'};
+  fotosCana.piezas={4:['fabrica-42']};
+  const terrazaMiguel=historiaDe('helados');
+  terrazaMiguel.juntoAlParrafo={2:'plaza-iglesia'};
+  terrazaMiguel.fotos.push('plaza-iglesia');
+  terrazaMiguel.fuentes.push('templeteHoy');
+  for(const id of ['piano','helados','casaColumnas','alberto','galope','discosLeon'])vincularHistoria(id,['plazaMusica']);
+  vincularHistoria('plazaMusica',['piano','helados','casaColumnas','alberto','galope']);
+  hito(1935,0,'El quiosco de La Alameda','El Ayuntamiento encargó a Pancho Rosales el templete de la música. Su padre, Simeón, había trabajado en la Casa de las Columnas.','ana alberto','aldea','templete35','quiosco-1935','Historia local');
+  Object.assign(archivo.hitos.at(-1),{historia:'plazaMusica',otras:['simeon']});
+  hito(1948,0,'La banda en las cuentas municipales','El 3 de junio se encargó al concejal delegado y al director de la banda la preparación de un reglamento.','ana alberto','aldea','bandaJunio48','quiosco-1935','Acta municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:'plazaMusica',otras:['bandaReglas48']});
+  hito(1966,0,'El verano en que cambió la plaza','En agosto entró un tractor de orugas en La Alameda. La imagen recoge los primeros trabajos para sustituir la plaza y el quiosco.','padreLeon alberto','aldea','templete66','alameda-1966','Fotografía');
+  archivo.hitos.at(-1).historia='plazaMusica';
+  hito(2018,0,'El regreso del quiosco','Al reconstruir el templete en un lateral de la plaza se recuperaron las columnas y los motivos musicales. La foto es de 2021.','padreLeon alberto','aldea','templete66','quiosco-2021','Historia local');
+  archivo.hitos.at(-1).historia='plazaMusica';
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

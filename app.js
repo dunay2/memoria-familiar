@@ -1510,7 +1510,7 @@ function trayectoriaDocente(r,narrar,muestras){
 function renderStories(){
   const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
   const [a,b]=r.fotos.map(k=>photos[k]);
-  const contiguas=[...Object.values(r.juntoAlParrafo||{}),...(r.compararFotos?.fotos||[])];
+  const contiguas=[...Object.values(r.juntoAlParrafo||{}),...(r.compararFotos?.fotos||[]),...(r.serieFotos?.fotos||[])];
   const recortesDelTexto=Object.values(r.piezas||{}).flat();
   if(r.cotejoListas)for(const [, ...campos] of r.cotejoListas.filas)
     recortesDelTexto.push(...campos.map(([,rec])=>rec));
@@ -1545,8 +1545,19 @@ function renderStories(){
       <div id="segunda-copia">${figure(photos[comp.fotos[1]])}</div>
       <small>${comp.nota}</small>
     </section>`:'';
+    const serie=r.serieFotos;
+    const fechas=serie?.posicion===i?`<fieldset class="secuencia-fotos">
+      <legend>${serie.titulo}</legend>
+      <div class="fechas-fotos">${serie.fotos.map((id,k)=>`
+        <label><input type="radio" name="fecha-foto" aria-controls="escena-${id}" value="${id}" ${k?'':'checked'}>
+          <span>${serie.fechas[k]}</span></label>`).join('')}</div>
+      <div class="escenas" aria-live="polite">${serie.fotos.map((id,k)=>`
+        <div id="escena-${id}"${k?' hidden':''}>
+          ${figure(photos[id])}<p>${photos[id].texto}</p>
+        </div>`).join('')}</div>
+    </fieldset>`:'';
     const html=piezas.map(id=>recorte(archivo.recortes.find(c=>c.fichero===id))).join('');
-    return (piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html)+cuadro+fotos;
+    return (piezas.length>1?`<div class="pruebas-juntas">${html}</div>`:html)+cuadro+fotos+fechas;
   };
   const cuaderno=()=>muestras.length<=3?muestras.map(recorte).join(''):
     `<details class="evidence documentos-relato"><summary>Más documentos para leer aquí (${muestras.length})</summary>${muestras.map(recorte).join('')}</details>`;
@@ -1600,6 +1611,11 @@ function renderStories(){
       <div class="nextstory"><small>Siguiente historia</small>${storyButton(next)}</div>
     </div>
   </article>`;
+  const secuencia=$('#left .secuencia-fotos');
+  secuencia?.addEventListener('change',ev=>{
+    for(const panel of secuencia.querySelectorAll('.escenas > div'))
+      panel.hidden=panel.id!=='escena-'+ev.target.value;
+  });
   $('#sheet').innerHTML=`<h2>Todos los relatos</h2>${stories.map(storyButton).join('')}`;
   const current=$('#sheet [aria-current=page]');
   $('#sheet').scrollTop=current?Math.max(0,current.offsetTop-146):0;

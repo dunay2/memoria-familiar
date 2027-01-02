@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,103);
-assert.equal(a.hitos.length,184);
-assert.equal(Object.keys(a.fotos).length,247);
-assert.equal(Object.keys(a.fuentes).length,808);
-assert.equal(a.documentos.length,684);
-assert.equal(a.recortes.length,422);
+assert.equal(a.historias.length,104);
+assert.equal(a.hitos.length,188);
+assert.equal(Object.keys(a.fotos).length,254);
+assert.equal(Object.keys(a.fuentes).length,817);
+assert.equal(a.documentos.length,693);
+assert.equal(a.recortes.length,425);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -107,6 +107,7 @@ for(const c of a.recortes){
     const rutaMuerte='https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=';
     assert.equal(a.fuentes[c.ref][3],rutaMuerte+c.completa.replace('suarez-muerte-',''));
   }
+  else if(c.ref==='cronicaRon42')assert.equal(a.fuentes[c.ref][3],'https://www.bienmesabe.org/uploads/publicaciones/libro_procesos.pdf#page=42');
   else if(c.ref==='cierreHabana30')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.medigraphic.com');
   else if(['londresVentas','londresCarga'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'economiaagriculturayexportacionencanarias.com');
   else if(c.ref==='correctoresEcca'){
@@ -148,6 +149,16 @@ for(const h of a.historias){
           assert.ok(d.lugar.includes(c.encabezado)&&d.lugar.startsWith(anio),clave);
         }else assert.ok(a.fuentes[pieza.ref][1].includes(String(anio)),clave);
       }
+    }
+  }
+  if(h.serieFotos){
+    const {posicion,titulo,fotos,fechas}=h.serieFotos;
+    assert.ok(h.parrafos[posicion]&&posicion>0&&titulo);
+    assert.equal(new Set(fotos).size,fechas.length);
+    assert.equal(fotos.length,new Set(fechas).size);
+    for(const id of fotos){
+      assert.ok(h.fotos.slice(1).includes(id)&&a.fotos[id].texto);
+      assert.ok(h.fuentes.includes(a.fotos[id].ref));
     }
   }
   if(h.compararFotos){
@@ -637,7 +648,7 @@ for(const [k,p] of Object.entries(a.fotos)){
   for(const ref of p.otrasFuentes||[])assert.ok(a.fuentes[ref]?.[3],k+' / '+ref);
   if(p.ref){
     assert.ok(p.autor&&p.pagina&&p.licencia&&p.url===a.fuentes[p.ref][3]);
-    assert.ok(['oldpik.com','www.bienmesabe.org','commons.wikimedia.org','infonortedigital.com','revistaelpajar.com',
+    assert.ok(['oldpik.com','www.bienmesabe.org','commons.wikimedia.org','ea8rcb.es','infonortedigital.com','revistaelpajar.com',
       'mdc.ulpgc.es','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','dialnet.unirioja.es',
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
