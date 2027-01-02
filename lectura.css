@@ -504,3 +504,14 @@
   .historias .cabecera-indice .volver-lectura{display:inline-flex;margin-top:8px;align-items:center;min-height:36px}
   .busca-historias input[type=search]{font-size:1rem}
 }
+/* El nombre queda en una columna y cada edad abre su propio padrón. */
+.serie-boletin.edades-padron th:first-child {width:30%;overflow-wrap:normal}
+.serie-boletin.edades-padron td button {padding:4px;line-height:1.35;gap:0;white-space:normal;text-decoration:underline;text-underline-offset:3px}
+.serie-boletin.edades-padron td button:hover {background:#d7eae3}
+@media (max-width:480px) {
+  .historias .edades-padron {margin-inline:-6px;padding:12px 8px}
+  .edades-padron table {font-size:.82rem}
+  .serie-boletin.edades-padron th:first-child {width:32%}
+  .serie-boletin.edades-padron td {padding:2px}
+  .serie-boletin.edades-padron td button {padding-inline:1px;font-size:.81rem}
+}

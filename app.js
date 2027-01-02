@@ -1145,7 +1145,7 @@ function showPhoto(id){
     ${nav?`${glyph('left','Foto anterior','data-step="-1"','icon prev')}${glyph('right','Foto siguiente','data-step="1"','icon next')}
       <span class="position">${currentPhoto+1} / ${album.length}</span>`:''}
     </div><div class="credits">
-    <small>${ph.soloContexto?'Contexto histórico':ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
+    <small>${ph.soloContexto?(ph.tipo==='Del lugar'?'Contexto geográfico':'Contexto histórico'):ph.tipo} · ${ph.fecha}</small><h2 id="modal-heading">${ph.titulo}</h2>
     ${estadoIdentificacion(ph)}<p>${ph.texto}</p>
     ${ph.tipo==='Recorte'?`<button class="inline" data-recorte="${id}">${icon('expand',16)} Leer el recorte a mayor tamaño</button>${paginaGuardada(id)}`:''}
     <p class="creditline">${ph.autor} · ${ph.pagina||ph.historia==='despedida'?externo(paginaFuente,ph.pagina||'Libro original · pág. 71'):id==='mary'||ph.publicacion?externo(ph.publicacion||refs.tarjeta[3],'Artículo')+' · '+externo(ph.url,'Imagen original'):externo(ph.url,'Wikimedia Commons')} · ${licenceUrl?externo(licenceUrl,ph.licencia):ph.licencia}</p>
@@ -1520,15 +1520,16 @@ function tablaDeNombres({titulo,cabeceras,filas,nota,columnaFicha='En casa'}){
     <p>${nota}</p>
   </section>`;
 }
-function cotejoListas({titulo,ayuda,nombres,filas,miniaturas=false,encabezado='Año'}){
+function cotejoListas({titulo,ayuda,nombres,filas,miniaturas=false,encabezado='Año',criterio=''}){
+  const edades=criterio==='edad';
   const fechaBreve=fecha=>miniaturas?fecha.replace(/ de (\w{3})\w+(?: de )?/," $1. ").trim():fecha;
   const celdas=([fecha,...campos])=>campos.map(([texto,id],i)=>{
     const pieza=miniaturas&&archivo.recortes.find(x=>x.fichero===id);
     const muestra=pieza?`<img loading="lazy" src="${rutaRecorte(pieza)}" alt="">`:'';
-    const etiqueta=miniaturas?`${fecha} · ${nombres[i]} · ${texto}. Abrir documento`:`Leer el número ${texto} de ${nombres[i]} en ${fecha}`;
-    return `<td><button data-recorte="${id}" aria-label="${etiqueta}">${muestra}${texto} ${pieza?'':icon('book',15)}</button></td>`;
+    const etiqueta=edades?`${fecha} en ${nombres[i]} · ${texto}${/^\d+$/.test(texto)?' años':''}. Abrir padrón`:miniaturas?`${fecha} · ${nombres[i]} · ${texto}. Abrir documento`:`Leer el número ${texto} de ${nombres[i]} en ${fecha}`;
+    return `<td><button data-recorte="${id}" aria-label="${etiqueta}">${muestra}${texto} ${pieza||edades?'':icon('book',15)}</button></td>`;
   }).join('');
-  return `<section class="serie-boletin${miniaturas?' cotejo-manuscrito':''}">
+  return `<section class="serie-boletin${miniaturas?' cotejo-manuscrito':edades?' edades-padron':''}">
     <h3>${titulo}</h3>
     <p>${ayuda}</p>
     <table aria-label="${titulo}">

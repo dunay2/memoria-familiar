@@ -95,12 +95,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,117);
-assert.equal(a.hitos.length,203);
-assert.equal(Object.keys(a.fotos).length,346);
-assert.equal(Object.keys(a.fuentes).length,965);
-assert.equal(a.documentos.length,839);
-assert.equal(a.recortes.length,541);
+assert.equal(a.historias.length,118);
+assert.equal(a.hitos.length,204);
+assert.equal(Object.keys(a.fotos).length,352);
+assert.equal(Object.keys(a.fuentes).length,974);
+assert.equal(a.documentos.length,848);
+assert.equal(a.recortes.length,549);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -131,7 +131,9 @@ for(const c of a.recortes){
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='quintasCapital')assert.equal(a.fuentes[c.ref][3],'https://sedeelectronica.laspalmasgc.es/textos/2/doc/Inventario_Admon_Local_AHPLP.pdf#page=3');
   else if(c.ref==='reclutasPalmas')assert.equal(a.fuentes[c.ref][3],'https://ejercito.defensa.gob.es/eu/Galerias/Descarga_pdf/Unidades/Madrid/Ihcm/20220707-agm-guadalajara-fondos.pdf#page=13');
+  else if(c.ref==='padronesInventario26')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/208-Padron-General-de-habitantes_.pdf#page=2');
   else if(c.ref==='padronesCapital')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/208-Padron_General_habitantes_LPGC.pdf#page=2');
+  else if(['rellenoSiete','muroSiete','cuartoSeis'].includes(c.ref))assert.ok(a.fuentes[c.ref][3].startsWith('https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/AYTO_Obras_')&&c.completa);
   else if(c.ref==='rubioRosario01')assert.equal(a.fuentes[c.ref][3],'https://veda.bbtk.ull.es/results.vm?o=&w=%22R%C3%ADos+Rubio%22+%22Mart%C3%ADn+Sosa%22&lang=es&view=general&f=');
   else if(c.ref==='escuelasAire')assert.equal(a.fuentes[c.ref][3],'https://sede.defensa.gob.es/acceda/tablon/descargarfichero?id=868#page=9');
   else if(c.ref==='lluviasCanteras')assert.equal(a.fuentes[c.ref][3],'https://dialnet.unirioja.es/descarga/articulo/250569.pdf#page=10');
@@ -162,6 +164,15 @@ assert.equal(new Set(a.recortes.map(c=>c.fichero)).size,a.recortes.length);
 for(const c of a.recortes){
   if(c.historia)assert.ok(a.historias.find(h=>h.id===c.historia)?.fuentes.includes(c.ref),c.ref);
 }
+const castillo=a.historias.find(h=>h.id==='calleSiete');
+assert.equal(castillo.cotejoListas.nombres.join('/'),'1900/1910/1920');
+assert.equal(a.fuentes.familiaCastillo00[3],'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=1c240521bfc230000000000000001cd8#page=32');
+assert.ok(!g.menciones(castillo.parrafos[1],castillo.personas,castillo.fuentes).some(x=>x.id==='carmenAP'));
+assert.ok(!g.menciones(castillo.parrafos[8],castillo.personas,castillo.fuentes).some(x=>x.id));
+assert.equal(castillo.cotejoListas.filas[3].slice(1).map(c=>c[0]).join('/'),'10 meses/7/18');
+assert.ok(!a.hitos.find(h=>h.fuente==='familiaCastillo00').ids.includes('carmenAP'));
+assert.ok(!a.personas.carmenAP.fuentes.includes('familiaCastillo00'));
+assert.ok(!a.personas.andresAM.fuentes.includes('carbonero00'));
 const nombreAndres=a.historias.find(h=>h.id==='andresRubio');
 assert.ok(nombreAndres.fuentes.includes('rubioEsc01')&&nombreAndres.fuentes.includes('rubio48'));
 assert.ok(a.recortes.some(c=>c.ref==='rubioEsc01'&&c.foto&&c.pendiente));
@@ -188,6 +199,12 @@ for(const h of a.historias){
       assert.equal(campos.length,c.nombres.length);
       for(const [valor,clave] of campos){
         const pieza=a.recortes.find(x=>x.fichero===clave);
+        if(c.criterio==='edad'){
+          const indice=campos.findIndex(([,id])=>id===clave);
+          assert.ok(valor&&pieza?.foto&&h.fuentes.includes(pieza.ref)&&a.fuentes[pieza.ref][1].includes(c.nombres[indice]));
+          assert.equal(new URL(a.fuentes[pieza.ref][3]).hostname,'www3.gobiernodecanarias.org');
+          continue;
+        }
         assert.ok(valor&&pieza&&pieza.historia===h.id&&pieza.completa);
         if(c.miniaturas){
           const d=a.documentos.find(d=>d.ref===pieza.ref);
@@ -828,14 +845,14 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org','www.redalyc.org',
-      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk','transparencia.villademoya.es','lpgcsostenible.laspalmasgc.es','laregenta.org','sabiosguiasinterpretes.com'].includes(new URL(p.url).hostname));
+      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk','transparencia.villademoya.es','lpgcsostenible.laspalmasgc.es','laregenta.org','sabiosguiasinterpretes.com','riull.ull.es'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));
   if(p.soloContexto){
     const historia=a.historias.find(h=>h.id===p.historia);
     assert.ok(historia?.personas.length&&historia.fotos.includes(k)&&historia.fuentes.includes(p.ref),k);
-    assert.equal(p.tipo,'De época');
+    assert.equal(p.tipo,k==='castillo-fundacion'?'Del lugar':'De época');
     assert.ok(!ids.some(i=>a.personas[i].fotos.includes(k)),k);
     assert.ok(a.documentos.some(d=>d.tipo==='foto'&&d.ref===p.ref&&d.historia===p.historia),k);
   }else assert.ok(ids.some(i=>a.personas[i].fotos.includes(k)));

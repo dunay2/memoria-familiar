@@ -1589,4 +1589,117 @@
   deRosario.fuentes.push('rubioRosario01');
   deRosario.parrafos[4]+=' En enero de 2001 aparece el mismo nombre en la página de la esquela de Juan Ríos Martín. El índice corta la frase justo antes del nombre de Rosario.';
   ((deRosario.mencionesRevisadas||={})[4]||={})['Juan Ríos Martín']='juanRios';
+
+  // Las cifras corresponden a renglones de padrones. Los nombres repetidos
+  // se comparan por separado antes de asignarles una identidad en el árbol.
+  const familiaCastillo='calleSiete';
+  const fotosCastillo='castillo-puerto-1895-1910 las-palmas-1857 castillo-fundacion';
+  const cedulaMil='https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=1c240521bfc230000000000000001cd8';
+  const tresAP='andresAM asuncionPR sinforosaAP';
+  relato(familiaCastillo,'Cuatro nombres en la calle 7','La Isleta · Padrón de 1900',fotosCastillo,
+    tresAP+' carmenAP carmela','auyanetDiez hermanosDiez familiaLazareto nocheCiudad10 nocheCiudad20',
+    [
+      'En el padrón de 1900, para encontrar la casa de Andrés y Asunción hay que mirar primero la de los vecinos. En la columna de la calle, el escribiente puso dos rayitas. Un poco más arriba se lee «Esplanada Castillo» y debajo «Calle 7».',
+      'En la casa número 6 vivían cuatro personas. Andrés Auyanet, de 35 años, Asunción Padrón Roque, de 24, y dos niñas. Sinforosa tenía tres años. Para Carmen, que aún no había cumplido el primero, el escribiente cambió la letra de la edad. Al lado del diez puso una eme, de meses.',
+      'A los dos adultos les anotaron ocho años de residencia en el municipio. Eso sitúa su llegada hacia 1892. En la columna del oficio de Andrés hay una señal que repite la anotación de arriba, «Peón muelle». En 1910 ya se lee junto a su nombre que era jornalero en el muelle.',
+      'Hacía menos de veinte años que habían empezado las obras del Puerto de La Luz. Al trabajo de los pescadores se sumaba el de quienes cargaban los barcos. En la calle 4 de la misma explanada vivía otro hombre de Gáldar con el apellido Auyanet. Se llamaba Nicolás, tenía veinte años y trabajaba como peón carbonero. El padrón lo sitúa en otra casa.',
+      'La familia vuelve a asomar en Chozas de La Isleta y, después, en el Lazareto. Para seguirla hay un nombre especialmente útil, el de Sinforosa. Es la primera hija de la lista en los tres recuentos.',
+      'Las edades de Asunción encajan de un padrón al siguiente. El lugar de nacimiento cambia. En 1900 una señal repite Gáldar, el pueblo de Andrés. En las dos hojas posteriores se lee Guía. A Andrés le suman cinco años entre los dos primeros recuentos y diecisiete entre los dos siguientes.',
+      'La Carmen de diez meses habría tenido unos diez años en 1910. La que iba a la escuela tenía siete. Puede haber un error en las edades o dos niñas a las que pusieron el mismo nombre. Una partida de bautismo o de nacimiento de cada época permitiría ver si hubo dos inscripciones.',
+      'En 1927 los vecinos de la calle Séptima de La Isleta pidieron que la rellenaran. Ese mismo año, una solicitud para rehacer un muro sitúa la calle 7 cerca de la iglesia del Carmen. Otra sitúa por allí la calle 6. En el archivo municipal quedan las referencias a los tres expedientes.'
+    ],'La cédula 1307 solo da un apellido de Andrés y los nombres de pila de las niñas. El árbol de los Auyanet Padrón conserva los once integrantes de la casa de 1920.');
+  const vivianEnCastillo=historiaDe(familiaCastillo);
+  const origenCastillo='Cesare Dallatomasina · Revista de Historia Canaria, 202 · 2020';
+  for(const [archivoFoto,ref,tit,fecha,autor,fig,pg,tipo,texto] of [
+    ['castillo-puerto-1895-1910','puertoCastillo','El Puerto de La Luz y su castillo','1895 y 1910','FEDAC',4,7,'De época',
+      'A la izquierda, los barcos en el Puerto de La Luz en 1895. A la derecha, el castillo en 1910. El padrón de 1900 sitúa a la familia en la explanada que llevaba su nombre.'],
+    ['las-palmas-1857','planoClavijo','De la ciudad al istmo','1857','Nicolás Clavijo y Plo',1,3,'De época',
+      'En el plano de Las Palmas el caserío se concentra a la izquierda. El camino cruza la franja de arena hasta la zona de La Luz.'],
+    ['castillo-fundacion','castilloFundacion','El castillo visto desde el parque','Publicada en 2020','Fotografía sin firma en el pie',5,8,'Del lugar',
+      'Las torres desde el exterior de la Fundación de Arte y Pensamiento Martín Chirino, en el lugar donde el padrón antiguo nombra la explanada.']
+  ]){
+    const ficha='Pág. '+(176+pg)+' · fig. '+fig;
+    documento(ref,familiaCastillo,'','foto','Las Palmas · '+fecha,tit,origenCastillo+' · '+ficha,texto,'https://riull.ull.es/xmlui/bitstream/handle/915/20703/RHC_202%20%282020%29_08.pdf?isAllowed=y&sequence=1#page='+pg);
+    imagenPublicada(archivoFoto+'.png',ref,ficha,familiaCastillo,tit,fecha,autor+' · '+origenCastillo,texto,tipo);
+    archivo.fotos[archivoFoto].soloContexto=true;
+  }
+  const hojaCastillo='Padrón de 1900 · archivo 019 · folio 670 · imagen 32';
+  documento('familiaCastillo00',familiaCastillo,tresAP,'registro','La Isleta · 1900','Andrés, Asunción y dos niñas en la cédula 1307',
+    docNoche+hojaCastillo,'En la calle 7 de la Esplanada del Castillo están Andrés Auyanet, Asunción Padrón Roque, Sinforosa y Carmen. En el margen superior se lee el folio 670.',cedulaMil+'#page=32');
+  const fichaCastillo=facsimil('auyanet-1900','familiaCastillo00',familiaCastillo,tresAP,
+    'Cédula 1307. Sinforosa tiene tres años. A Carmen, en la línea inferior, le anotaron diez meses.');
+  recorteEnAlbum(fichaCastillo,familiaCastillo,'Las dos niñas de la calle 7','1900',hojaCastillo);
+  for(const [archivoRecorte,titulo,pie] of [
+    ['castillo-calle-siete','El encabezado de la calle 7','Al principio de la hoja se lee «Esplanada Castillo». Las comillas repiten el nombre de la calle para las casas siguientes.'],
+    ['muelle-residencia-1900','Ocho años en el municipio','El ocho aparece dos veces en la columna de los años de residencia. En la columna del oficio se repite el trabajo de peón del muelle.']
+  ]){
+    const c=facsimil(archivoRecorte,'familiaCastillo00',familiaCastillo,'andresAM asuncionPR',pie);
+    recorteEnAlbum(c,familiaCastillo,titulo,'1900',hojaCastillo);
+  }
+  documento('carbonero00',familiaCastillo,'','registro','La Isleta · 1900','Nicolás Auyanet en la calle 4',docNoche+'Padrón de 1900 · archivo 019 · folio 656 · imagen 4',
+    'Cédula 1114. Su apellido y su municipio de nacimiento coinciden con los de Andrés. El padrón no indica parentesco entre las dos casas.',cedulaMil+'#page=4');
+  const otroAuyanet=facsimil('castillo-nicolas-ay','carbonero00',familiaCastillo,'',
+    'En la calle 4 se lee el nombre de Nicolás Auyanet. En la casilla de la profesión figura «Peón carbonero».','',true);
+  otroAuyanet.pregunta='¿Qué relación había entre Nicolás y Andrés Auyanet?';
+  for(const [ref,nombre,calle,exp,pag,tit,nota] of [
+    ['rellenoSiete','relleno-calle-siete-1927',7,9,2,'Los vecinos piden el relleno de la calle Séptima','El inventario municipal describe un expediente de tres folios promovido por los vecinos. No da el resultado de la petición.'],
+    ['muroSiete','calle-siete-carmen-1927',7,1228,155,'Un muro cerca de la iglesia del Carmen','El solicitante pide autorización para reconstruir el muro trasero de su casa. El resumen sitúa la calle séptima del barrio de La Isleta cerca de la iglesia.'],
+    ['cuartoSeis','calle-seis-carmen-1927',6,1438,173,'La calle 6 y la iglesia del Carmen','Otra petición, esta vez para levantar un cuarto en una casa de la calle sexta, vuelve a situar la iglesia cerca.']
+  ]){
+    const publica=exp!==9;
+    documento(ref,familiaCastillo,'','registro','La Isleta · calle '+calle+' · 1927',tit,docNoche+(publica?'Obras Públicas':'Obras Municipales')+' · inventario · exp. '+exp+' · pág. '+pag,
+      nota,(publica?'https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/AYTO_Obras_publicas.pdf':'https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/AYTO_Obras_municipales.pdf')+'#page='+pag);
+    facsimil(nombre,ref,familiaCastillo,'',nota,nombre+'-hoja');
+  }
+  vivianEnCastillo.mencionesRevisadas={
+    0:{Andrés:'andresAM',Asunción:'asuncionPR'},
+    1:{'Andrés Auyanet':'andresAM','Asunción Padrón Roque':'asuncionPR',Sinforosa:'sinforosaAP',Carmen:null},
+    2:{Andrés:'andresAM'},3:{Nicolás:null},4:{Sinforosa:'sinforosaAP'},
+    5:{Andrés:'andresAM',Asunción:'asuncionPR'},6:{Carmen:null},7:{Carmen:null}
+  };
+  vivianEnCastillo.acceso='familiaCastillo00';
+  vivianEnCastillo.juntoAlParrafo={2:'las-palmas-1857',7:'castillo-fundacion'};
+  vivianEnCastillo.piezas={1:['castillo-calle-siete','auyanet-1900'],2:['muelle-residencia-1900'],3:['castillo-nicolas-ay'],7:['relleno-calle-siete-1927','calle-siete-carmen-1927','calle-seis-carmen-1927']};
+  vivianEnCastillo.cotejoListas={posicion:4,criterio:'edad',encabezado:'Nombre',nombres:['1900','1910','1920'],
+    titulo:'Las edades que anotó cada padrón',ayuda:'Cada cifra abre la hoja donde se escribió. Las tres columnas permiten comparar nombres repetidos aunque la identidad de la persona siga en duda.',
+    filas:[
+      ['Andrés',['35','auyanet-1900'],['40','auyanet-1910-padres'],['57','auyanet-1920']],
+      ['Asunción',['24','auyanet-1900'],['35','auyanet-1910-padres'],['44','auyanet-1920']],
+      ['Sinforosa',['3','auyanet-1900'],['13','auyanet-1910-hijos'],['22','auyanet-1920']],
+      ['Carmen',['10 meses','auyanet-1900'],['7','auyanet-1910-hijos'],['18','auyanet-1920']]
+    ]};
+  vivianEnCastillo.consulta={titulo:'De la calle 7 a la calle B',
+    texto:'En 1900 la casa figura en la explanada del Castillo. En 1910 la sección lleva el nombre de Chozas de La Isleta. En 1920 la familia figura en la calle B del Lazareto. Los padrones no aclaran si todos esos cambios obedecen a mudanzas.',
+    enlaces:[['familiaCastillo00','1900 · Cédula 1307'],['auyanetDiez','1910 · Cédula 542, primera parte'],['hermanosDiez','1910 · Cédula 542, segunda parte'],['familiaLazareto','1920 · Cédula 55']]};
+  casaCarmen.fuentes.push('familiaCastillo00');
+  casaCarmen.consulta.enlaces.unshift(['familiaCastillo00','1900 · Archivo 019 · Imagen 32']);
+  casaCarmen.consulta.texto='El árbol reproduce la cédula de 1920. Hay una Carmen de diez meses en 1900 y otra de siete años en 1910. El nombre de Pedro reaparece con un año en 1910 y con siete en 1920. Las edades invitan a cotejar las partidas antes de reunir a los niños de cada padrón.';
+  casaCarmen.parrafos[1]=casaCarmen.parrafos[1].replace('La historia de la casa empieza en otro libro.','Diez años antes, la casa se repartía entre dos hojas.');
+  dosIsletas.parrafos[4]=dosIsletas.parrafos[4].replace('Unos años antes de ese recuento','A finales del siglo XIX');
+  dosIsletas.fuentes.push('familiaCastillo00','muroSiete','cuartoSeis');
+  P.asuncionPR.biografia=P.asuncionPR.biografia.replace('Era de Guía.','En los padrones de 1910 y 1920 figura como natural de Guía. En el de 1900, una marca de repetición parece indicar Gáldar.');
+  P.asuncionPR.fecha='La Isleta · 1900–1928';
+  P.andresAM.biografia+=' En la cédula de 1900 aparece como Andrés Auyanet. Llevaba ocho años en el municipio según la hoja de la calle 7.';
+  P.sinforosaAP.biografia='Tenía tres años en la cédula de la calle 7, en 1900. '+P.sinforosaAP.biografia;
+  for(const id of ['andresAM','asuncionPR','sinforosaAP']){
+    P[id].enlaces||=[];
+    P[id].enlaces.unshift(['familiaCastillo00','La calle 7 en el padrón de 1900']);
+  }
+  hito(1900,0,'Cuatro personas en la explanada del Castillo','La cédula 1307 de la calle 7 reúne a Andrés Auyanet, Asunción Padrón Roque y dos niñas, Sinforosa y Carmen. Las edades de Carmen no coinciden de un padrón a otro.',tresAP,'palmas','familiaCastillo00','auyanet-1900','Padrón municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:familiaCastillo,otras:['puertoCastillo','auyanetDiez','hermanosDiez','familiaLazareto']});
+  ordenarHitos();
+  vincularHistoria(familiaCastillo,['isletaCarmen','callesIsleta','carmela','istmo']);
+  for(const id of ['isletaCarmen','callesIsleta','carmela','istmo'])vincularHistoria(id,[familiaCastillo]);
+  archivo.historias.splice(2,0,archivo.historias.pop());
+
+  documento('padronesInventario26',familiaCastillo,'','registro','Las Palmas · 1900–1924','Los padrones de Las Palmas hasta 1924',
+    docNoche+'Inventario 208 · febrero de 2026 · pág. 2',
+    'El archivo enumera los libros de 1900, la adición de 1902 y los recuentos de 1910 y 1920. A continuación figuran tres entradas de 1924, con 599, 359 y 520 hojas.','https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/Ayuntamiento_LPGC/208-Padron-General-de-habitantes_.pdf#page=2');
+  facsimil('inventario-padrones-1900-1924','padronesInventario26',familiaCastillo,'',
+    'El inventario da el número de hojas, no el reparto por barrios. La columna de digitalización de 1924 aparece en blanco.','inventario-padrones-1900-1924-hoja');
+  vivianEnCastillo.consulta.enlaces.push(['padronesInventario26','Los tres libros de 1924 · Inventario 208']);
+  vivianEnCastillo.parrafos.push('Después de 1920 quedan tres libros de 1924 en el inventario del Ayuntamiento. En casa de los Auyanet, el nombre que interesa buscar en ellos es Mariano. Décadas después, las esquelas de Asunción y Antonia Auyanet Padrón lo nombran como hermano. En la lista de los nueve hijos del Lazareto falta su nombre.');
+  vivianEnCastillo.mencionesRevisadas[8]={Mariano:null,Asunción:null,'Antonia Auyanet Padrón':null};
+  vivianEnCastillo.fuentes.push('auyanetFamilia98','auyanetAntonia05');
+  vivianEnCastillo.piezas[8]=['inventario-padrones-1900-1924'];
 }
