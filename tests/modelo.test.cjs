@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,91);
-assert.equal(a.hitos.length,163);
-assert.equal(Object.keys(a.fotos).length,212);
-assert.equal(Object.keys(a.fuentes).length,658);
-assert.equal(a.documentos.length,533);
-assert.equal(a.recortes.length,290);
+assert.equal(a.historias.length,92);
+assert.equal(a.hitos.length,164);
+assert.equal(Object.keys(a.fotos).length,215);
+assert.equal(Object.keys(a.fuentes).length,666);
+assert.equal(a.documentos.length,541);
+assert.equal(a.recortes.length,300);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -99,6 +99,7 @@ for(const c of a.recortes){
   else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
   else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
+  else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='correctoresEcca'){
@@ -268,6 +269,8 @@ function enlacesRelato(id){
   return h.parrafos.flatMap(t=>g.menciones(t,h.personas,h.fuentes)).filter(x=>x.id);
 }
 assert.ok(!enlacesRelato('gestora36').some(m=>m.id==='paco'));
+assert.ok(!enlacesRelato('indice1919').some(m=>['juan','joseLL','pedroLL','alcalde','ramos'].includes(m.id)));
+assert.equal(a.fuentes.casaRegistro19[3].endsWith('40045#page=42'),true);
 assert.ok(!enlacesRelato('despedida').some(m=>m.texto==='María'));
 assert.equal(enlacesRelato('pistasInglesas').filter(m=>m.texto==='Juan Ríos Martín').map(m=>m.id).join('/'),'juanRios/juanRios');
 assert.equal(enlacesRelato('casaColumnas').find(m=>m.texto==='Ana María Barrionuevo').id,'ana');

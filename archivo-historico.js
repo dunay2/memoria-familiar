@@ -2373,6 +2373,50 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   vincularHistoria('helados',['discosLeon','pianos']);
   hito(1965,0,'El pueblo y la playa en un solo disco','Roque Nublo publicó en Alhambra tres composiciones de Miguel León Martín y Tomás Fernández Trelles. Pino Santana figuraba como solista y Juan Lemes como director.','padreLeon','aldea','aldeaDosCaras','miguel-leon-martin','Disco');
   Object.assign(archivo.hitos.at(-1),{historia:'discosLeon',otras:['roqueNublo65']});
+
+  relato('indice1919','Una casa en la calle León y Castillo','La Aldea · El índice de 1919',
+    'pueblo','ramos magdalena juan pedroLL joseLL alcalde gonzalez','registro leonLista11 leonActa10',[
+    'En el libro de San Nicolás, el número tres de la letra R es una casa. El escribiente anotó dos nombres, el de una persona y el de una calle. No puso el número de la puerta. En una columna se lee Francisco Ramos Díaz y en la de al lado, calle León y Castillo.',
+    'Un año antes, el 20 de enero de 1918, el Ayuntamiento había preparado una lista de los mayores contribuyentes. Francisco Ramos Díaz figura en tercer lugar. Las cifras de su renglón se reparten entre la contribución rústica, la urbana y la industrial. La última se llevaba la mayor parte de las 76 pesetas y 44 céntimos que sumaban las tres.',
+    'En el Registro de la Propiedad de Guía, el índice de 1919 conserva el camino hasta la inscripción de la casa. A la derecha de la calle aparece una cifra repasada en otra tinta, el tomo 23. Le sigue el folio 151 vuelto. Con esas dos cifras se puede buscar la inscripción, incluso sin conocer el número de la puerta.',
+    'La Casa de las Columnas en la que vivieron Bibiano y Faustina se levantaba todavía en 1929, diez años después de la fecha de este libro. El nombre de la calle es la primera pista para distinguir las dos casas. El asiento del tomo 23 podría decir cómo llegó esa casa a manos de su titular.',
+    'Unas páginas antes aparecen los apellidos de María Magdalena, la mujer del maestro. En la letra L hay un Pedro León Llarena junto a los Cascajos Bajos. Para dar con las dos tierras anotadas a su nombre, el escribiente remite al tomo 26, folios 150 y 157.',
+    'Al pasar la hoja, el nombre de Juan León Llarena ocupa media página. Debajo vienen dos hombres llamados José, uno tras otro. El primero es José León Martín. El segundo es José León Llarena. Para este último hay dos referencias, una en los Llanos y otra en la Playa.',
+    'La primera línea de la letra L abre otra pregunta. Jerónimo León y Llarena aparece junto a los Llanos Bajos, los Cascajos Bajos y La Playa. En 1934 la Gaceta inscribió a un Jerónimo León Llarena en la lista de exportadores de Las Palmas con el número 11.245. ¿Serían la misma persona? ¿Qué parentesco tendría con María Magdalena?',
+    'El índice está ordenado por apellidos. Para buscar padres, hijos o hermanos, interesa llegar a la inscripción a la que remite cada renglón. Si la finca llegó por herencia, en la historia de una casa o de un trozo de tierra podrían estar también los nombres de la generación anterior.'
+  ],'El año 1919 pertenece al índice. Las fechas de las adquisiciones y las filiaciones se buscan en los asientos. Los nombres se muestran como pistas para distinguirlos de los familiares ya identificados.');
+  const libroGuia=historiaDe('indice1919');
+  libroGuia.personas.push('bibiano','faustina');
+  const contribuyentes18=paginasDeActas('indice1919',[
+    [35560,210,'enero-ramos-1918','fechaLista18','ramos','San Nicolás · 20 de enero de 1918','La fecha de la reunión','Al pie del folio 204 comienza la sesión del 20 de enero de 1918. La relación continúa en la hoja siguiente.'],
+    [35560,211,'ramos-contribuyente-1918','ramosCuotas18','ramos','San Nicolás · 1918','Las tres cuotas de Francisco Ramos Díaz','En el número 3 de mayores contribuyentes se leen 2,17 de rústica, 11,14 de urbana y 63,13 de industrial. La suma, 76,44, coincide con la última columna.',porIdentificar]
+  ]);
+  const referenciaGuia='Registro de la Propiedad de Santa María de Guía · San Nicolás · Libro 30, caja 2 · 1919';
+  const foliosGuia=paginasDeActas('indice1919',[
+    [40045,2,'indice-san-nicolas-1919','libroGuia19','ramos magdalena','Guía y San Nicolás · 1919','El índice de personas de San Nicolás','La portada identifica la oficina, el Ayuntamiento y el año de este índice manuscrito.',{origen:referenciaGuia+' · imagen 2'}],
+    [40045,42,'casa-leon-castillo-1919','casaRegistro19','ramos','León y Castillo · letra R','Una casa en el número 3 de la letra R','La casa está en la calle León y Castillo. El tomo parece decir 23, con otra cifra debajo. El folio es el 151 vuelto.',{origen:referenciaGuia+' · imagen 42',pendiente:true}],
+    [40045,32,'pedro-indice-1919','cascajos19','pedroLL magdalena','Cascajos Bajos · letra L','La cuarta entrada de la letra L','Pedro León Llarena figura en el cuarto asiento, con dos referencias al tomo 26. Ninguna columna recoge su profesión.',{origen:referenciaGuia+' · imagen 32',pendiente:true}],
+    [40045,33,'dos-joses-1919','josesRegistro19','juan joseLL alcalde','Los Llanos y La Playa · letra L','Dos vecinos llamados José','Los números 6 y 7 distinguen a José León Martín y José León Llarena. Las referencias del segundo apuntan a los folios 195 y 200 del tomo 27.',{origen:referenciaGuia+' · imagen 33',pendiente:true}]
+  ]);
+  otroDetalle(foliosGuia.cascajos19,'jeronimo-indice-1919','En el primer asiento se lee Jerónimo León y Llarena. El escribiente cita el libro provisional 1 y los folios 20, 22 vuelto y 23.');
+  otroDetalle(foliosGuia.josesRegistro19,'juan-indice-1919','El titular del número 5 se llama Juan León Llarena. Hay varias referencias al tomo 27 antes de los dos asientos de José.');
+  documento('guiaIndice19','indice1919','ramos magdalena','registro','Archivo Histórico Provincial de Las Palmas','Dónde se guarda el libro de San Nicolás','Contaduría de Hipotecas y Registro de la Propiedad de Guía · inventario · pág. 7','El inventario sitúa el índice de 1919 en el libro 30, caja 2, signatura D/92.1.2.','https://www.gobiernodecanarias.org/cmsgob1/export/sites/cultura/archivo_historico_lp/.content/AHPLP_galerias/FONDOS_AHPLP_pdf/FE_PUBLICA/AHPLP_REGISTRALES/HIPOTECAS_GUIA_.pdf#page=7');
+  documento('exportadorJer34','indice1919','magdalena juan joseLL pedroLL','registro','Las Palmas · enero de 1934','Jerónimo León Llarena, número 11.245','Gaceta de Madrid · 9 de febrero de 1934 · pág. 1135','En la relación de exportadores de la segunda quincena de enero consta su nombre en Las Palmas. El asiento no dice qué productos exportaba ni identifica a sus parientes.','https://www.boe.es/gazeta/dias/1934/02/09/pdfs/GMD-1934-40.pdf#page=71');
+  for(const [ref,nom,ids,entera] of [['guiaIndice19','indice-1919-guia','ramos magdalena','indice-1919-guia-p7'],['exportadorJer34','jeronimo-1934','magdalena juan joseLL pedroLL','jeronimo-1934-gaceta']])
+    Object.assign(recorteDeArchivo(nom,ref,'indice1919',ids,archivo.fuentes[ref][2],ref==='exportadorJer34'),{completa:entera,formatoPagina:'jpg'});
+  enPortada(libroGuia,foliosGuia.casaRegistro19,'La casa de León y Castillo','Índice de 1919','Letra R · imagen 42');
+  recorteEnAlbum(foliosGuia.josesRegistro19,'indice1919','José León Martín y José León Llarena','Índice de 1919','Letra L · imagen 33');
+  libroGuia.fotos=[libroGuia.fotos[0],'indice-san-nicolas-1919',...libroGuia.fotos.slice(1)];
+  recorteEnAlbum(foliosGuia.libroGuia19,'indice1919','La cubierta del libro de San Nicolás','1919','Imagen 2');
+  libroGuia.juntoAlParrafo={2:'indice-san-nicolas-1919'};
+  libroGuia.piezas={1:['ramos-contribuyente-1918'],4:['pedro-indice-1919'],5:['juan-indice-1919','dos-joses-1919'],6:['jeronimo-indice-1919','jeronimo-1934'],7:['indice-1919-guia']};
+  libroGuia.acceso='casaRegistro19';
+  libroGuia.consulta={titulo:'Del índice a la inscripción',texto:'La referencia de partida es Guía, San Nicolás, tomo 23, folio 151 vuelto. Conviene verificar el número sobrescrito en el original. La inscripción podría distinguir al dueño de la casa de otros vecinos con el mismo nombre.',enlaces:[['casaRegistro19','Renglón de la casa y remisión al tomo'],['guiaIndice19','Inventario del fondo de Guía']]};
+  P.ramos.biografia+=' En el índice de 1919 del Registro de Guía hay una casa de la calle León y Castillo junto al nombre de Francisco Ramos Díaz. La inscripción completa permitiría identificar al titular.';
+  for(const id of ['antesRamos','firmaRamos','leonLlarena','casaColumnas'])vincularHistoria(id,['indice1919']);
+  vincularHistoria('indice1919',['antesRamos','firmaRamos','leonLlarena','casaColumnas']);
+  hito(1919,0,'La calle escrita en el registro','Francisco Ramos Díaz aparece junto a una casa en la calle León y Castillo en el índice de San Nicolás. Queda por identificar al titular con el maestro.','ramos','aldea','casaRegistro19','casa-leon-castillo-1919','Identificación pendiente');
+  Object.assign(archivo.hitos.at(-1),{historia:'indice1919',otras:['ramosCuotas18','guiaIndice19']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

@@ -309,6 +309,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(texto.includes('Estelita y Piedad'))destinos.set('Piedad','piedad');
     if(texto.includes('Alberto, Paco, Estelita y Piedad'))destinos.set('Paco','pacoH');
     if(texto.includes('hijos de Félix, el dueño'))destinos.set('Néstor León',null);
+    // El índice de propietarios no trae filiaciones. Los nombres se
+    // cotejan con las fichas del relato sin resolverlos automáticamente.
+    if(refs.includes('casaRegistro19')&&(!propia||texto.includes('índice de 1919')))
+      locales({'Francisco Ramos Díaz':null,'Juan León Llarena':null,'Pedro León Llarena':null,
+        'José León Martín':null,'José León Llarena':null,José:null});
     if(refs.includes('hijosGonzalez03')||refs.includes('nietosGonzalez')){
       locales({'Juan González Pérez':null,'Carmen Auyanet Padrón':null});
       if(texto.includes('Primero Pedro, después Lidia'))locales({Pedro:'pedrin',Dolores:'loli'});
