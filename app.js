@@ -1280,7 +1280,7 @@ function showMapYear() {
   $('#sheet').innerHTML=`<div class="yearhead"><div class="eyebrow">${y} · ${caption}</div>
    ${rutaInglesa()}
    ${atlasPoint?'<button class="inline" data-place="">Ver todos los lugares</button>':''}
-   <div class="tags">${(filtered.length?['1915','1920','1927','1928','1968','1971']:nearby).map(t=>`<button data-exact="${t}" aria-pressed="${+t===y}">${t}</button>`).join('')}</div>
+   <div class="tags">${(filtered.length?['1915','1920','1927','1928','1966','1968','1971']:nearby).map(t=>`<button data-exact="${t}" aria-pressed="${+t===y}">${t}</button>`).join('')}</div>
    ${filtered.length>1&&!atlasPoint?`<div class="tags">${[...pins.keys()].map(k=>`<button data-place="${k}">${places[k][0]}</button>`).join('')}</div>`:''}
    ${filtered.length&&!pins.size?'<p>Sin ubicación precisa para el mapa.</p>':''}</div>
    ${list.length?list.map(h=>eventDetail(h,false)).join(''):empty}`;

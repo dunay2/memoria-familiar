@@ -77,11 +77,11 @@ assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,107);
-assert.equal(a.hitos.length,192);
-assert.equal(Object.keys(a.fotos).length,274);
-assert.equal(Object.keys(a.fuentes).length,849);
-assert.equal(a.documentos.length,725);
-assert.equal(a.recortes.length,457);
+assert.equal(a.hitos.length,193);
+assert.equal(Object.keys(a.fotos).length,278);
+assert.equal(Object.keys(a.fuentes).length,856);
+assert.equal(a.documentos.length,732);
+assert.equal(a.recortes.length,460);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -405,7 +405,7 @@ assert.equal(textoRevisado(a.historias.find(h=>h.id==='hijosInspector'),5).find(
 for(const i of [4,5,6])assert.equal(textoRevisado(a.historias.find(h=>h.id==='dosRosarios'),i).length,0);
 assert.ok(a.familias.riosMartin.hijos.includes('aliciaRios'));
 assert.equal(g.nombre('lolaRios'),'Dolores Ríos Martín');
-for(const [ficha,fuente] of [['carmenRios','cheltenham68'],['lolaRios','gloucester71']]){
+for(const [ficha,fuente] of [['piede','cheltenham66'],['carmenRios','cheltenham68'],['lolaRios','gloucester71']]){
   assert.ok(a.personas[ficha].fuentes.includes(fuente));
   assert.ok(a.recortes.some(c=>c.ref===fuente&&c.historia==='pistasInglesas'&&c.pendiente));
   assert.ok(!g.relaciones(ficha).some(r=>r.tipo==='pareja'));
@@ -424,8 +424,13 @@ assert.ok(cincoSalidas.relacionados.includes('pistasInglesas'));
 for(const fuente of ['salidas68','vuelo68'])
   assert.ok(a.recortes.some(c=>c.ref===fuente&&c.historia===cincoSalidas.id&&c.completa&&c.foto));
 const ramaGlos=a.historias.find(h=>h.id==='pistasInglesas');
-assert.equal(ramaGlos.fotos[0],'gloucester-st-aldate-1962');
-for(const [ref,id,lugar,anio] of [['grsi68','carmenRios','cheltenham',1968],['grsi71','lolaRios','gloucester',1971]]){
+assert.equal(ramaGlos.fotos[0],'cheltenham-lansdown-1961');
+assert.deepEqual(Array.from(ramaGlos.tablaDeNombres.filas,f=>f[0]),['piede','carmenRios','lolaRios']);
+assert.ok(ramaGlos.fuentes.includes('piedadAlan19')&&ramaGlos.fuentes.includes('yernosJuan'));
+assert.ok(!textoRevisado(ramaGlos,8).some(m=>m.id==='piede'||m.id==='piedadM'));
+assert.ok(textoRevisado(ramaGlos,2).some(m=>m.id==='piede'));
+assert.equal(a.recortes.find(c=>c.ref==='grsi66').personas.join(','),'piede');
+for(const [ref,id,lugar,anio] of [['grsi66','piede','cheltenham',1966],['grsi68','carmenRios','cheltenham',1968],['grsi71','lolaRios','gloucester',1971]]){
   assert.equal(g.gruposMapa(anio).get(lugar).length,1);
   const h=g.gruposMapa(anio).get(lugar)[0];
   assert.ok(h.fuente===ref&&h.ids[0]===id&&g.identidadAbierta(h));
@@ -701,7 +706,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org','www.redalyc.org',
-      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com'].includes(new URL(p.url).hostname));
+      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));

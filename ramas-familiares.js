@@ -715,19 +715,23 @@
   }
   rosarios.consulta={titulo:'El nombre de Rosario en otra familia',texto:'En enero de 2002, La Provincia y Canarias 7 publicaron sendos avisos por Octavio Martín Santana. Entre sus cuatro tías nombran a Rosario Martín Sosa. Para saber si era también la tía de Juan Antonio hace falta identificar a los padres de Octavio y a los de Piedad.',enlaces:[['tiaRosarioEnero','La Provincia, 4 de enero'],['tiaRosarioEnero7','Canarias 7, 11 de enero']]};
 
-  relato('pistasInglesas','Dos pistas en Gloucestershire','Carmen y Lola · Inglaterra, 1968 y 1971','gloucester-st-aldate-1962 cheltenham-promenade-mayo-1977',
-    'carmenRios lolaRios juanRios piedadM hermanoE diego','ochoRios hermanasRios inglaterraRios esquelaJuan00 hijosInspector inspectorElDia oxford66 ieeCanarias',[
-    'En casa las llamaban Carmen y Lola. A Diego le suena que las dos hermanas de su padre se fueron a Inglaterra. En la esquela de su abuelo Juan Ríos Martín hay dos apellidos que permiten seguir esa pista al otro lado del mar. Son Hoyle y Clutterbuck.',
-    'Al buscar en el índice nacional inglés, los nombres de las novias se esconden entre iniciales. En el registro de Gloucestershire, el condado al que pertenecen las dos inscripciones, se pueden leer enteros. Al leerlos en voz alta vuelven a sonar los nombres de casa.',
-    'La primera inscripción está en el distrito de Cheltenham, entre enero y marzo de 1968. En el índice nacional se lee Maria D. C. Rios Martin. En la misma página, la 919 del tomo 7B, aparece Anthony R. Hoyle.',
-    'El índice del condado abre las iniciales. En el libro 4, asiento 13, figuran Anthony Richard Hoyle y Maria del Carmen Rios. Aquí falta Martin, el segundo apellido que sí recoge la entrada nacional.',
-    'Algo más de tres años después, entre abril y junio de 1971, el distrito de Gloucester City registró el matrimonio de Anthony G. Clutterbuck. El nombre de la novia se había reducido a Maria de los D. R. y en la columna del apellido quedó Martin.',
-    'En el registro del condado la búsqueda devuelve dos renglones. En el primero se lee Dolores Rios. En el segundo, Maria De Los Dolores Rios. Las dos veces el apellido es Martin y el marido es Anthony George Clutterbuck. Las dos veces se vuelve al mismo libro, el 27B, y al mismo asiento, el 47.',
-    'En la esquela de Las Palmas a los dos hombres los llaman Toni. Si las novias eran las hermanas de José, en los certificados ingleses habría que buscar a Juan Ríos Martín en la casilla del padre y la palabra teacher, maestro, en la del oficio.',
-    'En Cheltenham se leía el Gloucestershire Echo. En Gloucester salía el Citizen. Ambos se conservan en microfilme para los años de las inscripciones.'
-  ],'Los índices permiten localizar dos matrimonios. La identificación de las novias con Carmen y Lola es probable. Para confirmar la filiación faltan los certificados. El distrito es el de la inscripción y el trimestre corresponde al registro.');
+  relato('pistasInglesas','Tres pistas en Gloucestershire','Piede, Carmen y Lola · Inglaterra, 1966–1971','gloucester-st-aldate-1962 cheltenham-promenade-mayo-1977',
+    'piede carmenRios lolaRios juanRios piedadM hermanoE diego','ochoRios hermanasRios inglaterraRios esquelaJuan00 hijosInspector inspectorElDia oxford66 ieeCanarias piede2019',[
+    'Al hablar de sus tías Carmen y Lola, Diego recuerda que quizá se fueron a Inglaterra. En la esquela de su abuelo Juan Ríos Martín hay tres nombres seguidos que llevan al mismo condado inglés. Al seguir el primero aparece una tercera pista, la de su tía Piede.',
+    'Alan Jones, Toni Hoyle y Toni Clutterbuck. Así los nombra Canarias 7 el 3 de enero de 2001 entre los hijos políticos de Juan. En Gloucestershire, las tres historias caben en dos distritos entre 1966 y 1971.',
+    'En el índice de matrimonios de Inglaterra y Gales, buscar a Piedad por su nombre no daba resultado. Había que empezar por Alan. En la página 799 del volumen 7B, junto al apellido de la novia, Martin, la transcripción de FreeBMD dice Pifdad R. Una sola letra bastaba para perder la pista.',
+    'El índice del condado permite leer el nombre entero. En el libro 3, asiento 6, aparecen Alan Dalton Jones y Piedad Rios Martin. La inscripción corresponde a Cheltenham, entre enero y marzo de 1966. A la hermana de José que llevaba el nombre de su madre, en casa la llamaban Piede.',
+    'Dos años después, en el primer trimestre de 1968, vuelve a aparecer Cheltenham. En la página 919 del volumen 7B se lee Maria D. C. Rios Martin. En esa misma página está Anthony R. Hoyle.',
+    'En el libro 4 del condado, asiento 13, las iniciales se convierten en nombres. Allí figuran Anthony Richard Hoyle y Maria del Carmen Rios. En esta ocasión es el índice nacional el que aporta el segundo apellido, Martin.',
+    'El tercer matrimonio se inscribió en Gloucester City, entre abril y junio de 1971. El índice nacional recoge a Anthony G. Clutterbuck. En el nombre de la novia se lee Maria de los D. R. y en la columna del apellido, Martin.',
+    'El índice del condado devuelve dos renglones. En el primero se lee Dolores Rios. En el segundo, Maria De Los Dolores Rios. Los dos llevan el apellido Martin y el nombre de Anthony George Clutterbuck. Es un solo matrimonio. Las dos referencias llevan al libro 27B, asiento 47.',
+    'El 24 de enero de 2019, el nombre de Alan Dalton Jones vuelve a aparecer completo en Canarias 7. En esa misma página se lee Piedad Ríos Martín. El buscador de la hemeroteca mezcla dos esquelas contiguas justo donde aparece la palabra «viuda». Para saber a cuál pertenece hay que ver cómo se repartían las columnas en el periódico.',
+    'En la esquela de Las Palmas a los dos Anthony los llaman Toni. Si las tres novias eran las hermanas de José, los certificados ingleses podrían conservar una misma respuesta en la casilla del padre, Juan Ríos Martín, y en la del oficio, teacher, maestro.',
+    'Las dos ciudades de estos registros estaban unidas por el tren. El 14 de enero de 1961, Ben Brooksbank fotografió la locomotora 45260 entrando en Cheltenham Lansdown. Venía de Gloucester Eastgate en el servicio de las 13.44 y seguía hasta Birmingham. En cada ciudad se leía un diario distinto. De aquellos años se conservan en microfilme el Gloucestershire Echo de Cheltenham y el Citizen de Gloucester.'
+  ],'Los tres matrimonios están localizados. La identificación de las novias con Piede, Carmen y Lola es probable y queda por comprobar mediante la filiación. Los trimestres y distritos son los de inscripción.');
   const pistasGB=historiaDe('pistasInglesas');
   for(const [id,ref,archivoGB,fecha,titulo,edicion,info,url,contraste,vol] of [
+    ['piede','cheltenham66','cheltenham-matrimonio-1966','Cheltenham · enero a marzo de 1966','Una letra en el nombre de Piedad','FreeBMD · matrimonio · 1966 · primer trimestre · 7B, pág. 799','La transcripción de Stan dice Pifdad R. bajo Martin, con Jones en la columna del cónyuge. La entrada remite a la imagen 1966M1-M-0757, columna derecha, entre Phyllis y Queenie.','https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=234400940:5839&d=bmd_1798428945','paginaJones','https://www.freebmd.org.uk/cgi/search.pl?start=1966&end=1966&sq=1&eq=1&type=Marriages&vol=7B&pgno=799'],
     ['carmenRios','cheltenham68','cheltenham-matrimonio-1968','Cheltenham · enero a marzo de 1968','Los dos apellidos de la novia','FreeBMD · matrimonio · 1968 · primer trimestre · 7B, pág. 919','La transcripción de Poozan da los dos apellidos, Rios Martin, y el de su cónyuge, Hoyle. La C aparece abreviada.','https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=239042743:7339&d=bmd_1798428945','paginaHoyle','https://www.freebmd.org.uk/cgi/search.pl?start=1968&end=1968&sq=1&eq=1&type=Marriages&vol=7B&pgno=919'],
     ['lolaRios','gloucester71','gloucester-matrimonio-1971','Gloucester C. · abril a junio de 1971','La inicial que precede a Martin','FreeBMD · matrimonio · 1971 · segundo trimestre · 7b, pág. 1140','La transcripción de NickelBandit recoge Martin y el apellido Clutterbuck. La R del nombre de la novia no se desarrolla.','https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=246412562:5450&d=bmd_1798428945','paginaClutterbuck','https://www.freebmd.org.uk/cgi/search.pl?start=1971&end=1971&sq=2&eq=2&type=Marriages&vol=7b&pgno=1140']
   ]){
@@ -735,13 +739,29 @@
     const c=recorteDeArchivo(archivoGB,ref,'pistasInglesas',id,info,true);
     recorteEnAlbum(c,'pistasInglesas',titulo,fecha,'Ver la entrada en FreeBMD');
     archivo.fotos[archivoGB].licencia='FreeBMD · transcripción individual';
-    documento(contraste,'pistasInglesas',id,'registro',fecha,contraste==='paginaHoyle'?'Variantes de Rios Martin y la entrada de Anthony R. Hoyle':'Las entradas de Martin y de Anthony G. Clutterbuck',edicion,'La consulta lleva al formulario de FreeBMD con año, trimestre, tomo y página. El botón Find muestra los nombres inscritos en esa página.',vol);
+    documento(contraste,'pistasInglesas',id,'registro',fecha,contraste==='paginaJones'?'La página común a Martin y Alan D. Jones':contraste==='paginaHoyle'?'Variantes de Rios Martin y la entrada de Anthony R. Hoyle':'Las entradas de Martin y de Anthony G. Clutterbuck',edicion,'La consulta lleva al formulario de FreeBMD con año, trimestre, tomo y página. El botón Find muestra los nombres inscritos en esa página.',vol);
     P[id].enlaces=[[ref,'La pista de '+fecha],...(P[id].enlaces||[])];
     P[id].fuentes.push(...['esquelaJuan00','certificadoGRO'].filter(r=>!P[id].fuentes.includes(r)));
     ocho.fuentes.push(ref);
     indInglaterra.fuentes.push(ref);
     juan.fuentes.push(ref);
   }
+  documento('alan66','pistasInglesas','piede','registro','Cheltenham · primer trimestre de 1966',
+    'La entrada por el apellido del novio','FreeBMD · registro de matrimonios · 7B, pág. 799',
+    'Alan D. Jones figura con Martin como apellido de su cónyuge. Coinciden distrito, trimestre, volumen y página con la entrada de la novia.',
+    'https://www.freebmd.org.uk/cgi/information.pl?scan=1&r=234380489:2570&d=bmd_1798428945');
+  documento('yernosJuan','pistasInglesas','juanRios piede carmenRios lolaRios','registro','Las Palmas · 3 ene 2001',
+    'Los tres apellidos consecutivos en la esquela de Juan','Canarias 7 · 3 de enero de 2001 · pág. 75 · fragmento del índice de la ULL',
+    'El mismo aviso de la muerte de Juan recoge juntos a Alan Jones, Toni Hoyle y Toni Clutterbuck. El fragmento no empareja a cada uno con una hija.',
+    'https://veda.bbtk.ull.es/results.vm?o=&w=%22Alan+Jones%22+%22Toni+Hoyle%22&lang=es&view=general&f=');
+  const fragmentoYernos=recorteDeArchivo('ull-yernos-2001','yernosJuan','pistasInglesas','juanRios piede carmenRios lolaRios',archivo.fuentes.yernosJuan[2]);
+  recorteEnAlbum(fragmentoYernos,'pistasInglesas','Jones, Hoyle y Clutterbuck','3 de enero de 2001','Índice de prensa · pág. 75');
+  archivo.fotos['ull-yernos-2001'].licencia='Canarias 7 · Fragmento de búsqueda en la hemeroteca de la ULL';
+  documento('piedadAlan19','pistasInglesas','piede','registro','Las Palmas · 24 ene 2019',
+    'El nombre completo de Alan y el de Piedad en la misma página','Canarias 7 · 24 de enero de 2019 · pág. 57 · fragmento del índice de la ULL',
+    'La secuencia del texto mezcla dos avisos. Entre Piedad Ríos Martín y la mención de la viuda de Alan Dalton Jones se intercala otro nombre. Queda por ver la distribución de las columnas.',
+    'https://veda.bbtk.ull.es/results.vm?o=&w=%22Piedad+R%C3%ADos+Mart%C3%ADn%22+%22Alan+Dalton+Jones%22&lang=es&view=general&f=');
+  for(const h of [juan,ocho,indInglaterra])h.fuentes.push('yernosJuan','piedadAlan19','alan66');
   documento('certificadoGRO','pistasInglesas','juanRios','registro','Inglaterra y Gales · registro civil','Qué puede decir la partida sobre el padre de la novia','General Register Office · Guide to marriage certificates','La guía explica los cuatro trimestres de inscripción y los campos de los certificados históricos, entre ellos el nombre del padre y su profesión.','https://www.gov.uk/government/publications/family-tree-guide-to-marriage-certificates/guide-to-marriage-certificates');
   documento('bmdApellidos','pistasInglesas','carmenRios lolaRios','registro','Inglaterra y Gales · desde 1912','El apellido del cónyuge en los índices ingleses','FreeBMD · Finding the spouse','Desde 1912 el índice incorpora el apellido del cónyuge. La consulta recíproca ayuda a separar a las parejas que comparten página.','https://www.freebmd.org.uk/marriage-help.html');
   for(const id of ['ochoRios','juanRios','dosRosarios'])vincularHistoria(id,['pistasInglesas']);
@@ -833,10 +853,14 @@
     6:{'Rosario Martín Sosa':null,'José y Juan':null,'Octavio Martín Santana':null}
   };
   pistasGB.mencionesRevisadas={
-    0:{Carmen:'carmenRios',Lola:'lolaRios','Juan Ríos Martín':'juanRios'},
-    3:{'Maria del Carmen Rios':null},
-    5:{'Dolores Rios':null,'Maria De Los Dolores Rios':null},
-    6:{Toni:null,José:'hermanoE','Juan Ríos Martín':'juanRios'}
+    0:{Carmen:'carmenRios',Lola:'lolaRios',Piede:'piede','Juan Ríos Martín':'juanRios'},
+    1:{Toni:null,Juan:'juanRios'},
+    2:{Piedad:'piede'},
+    3:{'Piedad Rios Martin':null,José:'hermanoE',Piede:'piede'},
+    5:{'Maria del Carmen Rios':null},
+    7:{'Dolores Rios':null,'Maria De Los Dolores Rios':null},
+    8:{'Piedad Ríos Martín':null},
+    9:{Toni:null,José:'hermanoE','Juan Ríos Martín':'juanRios'}
   };
   historiaDe('abastosPaco').mencionesRevisadas={
     2:{'Pedro Sánchez Ojeda':null,'Juan León Martín':null},
@@ -871,7 +895,7 @@
   ordenarHitos();
   documento('churchGlos38','pistasInglesas','carmenRios lolaRios','registro','Gloucestershire · julio de 2026',
     'Hasta dónde llegan los libros parroquiales en línea','Gloucestershire Archives · Marriage indexes after 1837 · pág. 1',
-    'La colección digital de libros matrimoniales de la Iglesia de Inglaterra que conserva el condado llega hasta 1938. Las dos inscripciones que buscamos son posteriores.',
+    'La colección digital de libros matrimoniales de la Iglesia de Inglaterra que conserva el condado llega hasta 1938. Las tres inscripciones de Gloucestershire son posteriores.',
     'https://www.gloucestershire.gov.uk/media/elkllvby/gloucestershire-marriage-indexes-after-1837-updated-july-2026.pdf#page=1');
   documento('viajesUK60','pistasInglesas','carmenRios lolaRios','registro','Reino Unido · listas de pasajeros',
     'Los viajes que quedaron fuera de los registros','The National Archives · Passenger lists',
@@ -901,8 +925,20 @@
   for(const [id,fotoLocal] of [['carmenRios','cheltenham-promenade-mayo-1977'],['lolaRios','gloucester-st-aldate-1962']]){
     P[id].fotos=[fotoLocal,...P[id].fotos.filter(k=>k!==fotoLocal&&k!=='oxford-street-1966'),'oxford-street-1966'];
   }
-  pistasGB.juntoAlParrafo={2:'cheltenham-promenade-mayo-1977',4:'gloucester-docks-1973'};
+  documento('lansdown61','pistasInglesas','piede carmenRios lolaRios','foto','Cheltenham · 14 ene 1961',
+    'El tren de Gloucester en la estación de Cheltenham','Ben Brooksbank · Geograph Britain and Ireland · SO9322 · CC BY-SA 2.0',
+    'La locomotora 45260 entra en Cheltenham Lansdown. El tren de las 13.44 de Gloucester Eastgate seguía hacia Birmingham New Street. La fotografía es anterior a las tres inscripciones.',
+    'https://www.geograph.org.uk/photo/2723911');
+  imagenPublicada('cheltenham-lansdown-1961.jpg','lansdown61','Geograph · CC BY-SA 2.0','pistasInglesas',
+    'El tren de Gloucester entra en Cheltenham','14 de enero de 1961','Ben Brooksbank',archivo.fuentes.lansdown61[2]);
+  archivo.fotos['cheltenham-lansdown-1961'].licencia='CC BY-SA 2.0';
+  pistasGB.fotos.unshift('cheltenham-lansdown-1961');
+  for(const id of ['piede','carmenRios','lolaRios'])P[id].fotos.push('cheltenham-lansdown-1961');
+  pistasGB.juntoAlParrafo={4:'cheltenham-promenade-mayo-1977',6:'gloucester-docks-1973',10:'gloucester-st-aldate-1962'};
   const enlaceCondado=[
+    ['grsi66','cheltenham66','piede',1966,'cheltenham','grsi-piedad-1966-libro-3','3','6',
+      'Piedad Rios y Alan Dalton Jones en Cheltenham',
+      'El índice del condado coloca Piedad Rios en la columna de los nombres y Martin en la del apellido. La misma línea recoge a Alan Dalton Jones.'],
     ['grsi68','cheltenham68','carmenRios',1968,'cheltenham','grsi-cheltenham-1968-libro-4','4','13',
       'Maria del Carmen en el índice de Cheltenham',
       'Anthony Richard Hoyle y Maria del Carmen Rios. El índice local desarrolla los nombres de pila. El nacional añade Martin a los apellidos de la novia.'],
@@ -920,42 +956,48 @@
     archivo.fotos[fichero].licencia='Gloucestershire Registration Service · Extracto del índice de matrimonios';
     P[id].enlaces.unshift([ref,distrito+' · '+ficha]);
     for(const h of [juan,ocho,indInglaterra])h.fuentes.push(ref);
-    hito(anio,0,titulo,texto+' El punto del mapa señala el distrito de inscripción.',id,lugar,ref,anio===1968?'cheltenham-promenade-mayo-1977':'gloucester-st-aldate-1962','Identificación probable');
-    Object.assign(archivo.hitos.at(-1),{historia:'pistasInglesas',otras:[nacional,'esquelaJuan00',anio===1968?'distritoChelt':'distritoGlos',anio===1968?'cheltenhamMay77':'gloucester62']});
+    const cheltenham=lugar==='cheltenham';
+    const imagen=anio===1966?'cheltenham-lansdown-1961':cheltenham?'cheltenham-promenade-mayo-1977':'gloucester-st-aldate-1962';
+    hito(anio,0,titulo,texto+' El punto del mapa señala el distrito de inscripción.',id,lugar,ref,imagen,'Identificación probable');
+    Object.assign(archivo.hitos.at(-1),{historia:'pistasInglesas',otras:[nacional,'esquelaJuan00',cheltenham?'distritoChelt':'distritoGlos',archivo.fotos[imagen].ref,...(anio===1966?['alan66','piedadAlan19']:[])]});
   }
   ordenarHitos();
-  documento('usoGrsi','pistasInglesas','lolaRios carmenRios','registro','Gloucestershire · Registro civil',
+  documento('usoGrsi','pistasInglesas','lolaRios carmenRios piede','registro','Gloucestershire · Registro civil',
     'Cómo se formó el índice local','Gloucestershire Registration Service · Index of Gloucestershire BMD Registers',
     'Los voluntarios de la sociedad de historia familiar indizaron los libros del registro del condado. Los números de libro y asiento corresponden a ese archivo.',
     'https://ww3.gloucestershire.gov.uk/grsi/files/about%20the%20index.pdf');
-  pistasGB.acceso='grsi71';
-  pistasGB.piezas={2:['cheltenham-matrimonio-1968'],3:[enlaceCondado[0][5]],4:['gloucester-matrimonio-1971'],5:[enlaceCondado[1][5]]};
+  pistasGB.acceso='grsi66';
+  pistasGB.piezas={1:['ull-yernos-2001'],2:['cheltenham-matrimonio-1966'],3:[enlaceCondado[0][5]],4:['cheltenham-matrimonio-1968'],5:[enlaceCondado[1][5]],6:['gloucester-matrimonio-1971'],7:[enlaceCondado[2][5]]};
   pistasGB.tablaDeNombres={
-    posicion:6,titulo:'Los dos Toni de la esquela',columnaFicha:'Posible ficha',cabeceras:[['En Las Palmas · 2001','esquelaJuan00'],['En el condado · 1968 y 1971','grsi71']],
-    filas:[['carmenRios','Carmen','Toni Hoyle','Anthony Richard Hoyle'],['lolaRios','Lola','Toni Clutterbuck','Anthony George Clutterbuck']],
-    nota:'La esquela de Juan nombra a sus hijos políticos sin emparejarlos con sus hijas. Los certificados de las bodas podrían aclararlo.'
+    posicion:9,titulo:'Alan y los dos Toni de la esquela',columnaFicha:'Posible ficha',cabeceras:[['En Las Palmas · 2001','yernosJuan'],['En el condado · 1966–1971','grsi66']],
+    filas:[['piede','Piede','Alan Jones','Alan Dalton Jones'],['carmenRios','Carmen','Toni Hoyle','Anthony Richard Hoyle'],['lolaRios','Lola','Toni Clutterbuck','Anthony George Clutterbuck']],
+    nota:'Las tres formas de los nombres ingleses coinciden con la relación de hijos políticos de Juan. En la ficha de cada hermana se pueden abrir los registros que apuntan a ella.'
   };
-  pistasGB.consulta={titulo:'Cómo localizar las dos inscripciones',
-    texto:'En Marriage Search, escribe Hoyle y Anthony como primer contrayente y el año 1968. Para 1971 escribe Clutterbuck y Anthony, y Maria en el nombre del segundo contrayente. Pulsa Additional Entries para ver las dos formas del nombre de Dolores. En FreeBMD, pulsa Find para consultar la página del trimestre.',
-    enlaces:[['grsi68','Registro del condado · Marriage Search'],['paginaHoyle','Cheltenham · enero a marzo de 1968 · 7B, pág. 919'],['paginaClutterbuck','Gloucester City · abril a junio de 1971 · 7b, pág. 1140'],['partidaGlos','Padres y testigos en la partida'],['certificadoGRO','Cómo leer un certificado inglés']]};
-  ocho.consulta={titulo:'Dos pistas en Gloucestershire',
-    texto:'En el índice del condado se leen los nombres de Maria del Carmen Rios y de Maria De Los Dolores Rios Martin. Las parejas llevan los dos apellidos ingleses que recoge la esquela de Juan.',
-    enlaces:[['grsi68','El índice del condado'],['cheltenham68','Cheltenham · 1968'],['gloucester71','Gloucester City · 1971']]};
-  ocho.parrafos[2]='Cuando Diego piensa en Carmen y Lola, le viene a la memoria un viaje a Inglaterra. Dos apellidos de la esquela de su abuelo Juan, Hoyle y Clutterbuck, reaparecen en el oeste de Inglaterra junto a los nombres de dos novias. Una era Maria del Carmen y la otra, Maria De Los Dolores.';
-  ocho.mencionesRevisadas[2]={Carmen:'carmenRios',Lola:'lolaRios',Juan:'juanRios','Maria del Carmen':null,'Maria De Los Dolores':null};
+  pistasGB.consulta={titulo:'Cómo localizar las tres inscripciones',
+    texto:'En Marriage Search busca el apellido del primer contrayente, su nombre y el año. Para 1966 usa Jones, Alan y el apellido Martin de la novia. Para 1968, Hoyle y Anthony. Para 1971, Clutterbuck y Anthony, con Maria en el campo del nombre de la segunda persona. Pulsa Additional Entries para ver las dos formas del nombre de Dolores. En FreeBMD, pulsa Find para consultar la página del trimestre.',
+    enlaces:[['grsi66','Registro del condado · Marriage Search'],['paginaJones','Cheltenham · enero a marzo de 1966 · 7B, pág. 799'],['paginaHoyle','Cheltenham · enero a marzo de 1968 · 7B, pág. 919'],['paginaClutterbuck','Gloucester City · abril a junio de 1971 · 7b, pág. 1140'],['piedadAlan19','Piedad y Alan en el índice de Canarias 7'],['partidaGlos','Padres y testigos en la partida'],['certificadoGRO','Cómo leer un certificado inglés']]};
+  ocho.consulta={titulo:'Tres pistas en Gloucestershire',
+    texto:'Piedad, Maria del Carmen y Maria De Los Dolores. A los nombres de las novias se suman los tres apellidos ingleses que recoge la esquela de Juan.',
+    enlaces:[['grsi66','El índice del condado'],['cheltenham66','Cheltenham · 1966'],['cheltenham68','Cheltenham · 1968'],['gloucester71','Gloucester · 1971']]};
+  ocho.parrafos[2]='Cuando Diego piensa en Carmen y Lola, le viene a la memoria un viaje a Inglaterra. En la esquela de su abuelo Juan, al lado de los apellidos Hoyle y Clutterbuck, aparece Alan Jones. Aquel tercer nombre lleva a otra de las hermanas. En un libro de matrimonios de Cheltenham, junto a Alan Dalton Jones, se lee Piedad Rios Martin. Es el nombre de Piede.';
+  ocho.mencionesRevisadas[2]={Carmen:'carmenRios',Lola:'lolaRios',Juan:'juanRios','Piedad Rios Martin':null,Piede:'piede'};
+  P.piede.biografia+=' En el primer trimestre de 1966 se inscribió en Cheltenham un matrimonio de Piedad Rios Martin y Alan Dalton Jones. La esquela de su padre menciona a Alan Jones entre los hijos políticos. Queda por comprobar la filiación de la novia.';
+  P.piede.fuentes.push('distritoChelt','partidaGlos','echoGlos','cheltenhamMay77');
+  P.piede.fotos=['cheltenham-lansdown-1961','grsi-piedad-1966-libro-3','cheltenham-matrimonio-1966','cheltenham-promenade-mayo-1977',...P.piede.fotos.filter(k=>!['cheltenham-lansdown-1961','grsi-piedad-1966-libro-3','cheltenham-matrimonio-1966'].includes(k))];
   P.carmenRios.biografia+=' En el índice de Cheltenham de 1968, una novia llamada Maria del Carmen Rios aparece junto a Anthony Richard Hoyle. El índice nacional añade Martin. En la esquela de Juan Ríos Martín figura Toni Hoyle entre los hijos políticos.';
   P.lolaRios.biografia+=' En Gloucester hay una inscripción de 1971 con dos formas del nombre de la novia, Dolores Rios Martin y Maria De Los Dolores Rios Martin. En las dos aparece Anthony George Clutterbuck. Años más tarde, entre los hijos políticos de su padre, la esquela menciona a Toni Clutterbuck.';
-  indInglaterra.texto='El índice del condado desarrolla las iniciales de Carmen y Dolores. Hoyle y Clutterbuck son también los apellidos de dos hijos políticos de Juan. El dato que resolvería ambas identificaciones es la filiación de las novias.';
+  indInglaterra.titulo='Piede, Carmen y Lola en Gloucestershire';
+  indInglaterra.texto='En Cheltenham y Gloucester aparecen los nombres de tres novias junto a los apellidos Jones, Hoyle y Clutterbuck. La esquela de Juan reúne a los tres hijos políticos. Quedan por cotejar las filiaciones de las novias.';
 
   // Los transportes vienen del horario de 1968. No son trayectos personales.
   const rumbo='carmenRios lolaRios', ruta68='salidasInglaterra';
   relato(ruta68,'Cinco barcos para Inglaterra','Las Palmas · Invierno de 1968',
-    'pendennis-castle oxford-street-1966',rumbo,'inglaterraRios ieeCanarias oxford66 grsi68 grsi71',[
+    'pendennis-castle oxford-street-1966',rumbo,'inglaterraRios ieeCanarias oxford66 grsi66 grsi68 grsi71',[
       'Al hablar de sus tías Carmen y Lola, Diego recuerda Inglaterra. ¿Cómo se llegaba allí desde Las Palmas? En una página de la guía de noviembre de 1968 se podían elegir cinco salidas para tres puertos británicos.',
       'Para llegar a Southampton se podía escoger entre tres jueves seguidos. El 21 de noviembre se anunciaba el Edinburgh Castle. El 28 le tocaba al S. A. Vaal y el 5 de diciembre, al Pendennis Castle, el buque de la fotografía. Para Liverpool había una salida el miércoles 27 de noviembre en el Apapa.',
       'A quien fuera a Londres el 3 de diciembre le convenía mirar la letra pequeña. Junto al nombre del Himalaya aparecen un 1 y un 7 entre paréntesis. Al pie del cuadro, el 1 corresponde a Lisboa y el 7 a Rotterdam. Para llegar a Londres, el barco pasaba antes por Portugal y los Países Bajos.',
       'Unas páginas más atrás, la misma guía presentaba las novedades de Iberia para el invierno. Entre ellas estaba el vuelo directo de Tenerife a Londres. A finales de 1965 Iberia ya había puesto un DC-8 entre Gran Canaria y Londres. Con los aviones a reacción, el trayecto entre Londres y las islas se podía hacer de una vez en unas cuatro horas.',
-      'En la historia de Carmen y Lola, las dos pistas llevan al oeste de Inglaterra. Una está en un libro de matrimonios de Cheltenham y la otra en Gloucester. Una carta con fecha y matasellos podría decirnos cuándo llegaron las primeras noticias a casa.'
+      'Al seguir la pista de las hermanas aparecen dos inscripciones de matrimonio en Cheltenham y una en Gloucester, al oeste de Inglaterra. Una carta con fecha y matasellos podría decirnos cuándo llegaron las primeras noticias a casa.'
     ],'La guía anunciaba los servicios del 15 de noviembre al 15 de diciembre de 1968. Se desconoce el itinerario de las hermanas.');
   const rutas=historiaDe(ruta68);
   rutas.mencionesRevisadas={0:{Carmen:'carmenRios',Lola:'lolaRios'}};
@@ -983,7 +1025,7 @@
     'Los autores explican cómo los reactores acortaron el viaje desde Londres y datan a finales de 1965 la entrada del DC-8 de Iberia en la ruta de Gran Canaria.',
     'https://dialnet.unirioja.es/descarga/articulo/3838442.pdf#page=13');
   rutas.acceso='salidas68';
-  rutas.consulta={titulo:'Dos nombres en el oeste de Inglaterra',texto:'El índice de Cheltenham recoge el nombre de Maria del Carmen en 1968. El de Gloucester recoge dos formas del nombre de Dolores en un mismo asiento de 1971.',
+  rutas.consulta={titulo:'Tres nombres en el oeste de Inglaterra',texto:'En Cheltenham aparecen los nombres de Piedad en 1966 y Maria del Carmen en 1968. En Gloucester se leen dos formas del nombre de Dolores en un mismo asiento de 1971.',
     enlaces:[['grsi68','El índice de matrimonios del condado'],['canariasAire65','La aviación en Canarias en los años sesenta']]};
   vincularHistoria(ruta68,['pistasInglesas','ochoRios']);
   vincularHistoria('pistasInglesas',[ruta68]);
