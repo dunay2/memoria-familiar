@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,105);
+assert.equal(a.historias.length,106);
 assert.equal(a.hitos.length,191);
-assert.equal(Object.keys(a.fotos).length,267);
-assert.equal(Object.keys(a.fuentes).length,831);
-assert.equal(a.documentos.length,707);
-assert.equal(a.recortes.length,440);
+assert.equal(Object.keys(a.fotos).length,271);
+assert.equal(Object.keys(a.fuentes).length,839);
+assert.equal(a.documentos.length,715);
+assert.equal(a.recortes.length,451);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -399,6 +399,10 @@ for(const [ficha,fuente] of [['carmenRios','cheltenham68'],['lolaRios','gloucest
   assert.ok(!g.relaciones(ficha).some(r=>r.tipo==='pareja'));
   assert.ok(enlacesRelato('pistasInglesas').some(x=>x.id===ficha));
 }
+const notasTomate=a.historias.find(h=>h.id==='anunciosTomate');
+assert.ok(textoRevisado(notasTomate,5).some(m=>m.id==='juanLeonM'));
+for(const j of [1,2,3,4])assert.ok(!textoRevisado(notasTomate,j).some(m=>m.id==='juanLeonM'));
+assert.ok(a.recortes.some(c=>c.ref==='pedro38'&&c.completa==='pedro-exportador-1938-hoja'));
 const ramaGlos=a.historias.find(h=>h.id==='pistasInglesas');
 assert.equal(ramaGlos.fotos[0],'gloucester-st-aldate-1962');
 for(const [ref,id,lugar,anio] of [['grsi68','carmenRios','cheltenham',1968],['grsi71','lolaRios','gloucester',1971]]){

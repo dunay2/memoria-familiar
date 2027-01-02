@@ -3161,6 +3161,64 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   mesaCenso.piezas={1:[papeletas.presidirMesa11.fichero],7:[copiaPino.fichero,darPesame.fichero],8:[mesaExtra.pinoAbril21.fichero,mesaExtra.pinoInterino21.fichero,mesaExtra.pinoAviso21.fichero]};
   hito(1911,0,'La mesa electoral de San Nicolás','En la certificación de octubre el secretario del Juzgado Municipal firma como Francisco Ramos. Su nombre completo, Francisco Ramos Díaz, aparece al principio de la noticia. En la otra columna se lee también José León Llarena.','ramos joseLL','aldea','juzgadoOctubre11',papeletas.juzgadoOctubre11.fichero,'Identidad por cotejar');
   Object.assign(archivo.hitos.at(-1),{historia:'mesaCenso',otras:['presidirMesa11','mesaFebrero11']});
+
+  const escuelaCasa=historiaDe('planoBibiano');
+  const viviendaDocente=paginasDeActas('planoBibiano',[
+    [35535,376,'maestros-sesion-1946','sesionAlquiler46','bibiano','18 de agosto de 1946','Una sesión extraordinaria en agosto','La sesión que trató los dos alquileres se abre en el folio 370. El acta nombra al alcalde accidental Juan León Martín.'],
+    [35535,378,'casa-habitacion-1946','viviendaMaestros46','bibiano','18 de agosto de 1946','Cuarenta pesetas para vivienda','Folio 372. El Ayuntamiento acuerda elevar a cuarenta pesetas mensuales la asignación de casa habitación de los maestros nacionales e incluir el aumento en el siguiente presupuesto.']
+  ]);
+  escuelaCasa.parrafos[4]='El 18 de agosto de 1946, el secretario anotó dos cantidades en hojas consecutivas. Por el alquiler de la casa donde funcionaba la escuela de niños número 1, el Ayuntamiento pagaría cincuenta pesetas al mes. Al volver la hoja aparece otro gasto. A propuesta del alcalde, la ayuda para que los maestros se alojaran en el pueblo subiría a cuarenta pesetas mensuales en el presupuesto siguiente.';
+  escuelaCasa.piezas[4].push(viviendaDocente.viviendaMaestros46.fichero);
+  const recPedro38=archivo.recortes.find(c=>c.ref==='pedro38');
+  Object.assign(recPedro38,{completa:'pedro-exportador-1938-hoja',formatoPagina:'jpg'});
+  const recCab38=facsimil('registro-exportadores-1938','cabecera38','almacen','pedroO','La cabecera explica las cuatro partes de cada asiento, el nombre, la dirección, los productos y el número de registro.','registro-exportadores-1938-hoja');
+  recorteEnAlbum(recPedro38,'almacen','Pedro Sánchez Ojeda en el registro de exportadores','11 de septiembre de 1938','Anexo 2 · pág. 13');
+  historiaDe('almacen').piezas={1:[recPedro38.fichero],2:[recCab38.fichero]};
+  relato('anunciosTomate','Dos anuncios en tinta roja','La Aldea · 1938–1954',
+    'cuba-juan-leon-1949 epoca10','pedroO juanLeonM padreLeon nestor paco ramos bibiano','pedro38 cabecera38 pozos47 galasLeon bandaJunio48',[
+      'Un café de la carretera de Argual, una sastrería de Santa Cruz de La Palma y un hotel se anunciaban en la misma página del suplemento para 1949 de la revista Islas Canarias. En la columna izquierda, entre dos rayas rojas, a Francisco Ramos le bastaron tres líneas. Su nombre, su oficio de exportador de tomates y el nombre del pueblo, La Aldea.',
+      'Un poco más arriba, en la misma columna, se anunciaba otro vecino. Juan León Martín se presentaba como cosechero de tomates y como apoderado de la casa Hijos de Juan Rodríguez. El primero vendía al exterior. El segundo hacía constar que cultivaba y que podía actuar en nombre de una empresa.',
+      'Los dos apellidos de Juan permiten buscar el nombre en una lista anterior. En septiembre de 1938 el registro de exportadores situó en La Aldea de San Nicolás a un Juan León Martín. Le correspondía el número 509. Dos páginas antes, junto al 466, se lee Pedro Sánchez Ojeda, el nombre del hermano de Bibiano. Los dos renglones terminan con la misma palabra, tomates.',
+      'La revista ya había enviado a un periodista al valle en mayo de 1947. Entonces publicó una fotografía del alcalde, Juan León Martín. El periodista le preguntó qué necesitaba el pueblo. En la conversación salieron el agua de los pozos y la carretera.',
+      'Al llegar septiembre, tres días antes de la fiesta de San Nicolás, el Ayuntamiento dejó en manos del alcalde los preparativos de los festejos. En agosto de 1954 el nombre de Juan León Martín se lee de nuevo entre los cuatro hombres elegidos para organizar la fiesta.',
+      'En las galas del Charco, el nombre aparece en otra historia. Néstor hablaba de su tío Juan León Martín, el hermano de Miguelito, como el hombre que preparaba las coreografías de las galas del Charco. Su padre, Miguelito, dirigía la rondalla Alas del Nublo.',
+      '¿Era el tío de Néstor el mismo Juan que se anunciaba en tinta roja? Para responder habría que encontrar al cosechero en un documento que nombrase también a Miguelito. Con el anuncio de Francisco la dificultad empieza antes. En casa de Faustina se llamaban Francisco Ramos tanto su padre como su hermano Paco, y la revista omitió el segundo apellido.'
+    ],'El registro, el anuncio, la entrevista y el recuerdo de Néstor permiten distinguir cuatro menciones de Juan León Martín. Se conservan por separado hasta poder atribuirlas a la misma persona.');
+  const avisos49=historiaDe('anunciosTomate');
+  const avisosCuba=prensaAbierta('anunciosTomate',[
+    ['0004275534',1,'cuba-islas-1949','suplIslas49','juanLeonM paco','Gran Canaria · 1949','El suplemento para 1949','Islas Canarias · suplemento para 1949 · pág. 1','La cabecera del ejemplar lo identifica como suplemento para 1949. En la hoja siguiente se concentran los anuncios.'],
+    ['0004275534',2,'cuba-juan-leon-1949','cosechero49','juanLeonM','La Aldea · 1949','Juan León Martín, cosechero y apoderado','Islas Canarias · suplemento para 1949 · pág. 2','Segundo anuncio de la columna izquierda. La casa comercial a la que representa se llama Hijos de Juan Rodríguez.',true]
+  ]);
+  const exportaRamos49=otroRecorte(avisosCuba.cosechero49,'cuba-tomates-1949','En la misma columna, debajo de Silvestre Angulo, se anuncia Francisco Ramos, exportador de tomates en La Aldea. No se imprime su segundo apellido.');
+  exportaRamos49.personas=['paco','ramos'];
+  for(const id of exportaRamos49.personas){
+    archivo.personas[id].fuentes.push('cosechero49');
+    archivo.documentos.find(d=>d.ref==='cosechero49').personas.push(id);
+  }
+  recorteEnAlbum(avisosCuba.cosechero49,'anunciosTomate','Un cosechero en la primera columna','1949','Suplemento · pág. 2');
+  recorteEnAlbum(exportaRamos49,'anunciosTomate','Francisco Ramos, exportador de tomates','1949','Suplemento · pág. 2');
+  documento('juanExportador38','anunciosTomate','juanLeonM','registro','La Aldea · 11 sep 1938','El exportador número 509','BOE · núm. 73 · anexo 2 · pág. 15','Juan León Martín figura como exportador de tomates en La Aldea de San Nicolás. El registro no identifica a su familia.','https://www.boe.es/gazeta/dias/1938/09/11/pdfs/BOE-1938-73.pdf#page=27');
+  const recJuan38=Object.assign(recorteDeArchivo('juan-exportador-1938','juanExportador38','anunciosTomate','juanLeonM','En la primera columna, entre los asientos 508 y 510. El producto anotado es el tomate.',true),{completa:'juan-exportador-1938-hoja',formatoPagina:'jpg'});
+  recorteEnAlbum(recJuan38,'anunciosTomate','Juan León Martín en el registro de exportadores','11 de septiembre de 1938','Anexo 2 · pág. 15');
+  const fiestasJuan=paginasDeActas('anunciosTomate',[
+    [35535,424,'fiestas-alcalde-1947','fiestasSept47','juanLeonM','7 de septiembre de 1947','A tres días de la fiesta de San Nicolás','Folio 418. En el margen derecho figura el alcalde Juan León Martín. La comisión confía en él para organizar los festejos del día 10.',porIdentificar],
+    [35537,248,'ayuntamiento-agosto-1954','fechaFiestas54','juanLeonM','11 de agosto de 1954','La reunión del 11 de agosto','La fecha está en la primera hoja de la sesión ordinaria. La relación de los cuatro comisionados se encuentra dos imágenes más adelante.',porIdentificar],
+    [35537,250,'comision-fiestas-1954','comisionFiestas54','juanLeonM','11 de agosto de 1954','El cuarto nombre de la comisión de fiestas','Juan León Martín cierra la lista de cuatro vecinos para las fiestas de San Nicolás de Tolentino. La lectura no incluye parentescos.',porIdentificar]
+  ]);
+  const fiestasAcuerdo=otroDetalle(fiestasJuan.fiestasSept47,'fiestas-septiembre-1947','Los concejales recuerdan que el alcalde ya había organizado otros festejos del pueblo y se ofrecen a colaborar con él.');
+  avisos49.fotos.push('juan-alcalde-la-aldea-1947');
+  avisos49.acceso='cosechero49';
+  avisos49.piezas={1:[exportaRamos49.fichero],2:[recJuan38.fichero,recPedro38.fichero],4:[fiestasAcuerdo.fichero,fiestasJuan.comisionFiestas54.fichero]};
+  avisos49.juntoAlParrafo={3:'juan-alcalde-la-aldea-1947'};
+  avisos49.mencionesRevisadas={
+    0:{'Francisco Ramos':null},1:{'Juan León Martín':null,'Juan Rodríguez':null},
+    2:{Juan:null,'Juan León Martín':null,'Pedro Sánchez Ojeda':'pedroO',Bibiano:'bibiano'},
+    3:{'Juan León Martín':null},4:{'Juan León Martín':null},
+    5:{'Juan León Martín':'juanLeonM',Miguelito:'padreLeon'},
+    6:{Juan:null,Francisco:null,'Francisco Ramos':null,Paco:'paco',Faustina:'faustina',Miguelito:'padreLeon'}
+  };
+  vincularHistoria('anunciosTomate',['almacen','helados','plazaMusica','planoBibiano']);
+  for(const id of ['almacen','plazaMusica','planoBibiano','helados'])vincularHistoria(id,['anunciosTomate']);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
