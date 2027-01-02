@@ -1,6 +1,31 @@
 'use strict';
 // La familia sitúa a Javier y Ana María como primos sin precisar el grado.
 const nivelesIsa=[['joseLeonP','luisaSosa'],['javier','chari'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
+// Una rama puede abrir varias familias sin sustituir el gráfico de origen.
+const vistasFamilia={
+  sanchez:{base:'sanchez'}, abuelos:{base:'sanchez'},
+  familiaAna:{base:'sanchez',inicial:['rios','hijasDiego']},
+  familiaJose:{base:'riosMartin',inicial:['rios','estela','hijosEstelita']},
+  riosMartin:{base:'riosMartin'}, estela:{base:'estela',inicial:['hijosEstelita']},
+  navas:{origen:'marilola',inicial:['gustavo']}, juanRosadelia:{origen:'juanS'},
+  pedroMarina:{origen:'pedroS'}, gloriaPepe:{origen:'gloriaS'},
+  familiaTeresa:{origen:'teresaS',inicial:['yurena','desire']}
+};
+const rutaFicha=Object.fromEntries(Object.entries({
+  navas:['navas','franciscoNavas','gustavo','marisa','aliciaNavas','carlosNavas'],
+  juanRosadelia:['rosadelia','rosadeliaHija','ricardoJuan'], pedroMarina:['marinaPedro','olivia'],
+  gloriaPepe:['pepeLlinas','gloriaHija','pablo'],
+  familiaTeresa:['pepin','toni','yurena','desire','raquelGarcia','paula','victoria','ines'],
+  estela:['albertoEstelita','aliciaEstelita']
+}).flatMap(([rama,ids])=>ids.map(id=>[id,rama])));
+const despliegues={
+  marilola:{clave:'navas'}, juanS:{clave:'juanRosadelia'}, pedroS:{clave:'pedroMarina'},
+  anaMari:{clave:'rios'}, hermanoE:{clave:'rios',izquierda:true}, gloriaS:{clave:'gloriaPepe'},
+  teresaS:{clave:'familiaTeresa'}, gustavo:{clave:'gustavo',familia:'hijosGustavo',union:'matrimonioGustavo'},
+  diego:{clave:'hijasDiego',izquierda:true}, yurena:{clave:'yurena'}, desire:{clave:'desire'},
+  hector:{clave:'hector',hijos:['cronista','santiago']}, lorenza:{clave:'lorenza',hijos:['carlos']},
+  alberto:{clave:'estela'}, estela:{clave:'estela'}, estelita:{clave:'hijosEstelita'}
+};
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
 function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[]}) {
@@ -8,7 +33,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const ordenar = (a,b) => personas[a].generacion - personas[b].generacion ||
     personas[a].apellidos.localeCompare(personas[b].apellidos, 'es') ||
     personas[a].nombre.localeCompare(personas[b].nombre, 'es');
-  const miembros = rama => {
+  const miembros = (rama,abiertas) => {
+    if(vistasFamilia[rama])return dibujarFamilia(rama,familias,false,false,abiertas).nodos.map(n=>n.id);
     if (rama === 'general') return [...todas].sort(ordenar);
     if (rama === 'yarena') return nivelesIsa.flat();
     if (rama === 'ojeda')return [...familias.ojeda.padres,'antonioS',...familias.ojeda.hijos];
@@ -16,13 +42,9 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if (rama === 'musicosLeon') return ['faustina','padreLeon','juanLeonM','luciaLeon','nestor','carmenLeon','rayko','hermanaRayko'];
     if (rama === 'doble') return [...familias.leon.padres,'faustina',...familias.riosMartin.padres,'paco','anaMari','hermanoE','estela','alberto',...familias.rios.hijos,...familias.estela.hijos];
     if (rama === 'rios') return [...familias.sanchez.padres,...familias.riosMartin.padres,...familias.rios.padres,...familias.rios.hijos];
-    if (rama === 'familiaAna') return [...familias.sanchez.padres,...familias.sanchez.hijos,'hermanoE',...familias.hijasDiego.padres,'daniel',...familias.hijasDiego.hijos];
-    if (rama === 'familiaJose') return [...familias.riosMartin.padres,...familias.riosMartin.hijos,'anaMari','alberto',...familias.rios.hijos,...familias.estela.hijos];
-    if (rama === 'abuelos') return [...familias.ojeda.padres,...familias.leon.padres,...familias.sanchez.padres,...familias.sanchez.hijos];
     if (rama === 'carmela') return [...familias.ojeda.padres,'padreC','marcos','carmela',...familias.carmela.hijos];
     if (rama === 'vivos') return [...familias.carmela.padres,...familias.vivos.padres];
     if (rama === 'felix') return ['lali','felix',...familias.felix.padres,...familias.felix.hijos];
-    if (rama === 'navas') return [...familias.sanchez.padres,'anaMari','marilola','navas'];
     if (rama === 'ventura') return ['ramos','magdalena','faustina','marina','ventura'];
     if (rama === 'ojedaR') return ['ramos','magdalena','faustina','carmen','pepeO',...familias.ojedaR.hijos];
     if (rama === 'legado') return ['barrionuevoPadre','paco','ana','hector','lorenza','cronista','santiago','carlos'];
@@ -31,7 +53,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if (rama === 'llarena') return ['magdalena','juan','ramos',...familias.leon.hijos];
     return [...familias[rama].padres,...familias[rama].hijos];
   };
-  const ramaDe = id => miembros('musicosLeon').includes(id)&&id!=='faustina'?'musicosLeon':
+  const ramaDe = id => rutaFicha[id]?rutaFicha[id]:miembros('musicosLeon').includes(id)&&id!=='faustina'?'musicosLeon':
     miembros('yarena').includes(id)?'yarena':miembros('maestrosLeon').includes(id)?'maestrosLeon':
     id==='antonioS'?'ojeda':id==='felix'?'felix':id==='hermanoE'?'rios':id==='padreC'?'carmela':id==='alcalde'?'primos':id==='bibiano'?'sanchez':Object.keys(familias).find(r=>familias[r].hijos.includes(id))
     || (id==='juan' ? 'llarena' : Object.keys(familias).find(r=>familias[r].padres.includes(id))) || 'legado';
@@ -53,32 +75,38 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   const normalizar = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   const buscar = s => {
     const palabras=normalizar(s).split(/\s+/);
+    const consulta=normalizar(s);
+    const exacto=id=>[personas[id].nombre,nombre(id),personas[id].alias.split(' · ')[0]]
+      .some(n=>normalizar(n)===consulta||normalizar(n).startsWith(consulta+' '));
     return miembros('general').filter(id => {
       const texto=normalizar(nombreVisible(id)+' '+personas[id].alias);
       return palabras.every(p=>texto.includes(p));
-    });
+    }).sort((a,b)=>exacto(b)-exacto(a));
   };
   // Dos filiaciones documentadas permiten subir hasta los abuelos, sin
   // suponer que los hermanos comparten ambos progenitores.
-  const abuelos=filiaciones.flatMap(([abuelo,intermedio,fuente])=>
-    filiaciones.filter(([progenitor])=>progenitor===intermedio).map(([,nieto,origen])=>
+  const directas=[...new Map([...filiaciones,...Object.values(familias).flatMap(f=>
+    f.padres.flatMap(p=>f.hijos.map(h=>[p,h,f.porHijo?.[h]||f.fuente])))].map(r=>[r[0]+'/'+r[1],r])).values()];
+  const abuelos=directas.flatMap(([abuelo,intermedio,fuente])=>
+    directas.filter(([progenitor])=>progenitor===intermedio).map(([,nieto,origen])=>
       ({abuelo,nieto,paterno:personas[intermedio].genero==='m',fuente,origen})));
   function relaciones(id) {
     const out=new Map();
     function add(otro, masculino, femenino, fuente, tipo) {
-      if(otro!==id) out.set(otro,{id:otro,tipo,fuente,rol:personas[otro].genero==='m'?masculino:femenino});
+      if(otro!==id) out.set(otro,{id:otro,tipo,fuente,rol:personas[otro].genero==='x'?masculino+'/a':personas[otro].genero==='m'?masculino:femenino});
     }
-    for (const {padres,hijos,fuente,porHijo={}} of Object.values(familias)) {
+    for (const {padres,hijos,fuente,porHijo={},gemelas,union} of Object.values(familias)) {
       if(padres.includes(id)) {
-        padres.forEach(p=>add(p,['gonzalez','anaMari','juanRios'].includes(padres[0])?'Pareja':'Esposo',['gonzalez','anaMari','juanRios'].includes(padres[0])?'Pareja':'Esposa',fuente,'pareja'));
+        const pareja=union==='pareja'||['gonzalez','anaMari','juanRios'].includes(padres[0]);
+        padres.forEach(p=>add(p,pareja?'Pareja':'Esposo',pareja?'Pareja':'Esposa',fuente,'pareja'));
         hijos.forEach(p=>add(p,'Hijo','Hija',porHijo[p]||fuente,'hijo'));
       }
       if(hijos.includes(id)) {
         padres.forEach(p=>add(p,'Padre','Madre',porHijo[id]||fuente,'padre'));
-        hijos.forEach(p=>add(p,'Hermano','Hermana',porHijo[id]||porHijo[p]||fuente,'hermano'));
+        hijos.forEach(p=>add(p,'Hermano',gemelas?'Hermana gemela':'Hermana',porHijo[id]||porHijo[p]||fuente,'hermano'));
       }
     }
-    for(const [a,b,fuente] of hermandad) if([a,b].includes(id)) add(a===id?b:a,'Hermano','Hermana',fuente,'hermano');
+    for(const [a,b,fuente,lado] of hermandad) if([a,b].includes(id)) add(a===id?b:a,'Hermano',lado==='materna'?'Hermana por parte de madre':'Hermana',fuente,'hermano');
     for(const [a,b,fuente] of primos) if([a,b].includes(id)){
       const doble=fuente==='dobleRios';
       add(a===id?b:a,doble?'Primo hermano y segundo':'Primo',doble?'Prima hermana y segunda':'Prima',fuente,'primo');
@@ -198,6 +226,35 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(ids.includes('antonioS')||propia==='antonioS'||propia==='bibiano')destinos.set('Antonio Sánchez','antonioS');
     if(ids.includes('lidia')||propia==='lidia')destinos.set('Marcos Sánchez','marcos');
     if(ids.includes('padreLeon')&&ids.includes('juanLeonM'))destinos.set('Su hermano Juan','juanLeonM');
+    // Los nombres que se repiten se resuelven sólo en el contexto de la familia.
+    function locales(mapa){for(const [nombre,id] of Object.entries(mapa))destinos.set(nombre,id)}
+    if(refs.includes('tresHijasTeresa')||refs.includes('nietasTeresa')){
+      locales({Pepín:'pepin',Toni:'toni',Yurena:'yurena',Desire:'desire',Raquel:'raquelGarcia',
+        Paula:'paula',Victoria:'victoria',Inés:'ines',Teresa:'teresaS'});
+    }
+    if(refs.includes('casaGustavo')||refs.includes('mariNavas')){
+      locales({Gustavo:'gustavo',Marisa:'marisa',Alicia:'aliciaNavas',Carlos:'carlosNavas'});
+    }
+    if(refs.includes('oliviaCasa'))locales({Marina:'marinaPedro',Olivia:'olivia'});
+    if(refs.includes('rosadelias')){
+      locales({'Ricardo Juan':'ricardoJuan','dos Rosadelias':null,'Juan Sánchez Ramos':'juanS'});
+      destinos.set('Rosadelia',null);
+    }
+    if(refs.includes('gloriaPepe')){
+      locales({Pepe:'pepeLlinas',Pablo:'pablo'});
+      if(/(?:tuvieron a|hijos son|hermana es|Pablo y) Gloria/.test(texto))destinos.set('Gloria','gloriaHija');
+    }
+    if(refs.includes('ochoRios')){
+      locales({Piede:'piede',Carmen:'carmenRios',Estela:'estela',Saro:'saro',Manolo:'manoloRios',José:'hermanoE',
+        'tío Juan':'juanRioHijo','hermano Juan':'juanRioHijo','Juan, hermano mayor':'juanRioHijo',
+        'tía Piedad':'piede',Alicia:'aliciaRios'});
+      if(/Piedad, Carmen|Juan, José, Piedad/.test(texto)&&propia!=='piedadM')destinos.set('Piedad','piede');
+      if(['juanRios','piedadM','hermanoE','estela','saro','carmenRios','manoloRios'].includes(propia))destinos.set('Juan','juanRioHijo');
+    }
+    if(refs.includes('hijosEstelita')&&(!refs.includes('ochoRios')||texto.includes('Estelita'))){
+      locales({Alicia:'aliciaEstelita',Alberto:'albertoEstelita'});
+      if(propia==='estelita')locales({Estela:'estela',Paco:'pacoH',Piedad:'piedad'});
+    }
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){
       for(const forma of textosFuentes[ref]||[])documentos.set(forma,ref);
@@ -209,7 +266,20 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     const partes=[],vistos=new Set([propia]);
     let inicio=0;
     for(const {0:forma,index} of texto.matchAll(re)){
-      const id=destinos.get(forma),ref=documentos.get(forma);
+      let id=destinos.get(forma);
+      const ref=documentos.get(forma),antes=texto.slice(0,index),despues=texto.slice(index+forma.length);
+      // En un solo párrafo pueden aparecer dos personas con el mismo nombre.
+      if(forma==='Alberto'&&propia==='estela'&&despues.startsWith(', Paco'))id='albertoH';
+      if(forma==='Alberto'&&propia==='estelita'){
+        if(antes.endsWith('hermana de '))id='albertoH';
+        if(antes.endsWith('por parte de '))id='alberto';
+      }
+      if(forma==='Alicia'&&propia==='estela'&&antes.endsWith('Manolo y '))id='aliciaRios';
+      if(forma==='Alicia'&&propia==='aliciaRios'&&antes.endsWith('otra '))id='aliciaEstelita';
+      if(forma==='Rosadelia'){
+        if(antes.endsWith('Se casó con ')||antes.endsWith('Juan Sánchez Ramos y '))id='rosadelia';
+        if(/(?:dos hijos, |se llama )$/.test(antes))id='rosadeliaHija';
+      }
       if(id===null||vistos.has(id||ref))continue;
       if(inicio<index)partes.push({texto:texto.slice(inicio,index)});
       partes.push({texto:forma,id,ref});
@@ -281,7 +351,7 @@ function dibujarAncestros(raiz,g,compacto=false,mediano=false,limite=Infinity){
   return {...arbol,niveles,ancho:der-izq,alto:niveles*fila+h,x:-izq,y:niveles*fila+h/2};
 }
 
-function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Set()) {
+function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Set(vistasFamilia[rama]?.inicial)) {
   const nodos=[], lineas=[], uniones=[];
   const movil=compacto&&rama==='general';
   const w=compacto?112:mediano?151:212, h=movil?70:compacto?81:mediano?89:84;
@@ -306,7 +376,63 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     hijos(x,y,posiciones);
     for(const [id,cx] of posiciones)nodo(id,cx,y+fila);
   }
-  if(rama==='musicosLeon'){
+  // Cada subárbol reserva el ancho de sus hijos antes de colocar la pareja.
+  // El pivote siempre corresponde a la persona de la que parte la rama.
+  const anchura=lista=>lista.reduce((s,n)=>s+n.ancho,0);
+  const ramasDe=ids=>ids.map(id=>familia(id));
+  function familia(id,raiz=false){
+    const cfg=despliegues[id], clave=raiz?undefined:cfg?.clave;
+    if(!cfg||(!raiz&&!abiertas.has(clave)))return {id,clave,ancho:1,pivote:0,grupos:[]};
+    if(id==='teresaS'){
+      const izq=ramasDe(familias.teresaPepin.hijos), der=ramasDe(familias.teresaToni.hijos);
+      const corte=anchura(izq);
+      return {id,clave,ancho:corte+anchura(der),pivote:corte-1,grupos:[
+        {par:'pepin',lado:-1,inicio:0,ramas:izq},
+        {par:'toni',lado:1,inicio:corte,ramas:der}
+      ]};
+    }
+    const f=familias[cfg.familia||cfg.clave];
+    const par=(cfg.union?familias[cfg.union]:f)?.padres.find(p=>p!==id);
+    const ramas=ramasDe(cfg.hijos||f.hijos), lado=cfg.izquierda?-1:1;
+    const ancho=Math.max(par?2:1,anchura(ramas));
+    return {id,clave,ancho,pivote:(ancho-1-(par?lado:0))/2,
+      grupos:[{par,lado,inicio:(ancho-anchura(ramas))/2,ramas,solo:!!cfg.union}]};
+  }
+  function colocar(subarboles,x,y,origen,anterior){
+    const cruce=(y+anterior)/2;
+    trazo('hijo',[[origen,anterior],[origen,cruce]],subarboles.map(n=>n.id));
+    for(const {id,clave,ancho,pivote,grupos} of subarboles){
+      const px=x+pivote*paso;
+      nodo(id,px,y);
+      if(clave)nodos[nodos.length-1].despliega=clave;
+      trazo('hijo',[[origen,cruce],[px,cruce],[px,y]],[id]);
+      for(const {par,lado,inicio,ramas,solo} of grupos){
+        let salida=px;
+        if(par){
+          const otro=px+lado*paso, centro=(px+otro)/2;
+          nodo(par,otro,y);
+          trazo('pareja',[[px,y],[otro,y]],[id,par]);
+          uniones.push({x:centro,y});
+          if(!solo)salida=centro;
+        }
+        if(ramas.length)colocar(ramas,x+inicio*paso,y+fila,salida,y);
+      }
+      x+=ancho*paso;
+    }
+  }
+  if(vistasFamilia[rama]){
+    const {base,origen}=vistasFamilia[rama], f=familias[base||'sanchez'];
+    const lista=origen?[familia(origen,true)]:ramasDe(f.hijos);
+    const x=(anchura(lista)-1)*paso/2;
+    if(rama==='abuelos'){
+      pareja(...familias.ojeda.padres,x-paso,-fila);
+      pareja(...familias.leon.padres,x+paso,-fila);
+      hijos(x-paso,-fila,[['bibiano',x-paso/2]]);
+      hijos(x+paso,-fila,[['faustina',x+paso/2]]);
+    }
+    pareja(...f.padres,x,0);
+    colocar(lista,0,fila,x,0);
+  } else if(rama==='musicosLeon'){
     nodo('faustina',0,0);
     nodo('padreLeon',paso,0);
     nodo('juanLeonM',2*paso,0);
@@ -343,26 +469,6 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     pareja(...familias.hijasDiego.padres,-paso/2,fila);
     nodo('daniel',paso,fila);
     filaHijos(-paso/2,fila,familias.hijasDiego.hijos);
-  } else if(rama==='familiaAna'){
-    // Los hermanos conservan su orden. La pareja de Ana María ocupa
-    // el espacio entre ella y Gloria, sin mover a nadie de generación.
-    const x=3*paso;
-    pareja(...familias.sanchez.padres,x,0);
-    const posiciones=familias.sanchez.hijos.map((id,i)=>[id,(i<4?i:i+1)*paso]);
-    hijos(x,0,posiciones);
-    for(const [id,cx] of posiciones)if(id!=='anaMari')nodo(id,cx,fila);
-    pareja('anaMari','hermanoE',3.5*paso,fila);
-    hijos(3.5*paso,fila,[['diego',3*paso],['daniel',4*paso]]);
-    pareja(...familias.hijasDiego.padres,2.5*paso,2*fila);
-    nodo('daniel',4*paso,2*fila);
-    filaHijos(2.5*paso,2*fila,familias.hijasDiego.hijos);
-  } else if(rama==='familiaJose'){
-    pareja(...familias.riosMartin.padres,2*paso,0);
-    hijos(2*paso,0,[['hermanoE',paso],['estela',3*paso]]);
-    pareja('anaMari','hermanoE',paso/2,fila);
-    pareja('estela','alberto',3.5*paso,fila);
-    filaHijos(paso/2,fila,familias.rios.hijos);
-    filaHijos(3.5*paso,fila,familias.estela.hijos);
   } else if(rama==='doble'){
     // A la izquierda desciende la rama de Faustina. En el centro, los dos
     // hermanos Ríos. A la derecha, el hijo de Paco y los cuatro primos.
@@ -402,9 +508,9 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     hijos(1.5*paso,fila,[['robertoO',paso],['eugeniaO',paso*2]]);
     nodo('robertoO',paso,2*fila);
     nodo('eugeniaO',paso*2,2*fila);
-  } else if(['ojedaR','ventura','navas'].includes(rama)){
-    const [lateral,centro,parejaId]=rama==='navas'?['anaMari','marilola','navas']:rama==='ventura'?['faustina','marina','ventura']:['faustina','carmen','pepeO'];
-    pareja(...familias[rama==='navas'?'sanchez':'leon'].padres,paso/2,0);
+  } else if(['ojedaR','ventura'].includes(rama)){
+    const [lateral,centro,parejaId]=rama==='ventura'?['faustina','marina','ventura']:['faustina','carmen','pepeO'];
+    pareja(...familias['leon'].padres,paso/2,0);
     hijos(paso/2,0,[[lateral,0],[centro,paso]]);
     nodo(lateral,0,fila);
     pareja(centro,parejaId,1.5*paso,fila);
@@ -489,19 +595,13 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     trazo('hijo',[[(c+d)/2,2*fila],[(c+d)/2,3*fila-15]],['+barrionuevo']);
     grupo('+barrionuevo',(c+d)/2,3*fila-15,'12 hijos','Ramos Barrionuevo',w+36);
   } else {
-    const {padres,hijos:lista}=familias[rama==='llarena'?'leon':rama==='abuelos'?'sanchez':rama];
+    const {padres,hijos:lista}=familias[rama==='llarena'?'leon':rama];
     const x=(lista.length-1)*paso/2;
     if(rama==='rios'){
       pareja(...familias.sanchez.padres,x-paso,-fila);
       pareja(...familias.riosMartin.padres,x+paso,-fila);
       hijos(x-paso,-fila,[['anaMari',x-paso/2]]);
       hijos(x+paso,-fila,[['hermanoE',x+paso/2]]);
-    }
-    if(rama==='abuelos'){
-      pareja(...familias.ojeda.padres,x-paso,-fila);
-      pareja(...familias.leon.padres,x+paso,-fila);
-      hijos(x-paso,-fila,[['bibiano',x-paso/2]]);
-      hijos(x+paso,-fila,[['faustina',x+paso/2]]);
     }
     pareja(...padres,x,0);
     if(rama==='llarena'){
@@ -554,42 +654,12 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
         trazo('hijo',[[tronco,cruce],[x,cruce],[x,y]],[id,grupo.id]);
       }
     }
-    // Reservar hueco para la pareja y sus descendientes solo al abrirla.
-    const siguientes={
-      marilola:['navas','navas',[]],anaMari:['rios','hermanoE',familias.rios.hijos],
-      diego:['hijasDiego','raquel',familias.hijasDiego.hijos],
-      hector:['hector','',['cronista','santiago']],lorenza:['lorenza','',['carlos']],
-      alberto:['estela','estela',familias.estela.hijos]
-    };
-    function familia(id){
-      const datos=siguientes[id];
-      if(!datos||!abiertas.has(datos[0]))return {id,ancho:1};
-      const [,par,hijos]=datos, ramas=hijos.map(familia);
-      return {id,par,ramas,ancho:Math.max(par?2:1,ramas.reduce((s,n)=>s+n.ancho,0))};
-    }
-    function colocar(subarboles,inicio,y,origen,anterior){
-      let x=inicio;
-      const cruce=(y+anterior)/2;
-      trazo('hijo',[[origen,anterior],[origen,cruce]],subarboles.map(n=>n.id));
-      for(const {id,par,ramas,ancho} of subarboles){
-        const centro=x+(ancho-1)*paso/2;
-        const px=par?centro-paso/2:centro;
-        nodo(id,px,y);
-        trazo('hijo',[[origen,cruce],[px,cruce],[px,y]],[id]);
-        if(par)aporta(id,centro+paso/2,y,par);
-        if(ramas?.length)colocar(ramas,x,y+fila,centro,y);
-        x+=ancho*paso;
-      }
-    }
     for(const [clave,grupo] of [['sanchez',sant],['barrionuevo',barr]]){
       if(!abiertas.has(clave))continue;
-      const descendencia=familias[clave].hijos.map(familia);
+      const descendencia=ramasDe(familias[clave].hijos);
       const ancho=descendencia.reduce((s,n)=>s+n.ancho,0);
       const inicio=clave==='sanchez'?posicion-(ancho-1)*paso:posicion+paso;
       colocar(descendencia,inicio,grupo.y+fila-12,grupo.x,grupo.y);
-    }
-    for(const n of nodos){
-      if(siguientes[n.id])n.despliega=siguientes[n.id][0];
     }
   }
   if(['abuelos','rios','yarena'].includes(rama)){

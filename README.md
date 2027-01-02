@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 95 fichas, 72 relatos ilustrados, 116 acontecimientos, 164 imágenes y 398 referencias. En la sección de documentos se pueden consultar 294 piezas con enlaces al original. Los 62 recortes de boletines, prensa y libros tienen visor local y enlace a la fuente. Tres de ellos también aparecen entre las 164 imágenes de la fototeca.
+El archivo reúne 124 fichas, 75 relatos ilustrados, 116 acontecimientos, 164 imágenes y 408 referencias. En la sección de documentos se pueden consultar 294 piezas con enlaces al original. Los 62 recortes de boletines, prensa y libros tienen visor local y enlace a la fuente. Tres de ellos también aparecen entre las 164 imágenes de la fototeca.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -64,6 +64,14 @@ La historia de [Antonio en El Charco](https://dunay2.github.io/memoria-familiar/
 La historia de [la Casa de las Columnas](https://dunay2.github.io/memoria-familiar/#historias/casaColumnas) reúne el andamio de 1929, la fachada, el detalle de la última lámina, la prensa de bloques y el retrato de Simeón. Las fotos y los recortes aparecen en la lectura y en el archivo con su procedencia. La calle de [don Paco Ramos](https://dunay2.github.io/memoria-familiar/#historias/callePaco) se atribuye al alcalde por el testimonio de su nieto. Los [anuncios habaneros de 1919 y 1926](https://dunay2.github.io/memoria-familiar/#historias/reina) pueden verse juntos.
 
 Los recortes se pueden leer en la propia web, con un control de tamaño y acceso a la fuente completa. El itinerario de [las escuelas y la biblioteca de La Habana](https://dunay2.github.io/memoria-familiar/#historias/escuelasPaco) conserva las noticias de la Asociación Canaria y de la Sociedad Canarias. Las coincidencias de nombre encontradas en [las listas de Magisterio](https://dunay2.github.io/memoria-familiar/#historias/magisterioPaco) están identificadas como pendientes de cotejo.
+
+## Los hijos y los nietos
+
+[Los ocho hermanos Ríos](https://dunay2.github.io/memoria-familiar/#arbol/juanRios/familiaJose) · [Los primos Sánchez Ramos](https://dunay2.github.io/memoria-familiar/#historias/nombresPrimos) · [Dos generaciones de gemelas](https://dunay2.github.io/memoria-familiar/#arbol/teresaS/familiaTeresa)
+
+En las ramas Sánchez Ramos y Ríos Martín, cada signo **+** despliega una familia dentro del mismo árbol. El signo **−** contrae esa familia. El enlace de cada vista conserva los niveles desplegados. Los nombres con asterisco muestran una propuesta de apellidos que se explica en la ficha.
+
+En `ramas-familiares.js` se conservan los testimonios de Diego y se distinguen los matrimonios, las parejas y cada filiación. Por ejemplo, Gustavo está casado con Marisa y solo consta la paternidad de Gustavo para Alicia y Carlos. En la familia de Teresa se indican las dos parejas de gemelas y la hermandad por parte de madre. La posición de los hermanos Ríos no establece el orden de nacimiento. Consta que Juan es mayor que José.
 
 ## Método y publicación
 

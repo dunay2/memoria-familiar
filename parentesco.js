@@ -8,7 +8,7 @@ function crearParentesco(archivo,g) {
     id,new Map(g.relaciones(id).map(r=>[r.id,r]))
   ]));
   const relacion=(a,b)=>relaciones.get(a).get(b);
-  const genero=(id,m,f)=>personas[id].genero==='m'?m:f;
+  const genero=(id,m,f)=>personas[id].genero==='x'?m+'/a':personas[id].genero==='m'?m:f;
   const ultimo=ids=>ids[ids.length-1];
   const sinTramo=ids=>ids.slice(0,-1);
 
@@ -51,7 +51,7 @@ function crearParentesco(archivo,g) {
 
   function colateral(b,ida,vuelta) {
     const arriba=ida.length-1, abajo=vuelta.length-1;
-    if(!arriba&&!abajo)return genero(b,'Hermano','Hermana');
+    if(!arriba&&!abajo)return relacion(ultimo(ida),b)?.rol||genero(b,'Hermano','Hermana');
     if(!arriba) {
       const sobrino=genero(b,'Sobrino','Sobrina');
       return [null,sobrino,sobrino+genero(b,' nieto',' nieta'),sobrino+genero(b,' bisnieto',' bisnieta')][abajo]||'Parentesco indirecto';

@@ -429,3 +429,13 @@ body {
  .arbol .stage .legend{font-size:11px;gap:5px 9px}
  .arbol .stage .legend .line{width:17px}
 }
+
+/* Queda sitio para ver el parentesco en los nombres cortos. */
+.arbol .small .node.gemela small{display:block;font-size:13px;line-height:1.15;margin-top:3px}
+@media(max-width:899px){
+  .arbol .canvas-top:has(.branchmsg){flex-wrap:wrap}
+  .arbol .canvas-top .branchmsg:not(:empty){order:5;flex:0 0 100%;max-width:100%;text-align:center;line-height:1.35}
+  .arbol .canvas-top:has(#ficha-seleccionada) .control svg{display:none}
+  .arbol .canvas-top:has(#ficha-seleccionada) button{font-size:12px}
+  .arbol .canvas-top:has(#ficha-seleccionada) .control{padding-inline:6px}
+}

@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const scripts=['data','historias','cuaderno','aldea','sanchez','memorias','archivo-historico','modelo','parentesco'];
+const scripts=['data','historias','cuaderno','aldea','sanchez','memorias','archivo-historico','relatos','ramas-familiares','modelo','parentesco'];
 const codigo=scripts.map(nombre=>fs.readFileSync(path.join(__dirname,'..',nombre+'.js'),'utf8'));
 const {a,g,comparar}=vm.runInNewContext([...codigo,`
   const modelo=genealogia(archivo);
@@ -16,6 +16,28 @@ function comprobar(origen,destino,resumen,ids) {
   assert.equal(resultado.caminos.length,1);
   assert.equal(resultado.caminos[0].ids.join('/'),ids);
 }
+
+// Las tres Alicias y las dos generaciones de gemelas se comparan por sus
+// líneas familiares. El matrimonio de Gustavo no presupone maternidad.
+for(const fila of [
+  ['yurena','desire','Hermana gemela','yurena/desire'],
+  ['paula','victoria','Hermana gemela','paula/victoria'],
+  ['yurena','raquelGarcia','Hermana por parte de madre','yurena/raquelGarcia'],
+  ['raquelGarcia','desire','Hermana por parte de madre','raquelGarcia/desire'],
+  ['paula','ines','Prima hermana','paula/yurena/desire/ines'],
+  ['paula','teresaS','Abuela materna','paula/yurena/teresaS'],
+  ['paula','raquelGarcia','Tía','paula/yurena/raquelGarcia'],
+  ['aliciaNavas','marisa','Conexión por pareja','aliciaNavas/gustavo/marisa'],
+  ['aliciaEstelita','aliciaRios','Tía abuela','aliciaEstelita/estelita/estela/aliciaRios'],
+  ['diego','gustavo','Primo hermano','diego/anaMari/marilola/gustavo'],
+  ['diego','olivia','Prima hermana','diego/anaMari/pedroS/olivia'],
+  ['diego','aliciaRios','Tía','diego/hermanoE/aliciaRios'],
+  ['juanRioHijo','hermanoE','Hermano','juanRioHijo/hermanoE'],
+  ['gloriaHija','gloriaS','Madre','gloriaHija/gloriaS'],
+  ['rosadeliaHija','rosadelia','Madre','rosadeliaHija/rosadelia'],
+  ['gustavo','marisa','Esposa','gustavo/marisa'],
+  ['ricardoJuan','rosadeliaHija','Hermana','ricardoJuan/rosadeliaHija']
+])comprobar(...fila);
 
 for(const id of ['albertoH','pacoH','estelita','piedad']) {
   const resultado=comparar('diego',id);
