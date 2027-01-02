@@ -240,6 +240,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       if(!texto.includes('En el árbol,'))destinos.set('Francisco Ramos González',null);
     }
     if(refs.includes('gestores23') && refs.includes('teniente28'))destinos.set('Francisco Ramos León',null);
+    if(refs.includes('bibianoTenerife45')&&/alcalde|comisión|embalses/i.test(texto))
+      locales({'Juan León Martín':null,'Francisco Ramos León':null,'Manuel Suárez Rodríguez':null,'Fernando Delgado de León':null,'Sara Díaz':null});
     if(refs.includes('prensa15') && ids.includes('antonioR') && ids.includes('anaR'))
       destinos.set('María',null).set('Alfonso','alfonsoR').set('Antonio','antonioR').set('Ana','anaR');
     if(propia==='anaR')destinos.set('Antonio','antonioR').set('Ana María','anaMari');

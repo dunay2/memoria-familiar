@@ -1849,7 +1849,7 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   // Cada recorte del libro de actas conserva su localizador y una copia de la plana.
   const recursoCanario=(n,pg)=>'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/downResource?id=dV'+String(n).padStart(30,'0')+'#page='+pg;
   function piezaMunicipal(libro,pagina,nombre,ref,historia,ids,fecha,titulo,pie,opciones={}){
-    const volumen=({35551:4,35552:5,35564:7,35565:8,35533:26,35535:27,35538:29,35559:15,35560:16,35561:16})[libro];
+    const volumen=({35551:4,35552:5,35564:7,35565:8,35533:26,35535:27,35536:27,35537:28,35538:29,35559:15,35560:16,35561:16})[libro];
     const archivoLocal=opciones.origen||'Archivo Municipal de La Aldea de San Nicolás · Libro de actas '+volumen+' · imagen '+pagina;
     documento(ref,historia,ids,'registro',fecha,titulo,archivoLocal,pie,recursoCanario(libro,pagina));
     const rec=recorteDeArchivo(nombre,ref,historia,ids,pie,!!opciones.pendiente);
@@ -2158,6 +2158,89 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   hitoRoger.otras.push('cadenasRoger14','gripeRoger17','salidaRoger30','cableRoger20');
   const indiceVapor=archivo.historias.indexOf(vapor);
   archivo.historias.splice(1,0,archivo.historias.splice(indiceVapor,1)[0]);
+
+  relato('planoBibiano','El plano que guardaba el Ayuntamiento','San Nicolás · 1945–1952',
+    'magisterio-aldea','bibiano','expediente40 escuela43 escalafon54',[
+    'En diciembre de 1945 el Ayuntamiento de San Nicolás tenía un plano y le faltaba el dinero. El día 30 eligió a tres hombres para llevarlo a Tenerife. Uno era el maestro Bibiano Sánchez Ojeda, a quien sus nietos llamaban Papá Juan.',
+    'Tres meses antes, el alcalde había descrito el edificio que quería para el pueblo. Habría cuatro aulas para las niñas, otras cuatro para los niños y viviendas para los maestros. Los herederos de una finca de Cabo Verde estaban dispuestos a vender. Un ingeniero del Cabildo tomó las medidas del terreno.',
+    'Con aquellas medidas, Fernando Delgado de León, arquitecto del Ayuntamiento de Las Palmas, dibujó el proyecto. El plano ya estaba en la secretaría de San Nicolás el 30 de septiembre. Aún faltaba saber cuánto iba a cobrar el arquitecto por su trabajo.',
+    'El regreso del capitán general de Canarias a Tenerife le dio una idea al alcalde. Una comisión se entrevistaría con él para pedir dinero con el que comprar el solar y construir la escuela. En el acta de diciembre, junto a Bibiano, se leen los nombres del alcalde Juan León Martín y de Manuel Suárez Rodríguez. El municipio pagaría los gastos del viaje.',
+    'En agosto de 1946, mientras tanto, hubo que subir el alquiler de la casa que servía de escuela de niños número 1. La nueva renta era de cincuenta pesetas al mes.',
+    'Un periodista que pasó por La Aldea en mayo de 1947 le preguntó a Juan León Martín qué necesitaba el pueblo. El alcalde habló de embalses y de una carretera que llegara a Mogán por Tasarte y Tasartico. Contó que en el valle había 368 pozos y que ni aun así bastaba el agua para regar.',
+    'En septiembre de 1948 los maestros tenían otro problema de espacio. Los niños no cabían todos a la vez. Con el acuerdo de la Inspección, unos asistían por la mañana y otros por la tarde. Desde mayo el Ayuntamiento tramitaba la creación de otras cinco escuelas.',
+    'En febrero de 1949 el alcalde Francisco Ramos León y el secretario fueron a Las Palmas a ver al ingeniero del Instituto Nacional de Colonización. En junio, al volver a contar las aulas, el Ayuntamiento hablaba de más de 750 escolares y solo nueve escuelas. Tres eran de niños, tres de niñas y tres mixtas. El municipio seguía sin edificio escolar propio.',
+    'Un decreto ofrecía 40.000 pesetas por cada aula y 20.000 por cada vivienda de maestro. El Ayuntamiento acordó pedir ayuda para dieciocho de cada. La subvención dependía de que el Ministerio aprobara antes los proyectos.',
+    '¿Cómo conseguir dieciocho proyectos? En octubre de 1949 el plano de Fernando Delgado volvió a aparecer en las actas. Con unos retoques, servía para ocho de las aulas. Para las otras diez, los concejales pedirían modelos gratuitos al Ministerio. En cuanto al solar de las ocho, ahora pensaban en un terreno de la parroquia.'
+  ],'El acuerdo del 30 de diciembre de 1945 documenta el encargo a Bibiano. Los papeles de 1949 permiten seguir la historia del plano. Quedan por localizar el justificante del viaje a Tenerife, el dibujo original y el expediente de las obras.');
+  const planoBibiano=historiaDe('planoBibiano');
+  const encargo=paginasDeActas('planoBibiano',[
+    [35535,351,'cabo-verde-1945','caboVerde45','bibiano','30 de septiembre de 1945','Cuatro aulas para niñas y cuatro para niños','Folio 345. El alcalde describe un grupo escolar con vivienda para los maestros y la posibilidad de comprar una finca en Cabo Verde.'],
+    [35535,352,'arquitecto-1945','arquitecto45','bibiano','30 de septiembre de 1945','El plano de Fernando Delgado de León','Folio 346. Un ingeniero del Cabildo mide el terreno. El plano del arquitecto municipal de Las Palmas queda en la secretaría del Ayuntamiento.'],
+    [35535,359,'comision-escuela-1945','comisionTenerife45','bibiano','30 de diciembre de 1945','Una audiencia en Tenerife','Folio 353. Se propone enviar una comisión con el plano para entrevistarse con el capitán general. El alcalde remite al acuerdo de septiembre.'],
+    [35535,360,'bibiano-escuela-1945','bibianoTenerife45','bibiano','30 de diciembre de 1945','Bibiano en la comisión del grupo escolar','Folio 354. La Gestora nombra a Juan León Martín, Bibiano Sánchez Ojeda y Manuel Suárez Rodríguez y acuerda que el Ayuntamiento pague los gastos.'],
+    [35535,377,'alquiler-escuela-1946','alquilerAula46','bibiano','18 de agosto de 1946','Una casa alquilada para la escuela','Folio 371. Se acuerda elevar la renta de la Casa Escuela de Niños número 1 a cincuenta pesetas mensuales.'],
+    [35536,3,'cinco-escuelas-1948','cincoEscuelas48','bibiano','30 de mayo de 1948','La petición de otras cinco escuelas','Folio 438. La Junta Municipal de Primera Enseñanza pidió un expediente para crear cinco escuelas más.'],
+    [35536,13,'turnos-1948','turnos48','bibiano','26 de septiembre de 1948','Una mitad por la mañana, otra por la tarde','Folio 448. Los maestros repartían la matrícula en dos turnos por falta de espacio.'],
+    [35536,39,'ingeniero-1949','ingeniero49','bibiano','13 de febrero de 1949','El alcalde y el secretario en Las Palmas','Folio 474. Gestiones de la Alcaldía ante el Instituto Nacional de Colonización para construir escuelas y un matadero.'],
+    [35536,64,'escolares-1949','escolares49','bibiano','12 de junio de 1949','Más de 750 escolares y nueve escuelas','Folio 499. La corporación detalla cuántas escuelas funcionaban con locales alquilados y los obstáculos para las cinco nuevas.'],
+    [35536,65,'subvenciones-1949','subvencion49','bibiano','12 de junio de 1949','Dieciocho escuelas y dieciocho viviendas','Folio 500. El Ayuntamiento acuerda solicitar la subvención prevista en el decreto del 29 de abril.'],
+    [35536,107,'sesion-octubre-1949','sesionPlanos49','bibiano','30 de octubre de 1949','El comienzo del pleno de octubre','Folio 542. La sesión extraordinaria se celebró el 30 de octubre de 1949.'],
+    [35536,111,'plano-conservado-1949','planoAntiguo49','bibiano','30 de octubre de 1949','El Ayuntamiento conserva el proyecto','Folio 546. El grupo de ocho aulas del arquitecto Fernando Delgado podía aprovecharse con ligeras modificaciones. Faltaban los proyectos de las diez restantes.']
+  ]);
+  otroDetalle(encargo.comisionTenerife45,'sesion-escuela-1945','En el encabezamiento se lee la fecha de la sesión, el 30 de diciembre de 1945.');
+  otroDetalle(encargo.bibianoTenerife45,'proposito-solar-1945','La solicitud abarcaba tanto el precio del solar como la construcción del edificio.');
+  otroDetalle(encargo.planoAntiguo49,'solar-curato-1949','En octubre de 1949 se contemplaba un solar del curato en la calle entonces llamada General Franco.');
+  documento('decretoEscuelas49','planoBibiano','bibiano','registro','12 de mayo de 1949','Cuánto se podía solicitar por una escuela y por una vivienda','BOE · Decreto de 29 de abril de 1949 · pág. 2167','Los artículos primero y tercero fijan la cuantía por escuela unitaria o sección de graduada y por vivienda. El cuarto exige la aprobación previa del proyecto.','https://www.boe.es/gazeta/dias/1949/05/12/pdfs/BOE-1949-132.pdf#page=3');
+  recorteDeArchivo('escuelas-decreto-1949','decretoEscuelas49','planoBibiano','bibiano','Las cantidades y las condiciones de la ayuda, publicadas en el BOE del 12 de mayo de 1949.');
+
+  const revistaAlcalde=prensaAbierta('planoBibiano',[
+    ['0004275521',4,'juan-alcalde-la-aldea-1947','pozos47','bibiano','La Aldea · mayo de 1947','El alcalde que integraba la comisión','Islas Canarias · Problemas de urgencia en Gran Canaria · pág. 4','La revista identifica al alcalde como Juan León Martín. El periodista sitúa su visita los días 14 y 15 de mayo de 1947.']
+  ]);
+  otroRecorte(revistaAlcalde.pozos47,'alcalde-368-pozos','La conversación con el alcalde. Habla de embalses, de la carretera y de la falta de agua a pesar de los 368 pozos.');
+  otroRecorte(revistaAlcalde.pozos47,'alcalde-1947-fecha','El cronista sitúa su llegada a La Aldea el 14 de mayo de 1947. En el catálogo la fecha del ejemplar es aproximada.');
+  const curso52=paginasDeActas('planoBibiano',[
+    [35537,108,'grupo-abril-1952','sexto52','bibiano','27 de abril de 1952','El sexto lugar en la lista de obras','En las gestiones previstas ante el gobernador, el grupo escolar figura en sexto lugar. El municipio menciona también seis escuelas unitarias.'],
+    [35537,123,'bibiano-sesion-julio-1952','sesionBibiano52','bibiano','19 de julio de 1952','La sesión del 19 de julio','Folio 59. El acuerdo sobre las reformas de las escuelas se encuentra al dorso de la hoja.'],
+    [35537,124,'aseo-bibiano-1952','escuelaBibiano52','bibiano','19 de julio de 1952','La escuela de don Bibiano','En las reformas previstas para el curso se lee «Escuela de D. Bibiano Sánchez Ojeda, un W.C.». No figura aquí el nombre del barrio.']
+  ]);
+  planoBibiano.parrafos.push('En abril de 1952 el grupo escolar seguía en la lista de obras que el Ayuntamiento quería presentar al gobernador. En julio, en cambio, los concejales hicieron una lista de lo que no podía esperar al comienzo del curso. Para la escuela de Sara Díaz, limpieza de bancos y material para las clases. En el renglón siguiente se lee «Escuela de D. Bibiano Sánchez Ojeda, un W.C.».');
+  enPortada(planoBibiano,encargo.bibianoTenerife45,'El encargo a Papá Juan','30 de diciembre de 1945','Folio 354');
+  recorteEnAlbum(encargo.planoAntiguo49,'planoBibiano','Ocho aulas en un proyecto anterior','30 de octubre de 1949','Folio 546');
+  recorteEnAlbum(curso52.escuelaBibiano52,'planoBibiano','Antes de que empezara el curso','19 de julio de 1952','Folio 59 vuelto');
+  recorteEnAlbum(revistaAlcalde.pozos47,'planoBibiano','El alcalde Juan León Martín, compañero de comisión de Bibiano','Crónica de mayo de 1947','Pág. 4');
+  // El alcalde aparece como contexto. La misma combinación de nombre y apellidos
+  // en la rama de Miguelito no basta para atribuir al tío de Néstor el retrato.
+  archivo.fotos['juan-alcalde-la-aldea-1947'].tipo='De época';
+  planoBibiano.acceso='bibianoTenerife45';
+  planoBibiano.juntoAlParrafo={3:'magisterio-aldea',5:'juan-alcalde-la-aldea-1947'};
+  planoBibiano.piezas={1:['cabo-verde-1945'],2:['arquitecto-1945'],3:['sesion-escuela-1945','comision-escuela-1945','proposito-solar-1945'],4:['alquiler-escuela-1946'],5:['alcalde-368-pozos'],6:['cinco-escuelas-1948','turnos-1948'],7:['ingeniero-1949','escolares-1949'],8:['escuelas-decreto-1949','subvenciones-1949'],9:['plano-conservado-1949','solar-curato-1949'],10:['grupo-abril-1952','aseo-bibiano-1952']};
+  P.bibiano.biografia=P.bibiano.biografia.replace('En 1954 ascendió','En diciembre de 1945 el Ayuntamiento lo eligió para una comisión que debía llevar a Tenerife el plano de una escuela de ocho aulas. En julio de 1952, al preparar las aulas para el curso, los concejales anotaron que en la suya hacía falta un aseo. En 1954 ascendió');
+  hito(1945,0,'Bibiano y el plano de ocho aulas','El 30 de diciembre el Ayuntamiento de San Nicolás eligió a Bibiano, al alcalde y a Manuel Suárez Rodríguez para solicitar en Tenerife fondos para el solar y la obra.','bibiano','aldea','bibianoTenerife45','bibiano-escuela-1945','Acuerdo municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:'planoBibiano',otras:['caboVerde45','arquitecto45','comisionTenerife45']});
+  hito(1949,0,'Un plano de cuatro años atrás','Para ocho de las dieciocho aulas que se querían construir, los concejales pensaban reutilizar el proyecto de Fernando Delgado.','bibiano','aldea','planoAntiguo49','plano-conservado-1949','Contexto escolar');
+  Object.assign(archivo.hitos.at(-1),{historia:'planoBibiano',otras:['escolares49','decretoEscuelas49','subvencion49']});
+  hito(1952,0,'El aula de don Bibiano','El 19 de julio el Ayuntamiento acordó instalar un aseo en la escuela que identificó por el nombre del maestro, Bibiano Sánchez Ojeda.','bibiano','aldea','escuelaBibiano52','aseo-bibiano-1952','Acuerdo municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:'planoBibiano',otras:['sesionBibiano52']});
+  const aulas50=paginasDeActas('aulaTasarte',[
+    [35536,141,'tasartico-sesion-1950','sesionTasartico50','juanRios','14 de mayo de 1950','La reunión de San Nicolás','Folio 576. En el encabezado consta el 14 de mayo de 1950.'],
+    [35536,142,'tasartico-reclamacion-1950','defensaTasartico50','juanRios','14 de mayo de 1950','El Ayuntamiento reclama por Tasartico','Folio 577. El pleno ratifica la reclamación que el alcalde presentó el 4 de mayo contra la supresión de la escuela mixta.'],
+    [35537,118,'tasarte-curso-1952','dosAulas52','juanRios','3 de julio de 1952','Dos escuelas en Tasarte','La Alcaldía anuncia una nueva escuela. En el barrio habría una de niños y otra de niñas con casa para los maestros.'],
+    [35537,157,'tasarte-muebles-1953','muebles53','juanRios','31 de enero de 1953','Los muebles de las escuelas de Tasarte','El acuerdo indica que se dé aviso al inspector una vez instalados los muebles.']
+  ]);
+  const aulasSur=historiaDe('aulaTasarte');
+  aulasSur.parrafos.splice(8,0,'El 9 de abril de 1950 el BOE publicó en una misma hoja dos propuestas distintas. En Tasarte habría una escuela de niños y otra de niñas. En Tasartico se suprimiría la mixta. El alcalde reclamó por escrito el 4 de mayo. Si se quedaban sin aquella escuela, los niños del barrio no podrían recibir enseñanza primaria. Diez días después los concejales respaldaron la reclamación por unanimidad.',
+    'En julio de 1952 la Alcaldía anunció la segunda escuela de Tasarte, con vivienda para los maestros. En enero de 1953 faltaba colocar los muebles. En cuanto estuvieran instalados había que avisar al inspector.');
+  aulasSur.piezas[10]=aulasSur.piezas[8];
+  aulasSur.piezas[8]=['tasartico-1950','tasartico-reclamacion-1950'];
+  aulasSur.piezas[9]=['tasarte-curso-1952','tasarte-muebles-1953'];
+  if(!aulasSur.fuentes.includes('tasarte50'))aulasSur.fuentes.push('tasarte50');
+  historiaDe('juanRios').fuentes.push(...Object.keys(aulas50));
+  recorteEnAlbum(aulas50.defensaTasartico50,'aulaTasarte','Una escuela para todo el barrio','14 de mayo de 1950','Folio 577');
+  hito(1950,0,'Tasartico defiende su escuela','El 14 de mayo el Ayuntamiento respaldó la reclamación contra la supresión de la escuela mixta.','juanRios','aldea','defensaTasartico50','tasartico-reclamacion-1950','Contexto escolar');
+  Object.assign(archivo.hitos.at(-1),{historia:'aulaTasarte',otras:['tasarte50','sesionTasartico50']});
+  vincularHistoria('planoBibiano',['sancion','gestora36','aulaTasarte','septiembre36']);
+  for(const id of ['sancion','gestora36','aulaTasarte','septiembre36','padresBibiano'])vincularHistoria(id,['planoBibiano']);
+  archivo.historias.unshift(archivo.historias.pop());
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -2180,7 +2263,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['firmaRamos','despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
+const destacados=['planoBibiano','firmaRamos','despedida','gestora36','circulo36','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 function ordenarHitos(){
   archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
