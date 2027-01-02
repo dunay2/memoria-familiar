@@ -184,8 +184,17 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   function menciones(texto,ids,refs,propia='') {
     const destinos=new Map(nombresTexto);
-    if(ids.some(id=>miembros('yarena').includes(id))){
-      destinos.set('Pedro','pedroCris').set('Julia','juliaCris').set('Silvia','silviaIsa');
+    const familiaIsa=ids.some(id=>miembros('yarena').includes(id));
+    // El relato de los maestros también menciona a Javier. La presencia de
+    // un pariente lejano nunca basta para identificar un nombre de pila.
+    if(familiaIsa){
+      if(ids.includes('pedroCris')||ids.includes('juliaCris')||/Pedro y Julia|Julia y Pedro/.test(texto))
+        destinos.set('Pedro','pedroCris').set('Julia','juliaCris');
+      if(!texto.includes('nombre de Silvia se repite'))destinos.set('Silvia','silviaIsa');
+    }
+    if(ids.includes('pedroLL')||ids.includes('joseLL')||refs.includes('pedroMogan')){
+      destinos.set('Pedro','pedroLL').set('José','joseLL');
+      if(texto.includes('Juan y José en estos documentos'))destinos.set('Juan','juan');
     }
     const familiaDiego=[...familias.hijasDiego.padres,...familias.hijasDiego.hijos,'lauraRios'];
     if(ids.some(id=>familiaDiego.includes(id))){
@@ -253,10 +262,18 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       if(/Piedad, Carmen|Juan, José, Piedad/.test(texto)&&propia!=='piedadM')destinos.set('Piedad','piede');
       if(['juanRios','piedadM','hermanoE','estela','saro','carmenRios','manoloRios'].includes(propia))destinos.set('Juan','juanRioHijo');
     }
-    if(refs.includes('hijosEstelita')&&(!refs.includes('ochoRios')||texto.includes('Estelita'))){
+    if(refs.includes('hijosEstelita')&&(['estela','estelita','aliciaEstelita','albertoEstelita'].includes(propia)||
+       !propia&&texto.includes('Estelita'))){
       locales({Alicia:'aliciaEstelita',Alberto:'albertoEstelita'});
       if(propia==='estelita')locales({Estela:'estela',Paco:'pacoH',Piedad:'piedad'});
     }
+    if(texto.includes('Estelita y Piedad'))destinos.set('Piedad','piedad');
+    if(texto.includes('Alberto, Paco, Estelita y Piedad'))destinos.set('Paco','pacoH');
+    if(texto.includes('hijos de Félix, el dueño'))destinos.set('Néstor León',null);
+    // Las formas largas tienen prioridad sobre cualquier nombre corto.
+    for(const forma of ['María del Carmen Castillo Jiménez','Carmen Macías Martín','Carmen Macías','Carmen Chinea Negrín',
+      'Gloria Esther Sánchez Ramos','José Antonio Cubaldo','Pedro Sánchez Rodríguez','Juan Alamo Sosa','Juan Álamo Sosa'])
+      if(!destinos.has(forma))destinos.set(forma,null);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){
       for(const forma of textosFuentes[ref]||[])documentos.set(forma,ref);
@@ -271,6 +288,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
       let id=destinos.get(forma);
       const ref=documentos.get(forma),antes=texto.slice(0,index),despues=texto.slice(index+forma.length);
       // En un solo párrafo pueden aparecer dos personas con el mismo nombre.
+      if(forma==='Gloria'&&despues.startsWith(' Esther Sánchez Ramos'))id=null;
       if(forma==='Alberto'&&propia==='estela'&&despues.startsWith(', Paco'))id='albertoH';
       if(forma==='Alberto'&&propia==='estelita'){
         if(antes.endsWith('hermana de '))id='albertoH';

@@ -60,7 +60,7 @@ assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,75);
 assert.equal(a.hitos.length,116);
 assert.equal(Object.keys(a.fotos).length,164);
-assert.equal(Object.keys(a.fuentes).length,412);
+assert.equal(Object.keys(a.fuentes).length,413);
 assert.equal(a.documentos.length,294);
 assert.equal(a.recortes.length,62);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
@@ -192,6 +192,14 @@ assert.equal(enlaces('carmenLeon').find(m=>m.texto==='Gloria Sánchez Ramos').id
 assert.equal(enlaces('gloriaS').find(m=>m.ref==='leonLasso').texto,'colegio León de El Lasso');
 assert.equal(enlaces('diego').find(m=>m.texto==='Julia').id,'juliaHija');
 assert.equal(enlaces('cristinaIsa').find(m=>m.texto==='Julia').id,'juliaCris');
+assert.equal(enlaces('cristinaIsa').find(m=>m.texto==='Pedro').id,'pedroCris');
+const hLL=a.historias.find(h=>h.id==='leonLlarena');
+const linksLL=hLL.parrafos.flatMap(t=>g.menciones(t,hLL.personas,hLL.fuentes)).filter(m=>m.id);
+assert.equal(linksLL.filter(m=>m.texto==='Pedro'&&m.id==='pedroLL').length,4);
+assert.ok(!linksLL.some(m=>m.id==='pedroCris'||m.id==='juliaCris'));
+assert.ok(linksLL.filter(m=>m.texto==='José').every(m=>m.id==='joseLL'));
+assert.ok(!g.menciones('Pedro salió de La Aldea.',['javier'],[]).some(m=>m.id));
+assert.ok(g.menciones('Pedro y Julia son hijos de Cris.',['javier'],[]).some(m=>m.id==='pedroCris'));
 assert.equal(enlaces('isabel').find(m=>m.texto==='Silvia').id,'silviaIsa');
 assert.equal(enlaces('isabel').find(m=>m.texto==='Silvia de Castro León').id,'silviaHija');
 assert.equal(enlaces('silviaHija').find(m=>m.id==='silviaIsa').texto,'Silvia');
@@ -337,7 +345,11 @@ assert.equal(g.gruposMapa(2019).get('palmas')[0].ids[0],'juanB');
 assert.equal(new Set(a.hitos.map(h=>h.clave)).size,a.hitos.length);
 assert.equal(new Set(a.historias.map(h=>h.id)).size,a.historias.length);
 for(const h of a.historias) {
-  assert.ok(h.parrafos.length>=3&&h.fotos.length>1&&h.fuentes.length);
+  assert.ok(h.parrafos.length>=3&&h.fuentes.length);
+  if(h.esquema){
+    assert.equal(h.fotos.length,0);
+    for(const [rotulo,...ids] of h.esquema.ramas)assert.ok(rotulo&&ids.length>=2&&ids.every(id=>h.personas.includes(id)));
+  }else assert.ok(h.fotos.length>1);
   assert.ok(h.personas.every(k=>a.personas[k])&&h.fuentes.every(k=>a.fuentes[k])&&h.fotos.every(k=>a.fotos[k]));
 }
 assert.equal(g.relaciones('ana').find(r=>r.id==='barrionuevoPadre').rol,'Padre');
@@ -347,7 +359,7 @@ assert.equal(a.personas.maruca.retrato,'mary');
 assert.equal(new Set(ids.map(g.etiqueta)).size,ids.length);
 for (const id of ids) {
   const p=a.personas[id];
-  assert.ok(p.fotos.length && p.fuentes.length);
+  assert.ok((p.fotos.length||p.sinRetrato&&g.relaciones(id).length)&&p.fuentes.length);
   p.fotos.forEach(k=>assert.ok(a.fotos[k]));
   p.fuentes.forEach(k=>assert.ok(a.fuentes[k]));
   assert.ok(g.buscar(g.nombre(id)).includes(id));

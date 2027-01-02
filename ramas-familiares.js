@@ -15,13 +15,14 @@
   memoria('ochoRios','Los ocho hermanos de la familia Ríos','Diego recuerda a Juan, hermano mayor de su padre José, a Piedad, a quien llaman Piede, a Carmen, a Estela, a Saro, a Manolo y a Alicia. Alicia fue la hermana que falleció.');
   memoria('hijosEstelita','Alberto y Alicia, hijos de Estelita','Estela Marina, a quien Diego llama Estelita, es madre de Alberto y Alicia.');
   const nombresRios='Juan, José, Piedad, Carmen, Estela, Saro, Manolo y Alicia';
-  const fotosCasa='casa-columnas-fachada casa-columnas-detalle';
+  const fotosCasa='';
   const fotosRios='canteras bahia';
   const apuntar=(id,ref)=>{
     if(!P[id].fuentes.includes(ref))P[id].fuentes.push(ref);
   };
   function ficha(id,nombre,apellidos,sexo,nivel,detalle,ref,biografia,fotos,alias=''){
     persona(id,nombre,apellidos,sexo,nivel,detalle,'',biografia,fotos,ref,alias);
+    if(!fotos){P[id].fotos=[];P[id].sinRetrato=true}
   }
   function proponer(ids,forma,motivo){
     for(const id of ids)P[id].propuesta={forma,motivo};
@@ -203,8 +204,8 @@
     'En el piso de arriba, Mari Lola era todavía una de los tres estudiantes. Años después se casó con Francisco Navas. Uno de sus hijos se llama Francisco Navas Sánchez y el otro, Gustavo Navas Sánchez.':t);
   for(const id of ['navas','franciscoNavas','gustavo'])if(!piso.personas.includes(id))piso.personas.push(id);
 
-  relato('nombresPrimos','Los nombres de los primos','En casa de los Sánchez Ramos',
-    'casa-columnas-fachada casa-columnas-detalle','marilola navas franciscoNavas gustavo marisa aliciaNavas carlosNavas juanS rosadelia rosadeliaHija ricardoJuan pedroS marinaPedro olivia gloriaS pepeLlinas gloriaHija pablo anaMari teresaS',
+  relato('nombresPrimos','Los nombres de los primos','Dos generaciones de los Sánchez Ramos',
+    '','marilola navas franciscoNavas gustavo marisa aliciaNavas carlosNavas juanS rosadelia rosadeliaHija ricardoJuan pedroS marinaPedro olivia gloriaS pepeLlinas gloriaHija pablo anaMari teresaS',
     'seis mariNavas casaGustavo rosadelias oliviaCasa gloriaPepe',[
       'En casa de Juan Sánchez Ramos había dos Rosadelias. Una era su mujer. La otra, su hija, hermana de Ricardo Juan. Algo parecido pasaba en casa de su hermana Gloria Sánchez Ramos. La maestra y José Llinás, a quien todos llaman Pepe, tuvieron a Gloria y a Pablo.',
       'Con Mari Lola, la mayor de los seis hermanos, el nombre que se repite es Francisco. Se casó con Francisco Navas y se lo pusieron también a uno de sus hijos, Francisco Navas Sánchez. Su hermano es Gustavo Navas Sánchez, casado con Marisa. Una generación más abajo están Alicia y Carlos, los hijos de Gustavo.',
@@ -225,6 +226,33 @@
       'La historia empieza con Teresa Sánchez Ramos, la pequeña de los seis hijos de Bibiano Sánchez Ojeda y Faustina Ramos León. Con Pepín, su primera pareja, tuvo a Yurena y a Desire. Más adelante, con Toni, tuvo a Raquel García Sánchez, hermana de las dos por parte de madre.',
       'Desire tuvo a Inés. Para Paula y Victoria, Inés es su prima. Para Teresa, las tres son sus nietas. Así se repite en casa de su hija Yurena lo que Teresa vivió al nacer las dos primeras.'
     ]);
+  // Para estos relatos las personas son la ilustración. Cada nombre abre su ficha.
+  const esquemas={
+    nombresPrimos:{titulo:'Nombres que se repiten',ramas:[
+      ['Madre e hija','rosadelia','rosadeliaHija'],
+      ['Padre e hijo','navas','franciscoNavas'],
+      ['Madre e hija','gloriaS','gloriaHija']
+    ],portada:['rosadelia','juanS','gloriaS']},
+    ochoRios:{titulo:'Los hijos de Juan y Piedad',ramas:[
+      ['Los padres','juanRios','piedadM'],['Los ocho hermanos',...F.riosMartin.hijos]
+    ],portada:['juanRios','piedadM','hermanoE']},
+    dosGemelas:{titulo:'Dos parejas de gemelas',ramas:[
+      ['Hijas de Teresa y Pepín','yurena','desire'],['Hijas de Yurena','paula','victoria']
+    ],portada:['teresaS','yurena','desire']}
+  };
+  for(const [id,esquema] of Object.entries(esquemas)){
+    const h=historiaDe(id);
+    h.esquema=esquema;
+    h.fotos=[];
+  }
+  memoria('casaAbuelos','La casa de los abuelos en La Aldea',
+    'Diego reconoce en la fotografía de la fachada de la Casa de las Columnas la casa de sus abuelos en La Aldea.');
+  for(const id of ['bibiano','faustina'])apuntar(id,'casaAbuelos');
+  const columnas=historiaDe('casaColumnas');
+  columnas.fuentes.push('casaAbuelos');
+  columnas.parrafos.push('Al ver la fachada terminada, Diego reconoció la casa de sus abuelos en La Aldea. Para él, la verja y las columnas pertenecen a la historia de Papá Juan y Faustina.');
+  archivo.fotos['casa-columnas-fachada'].texto+=' Diego identifica esta fachada como la de la casa de sus abuelos en La Aldea.';
+
   const juan=historiaDe('juanRios');
   juan.parrafos[0]=juan.parrafos[0].replace('la familia de la que vienen José y Estela','una familia de ocho hermanos, entre ellos Juan, José y Estela');
   juan.fuentes.push('ochoRios');

@@ -815,7 +815,7 @@ function renderSheet(){
   const more=`${p.contexto?`<p class="note">${p.contexto}</p>`:''}${warning?`<p class="note">${warning}</p>`:''}${code?externo('https://www.familysearch.org/es/tree/person/details/'+code,'FamilySearch · '+code):''}${claves.map(citation).join('')}`;
   const sheet=$('#sheet');
   sheet.innerHTML=`<button class="inline return" data-backtop>${icon('back')} Volver al árbol</button>
-   <div class="photohead">
+   ${ph?`<div class="photohead">
     <button class="cover ${ph.tipo==='Retrato'||ph.tipo==='Recorte'||ph.id==='carnaval-marcos'?'portrait-cover':''}" data-zoomphoto="${ph.id}" aria-label="Ampliar foto. ${ph.titulo}, ${ph.fecha}">
       <img src="${ph.src}" alt="${ph.titulo}" fetchpriority="high">
       <span class="corner">${icon('expand',17)}</span>
@@ -824,7 +824,7 @@ function renderSheet(){
     <div class="thumbs"><div class="thumbstrip">${keys.map((k,i)=>`<button data-pic="${i}" aria-label="Foto ${i+1}, ${photos[k].titulo}" aria-pressed="${ph.id===k}"><img src="${photos[k].src}" alt=""></button>`).join('')}</div>
     <button class="album" data-zoomphoto="${ph.id}">${icon('photo',16)} ${keys.length} fotos</button></div>
     ${usaPortada?`<div class="portrait"><button class="inline" data-story="${usaPortada.id}">${icon('book',18)} ${usaPortada.titulo} ${icon('right',16)}</button></div>`:fotosPortada.length?`<div class="portrait"><button class="inline" data-zoomphoto="${fotosPortada[0]}">${icon('photo',18)} ${portrait[0]}</button></div>`:portrait?`<div class="portrait">${icon('book',18)} ${externo(portrait[1],portrait[0])}</div>`:''}
-   </div>
+   </div>`:`<div class="cabecera-personal">${avatar(id)}<span>${icon('tree',15)} ${ramas[g.ramaDe(id)]}</span></div>`}
    <div class="sheetbody">
     <div class="identity"><h2>${g.nombreVisible(id)}</h2>${glyph('link','Copiar enlace a esta ficha','data-copy')}</div>
     <div class="facts">${/^\d|^†/.test(p.fecha)||p.nacimiento?icon('calendar',15):''} ${p.fecha} ${p.lugar?`<span>${icon('pin',15)} ${places[p.lugar][0]}</span>`:''}</div>
@@ -1309,9 +1309,24 @@ $('#help').onclick=help;
 document.querySelectorAll('[data-icon]').forEach(n=>n.outerHTML=icon(n.dataset.icon,20));
 render();
 
+function miniEsquema(r){
+  const nombres=r.esquema.ramas.flatMap(([,a,b])=>[a,b]);
+  return `<i class="sello-relato sello-${r.id}" aria-hidden="true">${icon('tree',21)}
+    <em>${nombres.map(id=>`<i>${P[id].nombre[0]}</i>`).join('')}</em></i>`;
+}
+function esquemaRelato(r){
+  const {titulo,ramas}=r.esquema;
+  return `<section class="esquema-relato" aria-label="${titulo}">
+    <h3>${icon('tree',18)} ${titulo}</h3>
+    ${ramas.map(([rotulo,...ids])=>`<div class="vinculo-relato">
+      <h4>${rotulo}</h4>
+      <div>${ids.map(id=>`<button data-person="${id}" title="Ver ficha de ${g.etiqueta(id)}">
+        <b>${P[id].nombreFamiliar||P[id].nombre}</b>${P[id].apellidos?`<small>${P[id].apellidos}</small>`:''}</button>`).join('')}</div></div>`).join('')}
+    </section>`;
+}
 function storyButton(r) {
   return `<button data-story="${r.id}" class="storylink" ${state.v==='historias'&&state.story===r.id?'aria-current="page"':''}>
-    <img alt="" src="${photos[r.fotos[0]].src}">
+    ${r.esquema?miniEsquema(r):`<img alt="" src="${photos[r.fotos[0]].src}">`}
     <span><b>${r.titulo}</b> <small>${r.fecha}</small></span>${icon('right',16)}</button>`;
 }
 function contrasteDocumental(){
@@ -1364,18 +1379,18 @@ function renderStories(){
   const muestras=archivo.recortes.filter(c=>r.fuentes.includes(c.ref)&&(!c.foto||!r.fotos.includes(c.foto)));
   const portada=r.id==='elLasso'?muestras.shift():null;
   $('#left').innerHTML=`<article class="card reading">
-    <div class="opening ${a.id==='magisterio-aldea'?'grupo-escuela':''} ${a.tipo==='Retrato'?'autograph':''}">
-      ${portada?recorte(portada):figure(a)}
+    <div class="opening ${a?.id==='magisterio-aldea'?'grupo-escuela':''} ${a?.tipo==='Retrato'?'autograph':''}">
+      ${r.esquema?esquemaRelato(r):portada?recorte(portada):figure(a)}
       <div class="lead">
         <small class="eyebrow">${r.fecha}</small><h2>${r.titulo}</h2>
         <p>${narrar(r.parrafos[0])}</p>
-        <div class="tags">${r.personas.slice(0,3).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.nombre(i)}</button>`).join('')}</div>
+        <div class="tags">${(r.esquema?.portada||r.personas.slice(0,3)).map(i=>`<button data-person="${i}">${icon('tree',13)}${g.nombre(i)}</button>`).join('')}</div>
         ${acceso?`<div class="doc-access">${icon(!r.acceso&&pieza?.tipo==='foto'?'photo':'book',17)} ${externo(acceso[3],acceso[0])}</div>`:''}
       </div>
     </div>
     <div class="narration">
       <p>${narrar(r.parrafos[1])}</p>
-      <div class="sidephoto">${figure(b)}</div>
+      ${b?`<div class="sidephoto">${figure(b)}</div>`: ''}
       ${r.parrafos.slice(2).map(p=>`<p>${narrar(p)}</p>`).join('')}
       ${r.ilustraciones?`<div class="ilustraciones-relato">${r.ilustraciones.map(id=>figure(photos[id])).join('')}</div>`:''}
       ${r.id==='juanRios'?contrasteDocumental():''}
