@@ -1702,4 +1702,23 @@
   vivianEnCastillo.mencionesRevisadas[8]={Mariano:null,Asunción:null,'Antonia Auyanet Padrón':null};
   vivianEnCastillo.fuentes.push('auyanetFamilia98','auyanetAntonia05');
   vivianEnCastillo.piezas[8]=['inventario-padrones-1900-1924'];
+
+  // Las fotografías inglesas sitúan la época y el distrito de inscripción.
+  // El índice de las bodas no identifica el edificio de la ceremonia.
+  const vistasGlos=[
+    ['gloucester-arcos-1971','arcosGlos71','Los arcos de Gloucester','Abril de 1971','Tiger',5447057,'Underneath the arches','lolaRios anthonyClutterbuck',
+      'En abril de 1971, el trimestre de la inscripción de Lola y Anthony, una persona se detuvo bajo la arcada de la antigua enfermería del monasterio. Está junto a la catedral de Gloucester.'],
+    ['gloucester-1972','tejadosGlos72','Gloucester desde los tejados','1972','Geographer',1921603,'View across Gloucester','lolaRios anthonyClutterbuck',
+      'Un año después, una fotografía en blanco y negro reúne los tejados antiguos, las oficinas de grandes ventanales y las chimeneas de Gloucester.'],
+    ['cheltenham-high-1976','regentHigh76','Un cruce en High Street','4 de octubre de 1976','Philip Halling',7893960,'Cheltenham High Street in 1976','piede alanJones carmenRios anthonyHoyle',
+      'A la izquierda se lee Regent Street. Los peatones cruzan entre los coches y el autobús. Philip Halling tomó la foto diez años después de la inscripción de Piede y Alan.']
+  ];
+  for(const [id,ref,tit,fecha,autor,numero,original,ids,nota] of vistasGlos){
+    documento(ref,'pistasInglesas',ids,'foto','Gloucestershire · '+fecha,tit,
+      autor+' · '+original+' · Geograph · CC BY-SA 2.0',nota,'https://www.geograph.org.uk/photo/'+numero);
+    imagenPublicada(id+'.jpg',ref,'Geograph · CC BY-SA 2.0','pistasInglesas',tit,fecha,autor,nota);
+    Object.assign(archivo.fotos[id],{soloContexto:true,licencia:'CC BY-SA 2.0'});
+    pistasGB.fotos.push(id);
+  }
+  pistasGB.serieFotos={titulo:'En las calles de las dos ciudades',posicion:7,fechas:['Abril de 1971','1972','1976'],fotos:vistasGlos.map(v=>v[0])};
 }

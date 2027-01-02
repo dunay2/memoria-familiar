@@ -40,7 +40,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     personas[a].nombre.localeCompare(personas[b].nombre, 'es');
   const miembros = (rama,abiertas) => {
     if(vistasFamilia[rama])return dibujarFamilia(rama,familias,false,false,abiertas).nodos.map(n=>n.id);
-    if (rama === 'general') return [...todas].sort(ordenar);
+    if (rama === 'general') return todas.filter(id=>!personas[id].ramaEnEstudio).sort(ordenar);
     if (rama === 'yarena') return nivelesIsa.flat();
     if (rama === 'ojeda')return [...familias.ojeda.padres,'antonioS',...familias.ojeda.hijos];
     if (rama === 'musicosLeon') return ['faustina','padreLeon','juanLeonM','luciaLeon','nestor','carmenLeon','rayko','hermanaRayko'];
@@ -69,6 +69,7 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   function tituloFamilia(id) {
     // Conservar los apellidos propuestos con el mismo asterisco que la ficha.
     const apellidos=apellidosVisibles(id);
+    if(personas[id].ramaEnEstudio==='isletaCarmen')return 'Padrón de La Isleta';
     if(id==='padreC')return 'Familia de Carmela';
     if(!apellidos||apellidos.includes('…'))return 'Familia de '+personas[id].nombre;
     return 'Familia '+apellidos;
@@ -79,7 +80,8 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   // Buscar por palabras evita, por ejemplo, que «hermana» responda a «Ana».
   // Si el nombre encaja, no mezclar a sus familiares por la descripción del vínculo.
   const palabrasDe = s => normalizar(s).match(/[\p{L}\p{N}]+/gu)||[];
-  const busquedaPersonas=miembros('general').map(id=>{
+  // El catálogo conserva las menciones externas aunque no sumen en el árbol.
+  const busquedaPersonas=[...todas].sort(ordenar).map(id=>{
     const p=personas[id], n=palabrasDe(nombreVisible(id)), alias=p.alias.split(' · ');
     const propias=alias.filter(a=>!/^\s*(?:hij[oa]|madre|padre|herman[oa]|marido|mujer|espos[oa]|pareja|niet[oa]|abuelo|abuela|cónyuge|rama|sobrin[oa]|tí[oa] del|prim[oa] de)\b/i.test(a));
     const personales=[...n,...palabrasDe([...propias,p.profesion,p.nacimiento].join(' '))];

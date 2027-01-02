@@ -39,7 +39,7 @@ const externo=(url,title)=>`<a class="external" target="_blank" rel="noopener no
 const stories=archivo.historias;
 const cards=['arbol','historias','atlas','tiempo','archivo'];
 const vistas={arbol:['tree','Árbol'],historias:['book','Historias'],atlas:['globe','Atlas'],tiempo:['time','Cronología'],archivo:['archive','Archivo']};
-const ramas={auyanet:'Auyanet Padrón · 1920',familiaAna:'Rama de Ana María',familiaJose:'Los Ríos Martín',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
+const ramas={auyanet:'Padrón · La Isleta, 1920',familiaAna:'Rama de Ana María',familiaJose:'Los Ríos Martín',familiaTeresa:'Teresa y sus hijas',juanRosadelia:'Juan y Rosadelia',pedroMarina:'Pedro y Marina',gloriaPepe:'Gloria y Pepe',musicosLeon:'Miguelito y los León',general:'Todas las ramas',hijasDiego:'Las tres primas Ríos',yarena:'Javier y Chari',sanchez:'Sánchez Ramos',rios:'Ríos Sánchez',riosMartin:'Ríos Martín',doble:'Doble parentesco',estela:'Alberto y Estela',navas:'Mari Lola y Francisco',abuelos:'Los cuatro abuelos',ojeda:'Sánchez Ojeda',carmela:'Pepito y Carmela',vivos:'Lidia y José Pedro',felix:'Félix y su familia',ojedaR:'Ojeda Ramos',ventura:'Marinita y Paco',diaz:'Ramos Díaz',leon:'Ramos León',llarena:'León Llarena',primos:'De Magdalena a Javier',maestrosLeon:'Los maestros León Llarena',barrionuevo:'Ramos Barrionuevo',legado:'Abuelos y nietos'};
 const tiposDoc={todo:'Todos',voz:'Testimonios',registro:'Escritos',foto:'Imágenes'};
 const shades={'Quiñones Pereira':5,'Martín Sosa':5,'León Martín':1,'Ríos Sánchez':5,'Ríos Martín':5,'Ríos':5,'Martín':5,'Sánchez Ramos':4,'Sánchez Ojeda':4,'Sánchez':4,'Ojeda':4,'Ramos González':0,'Díaz':1,'Ramos Díaz':0,'León Llarena':1,'Ramos León':2,'Barrionuevo Roig':3,'Ramos Barrionuevo':3};
 const $dialog=$('#dialog');
@@ -134,7 +134,7 @@ function readState() {
     ramasAbiertas.set(s.r,new Set(niveles));
     asegurarFicha(s.r,s.id);
   }
-  if(!integrantes(s.r).includes(s.id))s.r='general';
+  if(!integrantes(s.r).includes(s.id))s.r=P[s.id].ramaEnEstudio?g.ramaDe(s.id):'general';
   if(s.v==='arbol'&&s.mode==='arbol'&&s.r==='general'&&!estaVisible(s.id))s.r=g.ramaDe(s.id);
   return s;
 }
@@ -204,7 +204,7 @@ function destinoFicha(id) {
   if(!integrantes(r).includes(id)&&!g.miembros(r).includes(id))r='general';
   if(r==='general'&&!estaVisible(id))r=g.ramaDe(id);
   const mode=state.v==='arbol'?state.mode:'arbol';
-  if(mode==='lista'&&state.r==='general')r='general';
+  if(mode==='lista'&&state.r==='general'&&!P[id].ramaEnEstudio)r='general';
   return {id,v:'arbol',r,mode};
 }
 function pick(id,detail=true,fromGraph=false) {
@@ -254,8 +254,24 @@ function branch(r) {
 function tabs(opts,active,attr,cls='tabs') {
   return `<div class="${cls}">${opts.map(([key,label,ic])=>`<button data-${attr}="${key}" aria-pressed="${key===active}">${ic?icon(ic,17):''}${label}</button>`).join('')}</div>`;
 }
+function encabezadoPista(){
+  if(state.r!=='auyanet')return '';
+  return `<aside class="pista-archivo" aria-label="Procedencia de estas fichas">
+    <div><strong>Sin parentesco demostrado con Diego</strong>
+    <p>Andrés, Asunción y sus nueve hijos figuran juntos en el padrón de 1920. Una hija se llamaba Carmen Auyanet Padrón. Podría ser la madre de Carmela, esposa de Pepito, hermano de Bibiano. Esa identificación sigue abierta.</p></div>
+    <div class="pista-enlaces"><button class="inline" data-recorte="auyanet-1920">${icon('book',16)}Ver la cédula 55</button>
+    <button class="inline" data-person="carmela">${icon('tree',16)}Ir a Carmela</button></div>
+  </aside>`;
+}
+function opcionesArbol(actual){
+  const opcion=k=>`<option value="${k}" ${k===actual?'selected':''}>${ramas[k]}</option>`;
+  return opcion('general')+'<optgroup label="Ramas familiares">'+Object.keys(ramas)
+    .filter(k=>!['general','auyanet'].includes(k)).map(opcion).join('')+
+    '</optgroup><optgroup label="Pistas del archivo">'+opcion('auyanet')+'</optgroup>';
+}
 function metaArbol(r,mode,ids){
-  return `${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='general'?(mode==='lista'?'6 generaciones y ramas en estudio':'6 generaciones'):r==='maestrosLeon'?'1 generación':r==='primos'?'4 niveles':agruparLista(ids)[0].grupos.length+' generaciones'} <em></em> ${icon('pin',16)} ${['riosMartin','familiaJose'].includes(r)?'Canarias e Inglaterra':['rios','hijasDiego','familiaAna','doble'].includes(r)?'Gran Canaria y Tenerife':['estela','navas','musicosLeon','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','yarena','primos','maestrosLeon'].includes(r)?'Gran Canaria':r==='auyanet'?'La Isleta, Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':r==='general'?'Canarias, Cuba e Inglaterra':'Gran Canaria y Cuba'}`;
+  if(r==='auyanet')return `${icon('book',16)} 1920 · Cédula 55 <em></em> ${icon('people',16)} 11 personas <em></em> Solo en el archivo`;
+  return `${icon('people',16)} ${ids.length} personas <em></em> ${icon('layers',16)} ${r==='general'?'6 generaciones':r==='maestrosLeon'?'1 generación':r==='primos'?'4 niveles':agruparLista(ids)[0].grupos.length+' generaciones'} <em></em> ${icon('pin',16)} ${['riosMartin','familiaJose'].includes(r)?'Canarias e Inglaterra':['rios','hijasDiego','familiaAna','doble'].includes(r)?'Gran Canaria y Tenerife':['estela','navas','musicosLeon','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','yarena','primos','maestrosLeon'].includes(r)?'Gran Canaria':r==='auyanet'?'La Isleta, Gran Canaria':['carmela','ojeda'].includes(r)?'Gran Canaria y Londres':['sanchez','abuelos'].includes(r)?'La Aldea y La Isleta':['primos','ojedaR','ventura','vivos','felix','leon','llarena'].includes(r)?'La Aldea':r==='general'?'Canarias, Cuba e Inglaterra':'Gran Canaria y Cuba'}`;
 }
 function render() {
   surface?.destroy(); surface=null;
@@ -287,7 +303,7 @@ function render() {
       $('#meta').innerHTML=total?`${icon('people',16)} ${total} ${total===1?'ancestro':'ancestros'} <em></em> ${icon('layers',16)} ${niveles+1} generaciones`:'Aún no constan los padres en esta ficha.';
     }
     $('#meta').insertAdjacentHTML('beforeend',explorador.referencia());
-    $('#actions').innerHTML=explorador.controles()+`<label class="picker">${icon('filter',17)}<select id="branch" aria-label="Rama familiar">${Object.entries(ramas).map(([k,t])=>`<option value="${k}" ${k===r?'selected':''}>${t}</option>`).join('')}</select>${icon('down',15)}</label>`+
+    $('#actions').innerHTML=explorador.controles()+`<label class="picker">${icon('filter',17)}<select id="branch" aria-label="Rama familiar">${opcionesArbol(r)}</select>${icon('down',15)}</label>`+
       tabs([['arbol','Árbol','tree'],['lista','Lista','list']],mode,'mode','toggle');
     if(state.raiz){
       $('#branch').insertAdjacentHTML('afterbegin','<option value="" disabled>Ir a una rama</option>');
@@ -477,9 +493,9 @@ function renderGraph() {
   msg.yarena='<button class="branch-link" data-story="cuentas">José y Luisa</button> · <button class="branch-link" data-story="javier">El colegio de Javier</button>';
   msg.llarena='<button class="branch-link" data-branch="primos">De Magdalena a Javier</button>';
   msg.primos='<button class="branch-link" data-story="futbolJavier">Javier y Juan, compañeros de fútbol</button>';
-  msg.auyanet='<button class="branch-link" data-story="isletaCarmen">Rama en estudio · Padrón de 1920</button>';
+  msg.auyanet='<button class="branch-link" data-story="isletaCarmen">Archivo · El posible vínculo con Carmela</button>';
   msg.maestrosLeon='<button class="branch-link" data-story="leonLlarena">Los documentos de los hermanos</button>';
-  $('#left').innerHTML=`<section class="card stage${raiz?' ascendencia': ['leon','llarena','barrionuevo','abuelos','sanchez','doble','auyanet'].includes(r)?' many-children':r==='maestrosLeon'?' cousin-stage':''}">
+  $('#left').innerHTML=encabezadoPista()+`<section class="card stage${raiz?' ascendencia': ['leon','llarena','barrionuevo','abuelos','sanchez','doble','auyanet'].includes(r)?' many-children':r==='maestrosLeon'?' cousin-stage':''}">
     <div class="canvas-top">
       ${raiz?(inicio||volver)+nivelesVisibles:r==='general'?`<button class="float control" id="focus">${icon('target')}Ver entorno</button>`:`${volver}<span class="branchmsg">${msg[r]}</span>`}
       ${raiz?'':`<button class="float control ver-ancestros" data-ancestros>${icon('tree',17)}Ancestros</button>`}
@@ -488,11 +504,6 @@ function renderGraph() {
     </div>
     <div class="canvas" id="graph" tabindex="0" role="group" aria-label="Árbol familiar. Las flechas desplazan la vista. Usa Tab para recorrer las personas."><div class="world" id="world"></div></div>
     <div class="canvas-foot">${leyendaArbol()}${zoomBar()}</div>
-    ${!raiz&&r==='auyanet'?`<section class="context-panel">
-    <img src="${photos.bahia.src}" alt="${photos.bahia.titulo}">
-    <div><small class="eyebrow">Rama en estudio · Cédula 55</small><h2>El hogar de los Auyanet Padrón</h2>
-    <p>En 1920 vivían aquí Andrés, Asunción y nueve hijos. Estamos comprobando si su hija Carmen era la madre de Carmela.</p>
-    <button class="inline" data-story="isletaCarmen">Comparar los padrones ${icon('right',15)}</button></div></section>`:''}
     ${!raiz&&r==='maestrosLeon'?`<section class="context-panel">
     <img src="${photos.moya.src}" alt="${photos.moya.titulo}">
     <div><small class="eyebrow">Moya y La Aldea · 1888–1927</small><h2>Dos hermanos maestros</h2><p>El cronista identifica a José y Pedro como hermanos. Queda por averiguar si compartían padres con María Magdalena y Juan.</p>
@@ -739,7 +750,7 @@ function agruparLista(ids){
   return [
     {titulo:'Línea principal',subtitulo:'',grupos:principal},
     {titulo:'Rama León Ponte',subtitulo:'Javier y Ana María eran primos según la familia. Falta precisar el grado.',grupos:leonPonte},
-    {titulo:'Auyanet Padrón · La Isleta',subtitulo:'Dos generaciones de la cédula 55 de 1920. El vínculo con Carmela sigue en estudio.',
+    {titulo:'Auyanet Padrón · La Isleta',subtitulo:'Cédula 55 · La familia que figura en el padrón de 1920.',
       grupos:nivelesLazareto.map((lista,i)=>({titulo:i?'Los nueve hijos':'Andrés y Asunción',ids:lista.filter(id=>presentes.has(id))})).filter(g=>g.ids.length)},
     {titulo:'Los maestros León Llarena',subtitulo:'Hermanos entre sí. Su relación con María Magdalena y Juan está por documentar.',grupos:maestros.length?[{titulo:'La Escuela Normal de Las Palmas · 1888',ids:maestros}]:[]}
   ].filter(seccion=>seccion.grupos.length);
@@ -763,7 +774,7 @@ function renderList(){
     }
     return row(id,[...datos.values()].join(' · '));
   }
-  $('#left').innerHTML=`<section class="card list" id="list">${secciones.map(({titulo,subtitulo,grupos})=>
+  $('#left').innerHTML=encabezadoPista()+`<section class="card list" id="list">${secciones.map(({titulo,subtitulo,grupos})=>
     `<section class="rama-lista">
       ${subtitulo||secciones.length>1?`<header><h2>${titulo}</h2>${subtitulo?`<p>${subtitulo}</p>`:''}</header>`:''}
       ${grupos.map(grupo=>`<section class="generacion-lista">
@@ -845,8 +856,8 @@ function renderSheet(){
     [[...g.miembros('estela'),'ana','paco','hermanoE'],'estela','Alberto, Estela y sus hijos'],
     [g.miembros('primos'),'primos','De Magdalena a Javier y a Isa'],
     [['juan','magdalena','javier','anaMari','alcalde'],'maestrosLeon','José y Pedro, los dos maestros León Llarena'],
-    [['carmela','padreC','marcos'],'auyanet','Los Auyanet Padrón · Vínculo en estudio'],
-    [g.miembros('auyanet'),'carmela','La posible conexión con Carmela'],
+    [['carmela','padreC','marcos'],'auyanet','Padrón de La Isleta · Posible familia de Carmela'],
+    [g.miembros('auyanet'),'carmela','Carmela y Pepito · Volver a la familia'],
     [['joseLL','pedroLL'],'llarena','Magdalena y Juan León Llarena'],
     [['faustina','bibiano','pedroO','vicente','marcos','donPedro','doloresO',...F.sanchez.hijos],'sanchez','Los seis Sánchez Ramos'],
     [g.miembros('abuelos'),'abuelos','Los cuatro abuelos'],
@@ -887,7 +898,7 @@ function renderSheet(){
   const originales=claves.filter(k=>refs[k][3]);
   const documentos=originales.length?`<details class="extra-photos documentos-ficha"><summary>Consultar originales (${originales.length})</summary>${originales.map(k=>`<p>${externo(refs[k][3],refs[k][0])}<small>${refs[k][1]}</small></p>`).join('')}</details>`:'';
   const notaNombre=p.propuesta?`<p class="apellido-propuesto"><b>* Por confirmar</b><br> ${p.propuesta.motivo}</p>`:'';
-  const avisoFecha=p.ramaEnEstudio?'<button class="revisar-dato" data-story="isletaCarmen">Padrón de 1920 · Vínculo con Carmela en estudio</button>':id==='juanRioHijo'?'<button class="revisar-dato verificado" data-recorte="juan-antonio-1974-gomera-hierro">Inspector de enseñanza · BOE de 1974</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
+  const avisoFecha=p.ramaEnEstudio?'<button class="revisar-dato" data-story="isletaCarmen">Archivo · Posible familia de Carmela, esposa de Pepito</button>':id==='juanRioHijo'?'<button class="revisar-dato verificado" data-recorte="juan-antonio-1974-gomera-hierro">Inspector de enseñanza · BOE de 1974</button>':['javier','anaMari'].includes(id)?'<button class="revisar-dato" data-ver-relacion="anaMari,javier">Javier y Ana María · Primos por testimonio familiar</button>':['magdalena','juan','joseLL','pedroLL'].includes(id)?'<button class="revisar-dato" data-story="leonLlarena">Los hermanos León Llarena · Ver documentos</button>':['donPedro','doloresO'].includes(id)?'<button class="revisar-dato verificado" data-recorte="bibiano-filiacion-1941">Filiación documentada · 30 ene 1941</button>':id==='bibiano'?'<button class="revisar-dato verificado" data-story="servicios">Papá Juan · Trayectoria y documentos del maestro</button>':id==='paco'?'<button class="revisar-dato" data-tab="fuentes">Nacimiento · 1891 o 1893 según la fuente</button>':'';
   const bio=`${avisoFecha}${id==='juanRios'?'<button class="revisar-dato" data-story="juanRios">Escuela por verificar · Tasarte o Tasartico</button>':id==='marcos'?'<button class="revisar-dato verificado" data-story="carnaval">Fotografía identificada por la familia</button>':''}${familiares}${['bibiano','donPedro','doloresO'].includes(id)?lecturaFolio(true):''}${perfil}${leerFotos}<p class="bio">${conEnlaces(p.biografia,[id],claves,id)}</p>${muestras}${id==='marcos'||id==='carmela'?rutaInglesa():''}${documentos}${fotosExtra}${enlaceCompanero}${otherBranch}
    ${historiasRelacionadas.length?`<h3 class="subhead">Historias relacionadas</h3>${historiasRelacionadas.map(storyButton).join('')}`:''}
    ${when.length?`<h3 class="subhead">Acontecimientos</h3>${when.map(h=>eventButton(h)).join('')}`:''}
@@ -1168,7 +1179,7 @@ function seePhoto(id) {
   showPhoto(id);
 }
 function advance(n) {showPhoto(album[(currentPhoto+n+album.length)%album.length])}
-function search(titulo='Buscar persona',elegir=null,nota='',omitir='') {
+function search(titulo='Buscar persona',elegir=null,nota='',omitir='',soloFamilia=false) {
   if(!elegir&&explorador.activo())return explorador.buscarPar();
   openDialog('lookup',`<div class="modalhead"><h2 id="modal-heading">${titulo}</h2>${closeButton}</div>
     ${nota?`<p class="texto-busqueda">${nota}</p>`:''}
@@ -1176,8 +1187,8 @@ function search(titulo='Buscar persona',elegir=null,nota='',omitir='') {
     <div id="matches" aria-live="polite"></div>`);
   const q=$('#q');
   function filter(){
-    const ids=g.buscar(q.value).filter(i=>i!==omitir);
-    $('#matches').innerHTML=ids.map(i=>row(i,[P[i].alias,P[i].fecha].filter((v,j,arr)=>v&&v!==P[i].nombre&&!(j===0&&arr[1]&&v.toLowerCase().includes(arr[1].toLowerCase()))).join(' · '))).join('')||'<p class="note">No hay coincidencias en las fichas públicas. Prueba con otro apellido o apodo.</p>';
+    const ids=g.buscar(q.value).filter(i=>i!==omitir&&(!P[i].ramaEnEstudio||(!soloFamilia&&q.value.trim())));
+    $('#matches').innerHTML=ids.map(i=>row(i,P[i].ramaEnEstudio?'Archivo · La Isleta, 1920 · Sin parentesco demostrado':[P[i].alias,P[i].fecha].filter((v,j,arr)=>v&&v!==P[i].nombre&&!(j===0&&arr[1]&&v.toLowerCase().includes(arr[1].toLowerCase()))).join(' · '))).join('')||'<p class="note">No hay coincidencias en las fichas públicas. Prueba con otro apellido o apodo.</p>';
     $('#matches').scrollTop=0;
   }
   if(elegir)$('#matches').onclick=e=>{
@@ -1699,7 +1710,7 @@ function renderStories(){
       ${['leonLlarena','futbolJavier','javier','cuentas'].includes(r.id)?`<button class="inline" data-branch="primos">${icon('tree',17)}De Magdalena a Javier y a Isa</button>`:''}
       ${({hijosInspector:['familiaJose'],dosGemelas:['familiaTeresa'],ochoRios:['familiaJose','estela','hijasDiego'],nombresPrimos:['navas','juanRosadelia','pedroMarina','gloriaPepe']}[r.id]||[]).map(rama=>
         `<button class="inline" data-branch="${rama}">${icon('tree',17)}${ramas[rama]}</button>`).join('')}
-      ${['isletaCarmen','carmela'].includes(r.id)?`<button class="inline" data-branch="auyanet">${icon('tree',17)}Los once de la cédula 55 · Rama en estudio</button>`:''}
+      ${['isletaCarmen','carmela'].includes(r.id)?`<button class="inline" data-branch="auyanet">${icon('tree',17)}Padrón de La Isleta · Posible familia de Carmela</button>`:''}
       ${r.id==='leonLlarena'?`<button class="inline" data-branch="maestrosLeon">${icon('tree',17)}Los dos maestros León Llarena</button>`:''}
       ${r.id==='vivos'?`<button class="inline" data-branch="carmela">${icon('tree',17)}Lidia, Pedrín y Loli en el árbol</button>`:''}
       ${r.id==='felix'?`<button class="inline" data-branch="felix">${icon('tree',17)}Félix, Lali y los hijos de Juan</button>`:''}

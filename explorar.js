@@ -9,7 +9,7 @@ function crearExplorador(){
   let yo='', seleccion=null, origen='';
   try{
     const previo=sessionStorage.getItem(clave);
-    if(allIds.includes(previo))yo=previo;
+    if(allIds.includes(previo)&&!P[previo].ramaEnEstudio)yo=previo;
     const vista=sessionStorage.getItem(claveVista)||'';
     if(yo&&/^#(?:arbol|ancestros)\//.test(vista))origen=vista;
   }catch{}
@@ -29,6 +29,7 @@ function crearExplorador(){
     return {v:'arbol',id,r,mode:'arbol'};
   }
   function elegir(id){
+    if(P[id]?.ramaEnEstudio)return;
     if(id&&!yo)origen=hashFor(state);
     yo=id; seleccion=null;
     try{
@@ -70,7 +71,7 @@ function crearExplorador(){
       ${conmigo?`<button class="relacion-propia" data-ver-relacion="${yo},${id}" title="Ver el recorrido entre ambas fichas"><span>Parentesco contigo</span><strong>${relacion(yo,id).resumen}</strong>${icon('right',16)}</button>`:''}
       <button class="inline" data-desde="${id}">${icon('comparar',16)}Comparar esta ficha</button>
       ${state.raiz===id?`<button class="inline" data-familia-raiz>${icon('tree',16)}Ver familia</button>`:`<button class="inline" data-ancestros="${id}">${icon('tree',16)}Ver ancestros</button>`}
-      ${yo===id?'<button class="inline" data-identidad>Cambiar mi ficha</button>':`<button class="inline" data-soy="${id}">${icon('target',16)}Soy yo</button>`}
+      ${P[id].ramaEnEstudio?'':yo===id?'<button class="inline" data-identidad>Cambiar mi ficha</button>':`<button class="inline" data-soy="${id}">${icon('target',16)}Soy yo</button>`}
     </div>`;
   }
   function sincronizar(){
@@ -138,7 +139,7 @@ function crearExplorador(){
   }
   function buscarPersona(){
     const accion=yo?`<button data-quitar-yo>${icon('back',16)}Quitar mi selección y volver</button>`:`<button data-close>${icon('back',16)}Volver sin seleccionar</button>`;
-    search('¿Quién eres?',elegir,`<span class="volver-busqueda">${accion}${yo?`<button data-close>Cancelar</button>`:''}</span>`);
+    search('¿Quién eres?',elegir,`<span class="volver-busqueda">${accion}${yo?`<button data-close>Cancelar</button>`:''}</span>`,'',true);
   }
   function buscarPar(){
     search(seleccion.length?'Elige la segunda persona':'Elige la primera persona',agregar,'Puedes elegir a alguien de cualquier rama.',seleccion[0]);

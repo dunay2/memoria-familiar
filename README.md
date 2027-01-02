@@ -19,7 +19,7 @@
 
 El catálogo de la Biblioteca de Catalunya documenta un posavasos de Oliver Pub en Las Palmas de Gran Canaria. La zona de Las Canteras y la vinculación a Alberto son recuerdos familiares. Se desconoce la dirección. La guía de La Plaza usa dos apellidos diferentes para la profesora Marinita. La familia identifica a la maestra como Marina Ramos León. Félix figura como tío de Lali. La relación exacta de Félix con Pepe y don Juan sigue en estudio.
 
-El archivo reúne 149 fichas, 118 relatos ilustrados, 204 acontecimientos, 352 imágenes y 974 referencias. En la sección de documentos se pueden consultar 848 piezas con enlaces al original. Los 549 recortes de boletines, prensa y libros tienen visor local y enlace a la fuente. De ellos, 121 también aparecen entre las 352 imágenes de la fototeca.
+El archivo reúne 149 fichas, 118 relatos ilustrados, 204 acontecimientos, 355 imágenes y 977 referencias. En la sección de documentos se pueden consultar 851 piezas con enlaces al original. Los 549 recortes de boletines, prensa y libros tienen visor local y enlace a la fuente. De ellos, 121 también aparecen entre las 355 imágenes de la fototeca.
 
 En el [árbol](https://dunay2.github.io/memoria-familiar/#arbol/diego/doble), **Mi familia** permite elegir tu ficha. La selección se guarda en la pestaña y **Explorar** la borra. Con **Comparar** puedes pulsar dos personas en el árbol o buscarlas por nombre en cualquier rama. El resultado explica el recorrido y sus fuentes. En los casos de doble parentesco se muestran las dos líneas. Desde la ficha también puedes iniciar la comparación.
 
@@ -71,7 +71,7 @@ El índice busca por nombres, apodos, lugares, fechas, pies de foto y fuentes. D
 
 En móvil, toca un nombre para seleccionarlo sin salir del árbol. Usa **Ver ficha** o vuelve a tocarlo para leer la biografía. Los botones de rama abren y cierran cada grupo por separado.
 
-[Los Auyanet Padrón](https://dunay2.github.io/memoria-familiar/#arbol/carmenAP/auyanet) forman una rama en estudio. El padrón de 1920 documenta un matrimonio y nueve hijos. [Las dos Asunciones y la guagua](https://dunay2.github.io/memoria-familiar/#historias/isletaCarmen) permite cotejar sus nombres con el padrón anterior y la prensa. Se conserva aparte la posible conexión con Carmen González Auyanet.
+[Los Auyanet Padrón](https://dunay2.github.io/memoria-familiar/#arbol/carmenAP/auyanet) figuran entre las pistas del archivo. Sus once fichas quedan fuera del recuento y de la lista general del árbol. El padrón de 1920 documenta un matrimonio y nueve hijos. [Las dos Asunciones y la guagua](https://dunay2.github.io/memoria-familiar/#historias/isletaCarmen) permite cotejar sus nombres con el padrón anterior y la prensa. Se conserva aparte la posible conexión con Carmen González Auyanet.
 
 En el móvil, **Índice** abre la búsqueda. Intro lleva al primer resultado. Al abrir un relato de la selección, las flechas recorren solo esos resultados. El enlace conserva la consulta. Con Escape en el campo o el botón de borrar se recupera el índice completo.
 

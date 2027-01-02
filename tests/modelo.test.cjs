@@ -84,6 +84,10 @@ assert.equal(bloques[2].grupos.length,2);
 assert.equal(bloques[2].grupos[0].ids.join(','),'andresAM,asuncionPR');
 assert.equal(bloques[2].grupos[1].ids.length,9);
 assert.equal(agrupar(g.miembros('auyanet')).length,1);
+assert.ok(g.miembros('general').every(id=>!a.personas[id].ramaEnEstudio));
+assert.equal(g.miembros('general').length+g.miembros('auyanet').length,ids.length);
+assert.ok(g.miembros('auyanet').every(id=>g.tituloFamilia(id)==='Padrón de La Isleta'));
+assert.ok(g.buscar('Andrés Auyanet Medina').includes('andresAM'));
 assert.ok(g.miembros('auyanet').every(id=>a.personas[id].ramaEnEstudio==='isletaCarmen'));
 assert.ok(g.miembros('auyanet').every(id=>g.relaciones(id).every(r=>g.miembros('auyanet').includes(r.id))));
 assert.ok(!ancestros('carmela',g).nodos.some(n=>g.miembros('auyanet').includes(n.id)));
@@ -97,9 +101,9 @@ assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.le
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,118);
 assert.equal(a.hitos.length,204);
-assert.equal(Object.keys(a.fotos).length,352);
-assert.equal(Object.keys(a.fuentes).length,974);
-assert.equal(a.documentos.length,848);
+assert.equal(Object.keys(a.fotos).length,355);
+assert.equal(Object.keys(a.fuentes).length,977);
+assert.equal(a.documentos.length,851);
 assert.equal(a.recortes.length,549);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -513,6 +517,11 @@ assert.equal(enlacesRelato('padresBibiano').filter(x=>x.texto==='Pedro').at(-1).
 assert.equal(enlacesRelato('antonioCharco').filter(x=>x.texto==='Antonio').at(-1).id,'antonioS');
 const ramaGlos=a.historias.find(h=>h.id==='pistasInglesas');
 assert.equal(ramaGlos.fotos[0],'cheltenham-lansdown-1961');
+assert.deepEqual(Array.from(ramaGlos.serieFotos.fechas),['Abril de 1971','1972','1976']);
+for(const id of ramaGlos.serieFotos.fotos){
+  assert.ok(a.fotos[id].soloContexto&&a.fotos[id].licencia==='CC BY-SA 2.0');
+  assert.equal(new URL(a.fotos[id].url).hostname,'www.geograph.org.uk');
+}
 assert.deepEqual(Array.from(ramaGlos.tablaDeNombres.filas,f=>f[0]),['piede','carmenRios','lolaRios']);
 assert.ok(ramaGlos.fuentes.includes('piedadAlan19')&&ramaGlos.fuentes.includes('yernosJuan'));
 assert.ok(!textoRevisado(ramaGlos,8).some(m=>m.id==='piede'||m.id==='piedadM'));
