@@ -67,9 +67,9 @@ assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.le
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,89);
 assert.equal(a.hitos.length,161);
-assert.equal(Object.keys(a.fotos).length,207);
-assert.equal(Object.keys(a.fuentes).length,638);
-assert.equal(a.documentos.length,513);
+assert.equal(Object.keys(a.fotos).length,208);
+assert.equal(Object.keys(a.fuentes).length,642);
+assert.equal(a.documentos.length,517);
 assert.equal(a.recortes.length,277);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -510,7 +510,9 @@ assert.equal(new Set(a.historias.map(h=>h.id)).size,a.historias.length);
 for(const h of a.historias) {
   assert.ok(h.parrafos.length>=3&&h.fuentes.length);
   if(h.esquema){
-    assert.equal(h.fotos.length,0);
+    // Un relato con árbol abre con sus ramas. Las fotos de época solo
+    // ilustran los párrafos a los que están expresamente asociadas.
+    assert.deepEqual([...h.fotos].sort(),Object.values(h.juntoAlParrafo||{}).sort());
     for(const [rotulo,...ids] of h.esquema.ramas)assert.ok(rotulo&&ids.length>=2&&ids.every(id=>h.personas.includes(id)));
   }else assert.ok(h.fotos.length>1);
   assert.ok(h.personas.every(k=>a.personas[k])&&h.fuentes.every(k=>a.fuentes[k])&&h.fotos.every(k=>a.fotos[k]));
@@ -566,7 +568,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org',
-      'www.realacademiasantelmo.org','artevirgo.blogia.com'].includes(new URL(p.url).hostname));
+      'www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));

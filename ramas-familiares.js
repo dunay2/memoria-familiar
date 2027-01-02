@@ -697,4 +697,16 @@
   recorridoRios.piezas={...recorridoRios.piezas,4:['santidad-alta-1951','santidad-vacante-detalle'],5:recorridoRios.piezas[4],6:recorridoRios.piezas[5],8:['ecca-correctores-1976']};
   archivo.cotejos.find(c=>c.titulo==='De El Molledo a Santidad').fuentes.push('santidadMarzo52','santidadAlta51');
   juan.fuentes.push('santidadMarzo52','santidadAlta51','correctoresEcca','ieeCanarias','piede2019');
+  documento('tinerfenos72','ochoRios','carmenRios lolaRios','registro','Gran Bretaña · mayo de 1972','Una expedición para trabajar en hostelería','Diario de Avisos de La Palma · 13 de mayo de 1972 · pág. 5 · despacho de Cifra del día 12','El despacho de Santa Cruz de Tenerife, conservado en el índice de la ULL, cifra en 302 el grupo de emigrantes tinerfeños. Contexto de la emigración isleña.','https://veda.bbtk.ull.es/details.vm?q=id:0005369036&lang=es&view=hemeroteca');
+  documento('oxford66','ochoRios','carmenRios lolaRios','foto','Londres · 1966','Los autobuses de Oxford Street','wilford peloquin · London, Oxford Street 1966 · Flickr · CC BY 2.0','Fotografía de época de una calle de Londres. Se conserva como contexto de la emigración al Reino Unido.','https://www.flickr.com/photos/193055396@N08/51180052066/');
+  imagenPublicada('oxford-street-1966.jpg','oxford66','Flickr · CC BY 2.0','ochoRios','Oxford Street, Londres · Imagen de época','1966','wilford peloquin','Los autobuses de dos pisos, los taxis y los peatones a la altura de Orchard Street. Londres fue uno de los destinos de la emigración española a Gran Bretaña.');
+  archivo.fotos['oxford-street-1966'].licencia='CC BY 2.0';
+  for(const id of ['carmenRios','lolaRios'])P[id].fotos.push('oxford-street-1966');
+  ocho.fotos.push('oxford-street-1966');
+  ocho.juntoAlParrafo={3:'oxford-street-1966'};
+  ocho.parrafos.splice(5,0,'En mayo de 1972, el Diario de Avisos de La Palma contó cómo se organizaba una de esas salidas desde la isla vecina. Para trabajar en la hostelería de Gran Bretaña se había reunido un grupo de 302 tinerfeños. Entre ellos iban sesenta matrimonios y setenta mujeres solteras.');
+  for(const [ref,id,edicion] of [['tiaRosarioEnero','0001488289','La Provincia · 4 de enero de 2002 · pág. 66'],['tiaRosarioEnero7','0000503371','Canarias 7 · 11 de enero de 2002 · pág. 65']]){
+    documento(ref,'dosRosarios','rosarioMS','registro','Las Palmas · enero de 2002','Cuatro tías en el aviso de Octavio Martín Santana',edicion+' · Hemeroteca ULL','El índice de la esquela enumera a tres mujeres de apellidos Santana Rodríguez y a Rosario Martín Sosa como tías. No se nombra a Piedad en ese pasaje.',hemerotecaULL(id));
+  }
+  rosarios.consulta={titulo:'El nombre de Rosario en otra familia',texto:'En enero de 2002, La Provincia y Canarias 7 publicaron sendos avisos por Octavio Martín Santana. Entre sus cuatro tías nombran a Rosario Martín Sosa. Para saber si era también la tía de Juan Antonio hace falta identificar a los padres de Octavio y a los de Piedad.',enlaces:[['tiaRosarioEnero','La Provincia, 4 de enero'],['tiaRosarioEnero7','Canarias 7, 11 de enero']]};
 }
