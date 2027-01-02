@@ -1282,4 +1282,165 @@
     archivo.historias.splice(archivo.historias.indexOf(h),1);
     archivo.historias.unshift(h);
   }
+
+  // La cédula de 1920 se transcribe como una rama independiente.
+  // El posible enlace con Carmela no interviene en los cálculos de parentesco.
+  const hijosLazareto=[
+    ['sinforosaAP','Sinforosa','f',22,'En el padrón de 1910 abre la lista de los hijos. A su lado escribieron trece años. En octubre de 1928, la prensa la sitúa en la misma calle de La Isleta que el padrón de 1920. Viajaba en una guagua con su madre y dos de sus hermanas.'],
+    ['carmenAP','Carmen','f',18,'La noche del 31 de diciembre de 1910 tenía siete años según el padrón. El escribiente puso «En la escuela» en la casilla de ocupación. En 1920 aparece justo debajo de Sinforosa. Una esquela de San Nicolás da el mismo nombre que el suyo a la posible madre de Carmela.'],
+    ['andresAP','Andrés','m',14,'Compartía el nombre de pila con su padre. En el padrón de 1910 tenía seis años. En 1920 lo anotaron como jornalero, igual que a su padre.'],
+    ['manuelAP','Manuel','m',13,'Su nombre viene después del de su hermano Andrés en los dos padrones. Al acabar 1910 constaban dos años junto a su nombre y diez años más tarde el escribiente anotó trece.'],
+    ['antoniaAP','Antonia','f',11,'En la hoja del Lazareto su nombre está entre los de Manuel y Asunción. El periódico que contó el vuelco de la guagua en 1928 la identifica como hermana de Sinforosa.'],
+    ['asuncionAP','Asunción','f',9,'Se llamaba igual que su madre, Asunción Padrón Roque. Las dos aparecen en el padrón de 1920 y en la noticia de la guagua que volcó en la calle Albareda en octubre de 1928.'],
+    ['pedroAP','Pedro','m',7,'En la cédula de 1920 aparece entre Asunción y José. En la de 1910 había otro asiento a nombre de Pedro, de un año. Las edades de los dos asientos dejan abierta la posibilidad de que fueran dos niños distintos.'],
+    ['joseAP','José','m',5,'Cuando el Ayuntamiento hizo el recuento de 1920 tenía cinco años. En la cédula aparece después de Pedro y antes de Leonarda, la más pequeña.'],
+    ['leonardaAP','Leonarda','f',1,'En la última línea de la hoja de los Auyanet se lee Leonarda. Le anotaron un año de edad y, como a sus hermanos, Las Palmas como lugar de nacimiento.']
+  ];
+  const grupoIsleta=['andresAM','asuncionPR',...hijosLazareto.map(h=>h[0])];
+  persona('andresAM','Andrés','Auyanet Medina','m',1,'Jornalero del muelle','palmas',
+    'Había nacido en Gáldar. En la Nochevieja de 1910 vivía en Chozas de La Isleta con Asunción Padrón Roque y cinco hijos. En la columna del oficio se lee que trabajaba de jornalero en el muelle. Diez años después, padre e hijo llevaban el nombre de Andrés y en los dos renglones figuraba el mismo oficio.',
+    'ingles10 bahia','nocheCiudad20','Muelle · La Isleta · Lazareto');
+  persona('asuncionPR','Asunción','Padrón Roque','f',1,'Natural de Guía','palmas',
+    'Era de Guía. En 1910 compartía casa con Andrés Auyanet Medina en Chozas de La Isleta. El padrón de 1920 la sitúa en la sección del Lazareto. En octubre de 1928 un periódico la nombra junto a tres de sus hijas, Sinforosa, Asunción y Antonia.',
+    'bahia','nocheCiudad20','La Isleta · Lazareto');
+  for(const [id,nombre,sexo,edad,texto] of hijosLazareto){
+    persona(id,nombre,'Auyanet Padrón',sexo,2,edad+(edad===1?' año':' años')+' en 1920','palmas',
+      texto,'bahia','nocheCiudad20','La Isleta · Lazareto · 1920');
+  }
+  F.auyanet={titulo:'Auyanet Padrón',padres:grupoIsleta.slice(0,2),hijos:grupoIsleta.slice(2),fuente:'familiaLazareto'};
+  for(const id of grupoIsleta)P[id].ramaEnEstudio='isletaCarmen';
+  P.andresAM.profesion='Jornalero del muelle';
+  P.andresAP.profesion='Jornalero';
+
+  relato('isletaCarmen','Las dos Asunciones y la guagua','La Isleta · 1910, 1920 y 1928',
+    'auyanet-1920-nombres bahia ingles10',
+    [...grupoIsleta,'carmela','padreC','marcos'].join(' '),'nocheCiudad10 nocheCiudad20 vozCarmela auyanet98 nietosGonzalez hijosGonzalez03',[
+    'En el padrón de La Isleta hay dos Asunciones en una misma casa. A la primera, Asunción Padrón Roque, le anotaron «Guía» en la casilla del pueblo natal. La segunda, Asunción Auyanet Padrón, era su hija. Ocho años después las dos volverían a aparecer juntas, esta vez en la primera plana de un periódico.',
+    'La historia de la casa empieza en otro libro. En la última línea de una página del padrón de 1910 está Asunción Padrón Roque. Justo encima, su marido, Andrés Auyanet Medina, natural de Gáldar y jornalero del muelle. A la izquierda, en letra pequeña, se lee el número de la cédula, 542.',
+    'Al pasar la hoja aparecen cinco nombres unidos por una llave. Sinforosa, Carmen, Andrés, Manuel y Pedro. Los apellidos, Auyanet Padrón, están escritos una sola vez. Carmen tenía siete años. Donde su padre tenía anotado el trabajo del muelle, a ella le pusieron «En la escuela».',
+    'El 31 de diciembre de 1920 los encontramos en la sección del Lazareto. Ahora caben todos en una página. El padre, la madre y nueve hijos. Sinforosa y Carmen encabezan de nuevo la lista. Después de Andrés y Manuel se leen Antonia, Asunción, Pedro, José y Leonarda. El mayor de los varones ya figura como jornalero.',
+    'La guagua iba llena. Según La Gaceta de Tenerife, un automóvil de servicio público chocó con ella en la calle Albareda, en el Puerto de La Luz. Al volcar el vehículo resultaron heridas Sinforosa Auyanet Padrón, su madre y sus hermanas Asunción y Antonia. El periódico del 20 de octubre de 1928 da para Sinforosa las mismas señas del padrón de 1920, calle B, número 10.',
+    'La pista que nos trajo hasta esta casa fue la de Carmela. Su madre podría ser la Carmen Auyanet Padrón que figura en una esquela de San Nicolás en 2002. El anuncio menciona a Antonia y a Mariano como hermanos. Cuatro años antes aparecen Carmen, Antonia y Mariano entre los hermanos de una Asunción Auyanet Padrón. En 2005, la esquela de Antonia vuelve a nombrar a Mariano.',
+    'Hay edades que no encajan del todo. Si la Carmen de la esquela tenía 99 años el 12 de diciembre de 2002, pudo tener siete en 1910. Diez años después el padrón le da dieciocho. Y Mariano no figura en la hoja de 1920. Para saber si la niña de la escuela fue la madre de Carmen González Auyanet nos falta el documento que reúna a la hija, la madre y los abuelos.'
+  ]);
+  const casaCarmen=historiaDe('isletaCarmen');
+  const docNoche='Archivo Histórico Provincial de Las Palmas · Ayuntamiento de Las Palmas de Gran Canaria · ';
+  const cedulaDiez='https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDocumentos/1a25df00026a10000000000000001c03';
+  const cedulaVeinte='https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDocumentos/1a244fc0e7f380000000000000001bff';
+  for(const [ref,nombre,anio,num,titulo,pie,ids] of [
+    ['auyanetDiez','auyanet-1910-padres',1910,133,'Los padres al pie de la hoja','Cédula 542. Andrés Auyanet Medina, de Gáldar, y Asunción Padrón Roque, de Guía, ocupan las dos últimas líneas.','andresAM asuncionPR'],
+    ['hermanosDiez','auyanet-1910-hijos',1910,134,'Una llave junto a los nombres','La numeración de la cédula continúa del 3 al 7. El nombre del lugar es Chozas-Isleta. En el renglón de Carmen se lee que iba a la escuela.','sinforosaAP carmenAP andresAP manuelAP'],
+    ['seccionLazareto','auyanet-lazareto',1920,442,'Sección 20, Lazareto','El encabezado de la sección que contiene la cédula 55 identifica el barrio.',grupoIsleta.join(' ')],
+    ['familiaLazareto','auyanet-1920',1920,453,'Los once de la cédula 55','Andrés y Asunción aparecen como matrimonio, con nueve hijos. En la columna del nombre de la calle figura la letra B. Las edades son las que declaró la casa en 1920.',grupoIsleta.join(' ')]
+  ]){
+    const ficha='Padrón de '+anio+' · archivo '+(anio===1910?'005':'004')+' · imagen '+num;
+    documento(ref,casaCarmen.id,ids,'registro','La Isleta · '+anio,titulo,docNoche+ficha,pie,anio===1910?cedulaDiez:cedulaVeinte);
+    const rec=facsimil(nombre,ref,casaCarmen.id,ids,pie);
+    recorteEnAlbum(rec,casaCarmen.id,titulo,'31 dic '+anio,ficha);
+  }
+  const filaAP=facsimil('auyanet-1920-nombres','familiaLazareto',casaCarmen.id,grupoIsleta.join(' '),
+    'En la columna de los nombres se repiten dos veces Andrés y otras dos Asunción. La lista acaba con Leonarda.');
+  recorteEnAlbum(filaAP,casaCarmen.id,'Andrés, Asunción y sus nueve hijos','31 dic 1920','Padrón de 1920 · archivo 004 · imagen 453',grupoIsleta);
+  const recAlbareda=facsimil('guagua-albareda-1928','vuelcoAlbareda',casaCarmen.id,'asuncionPR sinforosaAP asuncionAP antoniaAP',
+    'El periódico nombra a Sinforosa, a su madre Asunción Padrón Roque y a sus hermanas Asunción y Antonia. La noticia da la dirección de Sinforosa.','ull-0003974632-p1');
+  documento(recAlbareda.ref,casaCarmen.id,recAlbareda.personas.join(' '),'registro','Puerto de La Luz · octubre de 1928',
+    'La guagua que volcó en Albareda','La Gaceta de Tenerife · 20 oct 1928 · pág. 1 · Hemeroteca ULL',recAlbareda.pie,
+    'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=1&query=id%3A0003974632&view=hemeroteca');
+  recorteEnAlbum(recAlbareda,casaCarmen.id,'La noticia de la calle Albareda','20 oct 1928','La Gaceta de Tenerife · pág. 1');
+
+  for(const [ref,titulo,edicion,nota,url] of [
+    ['auyanetEdad02','San Nicolás, diciembre de 2002','Canarias 7 · 20 dic 2002 · pág. 82',
+      'En el fragmento sobre el 12 de diciembre, la edad de 99 años precede a la mención de la hija Carmen González Auyanet, su marido y sus tres hijos. El índice intercala dos esquelas.','https://veda.bbtk.ull.es/results.vm?o=&w=%22Auyanet%22+%2299+a%C3%B1os%22+%22Antonia%22&lang=es&view=general&f='],
+    ['auyanetFamilia98','Los hermanos de Asunción','La Provincia · 20 y 22 ene 1998 · págs. 68 y 69',
+      'En los avisos figuran Carmen, Antonia y Mariano Auyanet Padrón en ese orden. Los fragmentos reúnen varias columnas y no permiten asignar todas las edades.','https://veda.bbtk.ull.es/results.vm?o=&w=%22Antonia%22+%22Mariano+Auyanet+Padr%C3%B3n%22&lang=es&view=general&f='],
+    ['auyanetAntonia05','Antonia y su hermano Mariano','Canarias 7 · 7 y 10 mar 2005 · págs. 83 y 84',
+      'El aviso por Antonia Auyanet Padrón menciona a Mariano Auyanet Padrón como hermano. Se ha leído el fragmento público del catálogo.','https://veda.bbtk.ull.es/results.vm?o=&w=%22Auyanet%22+%22Mariano%22+%22Darias+Ferrer%22&lang=es&view=general&f=']
+  ]){
+    documento(ref,casaCarmen.id,'carmela padreC','registro','Gran Canaria · '+edicion.split(' · ')[1],titulo,edicion+' · Índice de la ULL',nota,url);
+  }
+  casaCarmen.serieFotos={titulo:'La cédula 542, repartida en dos páginas',posicion:2,fechas:['Los padres','Los hijos'],fotos:['auyanet-1910-padres','auyanet-1910-hijos']};
+  casaCarmen.piezas={3:['auyanet-lazareto','auyanet-1920'],4:['guagua-albareda-1928']};
+  casaCarmen.acceso='familiaLazareto';
+  casaCarmen.mencionesRevisadas={
+    0:{'Asunción Padrón Roque':'asuncionPR','Asunción Auyanet Padrón':'asuncionAP'},
+    1:{'Asunción Padrón Roque':'asuncionPR','Andrés Auyanet Medina':'andresAM'},
+    2:{Sinforosa:'sinforosaAP',Carmen:'carmenAP',Andrés:'andresAP',Manuel:'manuelAP',Pedro:null},
+    3:{Sinforosa:'sinforosaAP',Carmen:'carmenAP',Andrés:'andresAP',Manuel:'manuelAP',Antonia:'antoniaAP',Asunción:'asuncionAP',Pedro:'pedroAP',José:'joseAP',Leonarda:'leonardaAP'},
+    4:{'Sinforosa Auyanet Padrón':'sinforosaAP',Asunción:'asuncionAP',Antonia:'antoniaAP'},
+    5:{Carmela:'carmela','Carmen Auyanet Padrón':null,'Asunción Auyanet Padrón':null,Antonia:null,Mariano:null,Carmen:null},
+    6:{Carmen:null,Mariano:null,'Carmen González Auyanet':'carmela'}
+  };
+  casaCarmen.consulta={titulo:'Dos generaciones en el padrón',
+    texto:'El árbol de los Auyanet Padrón reproduce la cédula de 1920. En 1910 había un Pedro de un año y en 1920 figura uno de siete. El padre pasa de cuarenta años a cincuenta y siete en el mismo intervalo. Los dos recuentos se pueden comparar sin dar por buenas todas las edades.',
+    enlaces:[['hermanosDiez','1910 · Archivo 005 · Imágenes 133 y 134'],['familiaLazareto','1920 · Archivo 004 · Imagen 453'],['auyanetEdad02','La esquela del 20 de diciembre'] ]};
+  const pistaCarmela=historiaDe('carmela');
+  pistaCarmela.consulta.titulo='La niña de Chozas de La Isleta';
+  pistaCarmela.consulta.texto='El padrón de 1910 recoge a una Carmen Auyanet Padrón de siete años en La Isleta. El de 1920 la sitúa junto a dos hermanas, Antonia y Asunción. Los tres nombres reaparecen en varias esquelas. En 2002 figura una Carmen Auyanet Padrón, viuda de Juan González Pérez. La partida de nacimiento de Carmela permitiría contrastar sus padres y abuelos con los dos padrones.';
+  for(const ref of ['hermanosDiez','familiaLazareto','auyanetEdad02']){
+    pistaCarmela.fuentes.push(ref);
+    apuntar('carmela',ref);
+  }
+  pistaCarmela.consulta.enlaces.unshift(['familiaLazareto','Los once nombres de 1920']);
+  for(const id of ['carmela','callesIsleta','disa'])vincularHistoria(id,[casaCarmen.id]);
+  vincularHistoria(casaCarmen.id,['carmela','callesIsleta','disa','pepito']);
+  hito(1920,0,'Once personas en el Lazareto','El 31 de diciembre el padrón de Las Palmas recoge al matrimonio de Andrés Auyanet Medina y Asunción Padrón Roque con sus nueve hijos. El vínculo de esta familia con Carmela sigue en estudio.',grupoIsleta.join(' '),'palmas','familiaLazareto','auyanet-1920-nombres','Padrón de habitantes');
+  archivo.hitos.at(-1).historia=casaCarmen.id;
+  hito(1928,0,'Una guagua vuelca en Albareda','La Gaceta de Tenerife del 20 de octubre nombra a Sinforosa, a su madre Asunción Padrón Roque y a sus hermanas Antonia y Asunción entre los viajeros heridos.','sinforosaAP asuncionPR antoniaAP asuncionAP','palmas','vuelcoAlbareda','guagua-albareda-1928','Prensa de la época');
+  archivo.hitos.at(-1).historia=casaCarmen.id;
+  ordenarHitos();
+  archivo.historias.splice(archivo.historias.indexOf(casaCarmen),1);
+  archivo.historias.unshift(casaCarmen);
+
+  // Fotografías del entorno. Las personas de las fotos de calle no se han identificado.
+  const dosIsletas=historiaDe('callesIsleta');
+  const artesPuerto='https://laregenta.org/xtras/2024/02/202404-vuelta-andadas-ficha-paseo_laregenta-org.pdf#page=3';
+  const fuenteIsla='https://sabiosguiasinterpretes.com/las-palmas-de-gc-la-isleta/';
+  for(const [rel,ref,nombre,titulo,fecha,detalle,pie] of [
+    [casaCarmen,'isletaRejon','calle-juan-rejon','Las guaguas de la calle Juan Rejón','Sin fecha','Calle Juan Rejón',
+      'Varios vehículos circulan junto a los raíles y los cables del tranvía. La noticia de 1928 sitúa el vuelco en una calle distinta, Albareda.'],
+    [dosIsletas,'isletaObras','isleta-obras-1920','El alcantarillado de La Isleta','1920–1925','Obreros en la construcción del alcantarillado',
+      'La cuadrilla posa delante de los tubos del alcantarillado. Al fondo se ve el mar. La imagen permite asomarse al barrio en los años del segundo padrón.']
+  ]){
+    const credito='FEDAC · Colección José A. Pérez Cruz';
+    documento(ref,rel.id,'','foto','La Isleta',titulo,credito+' · Sabios Guías e Intérpretes',pie,fuenteIsla);
+    imagenPublicada(nombre+'.webp',ref,detalle,rel.id,titulo,fecha,credito,pie);
+    archivo.fotos[nombre].soloContexto=true;
+    rel.fotos.push(nombre);
+  }
+  casaCarmen.juntoAlParrafo={4:'calle-juan-rejon'};
+  dosIsletas.juntoAlParrafo={3:'isleta-obras-1920'};
+  dosIsletas.parrafos.push(
+    'Unos años antes de ese recuento, el crecimiento de Las Palmas había desbordado las calles del centro. Se construía cerca del puerto, en La Isleta y en el arenal que llegaba hasta Las Canteras. En el plano de Fernando Navarro las manzanas se abren en abanico junto al muelle.',
+    'En el padrón del Lazareto, en 1920, algunas calles llevan una sola letra. En 1928 el periódico todavía daba así las señas de la casa de Sinforosa. Otras calles llevaban números. Un estudio de las familias de marineros identifica la antigua calle 6 con Tecén, la calle que la familia recuerda al hablar del padre de Carmela.',
+    'En la vista aérea de 1935 se puede seguir la curva de la playa y distinguir los muelles del otro lado. Entre los dos litorales, el lugar donde Papá Juan recordaba la arena se iba llenando de casas.');
+  dosIsletas.personas.push('sinforosaAP');
+  dosIsletas.fuentes.push('familiaLazareto','vuelcoAlbareda');
+  dosIsletas.mencionesRevisadas={5:{Sinforosa:'sinforosaAP',Carmela:'carmela'},6:{'Papá Juan':'bibiano'}};
+  documento('muellesBarrios','callesIsleta','padreC carmela','registro','La Isleta · 1910–1911','Cuando la ciudad creció hacia el Puerto',
+    'Ayuntamiento de Las Palmas de Gran Canaria · Aula Ambiental Fuente Morales · pág. 21',
+    'El apartado sobre el crecimiento de la ciudad y la lámina 5 sitúan la expansión de aquellos años en el plano de Fernando Navarro.',
+    'https://lpgcsostenible.laspalmasgc.es/wp-content/uploads/2018/01/2_AULA.pdf#page=21');
+  const barriosFoto=facsimil('ayto-crecimiento-isleta','muellesBarrios','callesIsleta','padreC carmela',archivo.fuentes.muellesBarrios[2],'ayto-crecimiento-isleta-hoja');
+  recorteEnAlbum(barriosFoto,'callesIsleta','El ensanche de Las Palmas','1890–1915','Aula Ambiental Fuente Morales · pág. 21');
+  dosIsletas.piezas={4:['ayto-crecimiento-isleta']};
+  documento('calleSeisTecen','callesIsleta','padreC carmela','registro','La Isleta','La calle 6 y la calle Tecén',
+    'Genealogías Canarias · Una saga de mareantes canarios · 2022',
+    'El autor identifica la calle número 6 con Tecén. En el padrón de 1920 el hogar de los Auyanet se encuentra en la calle B. Las dos señas se conservan por separado.',
+    'https://geneacanaria.blogspot.com/2022/11/historia-y-genealogia-una-saga-de.html');
+  documento('calleNumeroLetras','callesIsleta','padreC carmela','registro','La Isleta','Cuando las calles se leían por números y letras',
+    'Orgullo Isletero · Calle 12, calle Fuego, calle Alcorac · 2022',
+    'El relato recuerda las dos series que ordenaban las calles de La Isleta en sentidos distintos.','https://www.orgulloisletero.com/2022/10/calle-12-calle-fuego-calle-alcorac.html');
+  const planosIsleta=[
+    ['regenta-plano-1911','ensanchePuerto11','El ensanche del Puerto de La Luz','1911','Plano de Fernando Navarro. El proyecto permite comparar la trama de las calles con los nombres del padrón.'],
+    ['regenta-plano-1928','ensenadaPuerto28','Las concesiones en la bahía','1928','El plano identifica los muelles y las concesiones portuarias el año en que la guagua volcó en Albareda.'],
+    ['regenta-bahia-1935','fotoPuerto35','El istmo entre dos orillas','1935','En esta vista se distinguen la playa de Las Canteras y la bahía del Puerto de La Luz.']
+  ];
+  for(const [nombre,ref,titulo,fecha,pie] of planosIsleta){
+    documento(ref,'callesIsleta','bibiano padreC carmela','registro','La Isleta · '+fecha,titulo,
+      (fecha==='1911'?'Fernando Navarro · ':'')+'Centro de Arte La Regenta · Istmo moderno · pág. 3',pie,artesPuerto);
+    const rec=facsimil(nombre,ref,'callesIsleta','bibiano padreC carmela',pie,'regenta-isleta-hoja');
+    recorteEnAlbum(rec,'callesIsleta',titulo,fecha,'Istmo moderno · pág. 3');
+  }
+  dosIsletas.ilustraciones=planosIsleta.map(x=>x[0]);
+  vincularHistoria('istmo',['callesIsleta']);
 }

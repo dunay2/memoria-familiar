@@ -31,7 +31,7 @@ assert.equal(ancestros('anaHija',g).niveles,5);
 assert.equal(ancestros('anaHija',g).nodos.length,15);
 assert.deepEqual(Array.from(ancestros('anaHija',g,false,false,2).nodos,n=>n.id),['anaHija','diego','hermanoE','anaMari','raquel']);
 assert.deepEqual(Array.from(ancestros('pedroCris',g).nodos,n=>n.id),['pedroCris','cristinaIsa','javier','joseLeonP','luisaSosa','chari']);
-assert.equal(ids.length,135);
+assert.equal(ids.length,146);
 assert.equal(a.personas.elena.profesion,'Maestra');
 assert.ok(a.personas.elena.fuentes.includes('elenaMemoria'));
 assert.ok(!a.personas.elena.lugar);
@@ -65,10 +65,18 @@ for(const id of portadas){
 }
 }
 const lista=read('app.js').split('function agruparLista(ids)')[1].split('function renderList()')[0];
-const agrupar=vm.runInNewContext('const nivelesIsa='+JSON.stringify(vm.runInNewContext(read('modelo.js')+'\nnivelesIsa'))+'; (function agruparLista(ids)'+lista+')',{P:a.personas});
+const agrupar=vm.runInNewContext('const nivelesIsa='+JSON.stringify(vm.runInNewContext(read('modelo.js')+'\nnivelesIsa'))+'; (function agruparLista(ids)'+lista+')',{P:a.personas,F:a.familias});
 const bloques=agrupar(ids);
-assert.equal(bloques.length,3);
-assert.equal(bloques[2].grupos[0].ids.join(','),'joseLL,pedroLL');
+assert.equal(bloques.length,4);
+assert.equal(bloques[3].grupos[0].ids.join(','),'joseLL,pedroLL');
+assert.equal(bloques[2].grupos.length,2);
+assert.equal(bloques[2].grupos[0].ids.join(','),'andresAM,asuncionPR');
+assert.equal(bloques[2].grupos[1].ids.length,9);
+assert.equal(agrupar(g.miembros('auyanet')).length,1);
+assert.ok(g.miembros('auyanet').every(id=>a.personas[id].ramaEnEstudio==='isletaCarmen'));
+assert.ok(g.miembros('auyanet').every(id=>g.relaciones(id).every(r=>g.miembros('auyanet').includes(r.id))));
+assert.ok(!ancestros('carmela',g).nodos.some(n=>g.miembros('auyanet').includes(n.id)));
+assert.deepEqual(Array.from(ancestros('carmenAP',g).nodos,n=>n.id),['carmenAP','andresAM','asuncionPR']);
 assert.ok(bloques[0].grupos.every(g=>!g.ids.includes('joseLL')&&!g.ids.includes('pedroLL')));
 assert.equal(bloques[0].grupos.length,6);
 assert.deepEqual([...bloques[0].grupos[5].ids].sort(),['anaHija','juliaHija','lauraRios','paula','victoria','ines','aliciaNavas','carlosNavas','aliciaEstelita','albertoEstelita'].sort());
@@ -76,12 +84,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,115);
-assert.equal(a.hitos.length,200);
-assert.equal(Object.keys(a.fotos).length,333);
-assert.equal(Object.keys(a.fuentes).length,943);
-assert.equal(a.documentos.length,819);
-assert.equal(a.recortes.length,526);
+assert.equal(a.historias.length,116);
+assert.equal(a.hitos.length,202);
+assert.equal(Object.keys(a.fotos).length,345);
+assert.equal(Object.keys(a.fuentes).length,959);
+assert.equal(a.documentos.length,835);
+assert.equal(a.recortes.length,536);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -96,7 +104,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es','www.bienmesabe.org','dialnet.unirioja.es'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk','www.redalyc.org','ww3.gloucestershire.gov.uk','documentos.docutren.com','transparencia.villademoya.es','www.bienmesabe.org','dialnet.unirioja.es','lpgcsostenible.laspalmasgc.es','laregenta.org'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -784,7 +792,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.saltodelpastorcanario.org','www3.gobiernodecanarias.org','www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
       'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es','www.ull.es','sede.gobiernodecanarias.org','www.redalyc.org',
-      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk','transparencia.villademoya.es'].includes(new URL(p.url).hostname));
+      'www.fotosantiguascanarias.org','www.realacademiasantelmo.org','artevirgo.blogia.com','www.flickr.com','www.freebmd.org.uk','ww3.gloucestershire.gov.uk','documentos.docutren.com','www.geograph.org.uk','transparencia.villademoya.es','lpgcsostenible.laspalmasgc.es','laregenta.org','sabiosguiasinterpretes.com'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));
   assert.ok(fs.statSync(path.join(__dirname,'..',p.src)).size>(p.miniatura?4000:5000));
@@ -825,14 +833,14 @@ for(const h of a.hitos) {
   if(!h.ids.length)assert.ok(h.certeza==='Contexto histórico'&&h.historia&&a.fotos[h.foto].soloContexto);
   assert.ok(a.fuentes[h.fuente]&&a.fotos[h.foto]&&(!h.lugar||a.lugares[h.lugar]));
 }
-assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['aldea','habana','moya','tenerife']);
+assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['aldea','habana','moya','palmas','tenerife']);
 assert.equal(g.gruposMapa(1930).size,0);
-assert.equal(g.porAnio(1928).length,4);
+assert.equal(g.porAnio(1928).length,5);
 assert.equal(g.gruposMapa(1924).get('habana').length,6);
 assert.ok(g.gruposMapa(1924).get('habana').some(h=>h.fuente==='comiteJunio24'));
 assert.deepEqual([...g.gruposMapa(1959).keys()].sort(),['aldea','barcelona','palmas']);
 assert.equal(g.gruposMapa(1966).has('habana'),false);
-for(const branch of ['general','familiaAna','familiaJose','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','hijasDiego','musicosLeon','yarena','rios','riosMartin','estela','navas','doble','abuelos','carmela','vivos','felix','sanchez','ojeda','ojedaR','ventura','diaz','leon','llarena','primos','maestrosLeon','barrionuevo','legado'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
+for(const branch of ['general','auyanet','familiaAna','familiaJose','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','hijasDiego','musicosLeon','yarena','rios','riosMartin','estela','navas','doble','abuelos','carmela','vivos','felix','sanchez','ojeda','ojedaR','ventura','diaz','leon','llarena','primos','maestrosLeon','barrionuevo','legado'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
   const layout=graph(branch,a.familias,sm,medium);
   const items=layout.nodos;
   if(branch==='primos'){
@@ -840,6 +848,13 @@ for(const branch of ['general','familiaAna','familiaJose','familiaTeresa','juanR
     assert.ok(layout.lineas.some(l=>l.tipo==='primo'&&l.ids.join(',')==='anaMari,javier'));
     assert.equal(new Set(items.map(n=>n.y)).size,4);
     assert.ok(!items.some(n=>['joseLL','pedroLL'].includes(n.id)));
+  }
+  if(branch==='auyanet'){
+    assert.equal(new Set(items.filter(n=>a.familias.auyanet.hijos.includes(n.id)).map(n=>n.y)).size,1);
+    for(const id of a.familias.auyanet.hijos){
+      const movil=graph(branch,a.familias,true,false,new Set(),id);
+      assert.ok(Math.abs(movil.uniones[0].x-movil.nodos.find(n=>n.id===id).x)<=140);
+    }
   }
   if(branch==='maestrosLeon'){
     assert.equal(layout.lineas.length,1);
@@ -975,4 +990,4 @@ for(const [id,esperados] of [['estela',['alberto','albertoH','albertoEstelita','
   const enlacesFicha=new Set(enlaces(id).map(m=>m.id));
   for(const familiar of esperados)assert.ok(enlacesFicha.has(familiar),id+' enlaza a '+familiar);
 }
-console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · '+a.historias.length+' historias · '+Object.keys(a.fuentes).length+' fuentes · 90 distribuciones · '+(3072+pruebasNuevas)+' combinaciones de ramas');
+console.log('OK · '+ids.length+' fichas · '+a.hitos.length+' hitos · '+Object.keys(a.fotos).length+' fotos · '+a.historias.length+' historias · '+Object.keys(a.fuentes).length+' fuentes · 93 distribuciones · '+(3072+pruebasNuevas)+' combinaciones de ramas');

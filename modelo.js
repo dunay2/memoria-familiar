@@ -3,7 +3,7 @@
 const nivelesIsa=[['joseLeonP','luisaSosa'],['javier','chari'],['cristinaIsa','isabel','silviaIsa'],['pedroCris','juliaCris','silviaHija','daniIsa']];
 // Una rama puede abrir varias familias sin sustituir el gráfico de origen.
 const vistasFamilia={
-  sanchez:{base:'sanchez'}, abuelos:{base:'sanchez'},
+  auyanet:{base:'auyanet'}, sanchez:{base:'sanchez'}, abuelos:{base:'sanchez'},
   familiaAna:{base:'sanchez',inicial:['rios','hijasDiego','hijaDaniel']},
   rios:{base:'rios'}, hijasDiego:{base:'rios',inicial:['hijasDiego','hijaDaniel']},
   familiaJose:{base:'riosMartin',inicial:['hijosJuanRios','rios','estela','hijosEstelita']},
@@ -357,6 +357,11 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(propia==='lolaRios')locales({'Juan Antonio':'juanRioHijo'});
     if(propia==='juanRios'&&texto.includes('José, Piedad, Carmen'))
       locales({'Piedad Martín Sosa':'piedadM',Piedad:'piede'});
+    if(propia&&personas[propia].ramaEnEstudio==='isletaCarmen'){
+      locales({Sinforosa:'sinforosaAP',Manuel:'manuelAP',Antonia:'antoniaAP',Pedro:'pedroAP',José:'joseAP',
+        Leonarda:'leonardaAP',Asunción:'asuncionAP','Asunción Padrón Roque':'asuncionPR',
+        'Andrés Auyanet Medina':'andresAM',Andrés:propia==='andresAM'?null:'andresAP',Carmela:'carmela'});
+    }
     if(revisadas)locales(revisadas);
     const documentos=new Map();
     for(const ref of refs)if(fuentes[ref]?.[3]){
@@ -522,7 +527,7 @@ function dibujarAncestros(raiz,g,compacto=false,mediano=false,limite=Infinity){
   return {...arbol,niveles,ancho:der-izq,alto:niveles*fila+h,x:-izq,y:niveles*fila+h/2};
 }
 
-function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Set(vistasFamilia[rama]?.inicial)) {
+function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Set(vistasFamilia[rama]?.inicial), seleccionado='') {
   const nodos=[], lineas=[], uniones=[];
   const movil=compacto&&rama==='general';
   const w=compacto?112:mediano?151:212, h=movil?70:compacto?81:mediano?89:84;
@@ -594,7 +599,10 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
   if(vistasFamilia[rama]){
     const {base,origen}=vistasFamilia[rama], f=familias[base||'sanchez'];
     const lista=origen?[familia(origen,true)]:ramasDe(f.hijos);
-    const x=(anchura(lista)-1)*paso/2;
+    // Una sola generación ancha. Al entrar desde una ficha en móvil,
+    // mantener a sus padres en la ventana sin partir a los hermanos en filas.
+    const indice=base==='auyanet'&&compacto?f.hijos.indexOf(seleccionado):-1;
+    const x=(indice<0?(anchura(lista)-1)/2:Math.min(lista.length-2,Math.max(1,indice)))*paso;
     if(rama==='rios'){
       pareja(...familias.sanchez.padres,x-paso,-fila);
       pareja(...familias.riosMartin.padres,x+paso,-fila);
