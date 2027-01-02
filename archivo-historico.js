@@ -1328,6 +1328,67 @@
   recorteDeArchivo('molino-francisco-ramos','torreRamos','molino','ramos',
     'Nota 17. El molino de Francisco Ramos se distinguía por su torre más estrecha arriba y por la casa del molinero, a pocos metros.',true);
   historiaDe('molino').parrafos.splice(3,0,'Hay una indicación para quien haga ese camino hacia la playa. A la izquierda de la carretera, a unos cien metros del grupo de tres molinos de El Albercón, los autores sitúan el de un Francisco Ramos. Lo distinguen por la torre, que se estrechaba hacia arriba, y por la casa del molinero, a unos pasos de allí. En esta descripción solo anotaron el primer apellido.');
+
+  relato('oficiosRios','El piano, la radio y el código','Gran Canaria y Tenerife · 2004–2026',
+    'daniel-arona raquel-radio diego-altia','daniel raquel diego',
+    'oficiosRios riosTenerife emisorasRaquel diegoLabyrinth diegoPerfil diegoCodigo',
+    [
+      'El primer ayuntamiento que llamó a Daniel Ríos Sánchez fue el de Arona. En 2004 acababa de terminar la carrera de música y trabajaba de camarero en el bar de una amiga en Santa Brígida. Había mandado su currículum a los ayuntamientos de las siete islas. La primera llamada lo llevó al sur de Tenerife.',
+      'Seis años después, en la plantilla del Patronato de Cultura, la fila 82 dice «profesor de piano». Un programa de la Feria del Libro de Arona permite ponerle música a esa línea. Para la inauguración del 11 de abril de 2013 estaban anunciados Daniel al piano y Todor Konstantinov al violín. Los dos aparecían ya en la misma página de la plantilla.',
+      'En junio de 2023 un periodista se encontró con Daniel en el centro cultural de El Fraile. El pianista tenía entonces treinta alumnos. En aquella conversación salieron los nombres de los tres lugares donde se repartía la actividad de la escuela, El Fraile, Los Cristianos y Cabo Blanco.',
+      'Mientras Daniel empezaba a dar clase, la periodista Raquel Quiñones Pereira, mujer de su hermano Diego, trabajaba en Onda Cero. En 2005 compartió con Fernando Castellano Bello y Gustavo de Dios Domínguez un primer premio por explicar en la radio qué lugar ocupaba Canarias en la Constitución Europea. A finales de 2006 el equipo, esta vez también con Sergio Miró Dévora, recibió un segundo premio por «Canarias en la Onda». El tema era el Estatuto de Autonomía.',
+      'En Canarias Radio, Raquel dedicó parte de su trabajo a contar lo que ocurría en la sanidad. El Colegio de Médicos de Las Palmas reconoció en 2016 su trabajo sobre temas sanitarios. En el verano de 2025 presentó «8BITS», seis programas de media hora en los que conversaba con profesionales sobre el uso de la tecnología en la sanidad de las islas.',
+      'En 2017, Diego Javier Ríos Sánchez y Ezequiel Abraham Alemán Quintana programaron juntos «Labyrinth», un juego cooperativo. Años después Diego escribió en Altia sobre otro de los problemas que resuelve en su oficio de ingeniero de software. Cuando dos sistemas guardan la información de forma distinta, ¿cómo se llevan los datos de uno al otro? En «NiFi en acción» puso como ejemplo los clics de quienes visitan una web.'
+    ]);
+  const oficiosDeLosRios=historiaDe('oficiosRios');
+  oficiosDeLosRios.juntoAlParrafo={3:'raquel-radio',5:'diego-altia'};
+  oficiosDeLosRios.relacionados=['ochoRios','pianos','rios'];
+  for(const [ref,id,tipo,lugar,titulo,origen,nota,url] of [
+    ['arona23','daniel','foto','El Fraile · 15 jun 2023','Daniel en la escuela de música de Arona','Sol del Sur Tenerife · 15 de junio de 2023','La entrevista en El Fraile recoge cómo llegó en 2004 a la escuela y cuántos alumnos de piano tenía en 2023. Diego ha identificado a su hermano.','https://www.soldelsurtenerife.com/arona/700-alumnos-reciben-clases-musica-arona/20230615212536074825.html'],
+    ['arona10','daniel','registro','Arona · 2010','La plaza de piano del Patronato de Cultura','Ayuntamiento de Arona · 4 de enero de 2010 · plantilla, pág. 3 · PDF 21','En la fila 82 figura Daniel Ríos Sánchez como profesor de piano. En la misma página aparece el profesor de violín Todor Konstantinov.','https://www.arona.org/Portals/0/documentos/0_14901_1.PDF#page=21'],
+    ['arona13','daniel','registro','Arona · 11 abr 2013','Un violín y un piano abren la Feria del Libro','XXIV Feria del Libro de Arona · programa en Justa Revista Digital · 25 de marzo de 2013','La inauguración del jueves 11 de abril a las siete de la tarde anunciaba a Todor Konstantinov al violín y a Daniel Ríos Sánchez al piano.','https://justarevistadigital.blogspot.com/2013/03/xxiv-feria-del-libro-arona-2013.html'],
+    ['raquel05','raquel','registro','Canarias · 2005','Un primer premio para el equipo de Onda Cero','BOC n.º 83 · 28 de abril de 2005 · pág. 7322','Primer premio en radio, modalidad de informaciones o reportajes, para Fernando Castellano Bello, Gustavo de Dios Domínguez y Raquel Quiñones Pereira.','https://www.gobiernodecanarias.org/boc/2005/083/boc-2005-083-003.pdf#page=1'],
+    ['raquel07','raquel','registro','Canarias · 2006','Canarias en la Onda y el Estatuto de Autonomía','BOC n.º 14 · 19 de enero de 2007 · pág. 1118','La resolución del 28 de diciembre de 2006 concede al equipo de Onda Cero el segundo premio de radio. Identifica a Raquel con sus dos apellidos.','https://www.gobiernodecanarias.org/boc/2007/014/boc-2007-014-007.pdf#page=1'],
+    ['premioRaquel','raquel','registro','Las Palmas · 2016','Raquel y la información sanitaria','Foro Español de Pacientes · Memoria de actividades de 2016 · pág. 58','La crónica de los premios del Colegio de Médicos de Las Palmas identifica a Raquel Quiñones Pereira como ganadora en radio por Canarias Radio La Autonómica.','https://forodepacientes.org/wp-content/uploads/2019/06/2016_MEMORIA-DE-ACTIVIDADES-v3-HD.pdf#page=58'],
+    ['r8bits','raquel','registro','Canarias · 19 jul 2025','El estreno de 8BITS','RTVC · La Radio Canaria · 19 de julio de 2025','La emisora anunció una serie de seis espacios sobre salud y tecnología presentada por Raquel Quiñones.','https://rtvc.es/la-radio-canaria-estrena-8bits-salud-y-tecnologia-cada-sabado-prensa-19-de-julio-de-2025/'],
+    ['rtvcFoto','raquel','foto','Canarias · 13 jul 2026','Raquel en los boletines de la mañana','RTVC · De la Noche al Día · 13 de julio de 2026','El pie del retrato identifica a la periodista Raquel Quiñones y su participación en los boletines de La Radio Canaria.','https://rtvc.es/absentismo-laboral-conflicto-en-sanidad-y-fiestas-del-carmen-en-de-la-noche-al-dia-prensa-13-julio-2026/'],
+    ['raquel26','raquel','registro','Radio · 2026','«Al volante tasa cero», finalista','Fundación Línea Directa · XXIII Premio Periodístico de Seguridad Vial','En la categoría de radio, la fundación incluye el trabajo de Raquel Quiñones en la selección de finalistas.','https://premioperiodistico.fundacionlineadirecta.org/seguridad-vial/finalistas.html'],
+    ['altia24','diego','foto','Altia · 31 oct 2024','Diego escribe sobre Apache NiFi','Diego Ríos · NiFi en acción · Altia · 31 de octubre de 2024','El autor explica cómo mover datos entre aplicaciones. En la firma figura como ingeniero de datos de Altia, con su retrato.','https://www.altiacompany.com/es/insights/blog/nifi-en-accion']
+  ])documento(ref,'oficiosRios',id,tipo,lugar,titulo,origen,nota,url);
+
+  for(const [persona,fichero,ref,pagina,autor,pie] of [
+    ['daniel','daniel-arona.jpg','arona23','Entrevista · 15 jun 2023','Sol del Sur Tenerife','Daniel Ríos Sánchez, pianista y profesor en Arona. La fotografía acompaña la entrevista realizada en el centro cultural de El Fraile.'],
+    ['raquel','raquel-radio.jpg','rtvcFoto','De la Noche al Día · 13 jul 2026','Radio Televisión Canaria','Raquel Quiñones Pereira en la fotografía con la que La Radio Canaria presentó a la periodista de sus boletines.'],
+    ['diego','diego-altia.png','altia24','NiFi en acción · 31 oct 2024','Altia','Retrato que identifica a Diego Javier Ríos Sánchez en su firma de autor para el blog de Altia.']
+  ]){
+    const id=fichero.split('.')[0];
+    imagenPublicada(fichero,ref,pagina,'oficiosRios',P[persona].nombre+' '+P[persona].apellidos,
+      persona==='daniel'?'Junio de 2023':'Sin fecha de toma',autor,pie,'Retrato');
+    P[persona].retrato=id;
+    P[persona].fotos.unshift(id);
+    delete P[persona].contexto;
+  }
+  archivo.fotos['raquel-radio'].otrasFuentes=['r8bits'];
+  recorteDeArchivo('daniel-arona-2010','arona10','oficiosRios','daniel','Daniel Ríos Sánchez en la plantilla del Patronato de Cultura de Arona, en la especialidad de piano.');
+  recorteDeArchivo('onda-cero-radio-2005','raquel05','oficiosRios','raquel','El primer premio de radio en 2005, compartido por los tres periodistas de Onda Cero.');
+  recorteDeArchivo('canarias-onda-2006','raquel07','oficiosRios','raquel','El segundo premio de 2006 a «Canarias en la Onda», publicado en enero de 2007.');
+  recorteDeArchivo('raquel-radio-2016','premioRaquel','oficiosRios','raquel','El nombre de Raquel Quiñones Pereira junto al de Canarias Radio La Autonómica en la modalidad de radio.');
+  archivo.lugares.arona=['Arona, Tenerife',-16.681,28.100];
+  for(const [anyo,titulo,texto,id,lugar,ref,imagen,tipo] of [
+    [2004,'La llamada de Arona','Daniel terminó sus estudios de música en Gran Canaria y empezó a dar clase en el sur de Tenerife.','daniel','arona','arona23','daniel-arona','Entrevista'],
+    [2005,'Un primer premio en Onda Cero','Raquel Quiñones y sus compañeros recibieron el primer premio de radio por sus informaciones sobre Canarias en la Constitución Europea.','raquel','','raquel05','raquel-radio','Boletín oficial'],
+    [2006,'El Estatuto en la radio','El equipo de «Canarias en la Onda» recibió el segundo premio de su modalidad.','raquel','','raquel07','raquel-radio','Boletín oficial'],
+    [2010,'Daniel, profesor de piano','El nombre de Daniel Ríos Sánchez figura en la plantilla del Patronato Municipal de Cultura.','daniel','arona','arona10','daniel-arona','Plantilla municipal'],
+    [2013,'Piano y violín en la Feria del Libro','El programa de la XXIV Feria del Libro de Arona anunciaba un dúo de Daniel Ríos Sánchez y Todor Konstantinov.','daniel','arona','arona13','daniel-arona','Programa'],
+    [2016,'Un premio de periodismo sanitario','El Colegio de Médicos de Las Palmas reconoció el trabajo de Raquel en Canarias Radio.','raquel','palmas','premioRaquel','raquel-radio','Memoria anual'],
+    [2017,'Dos programadores para Labyrinth','Los créditos del juego cooperativo de la Game Jam Talentum reúnen a Diego y a Ezequiel Abraham Alemán Quintana.','diego','','diegoLabyrinth','diego-altia','Créditos'],
+    [2024,'Diego firma NiFi en acción','En el blog de Altia explicó cómo transferir datos entre sistemas.','diego','','altia24','diego-altia','Artículo'],
+    [2025,'Raquel presenta 8BITS','La Radio Canaria estrenó un espacio sobre tecnología aplicada a la salud.','raquel','','r8bits','raquel-radio','Emisora'],
+    [2026,'Al volante tasa cero','La Fundación Línea Directa incluyó el trabajo de Raquel entre los finalistas de su premio periodístico en radio.','raquel','','raquel26','raquel-radio','Finalistas']
+  ]){
+    hito(anyo,0,titulo,texto,id,lugar,ref,imagen,tipo);
+    archivo.hitos.at(-1).historia='oficiosRios';
+  }
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1350,7 +1411,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','padresBibiano','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 archivo.hitos.sort((a,b)=>a.inicio-b.inicio);
 archivo.hitos.forEach(h=>h.clave=h.titulo.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-'));

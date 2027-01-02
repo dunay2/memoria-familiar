@@ -753,7 +753,7 @@ function renderSheet(){
   const notice=state.r==='yarena'?'«Yarena» fue el primer nombre de esta rama. José León del Pino y Luisa Sosa Suárez son los abuelos paternos de las hijas de Javier y Chari.':id==='vicente'||id==='pedroO'||state.r==='ojeda'?'Bibiano era el mayor y Marcos, el menor. Queda por saber si Vicente nació antes o después de Pedro.':F.barrionuevo.padres.includes(id)?`El testimonio familiar cita doce hijos. Hay ${F.barrionuevo.hijos.length} fichas públicas de esa generación.`:'';
   const texts=stories.filter(rel=>rel.personas.includes(id));
   const puertas={lidia:['fedacVivos','Los museos en imágenes · FEDAC'],josePedro:['entrevistaLidia','Entrevista con José Pedro'],felix:['guiaAcademia','El cafetín en el plano comercial'],juanFelix:['juanFelix','Ver las fotos de Juan en el campo'],marina:['guiaMarinita','La academia de Marinita en la plaza'],hermanoE:['boeJose','José en el BOE · página 456, n.º 10'],marilola:['casaFoto','Las fotos de la Casa de las Columnas'],faustina:['casaFoto','Las dos fotos de la Casa de las Columnas'],anaMari:['casaFoto','Las dos fotos de la Casa de las Columnas'],vicente:['cuevasFoto','El rótulo de Las Cuevas en 1965'],alberto:['araujo','El número 7 de la orquesta · por confirmar'],ramos:['majanos','Francisco y el molino · pág. 45'],marcos:['pepito','Lo que le contó Pepito al cronista'],padreC:['cambu','Los cambulloneros del Puerto de La Luz']};
-  const relatoPortada=({faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
+  const relatoPortada=({daniel:'oficiosRios',diego:'oficiosRios',raquel:'oficiosRios',faustina:'casaColumnas',anaMari:'casaColumnas',marilola:'casaColumnas',bibiano:'casaColumnas',paco:'reina',gonzalez:'antesRamos',diaz:'antesRamos',dolores:'antesRamos',carmenDiaz:'antesRamos',ramos:'callePaco',cronista:'callePaco'})[id];
   const puerta=puertas[id];
   const portrait=archivo.portraits[id]||archivo.fotoDeGrupo[id]||(puerta&&[puerta[1],refs[puerta[0]][3]]);
   const fotosPortada=portrait?allPhotos.filter(k=>photos[k].url===portrait[1]||photos[k].otrasFuentes?.some(ref=>refs[ref][3]===portrait[1])):[];
@@ -1390,7 +1390,8 @@ function trayectoriaDocente(r,narrar,muestras){
 function renderStories(){
   const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
   const [a,b]=r.fotos.map(k=>photos[k]);
-  const galeria=r.fotos.slice(2).filter(id=>!r.ilustraciones?.includes(id));
+  const contiguas=Object.values(r.juntoAlParrafo||{});
+  const galeria=r.fotos.slice(2).filter(id=>!r.ilustraciones?.includes(id)&&!contiguas.includes(id));
   const orden=d=>r.fuentes.includes(d.ref)?r.fuentes.indexOf(d.ref):Infinity;
   const documentos=archivo.documentos.filter(d=>d.historia===r.id).sort((a,b)=>orden(a)-orden(b));
   const pieza=r.id==='juanRios'?documentos.find(d=>d.ref==='tasarte50'):r.carrera?documentos.find(d=>d.ref==='espinos24'):documentos[0];
@@ -1421,8 +1422,11 @@ function renderStories(){
     </div>
     <div class="narration">
       <p>${narrar(r.parrafos[1])}</p>
-      ${b?`<div class="sidephoto">${figure(b)}</div>`: ''}
-      ${r.parrafos.slice(2).map(p=>`<p>${narrar(p)}</p>`).join('')}
+      ${b&&!contiguas.includes(b.id)?`<div class="sidephoto">${figure(b)}</div>`: ''}
+      ${r.parrafos.slice(2).map((p,i)=>{
+        const id=r.juntoAlParrafo?.[i+2];
+        return (id?`<div class="sidephoto integrada">${figure(photos[id])}</div>`:'')+`<p>${narrar(p)}</p>`;
+      }).join('')}
       ${r.ilustraciones?`<div class="ilustraciones-relato">${r.ilustraciones.map(id=>figure(photos[id])).join('')}</div>`:''}
       ${r.id==='juanRios'?contrasteDocumental():''}
       ${r.consulta?`<aside class="catalogue"><small>Investigación en curso</small><h3>${r.consulta.titulo}</h3>

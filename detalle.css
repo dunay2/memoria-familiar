@@ -485,3 +485,10 @@ body {
 .indice-antiguo span{flex:1}
 .indice-antiguo small{display:block;color:#465b63;margin-top:3px}
 .anteriores .inline{margin-top:12px}
+.historias .opening.autograph:has([data-zoomphoto="daniel-arona"]) .storypic {aspect-ratio:3/2}
+.historias .narration .sidephoto.integrada{clear:both;width:min(34%,244px);margin-top:5px}
+.historias .sidephoto.integrada .storypic{aspect-ratio:1/1}
+.historias .sidephoto.integrada figure{max-width:100%}
+@container relato (max-width:540px){
+  .historias .narration .sidephoto.integrada{width:min(80%,275px);margin:24px auto}
+}

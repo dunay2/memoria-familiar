@@ -57,12 +57,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,76);
-assert.equal(a.hitos.length,117);
-assert.equal(Object.keys(a.fotos).length,166);
-assert.equal(Object.keys(a.fuentes).length,418);
-assert.equal(a.documentos.length,299);
-assert.equal(a.recortes.length,66);
+assert.equal(a.historias.length,77);
+assert.equal(a.hitos.length,127);
+assert.equal(Object.keys(a.fotos).length,169);
+assert.equal(Object.keys(a.fuentes).length,428);
+assert.equal(a.documentos.length,309);
+assert.equal(a.recortes.length,70);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -82,6 +82,9 @@ for(const c of a.recortes){
     assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   }else if(['leonActa10','leonLista11','leonEdicto11','joseMoya23','leonMoya27','pedroAldea27'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   else if(['joseTelde','prensaPedro'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'pandora02.bbtk.ull.es');
+  else if(c.ref==='arona10')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.arona.org');
+  else if(c.ref==='premioRaquel')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'forodepacientes.org');
+  else if(['raquel05','raquel07'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
   else if(['protocolosGuia','torreRamos'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(c.ref==='pedroMogan')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.saltodelpastorcanario.org');
@@ -386,6 +389,14 @@ assert.equal(g.relaciones('juan').find(p=>p.id==='magdalena').rol,'Hermana');
 for(const [q,id] of [['Hector cubaldo','hector'],['Maruca','maruca'],['paco','paco'],['leon juan','juan']])assert.equal(g.buscar(q)[0],id);
 assert.equal(g.buscar('ninguno').length,0);
 assert.equal(a.personas.lorenza.retrato,'lorenza');
+for(const [id,pic,ref] of [['daniel','daniel-arona','arona23'],['diego','diego-altia','altia24'],['raquel','raquel-radio','rtvcFoto']]){
+  assert.equal(a.personas[id].retrato,pic);
+  assert.equal(a.personas[id].fotos[0],pic);
+  assert.equal(a.fotos[pic].ref,ref);
+  assert.ok(a.personas[id].fuentes.includes(ref));
+  assert.ok(g.itinerario(id).some(h=>h.historia==='oficiosRios'));
+}
+assert.ok(g.gruposMapa(2013).has('arona'));
 assert.equal(a.hitos.find(h=>h.fuente==='sorriba').foto,'peticion-aldea-1927');
 for (const [persona,ref,historia] of [['lorenza','inmemoriam','galdar'],['juanB','coral','gloria'],['rayko','raykoBanda','pianos'],['juan','sorriba','gaceta']]){
   const imagenes=Object.values(a.fotos).filter(f=>f.ref===ref);
@@ -403,6 +414,7 @@ for(const [k,p] of Object.entries(a.fotos)){
       'www.los80pasanfactura.com','www.idecanarias.es','www.gobiernodecanarias.org','wp.ull.es','miplayadelascanteras.com',
       'www.udemy.com','silospeceshablaran.com','fedac.org','vidamaritima.com','hermes.bbtk.ull.es',
       'www.radiofarodelnoroeste.es','www.perinkebigband.com','www.fundacionmapfrecanarias.org',
+      'www.soldelsurtenerife.com','www.altiacompany.com','rtvc.es',
       'www.realacademiasantelmo.org','artevirgo.blogia.com'].includes(new URL(p.url).hostname));
     assert.ok(a.historias.find(h=>h.id===p.historia)?.fotos.includes(k));
   }else assert.ok(p.autor&&p.licencia&&p.url.startsWith(k==='magisterio-aldea'?'https://www.gobiernodecanarias.org/':k==='mary'||p.publicacion?'https://www.bienmesabe.org/':'https://commons.wikimedia.org/'));

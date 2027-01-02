@@ -170,6 +170,13 @@
   P.daniel.biografia+=' Su primo Félix es hijo de su tío Juan Ríos. Parte de la familia de ambos vive en Tenerife.';
   for(const id of ['daniel','diego','juanRioHijo','hermanoE','juanRios','piedadM'])apuntar(id,'riosTenerife');
   apuntar('raquel','emisorasRaquel');
+  P.daniel.biografia=P.daniel.biografia.replace('Daniel y su hermano Diego',
+    'Al terminar sus estudios de música en 2004 trabajaba en un bar de Santa Brígida. El primer ayuntamiento que respondió a su currículum fue el de Arona. En el programa de la Feria del Libro de 2013 figura al piano, junto al violinista Todor Konstantinov. Daniel y su hermano Diego');
+  P.daniel.enlaces=[['arona23','Daniel en El Fraile · Entrevista'],['arona13','Feria del Libro de Arona · Programa']];
+  P.raquel.biografia+=' Trabajó en Onda Cero y en Canarias Radio. Con el equipo de Onda Cero compartió dos premios en 2005 y 2006. En 2016, el Colegio de Médicos de Las Palmas reconoció su trabajo en la radio. En 2025 presentó «8BITS», una serie sobre tecnología y salud. Su reportaje «Al volante tasa cero» fue finalista del premio de seguridad vial de la Fundación Línea Directa.';
+  P.raquel.enlaces=[['r8bits','8BITS · La Radio Canaria'],['raquel26','Finalistas de la Fundación Línea Directa']];
+  P.diego.biografia=P.diego.biografia.replace('En Altia trabaja con datos.','En Altia trabaja como ingeniero de datos. En octubre de 2024 firmó «NiFi en acción», un artículo sobre el intercambio de datos entre aplicaciones.');
+  P.diego.enlaces.push(['altia24','NiFi en acción · Altia']);
 
   // Para recorrer los primos y tíos de las nuevas ramas conservamos primero
   // las relaciones ya atestiguadas, en especial el parentesco doble.

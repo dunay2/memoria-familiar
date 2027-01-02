@@ -143,6 +143,10 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
   };
   for(const [id,formas] of Object.entries(apodos))for(const forma of formas)nombresTexto.set(forma,id);
   const textosFuentes={
+    arona23:['centro cultural de El Fraile','Santa Brígida'],arona10:['plantilla del Patronato de Cultura'],
+    arona13:['Feria del Libro de Arona'],raquel05:['primer premio'],raquel07:['Canarias en la Onda'],
+    premioRaquel:['Colegio de Médicos de Las Palmas'],r8bits:['8BITS'],raquel26:['Al volante tasa cero'],
+    altia24:['NiFi en acción'],
     finca24:['finca 24','la número 24','«Viviano Sánchez Ojeda y hermanos»'],
     protocolosGuia:['escribanía de Guía'],memoriasTestamentos:['dos archivadores de testamentos'],
     parroquiaSanN:['libros parroquiales'],leonLista11:['lista de vecinos de San Nicolás de 1911'],
