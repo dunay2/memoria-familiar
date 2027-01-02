@@ -32,7 +32,7 @@ const despliegues={
 };
 /* La unidad que reparte las líneas de filiación es la pareja. Una sola salida
    por familia evita que cada hijo tenga dos líneas cruzadas encima. */
-function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[], historias=[]}) {
+function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=[], primos=[], tios=[], historias=[], fotos={}}) {
   const todas = Object.keys(personas);
   const ordenar = (a,b) => personas[a].generacion - personas[b].generacion ||
     personas[a].apellidos.localeCompare(personas[b].apellidos, 'es') ||
@@ -417,10 +417,61 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     }
     return puntos;
   }
+
+  // El índice se construye al buscar por primera vez. Las palabras de la
+  // consulta pueden estar repartidas entre relato, fichas, fotos y fuentes.
+  let indiceRelatos;
+  const textoIndice = s => ' '+palabrasDe(s).join(' ')+' ';
+  function indizarRelatos(){
+    const nombres=new Map(busquedaPersonas.map(p=>[p.id,p.inicios.join(' ')]));
+    return historias.map(h=>{
+      const temas=textoIndice(h.titulo+' '+h.fecha);
+      const personas=textoIndice(h.personas.map(i=>nombres.get(i)||nombreVisible(i)).join(' '));
+      const texto=textoIndice([...h.parrafos,h.nota,h.consulta?.titulo,h.consulta?.texto].join(' '));
+      const referencias=textoIndice(h.fuentes.map(k=>fuentes[k]?.slice(0,3).join(' ')).join(' '));
+      const imagenes=textoIndice(h.fotos.map(k=>{
+        const f=fotos[k];
+        return f?[f.titulo,f.fecha,f.autor,f.texto].join(' '):'';
+      }).join(' '));
+      return {h,zonas:[temas,personas,texto,imagenes,referencias],pasajes:h.parrafos.map(textoIndice)};
+    });
+  }
+  function buscarRelatos(consulta=''){
+    if(!consulta.trim())return historias;
+    const tokens=palabrasDe(consulta);
+    if(!tokens.length)return [];
+    indiceRelatos??=indizarRelatos();
+    const significativas=tokens.filter(t=>!['a','al','de','del','el','en','la','las','los','y'].includes(t));
+    const terminos=significativas.length?significativas:tokens;
+    const frase=' '+tokens.join(' ')+' ';
+    const resultados=[];
+    for(const {h,zonas,pasajes} of indiceRelatos){
+      let puntos=0;
+      for(const palabra of terminos){
+        const exacta=' '+palabra+' ';
+        const prefijo=palabra.length>=3&&!/^\d+$/.test(palabra)?' '+palabra:null;
+        let mejor=0;
+        for(let i=0;i<zonas.length;i++){
+          const peso=zonas.length-i;
+          if(zonas[i].includes(exacta))mejor=Math.max(mejor,2*peso);
+          else if(prefijo&&zonas[i].includes(prefijo))mejor=Math.max(mejor,peso);
+        }
+        if(!mejor){puntos=0;break}
+        puntos+=mejor;
+      }
+      if(!puntos)continue;
+      // Un año y un lugar en el mismo pasaje pesan más que dos alusiones aisladas.
+      if(terminos.length>1&&pasajes.some(p=>terminos.every(t=>p.includes(' '+t+' '))))puntos+=9;
+      const literal=zonas.findIndex(z=>z.includes(frase));
+      if(literal>=0)puntos+=4*(zonas.length-literal);
+      resultados.push({h,puntos});
+    }
+    return resultados.sort((a,b)=>b.puntos-a.puntos).map(item=>item.h);
+  }
   function identidadAbierta(h){
     return /Identidad por (confirmar|cotejar)|Identificación (pendiente|probable)|coincidencia de nombre/i.test(h.certeza);
   }
-  return {identidadAbierta, miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, tituloFamilia, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
+  return {buscarRelatos, identidadAbierta, miembros, ramaDe, nombre, nombreVisible, apellidosVisibles, tituloFamilia, etiqueta, menciones, normalizar, relaciones, buscar, itinerario, porAnio, gruposMapa};
 }
 
 // Se recorre exclusivamente la filiación. Si falta un lado, se deja sin

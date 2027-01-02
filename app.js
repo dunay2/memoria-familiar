@@ -102,6 +102,9 @@ function readState() {
     story:v==='historias'?guard(id,stories.map(rel=>rel.id),stories[0].id):stories[0].id,
     evento:guard(evento,events.map(h=>h.clave),'')
   };
+  if(v==='historias'&&r){
+    try{s.buscaRelato=decodeURIComponent(r).slice(0,100).replace(/[\uD800-\uDBFF]$/,'').trim()}catch{s.buscaRelato=''}
+  }
   if(v==='ancestros'&&allIds.includes(id)){
     const raiz=id, limite=+mode>0&&Number.isInteger(+mode)?Math.min(+mode,allIds.length):0;
     const visible=dibujarAncestros(raiz,g,false,false,limite||Infinity).nodos.some(n=>n.id===r);
@@ -143,7 +146,7 @@ function hashFor(s) {
     const tipo=s.filter==='documentos'&&(s.doc!=='todo'||consulta)?'/'+s.doc:'';
     return '#'+s.filter+tipo+consulta;
   }
-  if(s.v==='historias')return '#historias/'+s.story;
+  if(s.v==='historias')return '#historias/'+s.story+(s.buscaRelato?'/'+encodeURIComponent(s.buscaRelato):'');
   const parts=[s.v,s.id,s.r,s.mode,s.year,s.filter];
   if(s.v==='tiempo'&&s.evento)parts.push(s.evento);
   const defaults=['arbol','paco','general','arbol',1920,'fotos'];
@@ -165,6 +168,7 @@ function change(next,detail=false,anterior=null) {
   const prior=state;
   if(next.v&&next.v!=='arbol')explorador.cancelar();
   state={...state,...next};
+  if(state.buscaRelato&&(state.v!=='historias'||(next.story&&!g.buscarRelatos(state.buscaRelato).some(h=>h.id===next.story))))state.buscaRelato='';
   if(!('raiz' in next)&&(next.mode||next.r||next.v))Object.assign(state,{raiz:'',limite:0});
   if(state.v!=='atlas'||next.year!==undefined)state.rutaUK=false;
   if(state.id!==prior.id||state.v!==prior.v){tab='historia';pic=0;atlasPoint=null;}
@@ -1332,7 +1336,10 @@ document.addEventListener('click',e=>{
   if(explorador.manejar(d))return;
   if('uk' in d||'finruta' in d){atlasPoint=null;return change({v:'atlas',rutaUK:'uk' in d,id:'marcos',r:'ojeda'});}
   if(d.story)return change({v:'historias',story:d.story});
-  if('indice' in d)return $('#sheet').scrollIntoView({block:'start'});
+  if('indice' in d){
+    $('#sheet').scrollIntoView({block:'start'});
+    return $('#buscar-relatos')?.focus({preventScroll:true});
+  }
   if('ancestros' in d)return abrirAncestros(d.ancestros||state.id);
   if('familiaRaiz' in d)return change({r:g.ramaDe(state.raiz),id:state.raiz,mode:'arbol'});
   if(d.view)return pickFromMenu(d.view);
@@ -1453,7 +1460,7 @@ function esquemaRelato(r){
 }
 function storyButton(r) {
   return `<button data-story="${r.id}" class="storylink" ${state.v==='historias'&&state.story===r.id?'aria-current="page"':''}>
-    ${r.esquema?miniEsquema(r):`<img alt="" src="${photos[r.fotos[0]].src}">`}
+    ${r.esquema?miniEsquema(r):`<img loading="lazy" alt="" src="${photos[r.fotos[0]].src}">`}
     <span><b>${r.titulo}</b> <small>${r.fecha}</small></span>${icon('right',16)}</button>`;
 }
 function contrasteDocumental(){
@@ -1515,8 +1522,60 @@ function trayectoriaDocente(r,narrar,muestras){
     <button class="inline" data-story="excursion">Los recuerdos de un alumno ${icon('right',15)}</button>
   </section>`;
 }
+function crearIndiceHistorias(r) {
+  const panel=$('#sheet');
+  panel.innerHTML=`<header class="cabecera-indice">
+    <div><h2>Índice de historias</h2><small id="cuenta-relatos" role="status"></small></div>
+    <div class="busca-historias">${icon('search',18)}
+      <input id="buscar-relatos" aria-label="Buscar en las historias" type="search" autocomplete="off" maxlength="100"
+        placeholder="Persona, lugar, año o fuente" aria-controls="lista-relatos">
+      ${glyph('x','Borrar búsqueda de historias','id="borrar-relatos"')}
+    </div>
+    <button class="inline volver-lectura" data-story="${r.id}">${icon('left',15)}Volver al relato</button>
+  </header><div id="lista-relatos"></div>`;
+  const campo=$('#buscar-relatos'), borrar=$('#borrar-relatos'), lista=$('#lista-relatos');
+  campo.value=state.buscaRelato||'';
+  function mostrar(alAbrir=false) {
+    const filtro=campo.value.trim();
+    const seleccion=g.buscarRelatos(filtro);
+    borrar.hidden=!campo.value;
+    $('#cuenta-relatos').textContent=filtro?seleccion.length+' de '+stories.length:stories.length+' relatos';
+    lista.innerHTML=seleccion.length?seleccion.map(storyButton).join(''):
+      '<p class="sin-historias">Ningún relato coincide con la búsqueda. Prueba con un apellido o un año.</p>';
+    const actual=lista.querySelector('[aria-current=page]'), primero=lista.firstElementChild;
+    const anterior=actual?.previousElementSibling;
+    // Si estamos leyendo un resultado, las flechas recorren solo la selección.
+    const dentro=!!(actual&&filtro), orden=dentro?seleccion:stories;
+    const i=orden.indexOf(r), total=orden.length, antes=orden[(i+total-1)%total], despues=orden[(i+1)%total];
+    $('#actions .count').textContent=(i+1)+' / '+total;
+    $('#actions .count').title=dentro?'Relatos de la búsqueda':'Todos los relatos';
+    for(const [boton,historia] of [[$('#acciones-anterior'),antes],[$('#acciones-siguiente'),despues]]) {
+      boton.dataset.story=historia.id;
+      boton.disabled=total===1;
+    }
+    const siguiente=$('#left .nextstory');
+    siguiente.hidden=total===1;
+    siguiente.innerHTML=total>1?`<small>${dentro?'Siguiente resultado':'Siguiente historia'}</small>${storyButton(despues)}`:'';
+    panel.scrollTop=alAbrir&&anterior?Math.max(0,anterior.offsetTop-primero.offsetTop):0;
+    if(!alAbrir) {
+      state.buscaRelato=filtro;
+      updateHash(true);
+    }
+  }
+  function limpiar(){campo.value='';mostrar();campo.focus({preventScroll:true});}
+  borrar.addEventListener('click',limpiar);
+  campo.addEventListener('input',()=>mostrar());
+  campo.addEventListener('keydown',e=>{
+    if(e.isComposing)return;
+    const primero=lista.querySelector('.storylink');
+    if(e.key==='Escape'&&campo.value){e.preventDefault();e.stopPropagation();limpiar();}
+    if(e.key==='Enter'&&primero){e.preventDefault();primero.click();}
+    if(e.key==='ArrowDown'&&primero){e.preventDefault();primero.focus();}
+  });
+  mostrar(true);
+}
 function renderStories(){
-  const index=stories.findIndex(t=>t.id===state.story),r=stories[index],next=stories[(index+1)%stories.length];
+  const r=stories.find(t=>t.id===state.story);
   const [a,b]=r.fotos.map(k=>photos[k]);
   const contiguas=[...Object.values(r.juntoAlParrafo||{}),...(r.compararFotos?.fotos||[]),...(r.serieFotos?.fotos||[])];
   const recortesDelTexto=Object.values(r.piezas||{}).flat();
@@ -1531,9 +1590,9 @@ function renderStories(){
   const relacionados=(r.relacionados||[]).map(id=>stories.find(historia=>historia.id===id));
   document.title=r.titulo+' · Memoria familiar';
   $('#actions').innerHTML=`<button class="float control goindex" data-indice>${icon('list',16)}Índice</button>
-    <button class="float control" data-story="${stories[(index+stories.length-1)%stories.length].id}" aria-label="Historia anterior">${icon('left',16)}</button>
-    <span class="count">${index+1} / ${stories.length}</span>
-    <button class="float control" data-story="${next.id}" aria-label="Historia siguiente">${icon('right',16)}</button>
+    <button class="float control" id="acciones-anterior" aria-label="Historia anterior">${icon('left',16)}</button>
+    <span class="count"></span>
+    <button class="float control" id="acciones-siguiente" aria-label="Historia siguiente">${icon('right',16)}</button>
     ${glyph('link','Copiar enlace al relato','data-copy','float icon')}`;
   const figure=p=>`<figure${p.tipo==='Recorte'?' class="facsimil-relato"':''}><button class="storypic" aria-label="Ampliar ${p.titulo}" data-zoomphoto="${p.id}">
     <img src="${p.src}" alt="${p.titulo}"><span class="corner">${icon('expand',16)}</span></button>
@@ -1616,7 +1675,7 @@ function renderStories(){
       ${r.id!=='juanRios'&&!r.carrera&&otrosDocumentos.length?`<div class="story-links">${otrosDocumentos.map(d=>`<p>${externo(refs[d.ref][3],refs[d.ref][0])}</p>`).join('')}</div>`:''}
       <section class="tree-mentions"><h3>Personas relacionadas</h3><div class="tags">${r.personas.map(i=>`<button data-person="${i}">${g.etiqueta(i)}${icon('right',13)}</button>`).join('')}</div></section>
       <details class="evidence"><summary>Fuentes de esta historia (${r.fuentes.length})</summary>${r.nota?`<p class="nota-documental">${narrar(r.nota)}</p>`:''}${r.fuentes.map(citation).join('')}</details>
-      <div class="nextstory"><small>Siguiente historia</small>${storyButton(next)}</div>
+      <div class="nextstory"></div>
     </div>
   </article>`;
   const secuencia=$('#left .secuencia-fotos');
@@ -1624,11 +1683,6 @@ function renderStories(){
     for(const panel of secuencia.querySelectorAll('.escenas > div'))
       panel.hidden=panel.id!=='escena-'+ev.target.value;
   });
-  $('#sheet').innerHTML=`<h2>Todos los relatos</h2>${stories.map(storyButton).join('')}`;
-  // Dejar el relato anterior entero bajo el encabezado fijo, aunque su
-  // título ocupe más de una línea o el lector cambie el tamaño de letra.
-  const actual=$('#sheet [aria-current=page]'), primero=$('#sheet .storylink');
-  const anterior=actual?.previousElementSibling;
-  $('#sheet').scrollTop=primero&&anterior?Math.max(0,anterior.offsetTop-primero.offsetTop):0;
+  crearIndiceHistorias(r);
 }
 

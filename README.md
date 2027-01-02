@@ -65,6 +65,12 @@ La historia de [la Casa de las Columnas](https://dunay2.github.io/memoria-famili
 
 Los recortes se pueden leer en la propia web, con un control de tamaño y acceso a la fuente completa. El itinerario de [las escuelas y la biblioteca de La Habana](https://dunay2.github.io/memoria-familiar/#historias/escuelasPaco) conserva las noticias de la Asociación Canaria y de la Sociedad Canarias. Las coincidencias de nombre encontradas en [las listas de Magisterio](https://dunay2.github.io/memoria-familiar/#historias/magisterioPaco) están identificadas como pendientes de cotejo.
 
+## Buscar en las historias
+
+El índice busca por nombres, apodos, lugares, fechas, pies de foto y fuentes. Da prioridad a las palabras que aparecen juntas en un mismo pasaje. Se puede combinar [Lola con Inglaterra](https://dunay2.github.io/memoria-familiar/#historias/pistasInglesas/Lola%20Inglaterra) o [Tasarte con 1952](https://dunay2.github.io/memoria-familiar/#historias/aulaTasarte/Tasarte%201952).
+
+En el móvil, **Índice** abre la búsqueda. Intro lleva al primer resultado. Al abrir un relato de la selección, las flechas recorren solo esos resultados. El enlace conserva la consulta. Con Escape en el campo o el botón de borrar se recupera el índice completo.
+
 ## Los hijos y los nietos
 
 [Las tres primas Ríos](https://dunay2.github.io/memoria-familiar/#arbol/lauraRios/hijasDiego) · [Los hermanos Ríos Martín](https://dunay2.github.io/memoria-familiar/#arbol/juanRios/familiaJose) · [Los primos Sánchez Ramos](https://dunay2.github.io/memoria-familiar/#historias/nombresPrimos) · [Dos generaciones de gemelas](https://dunay2.github.io/memoria-familiar/#arbol/teresaS/familiaTeresa)

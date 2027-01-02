@@ -255,6 +255,18 @@ assert.equal(g.relaciones('rayko').find(r=>r.id==='hermanaRayko').rol,'Hermana')
 assert.equal(g.nombre('marilola'),'María Dolores Sánchez Ramos');
 assert.equal(g.nombre('pedroS'),'Pedro Alfonso Sánchez Ramos');
 assert.ok(g.buscar('Mari Lola').includes('marilola'));
+// El índice de lectura admite búsquedas por texto, fichas, fotos y referencias.
+assert.equal(g.buscarRelatos('  ').length,a.historias.length);
+assert.equal(g.buscarRelatos('« »').length,0);
+assert.equal(g.buscarRelatos('NoHayRelatoConEsteNombre').length,0);
+for(const [q,primero] of [['Lola Inglaterra','pistasInglesas'],['PIFDAD','pistasInglesas'],
+  ['Los Calixtos','futbolJavier'],['TURRON','esquinaOjeda'],['Tasarte 1952','aulaTasarte'],
+  ['Casa de las Columnas','casaColumnas'],['Paco Ramos','callePaco']]){
+  const hs=g.buscarRelatos(q);
+  assert.equal(hs[0].id,primero,q);
+  assert.equal(new Set(hs.map(h=>h.id)).size,hs.length);
+}
+assert.ok(!g.buscarRelatos('195').some(h=>h.id==='aulaTasarte'));
 assert.ok(g.buscar('Pedro Sánchez Ramos').includes('pedroS'));
 assert.equal(g.nombre('estelita'),'Estela Marina');
 assert.equal(g.nombre('piedad'),'Piedad Desire');
