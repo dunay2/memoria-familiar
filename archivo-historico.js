@@ -3338,6 +3338,136 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   P.pepeO.biografia='Los sobrinos de María del Carmen Ramos León, Titi Carmen, conocían a su marido como Pepe Ojeda del Hoyo. Sus hijos son Eulalia, a quien llaman Lali, y Juan Antonio, el menor. Un acta de 1952 llama cuñado del alcalde Francisco Ramos León a José Ojeda Araujo. La partida de matrimonio podría aclarar si así se llamaba Pepe.';
   hito(1952,0,'Paco deja el puesto a su teniente de alcalde','El 25 de noviembre, al tratar las obras de una casa de José Ojeda Araujo en La Palmilla, Francisco Ramos León dejó la presidencia. El acta identifica al dueño como cuñado del alcalde.','paco','aldea','cunadoAlcalde52','cunado-paco-1952','Acta municipal');
   Object.assign(archivo.hitos.at(-1),{historia:esquinaBar.id,mes:11,dia:25,otras:['pacoSesion52','casaOjeda52']});
+
+  // Cada fotografía histórica se relaciona con la época y el lugar que da su pie.
+  // El campo de los partidos y el de las solicitudes municipales pueden ser distintos.
+  const libroFerias='https://www.saltodelpastorcanario.org/web/wp-content/uploads/2011/09/La-Tradici%C3%B3n-Ganadera-en-La-Aldea..pdf#page=';
+  const creditoFerias='Francisco Suárez Moreno · La tradición ganadera en La Aldea · Grupo El Salem, 2007';
+  const imagenesDelLlano=[
+    [5,'pastos50','almacen','Las cabras de El Palillo y Tocodomán','La primera vista sitúa el ganado de José Bruno Moreno en El Palillo de Tasarte en los años cincuenta. La segunda es de Leopoldo Ojeda en Tocodomán.'],
+    [9,'gananesAldea','esquinaOjeda','De La Palmilla al barranquillo de La Plaza','Cuatro fotografías muestran el trabajo de la yunta, el ordeño y los gañanes de Tasarte. La primera identifica a Leopoldo Ojeda junto al arado.'],
+    [11,'feriaCercado','futbolJavier','El cercado junto a La Sociedad','El autor explica que el recinto de la feria también se usó como campo de fútbol. En la misma página se identifica a los marchantes de 1946.'],
+    [19,'feriaLlano','futbolJavier','Las ferias de Los Calixtos y La Plaza','La lámina distingue la feria del llano hacia 1954 o 1955 y la del barranquillo de La Plaza el 10 de septiembre de 1959.']
+  ];
+  for(const [pag,ref,id,titulo,pie] of imagenesDelLlano)
+    documento(ref,id,'','foto','La Aldea · El campo y la feria',titulo,creditoFerias+' · pág. '+pag,pie,libroFerias+pag);
+  for(const [id,extension,ref,titulo,fecha,texto,credito] of [
+    ['tasarte-palillo-1950','png','pastos50','El rebaño de José Bruno Moreno','Década de 1950','El Palillo de Tasarte. Los dos hombres y las cabras avanzan por el camino. Al fondo se ven las casas del barrio.'],
+    ['tocodoman-1933','png','pastos50','El ganado de Tocodomán','1933–1934','Leopoldo Ojeda fotografió el rebaño en el valle, con las montañas detrás.','Leopoldo Ojeda'],
+    ['yunta-palmilla','jpg','gananesAldea','La yunta en La Palmilla','Hacia 1933–1934','El pie identifica al propio fotógrafo, Leopoldo Ojeda, apoyado en el arado. La imagen muestra el barrio casi veinte años antes del acuerdo municipal sobre la casa de José.','Leopoldo Ojeda'],
+    ['cabra-barranquillo-1960','png','gananesAldea','Ordeño en el barranquillo de La Plaza','Hacia 1960','Tres hombres y una cabra en el barranquillo donde se reunía el ganado para la feria.'],
+    ['yunta-cabo-verde-1960','png','gananesAldea','Arando en Cabo Verde','Hacia 1960','Dos animales tiran del arado en una tierra de labor de Cabo Verde. Se ve la huella de los surcos.'],
+    ['tasarte-gananes-1960','png','gananesAldea','Dos gañanes en Tasarte','Hacia 1960','Los gañanes se ocupaban de las labores de la tierra y de cuidar la yunta. El pie sitúa a estos dos hombres en Tasarte.'],
+    ['marchantes-1946','png','feriaCercado','Después del remate en La Aldea','1946','El cronista identifica a Antonio León, Nicolás Ojeda, José Vega, a quien llamaban Pepito Lucía, y Marianito Suárez. Detrás, Nicolás Ojeda hijo y Félix Valencia.'],
+    ['feria-calixtos-1954','png','feriaLlano','La feria en el llano de Los Calixtos','Hacia 1954–1955','En el cercado junto a La Sociedad se celebró la feria de ganado. El mismo llano servía para jugar al fútbol.'],
+    ['feria-valle-ganado','jpg','feriaLlano','Las reses entre los vecinos','Sin fecha individual','El panorama central de la lámina de las ferias permite ver la gente, las reses y el perfil del valle. La fecha impresa junto a la foto superior corresponde a esa otra vista.'],
+    ['feria-toro-premiado','png','feriaLlano','Un toro premiado','Hacia 1960','Un hombre lleva el toro por el ramal, junto a la acera. La lámina recuerda el premio a un toro del país en una de las ferias locales.'],
+    ['feria-barranquillo-vacas','png','feriaLlano','El ganado y sus cuidadores','Feria de La Aldea','Al pie de esta lámina, el cronista recuerda la feria del 10 de septiembre de 1959 en el barranquillo de La Plaza. No da los nombres de los tres hombres.']
+  ]){
+    const [pag,,historia]=imagenesDelLlano.find(r=>r[1]===ref);
+    imagenPublicada(id+'.'+extension,ref,'F. Suárez Moreno · pág. '+pag,historia,titulo,fecha,credito||'Archivo de la publicación · fotografía sin firma en el pie',texto);
+    archivo.fotos[id].soloContexto=true;
+    historiaDe(historia).fotos.push(id);
+  }
+  esquinaBar.fotos=['cunado-paco-1952','yunta-palmilla',...esquinaBar.fotos.slice(2).filter(id=>id!=='yunta-palmilla')];
+  esquinaBar.parrafos[1]+=' En una foto de los años treinta, el fotógrafo Leopoldo Ojeda aparece apoyado en un arado en ese mismo barrio.';
+  esquinaBar.serieFotos={titulo:'En el valle, hacia 1960',posicion:5,
+    fotos:['cabra-barranquillo-1960','yunta-cabo-verde-1960','tasarte-gananes-1960'],fechas:['La Plaza','Cabo Verde','Tasarte']};
+
+  const futbolColegio=historiaDe('futbolJavier');
+  paginasDeActas(futbolColegio.id,[
+    [35536,152,'cuatro-equipos-octubre-1950','sesionBalon50','juanS javier','8 de octubre de 1950','Domingo de pleno en San Nicolás','En el folio 587, tras una reunión que no se pudo celebrar en septiembre, comienza la sesión del 8 de octubre.'],
+    [35536,157,'camiones-futbol-1950','camionesClubes50','juanS javier','8 de octubre de 1950','Los cuatro equipos ofrecieron camiones','Folio 592. Los presidentes de los cuatro clubes ofrecían llevar los materiales para arreglar el campo municipal. El borde derecho del manuscrito quedó cortado en la reproducción. El acuerdo se aplazó.'],
+    [35537,115,'campo-deslinde-1952','lindesCampo52','juanS javier','21 de junio de 1952','El deslinde del campo de fútbol','Folio 55. La comisión dio cuenta al pleno del deslinde. El apunte ocupa dos renglones y deja sin precisar dónde estaba el terreno.'],
+    [35537,307,'campo-julio-1955','sesionCampo55','juanS javier','7 de julio de 1955','El pleno de julio de 1955','El acta que trata la posible compra de un campo empieza en el folio 151.'],
+    [35537,309,'campo-cercado-palma-1955','cercadoPalma55','juanS javier','7 de julio de 1955','El Cercado de la Palma','El Ayuntamiento acordó preguntar por la venta de una finca para un campo de deportes y un hogar rural del Frente de Juventudes. Este acuerdo solo recoge la gestión.']
+  ]);
+  futbolColegio.parrafos.splice(2,0,
+    'Un domingo de octubre de 1950, cuando Juan tenía ocho años, llegó al Ayuntamiento una petición de los cuatro equipos del pueblo. El campo municipal estaba en mal estado. Los presidentes de los clubes ofrecieron camiones y camionetas para llevar gratis los materiales. El pleno se tomó tiempo para estudiarlo.',
+    'En 1952, una comisión informó al pleno del deslinde del campo de fútbol. En 1955 el Ayuntamiento se interesó por otro proyecto, comprar el Cercado de la Palma para hacer un campo de deportes y un hogar rural. Ninguno de esos dos acuerdos da el nombre de Los Calixtos.');
+  futbolColegio.parrafos[4]+=' En los años cincuenta, al acercarse la fiesta de San Nicolás, aquel cercado se llenaba también de vacas y toros. Para la feria, los vecinos llevaban lo mejor de cada gañanía.';
+  futbolColegio.parrafos[5]+=' De los partidos de Javier y Juan, Diego recuerda a los dos jugadores. Falta saber en qué equipo y en qué campo jugaron.';
+  futbolColegio.nota='Diego recuerda el parentesco y el fútbol. Las actas municipales hablan del estado y de los límites del campo. Los pies de las fotografías identifican los lugares y el equipo del Imperio.';
+  futbolColegio.piezas={2:['camiones-futbol-1950'],3:['campo-deslinde-1952','campo-cercado-palma-1955']};
+  futbolColegio.serieFotos={titulo:'El fútbol y la feria',posicion:4,fotos:['feria-calixtos-1954','imperio','cascajosc'],fechas:['Los Calixtos','Imperio','Los Cascajos']};
+  futbolColegio.ilustraciones=['javier-colegio-2024'];
+  futbolColegio.fuentes.push('tasarteSesionJun52');
+  futbolColegio.mencionesRevisadas={1:{Javier:'javier',Juan:'juanS'},2:{Juan:'juanS'},4:{'Francisco Suárez Moreno':null},5:{Javier:'javier',Juan:'juanS',Diego:'diego'}};
+  futbolColegio.acceso='camionesClubes50';
+  hito(1950,0,'Cuatro equipos y un campo','El 8 de octubre, los presidentes de los cuatro equipos del pueblo ofrecieron al Ayuntamiento el transporte de materiales para reparar el campo de fútbol.','','aldea','camionesClubes50','feria-calixtos-1954','Contexto histórico');
+  Object.assign(archivo.hitos.at(-1),{historia:futbolColegio.id,mes:10,dia:8,otras:['sesionBalon50','feriaLlano']});
+  vincularHistoria('futbolJavier',['felix','becasAldea','cuentas']);
+  vincularHistoria('felix',['futbolJavier']);
+  vincularHistoria('cuentas',['futbolJavier']);
+
+  const dosApellidos=historiaDe('cuentas');
+  const sixto59=piezaMunicipal(35538,143,'sixto-antonio-leon-1959','sixtoPino59',dosApellidos.id,'joseLeonP','25 de agosto de 1959',
+    'Sixto León García comparece por su padre','En el folio 69, el acuerdo sobre una pista especifica que Sixto León García representaba a su padre, Antonio León del Pino. No se menciona a José ni a Javier.',{pendiente:true});
+  sixto59.pregunta='¿Eran parientes José y Antonio León del Pino?';
+  dosApellidos.parrafos.push('En el verano de 1959, el Ayuntamiento quería abrir una pista de seis metros de ancho. En el acuerdo aparece otro León del Pino, de nombre Antonio. Sabemos quién era su hijo porque acudió en su representación. Se llamaba Sixto León García. Para averiguar si Antonio y José eran hermanos habría que comparar los nombres de sus padres.');
+  dosApellidos.parrafos[1]='José y Luisa Sosa Suárez son los padres de Javier León Sosa. Javier se casó con Chari Ponte y tuvieron tres hijas, Cristina, Isabel y Silvia. A las dos primeras las llaman Cris e Isa. En la generación siguiente, la hija de Isa comparte el nombre de su tía. Es Silvia de Castro León.';
+  dosApellidos.mencionesRevisadas={1:{José:'joseLeonP',Cristina:'cristinaIsa',Isabel:'isabel',Silvia:'silviaIsa','Silvia de Castro León':'silviaHija'},6:{'Sixto León García':null,Antonio:null,José:'joseLeonP'}};
+  (dosApellidos.piezas||={})[6]=[sixto59.fichero];
+  recorteEnAlbum(sixto59,dosApellidos.id,'Antonio León del Pino y su hijo Sixto León García','25 ago 1959','Libro 29 · folio 69');
+
+  // La comisión se ocupa de la escuela y del campo en la misma sesión.
+  const nuevaDeTasarte=paginasDeActas('aulaTasarte',[
+    [35537,114,'tasarte-junio-1952','tasarteSesionJun52','juanRios paco','21 de junio de 1952','El pleno presidido por Francisco Ramos León','La primera hoja de la sesión identifica al alcalde. En la hoja siguiente aparecen el encargo de visitar a la Inspección y el deslinde del campo.'],
+    [35537,115,'profesores-tasarte-1952','inspeccionTasarte52','juanRios','21 de junio de 1952','Una entrevista para los maestros de Tasarte','El Ayuntamiento encargó a una comisión hablar con el inspector de Primera Enseñanza de la zona. Se menciona a los maestros del barrio en plural, sin nombres.']
+  ]);
+  escuelaTasarte.parrafos[9]='El 21 de junio de 1952, el Ayuntamiento encargó a una comisión que hablara con el inspector de Primera Enseñanza por los maestros de Tasarte. El secretario anotó a qué barrio se referían, sin escribir los nombres de los maestros. Doce días más tarde, el 3 de julio, la Alcaldía anunció que Tasarte tendría una escuela de niños y otra de niñas con casa para los maestros. En enero de 1953 faltaba colocar los muebles. En cuanto estuvieran instalados había que avisar al inspector.';
+  escuelaTasarte.piezas[9].unshift(nuevaDeTasarte.inspeccionTasarte52.fichero);
+  escuelaTasarte.fecha='Tasarte y Tasartico · 1919–1959';
+
+  const exportarEnElValle=historiaDe('almacen');
+  const caminoYAlumbrado=paginasDeActas('almacen',[
+    [35537,116,'pista-luz-1952','almacenes52','paco','3 de julio de 1952','La lluvia y la luz en los almacenes','Francisco Ramos León explicó el peligro que corrían los tomates cuando la lluvia cortaba la pista. A continuación describió cómo la electricidad facilitó el trabajo en los almacenes de empaquetado.'],
+    [35537,117,'pago-luz-1952','luzAgua52','paco','3 de julio de 1952','La cuenta continúa al volver la hoja','La cifra de unas cien mil pesetas termina en lo alto del folio 56. El texto sigue con los seis pilares de agua instalados en un recorrido de dos mil metros.']
+  ]);
+  otroDetalle(caminoYAlumbrado.almacenes52,'paco-gobernador-1952','El alcalde Francisco Ramos León pidió que constara en acta lo que quería exponer al gobernador civil en su visita.');
+  exportarEnElValle.parrafos.splice(4,0,'En julio de 1952, Francisco Ramos León pidió al secretario que dejara por escrito lo que quería contarle al gobernador civil. Cada vez que llovía con fuerza se cortaba la pista por la que salían los tomates. La cosecha podía perderse en el valle. Dentro de los almacenes, en cambio, una cosa había mejorado. Con la luz eléctrica se trabajaba con más comodidad.',
+    'Paco calculaba unos seis kilómetros de tendido, contando los ramales. Para saber lo que había costado la instalación hay que dar la vuelta a la hoja. Arriba, en un renglón casi vacío, se lee «cien mil pesetas». Era el cálculo aproximado del gasto municipal.');
+  exportarEnElValle.fecha='La Aldea y Gran Tarajal · 1938–1959';
+  exportarEnElValle.personas.push('paco');
+  exportarEnElValle.piezas[4]=['paco-gobernador-1952','pista-luz-1952'];
+  exportarEnElValle.piezas[5]=['pago-luz-1952'];
+  exportarEnElValle.serieFotos={titulo:'Dos rebaños del valle',posicion:8,fotos:['tocodoman-1933','tasarte-palillo-1950'],fechas:['Tocodomán','Tasarte']};
+  exportarEnElValle.parrafos[8]+=' En las fotografías del mismo libro se ve cómo las cabras entraban en los caminos, desde la llanura de Tocodomán hasta las casas de El Palillo de Tasarte.';
+  exportarEnElValle.mencionesRevisadas={4:{'Francisco Ramos León':'paco'},5:{Paco:'paco'}};
+  vincularHistoria('almacen',['garajeBibiano','abastosPaco','futbolJavier']);
+  vincularHistoria('garajeBibiano',['almacen']);
+  vincularHistoria('abastosPaco',['almacen']);
+  recorteEnAlbum(caminoYAlumbrado.almacenes52,'almacen','La pista de los tomates y la luz eléctrica','3 jul 1952','Libro 28 · folio 55 vuelto');
+  hito(1952,0,'La luz llegó a los almacenes','El 3 de julio, Francisco Ramos León hizo constar que el tendido eléctrico facilitaba el trabajo de empaquetado. Cuando llovía, los cortes en la pista seguían poniendo en peligro la salida de los tomates.','paco','aldea','almacenes52','pista-luz-1952','Acta municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:'almacen',mes:7,dia:3,otras:['luzAgua52']});
+
+  relato('escuelaEspinos','Una escuela por las tardes','Los Espinos · 1949–1954',
+    'sanchez-ojeda-espinos-1954 espinos-barrio-1936','bibiano pedroO marcos','espinosBarrio36 hermanosS cincoEscuelas48 escuelaBibiano52',[
+      'En La Aldea había más niños en edad escolar que plazas en las escuelas. En diciembre de 1949, Gregorio León García ofreció darles clase por las tardes. Había enseñado de noche, pero su nuevo plan dependía de que le cambiaran el horario de trabajo en el Ayuntamiento.',
+      'Gregorio era auxiliar municipal. Pedía pasar las mañanas en la oficina para poder abrir una escuela particular por la tarde, en Los Espinos o en El Albercón. Los concejales aceptaron con dos condiciones. El Ayuntamiento podía reclamarlo cuando hiciera falta y el permiso duraría hasta nueva orden.',
+      'Trece años antes de aquella petición, la Gaceta de Madrid había impreso juntos los nombres de Sara Díaz y Bibiano Sánchez, los dos en Los Espinos. En enero de 1951 el libro de actas vuelve a llevarnos hasta el barrio. La escuela de niñas necesitaba reparaciones.',
+      'Al pasar la hoja se entiende qué se iba a arreglar en cada sitio. En la escuela mixta de El Hoyo y Tocodomán habían suspendido las clases por el mal estado del edificio. En la de niñas de Los Espinos el secretario anotó la reparación en dos líneas.',
+      'El 13 de julio de 1954 ya se hablaba de comprar un solar. Era de Francisca Blanco Ramos y lindaba con el camino de Los Espinos Altos. El Ayuntamiento autorizó la compra para construir una escuela y encargó a la presidencia negociar el ensanche del camino con los «Señores Sánchez Ojeda».',
+      'Bibiano y sus hermanos Pedro y Marcos llevaban esos apellidos. En este renglón no hay nombres de pila. El plano del solar o la escritura de compra podrían decirnos con quién había que hablar para ensanchar el camino.'
+    ]);
+  const cuadernoEspinos=historiaDe('escuelaEspinos');
+  const tardesEspinos=paginasDeActas(cuadernoEspinos.id,[
+    [35536,114,'espinos-sesion-1949','auxiliarFecha49','bibiano','11 de diciembre de 1949','El pleno del 11 de diciembre','En el folio 549 comienza la sesión ordinaria. La petición del auxiliar aparece en el folio 557.'],
+    [35536,122,'clases-espinos-1949','auxiliar49','bibiano','11 de diciembre de 1949','Trabajar de mañana y enseñar de tarde','Gregorio León García pidió autorización para cambiar su horario y poder dar clases. El acuerdo permite el cambio de turno. Queda por averiguar si la escuela abrió.'],
+    [35537,26,'enero-espinos-1951','ninasSesion51','bibiano','14 de enero de 1951','La primera sesión de 1951','En el encabezamiento de enero se leen la fecha y la relación de asistentes con el alcalde Francisco Ramos León.'],
+    [35537,27,'el-hoyo-suspension-1951','escuelaHoyo51','bibiano','14 de enero de 1951','El maestro de El Hoyo y Tocodomán escribe al Ayuntamiento','La Inspección había suspendido las clases en la escuela mixta. El maestro explicó el estado de la vivienda y la escuela. El informe y el acuerdo siguen en la hoja siguiente.'],
+    [35537,28,'escuela-ninas-espinos-1951','escuelaNinas51','bibiano','14 de enero de 1951','Dos renglones para la escuela de niñas','La reparación de la escuela de niñas de Los Espinos figura al comienzo de esta hoja, después del acuerdo de El Hoyo.'],
+    [35537,235,'espinos-julio-1954','fechaSolar54','bibiano','13 de julio de 1954','La sesión extraordinaria de julio','El comienzo de la sesión en tinta azul ocupa la mitad inferior del folio 115.'],
+    [35537,236,'sanchez-ojeda-espinos-1954','caminoEspinos54','bibiano pedroO marcos','13 de julio de 1954','Los Sánchez Ojeda y el camino de Los Espinos Altos','Folio 115 vuelto. Francisca Blanco Ramos era la propietaria del solar. El acuerdo nombra a los Sánchez Ojeda al hablar del camino que lindaba con el terreno.',{pendiente:true}]
+  ]);
+  tardesEspinos.caminoEspinos54.pregunta='¿Con qué Sánchez Ojeda había que negociar?';
+  enPortada(cuadernoEspinos,tardesEspinos.caminoEspinos54,'El camino de Los Espinos Altos','13 jul 1954','Libro 28 · folio 115 vuelto');
+  recorteEnAlbum(tardesEspinos.auxiliar49,cuadernoEspinos.id,'La petición de un maestro de clases nocturnas','11 dic 1949','Libro 27 · folio 557');
+  cuadernoEspinos.acceso='caminoEspinos54';
+  cuadernoEspinos.piezas={1:['clases-espinos-1949'],3:['el-hoyo-suspension-1951','escuela-ninas-espinos-1951'],4:['espinos-julio-1954']};
+  cuadernoEspinos.mencionesRevisadas={0:{'Gregorio León García':null},1:{Gregorio:null},2:{'Bibiano Sánchez':'bibiano','Sara Díaz':null},4:{'Francisca Blanco Ramos':null},5:{Bibiano:'bibiano',Pedro:'pedroO',Marcos:'marcos'}};
+  for(const id of ['planoBibiano','padresBibiano','septiembre36','aulaTasarte','almacen'])vincularHistoria(id,[cuadernoEspinos.id]);
+  vincularHistoria(cuadernoEspinos.id,['planoBibiano','septiembre36','aulaTasarte','padresBibiano','almacen']);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

@@ -76,12 +76,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,111);
-assert.equal(a.hitos.length,196);
-assert.equal(Object.keys(a.fotos).length,301);
-assert.equal(Object.keys(a.fuentes).length,892);
-assert.equal(a.documentos.length,768);
-assert.equal(a.recortes.length,481);
+assert.equal(a.historias.length,112);
+assert.equal(a.hitos.length,198);
+assert.equal(Object.keys(a.fotos).length,316);
+assert.equal(Object.keys(a.fuentes).length,913);
+assert.equal(a.documentos.length,789);
+assert.equal(a.recortes.length,499);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -442,6 +442,17 @@ assert.deepEqual(Array.from(ramaGlos.tablaDeNombres.filas,f=>f[0]),['piede','car
 assert.ok(ramaGlos.fuentes.includes('piedadAlan19')&&ramaGlos.fuentes.includes('yernosJuan'));
 assert.ok(!textoRevisado(ramaGlos,8).some(m=>m.id==='piede'||m.id==='piedadM'));
 assert.ok(textoRevisado(ramaGlos,2).some(m=>m.id==='piede'));
+const lasCuentas=a.historias.find(h=>h.id==='cuentas');
+assert.equal(textoRevisado(lasCuentas,1).filter(m=>m.texto.startsWith('Silvia')).map(m=>m.id).join('/'),'silviaIsa/silviaHija');
+assert.equal(textoRevisado(lasCuentas,6).map(m=>m.id).join('/'),'joseLeonP');
+const juanYJavier=a.historias.find(h=>h.id==='futbolJavier');
+assert.equal(textoRevisado(juanYJavier,1).map(m=>m.id).join('/'),'javier/juanS');
+assert.equal(juanYJavier.serieFotos.fotos.join('/'),'feria-calixtos-1954/imperio/cascajosc');
+assert.ok(a.fotos['feria-calixtos-1954'].soloContexto);
+assert.equal(textoRevisado(a.historias.find(h=>h.id==='escuelaEspinos'),5).map(m=>m.id).join('/'),'bibiano/pedroO/marcos');
+assert.ok(a.recortes.find(c=>c.ref==='caminoEspinos54')?.pendiente);
+assert.ok(a.recortes.find(c=>c.ref==='sixtoPino59')?.pendiente);
+assert.ok(a.recortes.find(c=>c.ref==='inspeccionTasarte52').pie.includes('sin nombres'));
 const actaDeLaPalmilla=a.historias.find(h=>h.id==='esquinaOjeda');
 assert.equal(actaDeLaPalmilla.cotejoListas.filas.length,3);
 assert.equal(textoRevisado(actaDeLaPalmilla,0).map(m=>m.id).join('/'),'paco');

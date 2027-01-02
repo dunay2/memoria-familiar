@@ -1267,4 +1267,8 @@
       '¿Es la boda de '+quien+' Ríos Martín?':preguntasDeArchivo[c.historia];
     if(pregunta)c.pregunta=pregunta;
   }
+
+  const escuelaDelCamino=historiaDe('escuelaEspinos');
+  archivo.historias.splice(archivo.historias.indexOf(escuelaDelCamino),1);
+  archivo.historias.splice(2,0,escuelaDelCamino);
 }
