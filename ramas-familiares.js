@@ -403,7 +403,7 @@
     Object.assign(archivo.hitos.at(-1),{historia:dosIslas.id,otras});
   }
   ordenarHitos();
-  archivo.historias.unshift(archivo.historias.pop());
+  archivo.historias.splice(1,0,archivo.historias.pop());
 
   const registrosRios=[
     ['volantes52','2 de enero de 1952','Cómo se elegía a un maestro volante','BOE n.º 2 · pág. 12 · artículos 2, 5 y 6','Se reservan plazas para hijos o huérfanos del Magisterio. Los maestros volantes cubrían ausencias de titulares y enseñaban a leer y escribir en las campañas de alfabetización.','https://www.boe.es/gazeta/dias/1952/01/02/pdfs/BOE-1952-2.pdf#page=4'],

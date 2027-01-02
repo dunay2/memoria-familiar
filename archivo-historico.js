@@ -1873,6 +1873,67 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
     hito(anio,0,titulo,nota,anio===1919?'juanRios bibiano':'juanRios','aldea',ref,fotoId,'Historia de la escuela');
     Object.assign(archivo.hitos.at(-1),{historia:'aulaTasarte',otras});
   }
+
+  const despedida36=historiaDe('despedida');
+  despedida36.personas=[...new Set([...despedida36.personas,'ramos','bibiano'])];
+  despedida36.fuentes=[...new Set(despedida36.fuentes)];
+  const familiaEnero='anaR antonioR faustina';
+  const prensa36=[
+    ['prensa15','ramos-leon-prensa-15','0004791773-p1',familiaEnero,'La primera noticia de Las Palmas','La Prensa · 15 de enero de 1936 · portada',
+      'El despacho fechado el 14 menciona a las dos hermanas, Ana y Faustina. La noticia identifica a Faustina como víctima. La información del 17 y el pie de la fotografía del entierro dan el nombre de Ana.',
+      'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=1&query=id%3A0004791773&view=hemeroteca'],
+    ['gaceta15','ramos-leon-gaceta-15','0003991495',familiaEnero,'El mismo despacho en otro periódico','Gaceta de Tenerife · 15 de enero de 1936 · imagen 5',
+      'La crónica coincide casi palabra por palabra con la de La Prensa del mismo día, incluido el nombre de Faustina. Son dos publicaciones de una misma versión.',
+      'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=5&query=id%3A0003991495&view=hemeroteca'],
+    ['prensa17','ramos-leon-prensa-17','0004791791',familiaEnero+' ramos alfonsoR','La nueva información de La Aldea','La Prensa · 17 de enero de 1936 · pág. 2 · Las Palmas',
+      'La segunda crónica nombra a Ana como la hermana que acudió a la habitación de Antonio. Menciona a su padre Francisco Ramos Díaz, a su hermano Alfonso y a una hermana llamada María. También cuenta el regreso de Antonio desde Cuba y su trabajo en Londres.',
+      'https://veda.bbtk.ull.es/pdf.raw?lang=es&page=2&query=id%3A0004791791&view=hemeroteca']
+  ];
+  for(const [ref,id,hemeroteca,ids,titulo,origen,nota,url] of prensa36){
+    documento(ref,'despedida',ids,'registro',ref==='prensa17'?'17 de enero de 1936':'15 de enero de 1936',titulo,origen,nota,url);
+    facsimil(id,ref,'despedida',ids,nota,'ull-'+hemeroteca);
+  }
+  facsimil('antonio-padre','prensa17','despedida','antonioR ramos','La crónica del 17 de enero identifica por su nombre y dos apellidos al padre de Antonio, Francisco Ramos Díaz.','ull-0004791791');
+  const londresAntonio=facsimil('antonio-cuba-londres','prensa17','despedida','antonioR',
+    'El regreso de Cuba en 1934 y la estancia en Londres al año siguiente, según La Prensa de Santa Cruz de Tenerife.','ull-0004791791');
+  recorteEnAlbum(londresAntonio,'despedida','Antonio Ramos León entre Cuba y Londres','17 ene 1936','Pág. 2');
+  despedida36.parrafos.splice(3,0,
+    'El 15 de enero, La Prensa y la Gaceta de Tenerife publicaron un despacho de Las Palmas. Según esa primera versión, la madre había pedido a Ana y a Faustina que fueran a ver a su hermano. Al abrir Faustina la puerta, Antonio le habría disparado a ella y luego se habría quitado la vida. Los dos periódicos reproducen casi el mismo texto. El despacho, fechado el 14, sitúa lo ocurrido el día anterior.',
+    'El viernes 17, La Prensa publicó nuevos detalles. Contaba que, a la hora del almuerzo, Antonio había llamado a su hermana María. En su lugar fue Ana. Según el periódico, Antonio habría disparado a Ana. Su padre, Francisco Ramos Díaz, habría acudido al oír los disparos. La crónica dice que Antonio se quitó la vida poco después.',
+    'En la fotografía del entierro, Francisco Suárez Moreno identifica a los hermanos como Ana y Antonio Ramos León. El pie sitúa las dos muertes el domingo 12 de enero y la despedida el lunes 13. Faustina sobrevivió a sus hermanos. Años después formó su familia con Bibiano Sánchez Ojeda.',
+    'La noticia del 17 permite seguir a Antonio antes de aquel enero. Según el periódico, en Cuba había aprobado hasta cuarto de Derecho. Las dificultades económicas le obligaron a interrumpir la carrera y en 1934 volvió a Canarias.',
+    'Al año siguiente estuvo en Londres. Allí recibía la fruta que le enviaban varios exportadores. La Prensa atribuyó el viaje a un pariente suyo, párroco en Gran Canaria, sin dar su nombre.');
+  despedida36.piezas={3:['ramos-leon-prensa-15','ramos-leon-gaceta-15'],4:['ramos-leon-prensa-17','antonio-padre'],7:['antonio-cuba-londres']};
+  despedida36.acceso='prensa17';
+  despedida36.nota='Se conservan aquí las dos versiones periodísticas. La identificación de Ana y las fechas del árbol siguen el pie de la fotografía. La nota 24 remite a las páginas 161–163 del libro de Anroart de 2010, ISBN 978-84-92628-92-6. Siguen sin localizarse el capítulo íntegro, las partidas de defunción y las diligencias judiciales. La prensa solo da un nombre de pila para María.';
+  P.antonioR.biografia='Según La Prensa del 17 de enero de 1936, Antonio Ramos León llegó hasta cuarto de Derecho en Cuba. Volvió a Canarias en 1934 y al año siguiente fue a Londres a recibir los envíos de varios exportadores de fruta. El periódico nombra a su padre, Francisco Ramos Díaz, y a su hermano Alfonso. '+P.antonioR.biografia;
+  P.anaR.biografia+=' Los primeros despachos del 15 de enero dieron el nombre de Faustina. El día 17 La Prensa identificó a Ana, como hace el pie de la fotografía del entierro.';
+  P.alfonsoR.biografia+=' La Prensa del 17 de enero de 1936 menciona a Alfonso como hermano de Antonio Ramos León.';
+  P.ramos.biografia+=' En enero de 1936 La Prensa escribió su nombre completo al identificar al padre de Antonio Ramos León.';
+  const vocesDeEnero=historiaDe('cuarentena');
+  vocesDeEnero.fuentes.push('prensa17');
+  vocesDeEnero.personas.push('antonioR');
+  vocesDeEnero.parrafos.push('Otro de los hermanos de Faustina, Antonio Ramos León, también vivió en Cuba. La Prensa contó que allí había estudiado Derecho y que volvió a Canarias en 1934. Del barco en que viajó Faustina de niña, la familia recuerda la vuelta atrás y la cuarentena.');
+  vincularHistoria('cuarentena',['despedida']);
+  vincularHistoria('despedida',['cuarentena','seis','reina','padresBibiano']);
+  for(const [anio,titulo,nota,lugar]of [
+    [1934,'Antonio vuelve de Cuba','Según La Prensa, Antonio Ramos León regresó después de haber cursado en Cuba hasta cuarto de Derecho.',''],
+    [1935,'Antonio en la ruta de Londres','La Prensa cuenta que en 1935 Antonio Ramos León recibió en Londres fruta de varios exportadores.','londres']
+  ]){
+    hito(anio,0,titulo,nota,'antonioR',lugar,'prensa17',londresAntonio.foto,'Según la prensa');
+    archivo.hitos.at(-1).historia='despedida';
+  }
+  documento('alfonsoCaidos','despedida','alfonsoR','registro','Catálogo · 1937–1958',
+    'Dos segundos apellidos en una misma ficha','Archivo Histórico Provincial de Las Palmas · ES.05.AHPLP/DPELP.AHPLP-0254//003835371',
+    'El título de la ficha sobre la inclusión de un vecino de San Nicolás en la relación de caídos da los apellidos Ramos Ramos. El número de expediente, 35-DPELP-CAIDO-RAMOS_LEÓN,_ALFONSO, dice Ramos León. El intervalo es el de la documentación. La identidad sigue pendiente.',
+    'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/1b8f52e09e7900000000000000001c8c');
+  documento('alfonsoCotejo','despedida','','registro','Catálogo · 1941',
+    'El expediente 3.682 de 1941','Archivo Histórico Provincial de Las Palmas · ES.05.AHPLP/TRRPC.AHPLP-0295//003018248',
+    'El título es Ramos León, Alfonso. Sin filiación o localidad no se puede atribuir este expediente a un miembro de la familia.',
+    'https://www3.gobiernodecanarias.org/aplicaciones/publicadoresperia/#/showDescripcion/17edd5b88cfe90000000000000001a95');
+  despedida36.consulta={titulo:'El apellido de Alfonso en el archivo',texto:'La familia recuerda que el hermano de Faustina murió en la guerra. El catálogo provincial nombra a un vecino de San Nicolás en una relación de caídos. El título dice Alfonso Ramos Ramos y el código del expediente, Alfonso Ramos León. Para resolver la diferencia hay que leer los documentos que contiene.',enlaces:[['alfonsoCaidos','Ver las dos grafías en e-Speria'],['alfonsoCotejo','Comparar la segunda ficha del catálogo']]};
+  historiaDe('seis').fuentes.push('prensa17','alfonsoCaidos');
+  archivo.hitos.find(e=>e.titulo==='La despedida de Ana y Antonio').otras=['prensa15','gaceta15','prensa17','nota24','libro10'];
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
@@ -1895,7 +1956,7 @@ archivo.epocas=[
   [2017,2023,'Un nuevo paso entre los riscos','En abril de 2017 se abrió el tramo entre El Risco y el Andén Verde. El nuevo trazado cambió el viaje que los correístas habían hecho a pie.','anden','nuevaVia'],
   [2024,2026,'La música entre generaciones','En Salseros de La Aldea, Rayko León retomó al piano el repertorio de los músicos del pueblo, entre ellos su abuelo Miguel.','pianos','salseros']
 ];
-const destacados=['sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','despedida','cuentas'];
+const destacados=['despedida','sancion','firmaJuan','padresBibiano','aulaTasarte','septiembre36','elenaDocente','oficiosRios','antesRamos','leonLlarena','futbolJavier','casaColumnas','callePaco','reina','escuelasPaco','magisterioPaco','carta','gaceta','galdar','columnas','beneficencia','antonioCharco','linagua','disa','servicios','almacen','juanRios','carnaval','cartero','helados','excursion','javier','pianos','istmo','cuarentena','maestros','cuentas'];
 archivo.historias.unshift(...destacados.map(id=>archivo.historias.splice(archivo.historias.findIndex(h=>h.id===id),1)[0]));
 function ordenarHitos(){
   archivo.hitos.sort((a,b)=>a.inicio-b.inicio);

@@ -66,11 +66,11 @@ assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
 assert.equal(a.historias.length,82);
-assert.equal(a.hitos.length,144);
-assert.equal(Object.keys(a.fotos).length,185);
-assert.equal(Object.keys(a.fuentes).length,521);
-assert.equal(a.documentos.length,398);
-assert.equal(a.recortes.length,156);
+assert.equal(a.hitos.length,146);
+assert.equal(Object.keys(a.fotos).length,186);
+assert.equal(Object.keys(a.fuentes).length,526);
+assert.equal(a.documentos.length,403);
+assert.equal(a.recortes.length,161);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -88,6 +88,8 @@ for(const c of a.recortes){
     assert.ok(['www3.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=dV\d+#page=\d+$/);
+  }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
+    assert.match(a.fuentes[c.ref][3],/^https:\/\/veda\.bbtk\.ull\.es\/pdf\.raw\?lang=es&page=\d+&query=id%3A\d+&view=hemeroteca/);
   }else if(/^(notasPaco10|interinoPaco11|tituloPaco13|secretarioPaco14|culturaAgosto20|escuelasCuba20|culturaOctubre20|marti20|sociedadCanarias24|pilarSaavedra24|libroCanario24)$/.test(c.ref)){
     assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
   }else if(['leonActa10','leonLista11','leonEdicto11','joseMoya23','leonMoya27','pedroAldea27'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'veda.bbtk.ull.es');
@@ -108,6 +110,15 @@ assert.equal(new Set(a.documentos.map(d=>d.ref)).size,a.documentos.length);
 assert.equal(new Set(a.recortes.map(c=>c.fichero)).size,a.recortes.length);
 for(const c of a.recortes){
   if(c.historia)assert.ok(a.historias.find(h=>h.id===c.historia)?.fuentes.includes(c.ref),c.ref);
+}
+const enero1936=a.historias.find(h=>h.id==='despedida');
+assert.equal(enero1936.fotos[0],'ramos-leon-1936');
+assert.match(enero1936.parrafos[3],/15 de enero.*Faustina.*habría disparado/);
+assert.match(enero1936.parrafos[4],/17.*habría disparado a Ana/);
+assert.ok(enero1936.parrafos.every(p=>typeof p==='string' && p.length>0));
+for(const [ref,id] of [['prensa15','0004791773'],['gaceta15','0003991495'],['prensa17','0004791791']]){
+  assert.ok(enero1936.fuentes.includes(ref) && a.fuentes[ref][3].includes(id));
+  assert.ok(a.recortes.some(c=>c.ref===ref && c.completa));
 }
 for(const ref of ['notasPaco10','interinoPaco11','tituloPaco13','secretarioPaco14'])assert.ok(a.recortes.find(c=>c.ref===ref)?.pendiente);
 // Las piezas insertadas en el texto deben tener un original local y una fuente.
