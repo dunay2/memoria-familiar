@@ -2874,6 +2874,83 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
       }
     });
   }
+
+  const paseoPaco=historiaDe('callePaco');
+  documento('labraldea96','callePaco','paco cronista','registro','San Nicolás de Tolentino · 1996','La dirección de los labradores aldeanos',
+    'Boletín Oficial de Canarias n.º 162 · 17 de diciembre de 1996 · anuncio 3671',
+    'El Registro de Asociaciones de Canarias recoge en el tercer trimestre del año a Labraldea, Labradores Aldeanos, en la calle Don Paco Ramos. La fila tiene el número 3.302.',
+    'https://www.gobiernodecanarias.org/boc/1996/162/boc-1996-162-020.pdf#page=2');
+  documento('granillar96','callePaco','paco cronista','registro','San Nicolás de Tolentino · 1996','El Granillar, en la misma calle',
+    'Boletín Oficial de Canarias n.º 1 · 1 de enero de 1997 · resolución 230 de 9 de septiembre de 1996',
+    'La sociedad agraria El Granillar empezó con cuatro socios. En la columna derecha se lee la dirección de la entidad en la calle Don Paco Ramos.',
+    'https://www.gobiernodecanarias.org/boc/1997/001/boc-1997-001-011.pdf#page=1');
+  const calle96=facsimil('boc-labraldea-1996','labraldea96','callePaco','paco cronista','La asociación vecinal Labraldea en la columna izquierda, el rótulo de la calle en el centro y el número de registro a la derecha.','boc-labraldea-1996-hoja');
+  facsimil('boc-granillar-1996','granillar96','callePaco','paco cronista','La resolución que inscribió a El Granillar es de septiembre de 1996. Llegó a las páginas del boletín el primer día de 1997.','boc-granillar-1996-hoja');
+  recorteEnAlbum(calle96,'callePaco','La calle Don Paco Ramos en el boletín','17 de diciembre de 1996','Registro de asociaciones · n.º 3.302');
+  paseoPaco.parrafos.splice(7,0,
+    'En 1996, dos colectivos de agricultores usaban ya aquella dirección. La asociación de vecinos Labraldea tenía su sede en el número 4 de la calle Don Paco Ramos. Más adelante, en el 42, estaba El Granillar, una sociedad agraria que nació con cuatro socios.');
+  paseoPaco.piezas={7:['boc-labraldea-1996','boc-granillar-1996'],8:['paco-cuervo-zamora']};
+  paseoPaco.nota='El nieto de Paco sitúa la dedicatoria en los años ochenta. Dos registros de 1996 y un acta de 2024 conservan el nombre de la calle. El año exacto de la rotulación queda abierto.';
+  paseoPaco.mencionesRevisadas={2:{'Francisco Ramos González':null,'Francisco Ramos Díaz':null}};
+  hito(1996,0,'Los labradores de la calle Don Paco Ramos','La asociación de vecinos Labraldea y la sociedad agraria El Granillar figuraban ese año en la calle que lleva el nombre de Paco.','paco cronista','aldea','labraldea96','boc-labraldea-1996','Registro oficial');
+  Object.assign(archivo.hitos.at(-1),{historia:'callePaco',otras:['granillar96','donPacoCalle']});
+
+  relato('galope','Un día de fiesta, tres jinetes y dos multas','San Nicolás · 8 de diciembre de 1910',
+    'epoca11 aldea-panoramica','alcalde paco','edicto leonEdicto11',[
+      'El 8 de diciembre era fiesta. En las calles del pueblo había niños y vecinos de paseo. Según contaron los concejales, dos jóvenes cruzaron la población al galope, acompañados por un tercero. Entre los que vieron pasar a los jinetes estaban el alcalde y varios miembros del Ayuntamiento.',
+      'La escena llegó al libro de actas porque un vecino recurrió ante el gobernador civil las multas impuestas a sus hijos Jacinto y Saturnino. El gobernador pidió un informe al Ayuntamiento. El 22 de enero de 1911 los concejales se reunieron bajo la presidencia de José León Martín.',
+      'Antes de dar su versión, recordaron que el alcalde había publicado bandos para que nadie galopara por las calles del centro. Les preocupaba que las caballerías arrollaran a los niños. Algunos de los vecinos que se habían apartado del paso de los jinetes, dijeron, habían ido a quejarse.',
+      'En medio de ese relato aparece el nombre del acompañante, Francisco Ramos León. Es el mismo nombre que el del hermano de Faustina. En el acta faltan su edad, su oficio y el nombre de sus padres. Las dos multas de las que trata el recurso eran las de Jacinto y Saturnino.',
+      'El último detalle del informe es sobre la escuela. Alguien había planteado por qué andaban los niños fuera de clase. El Ayuntamiento recordó que, en un día de fiesta, la escuela estaba cerrada y los chicos salían a la calle.'
+    ]);
+  const galope=historiaDe('galope');
+  const jinetes=paginasDeActas('galope',[
+    [35559,71,'acta-enero-jinetes','sesionJinetes11','alcalde','22 de enero de 1911','El padre que recurrió las multas','Al final de la página 67 empieza la sesión presidida por José León Martín. El alcalde da cuenta de una instancia presentada al gobernador.'],
+    [35559,72,'galope-1910','tresJinetes11','paco alcalde','8 de diciembre de 1910','El nombre del acompañante','El informe municipal de enero de 1911 sitúa a Francisco Ramos León junto a dos jóvenes el 8 de diciembre anterior. La reclamación solo identifica como hijos del recurrente a Jacinto y Saturnino.',porIdentificar],
+    [35559,73,'fiesta-1910','escuelaFiesta11','alcalde','22 de enero de 1911','Era día de fiesta','Al comienzo de la página 69 los concejales explican que aquel día los niños no podían estar en la escuela.']
+  ]);
+  otroDetalle(jinetes.tresJinetes11,'bando-sannicolas-1910','En la parte superior se leen los nombres de los dos hijos y se explican los bandos que prohibían galopar por las calles céntricas.');
+  recorteEnAlbum(jinetes.tresJinetes11,'galope','Las caballerías y los vecinos','8 de diciembre de 1910','Libro 15 · pág. 68');
+  galope.acceso='tresJinetes11';
+  galope.mencionesRevisadas={3:{'Francisco Ramos León':null,Faustina:'faustina'}};
+  galope.piezas={1:['acta-enero-jinetes'],2:['bando-sannicolas-1910'],3:['galope-1910'],4:['fiesta-1910']};
+  P.alcalde.biografia+=' En enero de 1911 presidió la sesión en que el Ayuntamiento informó sobre dos multas por galopar entre los vecinos en un día de fiesta.';
+  hito(1910,0,'Las caballerías en la calle','El acta de enero de 1911 relata la carrera del 8 de diciembre. Dos multas llevaron el asunto hasta el gobernador civil.','alcalde paco','aldea','tresJinetes11','galope-1910','Identificación pendiente');
+  Object.assign(archivo.hitos.at(-1),{historia:'galope',otras:['sesionJinetes11','escuelaFiesta11']});
+  vincularHistoria('galope',['leonLlarena','callePaco','magisterioPaco']);
+  for(const id of ['leonLlarena','callePaco','magisterioPaco'])vincularHistoria(id,['galope']);
+
+  relato('pacoIslenos','Una carta, unas flores y un maestro','La Habana · 1924–1926',
+    'paco-conservatorio-1924 santo-tomas-1926','paco','aviso partido beneficencia patria26 laDiscusion24',[
+      'En la calle Reina de La Habana, los anuncios del colegio Santo Tomás daban el nombre de su director, Francisco Ramos León. Fuera de las aulas, sus paisanos también sabían dónde encontrarlo. En 1924 una vecina de San Nicolás necesitaba ayuda para cobrar en Cuba. Una carta que cruzó el Atlántico cuenta las gestiones de Paco en su favor.',
+      'Aquel mes de junio, una crónica de la Gaceta de Tenerife trajo a las islas los nombres del nuevo comité de la Asociación Canaria. Para ocuparse de la propaganda, la inmigración y la protección al trabajo aparecen dos Franciscos. Antúnez figuraba como presidente de la sección y Ramos León, como vicepresidente.',
+      'A mediados del mismo mes, la revista El Guanche recordó a Leonor Pérez, la madre canaria de José Martí. Habían pasado diecisiete años desde su muerte. Cuatro firmas invitaban a llevar flores a su tumba en el cementerio de Colón. Entre ellas, según recoge el historiador Manuel de Paz Sánchez, se leía F. Ramos León.',
+      'En el número siguiente se publicó una fotografía del homenaje. En noviembre volvió a aparecer el apellido Ramos León, esta vez al pie de un manifiesto que criticaba el envío de jóvenes canarios a Marruecos. El estudio cita al firmante de junio por la inicial y se refiere al firmante de noviembre por los apellidos.',
+      'Al abrir el primer número de Patria Isleña, de marzo de 1926, basta con pasar unas páginas para ir del anuncio de una escuela a la memoria de un maestro. En la segunda, Francisco Ramos León ofrece las clases del Santo Tomás. En la sexta, Luis Felipe Gómez Wangüemert propone honrar a José Alonso y Delgado.',
+      'Al terminar el artículo, la redacción cuenta quiénes se habían sumado a la idea. Allí se lee otra vez Ramos León, esta vez sin el nombre de pila.'
+    ]);
+  const pacoIslenos=historiaDe('pacoIslenos');
+  const habanaComite=prensaAbierta('pacoIslenos',[
+    ['0003967857',1,'cuba-asociacion-1924','comiteJunio24','paco','La Habana · junio de 1924','Dos Franciscos en la Asociación Canaria','Gaceta de Tenerife · 13 de junio de 1924 · portada','La crónica Desde Cuba enumera las secciones del nuevo comité. En la dedicada a la inmigración y al trabajo aparecen por orden Francisco Antúnez y Francisco Ramos León.'],
+    ['0004986380',6,'cuba-titulo-1926','recordatoria26','paco','La Habana · marzo de 1926','La memoria del maestro José Alonso y Delgado','Patria Isleña · n.º 1 · marzo de 1926 · pág. 6','La semblanza de un maestro ocupa dos páginas de la misma revista que anuncia el colegio de Paco.'],
+    ['0004986380',7,'cuba-maestro-1926','maestroIsla26','paco','La Habana · marzo de 1926','Quiénes se sumaron al homenaje','Patria Isleña · n.º 1 · marzo de 1926 · pág. 7','El artículo lleva fecha de 23 de octubre de 1925. La redacción vuelve a mencionar a Ramos León, sin el nombre de pila, al hablar del homenaje.',true]
+  ]);
+  otroRecorte(habanaComite.comiteJunio24,'cuba-titulo-1924','La cabecera de la crónica que llegó a Tenerife desde Cuba.');
+  recorteEnAlbum(habanaComite.comiteJunio24,'pacoIslenos','Paco en la Asociación Canaria','13 de junio de 1924','Gaceta de Tenerife · pág. 1');
+  for(const [pag,hoja,fichero,ref,titulo,nota] of [
+    [189,23,'cuba-leonor-1924','leonorJun24','Las flores para Leonor Pérez','El Guanche del 15 de junio de 1924 convocó el homenaje y el número siguiente lo contó con una fotografía. El historiador transcribe F. Ramos León entre las firmas del llamamiento.'],
+    [202,36,'cuba-manifiesto-1924','manifiestoNov24','El destino de los jóvenes canarios','Al estudiar el suplemento de El Guanche del 22 de noviembre de 1924, el autor enumera a los firmantes de una protesta por el envío de jóvenes a Marruecos. Uno aparece como Ramos León.']
+  ]){
+    documento(ref,'pacoIslenos','paco','registro','La Habana · 1924',titulo,'Manuel de Paz Sánchez · Identidades lejanas · Tzintzun 46, 2007 · pág. '+pag,nota,'https://dialnet.unirioja.es/descarga/articulo/3230926.pdf#page='+hoja);
+    Object.assign(recorteDeArchivo(fichero,ref,'pacoIslenos','paco',nota,true),{completa:'identidades-'+pag+'-hoja',formatoPagina:'jpg'});
+  }
+  pacoIslenos.piezas={1:['cuba-asociacion-1924'],2:['cuba-leonor-1924'],3:['cuba-manifiesto-1924'],4:['cuba-titulo-1926'],5:['cuba-maestro-1926']};
+  pacoIslenos.mencionesRevisadas={2:{'F. Ramos León':null},3:{'Ramos León':null},4:{'José Alonso y Delgado':null},5:{'Ramos León':null}};
+  P.paco.biografia+=' En junio de 1924, la Gaceta de Tenerife lo situó en la vicepresidencia de la sección de la Asociación Canaria que se ocupaba de la inmigración y la protección al trabajo.';
+  hito(1924,0,'Dos Franciscos en la Asociación Canaria','La Gaceta de Tenerife publicó en junio el reparto de cometidos en la Asociación Canaria de La Habana. Francisco Ramos León aparece junto a Francisco Antúnez en la sección de inmigración y trabajo.','paco','habana','comiteJunio24','cuba-asociacion-1924','Prensa');
+  Object.assign(archivo.hitos.at(-1),{historia:'pacoIslenos',otras:['pilarSaavedra24','laDiscusion24']});
+  vincularHistoria('pacoIslenos',['carta','beneficencia','reina','callePaco']);
+  for(const id of ['carta','beneficencia','reina','callePaco'])vincularHistoria(id,['pacoIslenos']);
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los

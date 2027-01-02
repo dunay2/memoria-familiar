@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,100);
-assert.equal(a.hitos.length,180);
-assert.equal(Object.keys(a.fotos).length,243);
-assert.equal(Object.keys(a.fuentes).length,783);
-assert.equal(a.documentos.length,659);
-assert.equal(a.recortes.length,404);
+assert.equal(a.historias.length,102);
+assert.equal(a.hitos.length,183);
+assert.equal(Object.keys(a.fotos).length,246);
+assert.equal(Object.keys(a.fuentes).length,793);
+assert.equal(a.documentos.length,669);
+assert.equal(a.recortes.length,416);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -85,7 +85,7 @@ for(const c of a.recortes){
     const p=a.fotos[c.foto];
     assert.equal(p.src,'documentos/'+c.fichero+'.'+(c.ext||'png'));
     assert.equal(p.ref,c.ref);
-    assert.ok(['www3.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk'].includes(new URL(p.url).hostname));
+    assert.ok(['www3.gobiernodecanarias.org','www.gobiernodecanarias.org','sede.gobiernodecanarias.org','prensahistorica.mcu.es','ufdcimages.uflib.ufl.edu','veda.bbtk.ull.es','www.boe.es','www.freebmd.org.uk'].includes(new URL(p.url).hostname));
   }else if(a.fuentes[c.ref][3].startsWith('https://www3.gobiernodecanarias.org/')){
     assert.match(a.fuentes[c.ref][3],/publicadoresperia\/downResource\?id=(?:dV\d+|[0-9a-f]{32})#page=\d+$/);
   }else if(new URL(a.fuentes[c.ref][3]).hostname==='veda.bbtk.ull.es' && c.completa){
@@ -101,7 +101,8 @@ for(const c of a.recortes){
   else if(['aneja94','titularFelix','raquel05','raquel07','pedroReserva90','pedroConcurso90','anaMusica95'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'www.gobiernodecanarias.org');
   else if(c.ref==='guiaIndice19')assert.ok(a.fuentes[c.ref][3].endsWith('/HIPOTECAS_GUIA_.pdf#page=7'));
   else if(c.ref==='parroquiaSanN')assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'archivisticayarchivos.wordpress.com');
-  else if(['protocolosGuia','torreRamos','ordenesCura','serieSeminario','cajasSeminario','partidaSeminario','retrato'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
+  else if(c.ref==='granillar96')assert.equal(a.fuentes[c.ref][3],'https://www.gobiernodecanarias.org/boc/1997/001/boc-1997-001-011.pdf#page=1');
+  else if(['leonorJun24','manifiestoNov24','protocolosGuia','torreRamos','ordenesCura','serieSeminario','cajasSeminario','partidaSeminario','retrato'].includes(c.ref))assert.equal(new URL(a.fuentes[c.ref][3]).hostname,'dialnet.unirioja.es');
   else if(['casoGuia05','antesForense29','forenseGuia29','fuentesGuia'].includes(c.ref)){
     const rutaMuerte='https://www.bienmesabe.org/uploads/publicaciones/libro_muerte_sociedad_tradicional.pdf#page=';
     assert.equal(a.fuentes[c.ref][3],rutaMuerte+c.completa.replace('suarez-muerte-',''));
@@ -677,7 +678,8 @@ for(const h of a.hitos) {
 assert.deepEqual([...g.gruposMapa(1920).keys()].sort(),['aldea','habana','moya','tenerife']);
 assert.equal(g.gruposMapa(1930).size,0);
 assert.equal(g.porAnio(1928).length,4);
-assert.equal(g.gruposMapa(1924).get('habana').length,5);
+assert.equal(g.gruposMapa(1924).get('habana').length,6);
+assert.ok(g.gruposMapa(1924).get('habana').some(h=>h.fuente==='comiteJunio24'));
 assert.deepEqual([...g.gruposMapa(1959).keys()].sort(),['aldea','barcelona','palmas']);
 assert.equal(g.gruposMapa(1966).has('habana'),false);
 for(const branch of ['general','familiaAna','familiaJose','familiaTeresa','juanRosadelia','pedroMarina','gloriaPepe','hijasDiego','musicosLeon','yarena','rios','riosMartin','estela','navas','doble','abuelos','carmela','vivos','felix','sanchez','ojeda','ojedaR','ventura','diaz','leon','llarena','primos','maestrosLeon','barrionuevo','legado'])for(const [sm,medium] of [[true,false],[false,true],[false,false]]){
