@@ -13,6 +13,7 @@ const vistasFamilia={
   familiaTeresa:{origen:'teresaS',inicial:['yurena','desire']}
 };
 const rutaFicha=Object.fromEntries(Object.entries({
+  riosMartin:['rosarioMS'],
   familiaJose:['montseRios','felixRios','lydiaRios','teresitaRios','joseJorgeRios','manuelHijoJuan','jonayRios','bioco'],
   hijasDiego:['lauraRios','daniel','anaHija','juliaHija','raquel'],
   navas:['navas','franciscoNavas','gustavo','marisa','aliciaNavas','carlosNavas'],
@@ -290,10 +291,15 @@ function genealogia({personas, familias, hermandad, hitos, fuentes, filiaciones=
     if(refs.includes('hijosInspector')){
       locales({'José Jorge':'joseJorgeRios',Montse:'montseRios',Lydia:'lydiaRios',Jonay:'jonayRios',
         Bioko:'bioco',Bioco:'bioco',Saro:'saro',Rosario:'saro',Manolo:'manoloRios',Pepe:'hermanoE',
-        'tía Piedad':'piede',Piede:'piede','Rosario Martín Sosa':null});
+        'tía Piedad':'piede',Piede:'piede','Rosario Martín Sosa':'rosarioMS','Rosario Ríos Martín':'saro'});
       if(!/Teresita Sánchez/.test(texto))destinos.set('Teresita','teresitaRios');
       destinos.set('Manuel',/José Jorge, Manuel|hijos de Juan Antonio .*Manuel/.test(texto)?'manuelHijoJuan':'manoloRios');
       if(refs.includes('hermanasRios'))locales({Lola:'lolaRios',Dolores:'lolaRios','Dolores Ríos Martín':'lolaRios'});
+    }
+    if(refs.includes('martin22')||refs.includes('naranjo29')){
+      locales({'María Dolores Martín Sosa':null,'Carmen Martín Naranjo':null,'Saruca Martín Sosa':null,
+        'María Dolores y Rosario':null,'Piedad Martín Sosa':'piedadM','Piedad':'piedadM'});
+      if(/1997|La Provincia|Saruca/.test(texto))destinos.set('Rosario Martín Sosa',null);
     }
     if(refs.includes('hijosEstelita')&&(['estela','estelita','aliciaEstelita','albertoEstelita'].includes(propia)||
        !propia&&texto.includes('Estelita'))){
@@ -503,6 +509,12 @@ function dibujarFamilia(rama, familias, compacto, mediano=false, abiertas=new Se
     }
     pareja(...f.padres,x,0);
     colocar(lista,0,fila,x,0);
+    if(base==='riosMartin'){
+      const px=nodos.find(n=>n.id==='juanRioHijo').x;
+      const tia=px-paso*.63;
+      nodo('rosarioMS',tia,0);
+      trazo('tia',[[tia,0],[tia,fila],[px,fila]],['rosarioMS','juanRioHijo']);
+    }
   } else if(rama==='musicosLeon'){
     nodo('faustina',0,0);
     nodo('padreLeon',paso,0);

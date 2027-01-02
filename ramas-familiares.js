@@ -627,4 +627,48 @@
   vincularHistoria('escuelasRios',['juanRios','aulaTasarte','inspectorFilologia','ochoRios']);
   archivo.historias.unshift(archivo.historias.pop());
   ordenarHitos();
+
+  // La esquela separa expresamente «hermanos» de «tía». No se deduce cuál
+  // de los progenitores sería hermano de Rosario ni si lo era por afinidad.
+  ficha('rosarioMS','Rosario','Martín Sosa','f',3,'Tía de Juan Antonio','hijosInspector',
+    'Rosario Martín Sosa aparece como tía de Juan Antonio Ríos Martín en la esquela que publicó Canarias 7 en mayo de 2004. Unas palabras antes se lee el nombre de otra Rosario, la hermana de Juan Antonio a quien en casa llaman Saro.',
+    '','Tía del inspector');
+  archivo.tios.push(['rosarioMS','juanRioHijo','hijosInspector']);
+  archivo.documentos.find(d=>d.ref==='hijosInspector').personas.push('rosarioMS');
+  primosJuan.personas.push('rosarioMS');
+  primosJuan.parrafos.push('Al final de la lista de hermanos terminaba el apellido Ríos Martín. Luego venía la tía de Juan Antonio. También se llamaba Rosario, pero sus apellidos eran Martín Sosa.');
+  relato('dosRosarios','La hermana y la tía','Los Ríos Martín · Las Palmas y Tenerife',
+    '','juanRioHijo saro rosarioMS piedadM juanRios piede lolaRios hermanoE','hijosInspector inspectorElDia esquelaJuan00 hermanasRios',[
+      'En la esquela de Juan Antonio Ríos Martín aparecen dos Rosarios. A una la conocemos por su nombre de casa, Saro. Para encontrar a la otra hay que seguir leyendo después de la lista de hermanos.',
+      'El Día publicó el aviso el 12 de mayo de 2004. Entre los hermanos nombró a Saro. Al día siguiente, en Canarias 7, se lee Rosario Ríos Martín. Después de José, el último de esa lista, aparece la palabra «tía». Es Rosario Martín Sosa.',
+      'La tía tenía los mismos dos apellidos que Piedad Martín Sosa, la madre del inspector. En los periódicos de Las Palmas hay otro lugar donde buscar a esa generación.',
+      'En febrero de 1997, La Provincia publicó dos avisos por María Dolores Martín Sosa. Los dos mencionan a Rosario Martín Sosa y a Carmen Martín Naranjo como hermanas y a un Juan Ríos Martín como hermano político. El marido de Piedad también se llamaba así.',
+      'Tres años más tarde, el nombre de Carmen Martín Naranjo aparece en Canarias 7. Esta vez a su hermana la llaman Saruca Martín Sosa.',
+      'En la familia de Diego, Lola y Saro son hermanas de su padre. Para seguir el rastro de la generación anterior hay que buscar a las otras dos mujeres, María Dolores y Rosario, con los apellidos Martín Sosa.'
+    ],prensaRios+' La esquela de 2004 da el parentesco de tía. Para unir a las hermanas de los avisos de 1997 y 2000 con Piedad falta una fuente de filiación.');
+  const rosarios=historiaDe('dosRosarios');
+  rosarios.fotos=[];
+  rosarios.esquema={titulo:'Dos generaciones',ramas:[
+    ['La tía y su sobrino','rosarioMS','juanRioHijo'],
+    ['Los dos hermanos','juanRioHijo','saro']
+  ],portada:['rosarioMS','saro','juanRioHijo']};
+  rosarios.acceso='hijosInspector';
+  for(const [id,ref,fecha,pag] of [['0001336337','martin22','22 de febrero de 1997',53],['0001336612','martin26','26 de febrero de 1997',61]]){
+    documento(ref,'dosRosarios','piedadM juanRios rosarioMS','registro','Las Palmas · '+fecha,'Las hermanas de María Dolores Martín Sosa','La Provincia · '+fecha+' · pág. '+pag+' · Hemeroteca ULL','El fragmento reúne a Rosario Martín Sosa, Carmen Martín Naranjo y un Juan Ríos Martín. La coincidencia de nombres permite plantear un parentesco con Piedad, aún sin acreditar.',hemerotecaULL(id));
+  }
+  for(const [id,ref,fecha,pag] of [['0000436645','naranjo29','29 de marzo de 2000',92],['0000437407','naranjo04','4 de abril de 2000',88]]){
+    documento(ref,'dosRosarios','piedadM rosarioMS','registro','Las Palmas · '+fecha,'Saruca, hermana de Carmen Martín Naranjo','Canarias 7 · '+fecha+' · pág. '+pag+' · Hemeroteca ULL','El índice de la hemeroteca dice Saruca Martín Sosa. Esa forma del nombre se conserva en esta noticia, sin convertirla en apodo de la tía del inspector.',hemerotecaULL(id));
+  }
+  documento('martinSosa13','dosRosarios','rosarioMS','registro','Las Palmas · abril de 2013','Otra mención de Rosario Martín Sosa','Canarias 7 · 8 de abril de 2013 · pág. 56 · Hemeroteca ULL','Dos cabeceras contiguas aparecen mezcladas en el índice. La página ofrece una coincidencia de nombre, sin una identificación familiar segura.',hemerotecaULL('0000910790'));
+  documento('piede2019','ochoRios','piede lolaRios saro hermanoE','registro','Las Palmas · enero de 2019','El nombre de Piedad y tres nombres de hermanos','Canarias 7 · 24 de enero de 2019 · pág. 57 · Hemeroteca ULL','El índice devuelve en la misma página a Piedad Ríos Martín y, en un pasaje que enumera hermanos, a Dolores, Rosario y José Ríos Martín. La unión de las dos columnas necesita cotejo visual.',hemerotecaULL('0001073033'));
+  rosarios.fuentes.push('piede2019');
+  juan.fuentes.push('martin22','martin26','naranjo29','naranjo04');
+  archivo.cotejos.push({estado:'pendiente',titulo:'La tía del inspector',texto:'La esquela de Juan Antonio distingue a su hermana Rosario Ríos Martín de su tía Rosario Martín Sosa. La posible relación de esta última con Piedad se investiga a partir de otras cuatro noticias. El árbol conserva únicamente el vínculo de tía.',fuentes:['hijosInspector','martin22','martin26','naranjo29','naranjo04']});
+  P.piedadM.biografia+='\n\nLa esquela de su hijo mayor menciona a una tía de él que llevaba los mismos apellidos que Piedad. Se llamaba Rosario Martín Sosa.';
+  apuntar('piedadM','hijosInspector');
+  P.saro.biografia+=' Su nombre aparece unas palabras antes que el de Rosario Martín Sosa, tía del inspector.';
+  for(const id of ['ochoRios','hijosInspector','juanRios'])vincularHistoria(id,['dosRosarios']);
+  vincularHistoria('dosRosarios',['ochoRios','hijosInspector','juanRios']);
+  archivo.historias.unshift(archivo.historias.pop());
+  ordenarHitos();
 }

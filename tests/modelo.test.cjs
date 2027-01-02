@@ -31,7 +31,7 @@ assert.equal(ancestros('anaHija',g).niveles,5);
 assert.equal(ancestros('anaHija',g).nodos.length,15);
 assert.deepEqual(Array.from(ancestros('anaHija',g,false,false,2).nodos,n=>n.id),['anaHija','diego','hermanoE','anaMari','raquel']);
 assert.deepEqual(Array.from(ancestros('pedroCris',g).nodos,n=>n.id),['pedroCris','cristinaIsa','javier','joseLeonP','luisaSosa','chari']);
-assert.equal(ids.length,134);
+assert.equal(ids.length,135);
 assert.equal(a.personas.elena.profesion,'Maestra');
 assert.ok(a.personas.elena.fuentes.includes('elenaMemoria'));
 assert.ok(!a.personas.elena.lugar);
@@ -65,11 +65,11 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,88);
+assert.equal(a.historias.length,89);
 assert.equal(a.hitos.length,159);
 assert.equal(Object.keys(a.fotos).length,205);
-assert.equal(Object.keys(a.fuentes).length,613);
-assert.equal(a.documentos.length,488);
+assert.equal(Object.keys(a.fuentes).length,619);
+assert.equal(a.documentos.length,494);
 assert.equal(a.recortes.length,255);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
@@ -157,6 +157,10 @@ for(const [q,id] of [['Don Juan Sánchez','bibiano'],['Marinita','marina'],['Tit
 }
 assert.equal(g.nombre('juanRios'),'Juan Ríos Martín');
 assert.equal(g.nombre('piedadM'),'Piedad Martín Sosa');
+assert.equal(g.relaciones('rosarioMS').map(e=>e.id+':'+e.rol).join('/'),'juanRioHijo:Sobrino');
+assert.equal(g.relaciones('juanRioHijo').find(e=>e.id==='rosarioMS').rol,'Tía');
+assert.equal(g.relaciones('juanRioHijo').find(e=>e.id==='saro').rol,'Hermana');
+assert.equal(g.ramaDe('rosarioMS'),'riosMartin');
 assert.equal(g.relaciones('juanLeonM').find(r=>r.id==='padreLeon').rol,'Hermano');
 assert.equal(g.nombre('padreLeon'),'Miguel León Martín');
 assert.equal(g.relaciones('padreLeon').find(r=>r.id==='faustina').rol,'Prima');

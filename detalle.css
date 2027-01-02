@@ -168,9 +168,11 @@ body {
 .arbol .stage .wire { stroke: #728c99; }
 .arbol .stage .wire.hermano { stroke: #238276; }
 .arbol .stage .wire.pareja { stroke: #b27846; }
-.arbol .stage .wire.primo { stroke: #8d5b9e; }
+.arbol .stage .wire.primo, .arbol .stage .wire.tia { stroke: #8d5b9e; }
+.arbol .stage .wire.tia { stroke-dasharray: 1.55 5; stroke-width: 3; }
 .arbol .stage .wire.highlight { stroke: var(--mar); }
 .arbol .stage .wire.pareja.highlight { stroke: var(--ambar); }
+.arbol .stage .wire.tia.highlight { stroke: #724185; stroke-width: 3.5; }
 .arbol .stage .legend .line { border-color: #728c99; }
 .arbol .stage .legend .siblings { border-color: #238276; }
 .arbol .stage .legend .cousin { border-color: #8d5b9e; }

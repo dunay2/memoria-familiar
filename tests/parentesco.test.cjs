@@ -10,6 +10,10 @@ const {a,g,comparar}=vm.runInNewContext([...codigo,`
   ({a:archivo,g:modelo,comparar:crearParentesco(archivo,modelo)})
 `].join('\n'));
 
+comprobar('juanRioHijo','rosarioMS','Tía','juanRioHijo/rosarioMS');
+comprobar('rosarioMS','juanRioHijo','Sobrino','rosarioMS/juanRioHijo');
+assert.equal(comparar('piedadM','rosarioMS').resumen,'Parentesco indirecto');
+
 function comprobar(origen,destino,resumen,ids) {
   const resultado=comparar(origen,destino);
   assert.equal(resultado.resumen,resumen);
