@@ -65,12 +65,12 @@ assert.equal(bloques[1].grupos.length,4);
 assert.equal(bloques[1].grupos[1].ids.join(','),'javier,chari');
 assert.equal(new Set(bloques.flatMap(b=>b.grupos.flatMap(s=>s.ids))).size,ids.length);
 assert.equal(agrupar(g.miembros('yarena')).length,1);
-assert.equal(a.historias.length,90);
-assert.equal(a.hitos.length,161);
-assert.equal(Object.keys(a.fotos).length,210);
-assert.equal(Object.keys(a.fuentes).length,648);
-assert.equal(a.documentos.length,523);
-assert.equal(a.recortes.length,279);
+assert.equal(a.historias.length,91);
+assert.equal(a.hitos.length,163);
+assert.equal(Object.keys(a.fotos).length,212);
+assert.equal(Object.keys(a.fuentes).length,658);
+assert.equal(a.documentos.length,533);
+assert.equal(a.recortes.length,290);
 for(const id of ['alberto','estela',...a.familias.estela.hijos]){
   assert.match(a.personas[id].biografia,/muy pequeños/);
 }
@@ -179,6 +179,12 @@ assert.equal(g.relaciones('juanRioHijo').find(e=>e.id==='saro').rol,'Hermana');
 assert.equal(g.ramaDe('rosarioMS'),'riosMartin');
 assert.equal(g.relaciones('juanLeonM').find(r=>r.id==='padreLeon').rol,'Hermano');
 assert.equal(g.nombre('padreLeon'),'Miguel León Martín');
+assert.equal(g.nombre('luciaLeon'),'Lucía León Ojeda');
+for(const [id,ref] of [['luciaLeon','luciaMiguel63'],['nestor','nestorMiguel63'],['carmenLeon','leonFamilia']]){
+  assert.equal(g.relaciones('padreLeon').find(r=>r.id===id).fuente,ref);
+  assert.equal(g.relaciones(id).find(r=>r.id==='padreLeon').fuente,ref);
+}
+assert.equal(g.nombre('carmenLeon'),'Carmen León');
 assert.equal(g.relaciones('padreLeon').find(r=>r.id==='faustina').rol,'Prima');
 assert.equal(g.relaciones('nestor').find(r=>r.id==='padreLeon').rol,'Padre');
 assert.equal(g.relaciones('rayko').find(r=>r.id==='nestor').rol,'Padre');

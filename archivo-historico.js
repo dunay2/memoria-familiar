@@ -2311,6 +2311,68 @@ function enPortada(h,c,titulo,fecha,pie,personas=[]){
   Object.assign(archivo.hitos.at(-1),{historia:'elenaDocente',otras:['elenaNo20','elenaPalmas23']});
   hito(1926,0,'El examen escrito','En abril se publican las calificaciones de las oposiciones. Una aspirante llamada Elena Ramos León obtiene 217 puntos.','elena','','escrito26','elena-escrito-1926','Identificación pendiente');
   archivo.hitos.at(-1).historia='elenaDocente';
+
+  const horchateria=historiaDe('helados');
+  const toldo=paginasDeActas('helados',[
+    [35537,145,'noviembre-sesion-1952','sesionPlaza52','padreLeon','4 de noviembre de 1952','La sesión que continuó a las seis de la tarde','En el folio 70 se reanuda el día 4 la sesión del primero de noviembre. La solicitud de Miguel aparece tres páginas después.'],
+    [35537,148,'leon-terraza-1952','ventanaPlaza52','padreLeon','La Plaza · noviembre de 1952','Una puerta, una acera y un toldo','Miguel León Martín pidió abrir una puerta en el hueco de una ventana que daba al naciente en La Plaza. El permiso estaba sujeto a la alineación que fijara la Comisión de Ornato. El acta no identifica el negocio.']
+  ]);
+  horchateria.parrafos.splice(3,0,
+    'Un papel del Ayuntamiento permite imaginar cómo se abría una casa de La Plaza a la calle. El 4 de noviembre de 1952, a las seis de la tarde, los concejales volvieron a reunirse. Entre las peticiones que tenían sobre la mesa estaba la de Miguel León Martín.',
+    'La casa era suya. Una de las ventanas miraba al naciente y Miguel quería convertirla en puerta. Al otro lado pidió una acera de dos metros, bastante ancha para sacar unas mesas y darles sombra con un toldo. El Ayuntamiento le dio permiso. La Comisión de Ornato marcaría hasta dónde podía llegar la acera.',
+    '¿Sería allí donde los niños compraban los mantecados? El nombre y La Plaza coinciden. El escribiente dibujó la terraza con palabras y dejó sin decir qué se serviría en las mesas.');
+  horchateria.piezas={3:['noviembre-sesion-1952'],4:['leon-terraza-1952']};
+  recorteEnAlbum(toldo.ventanaPlaza52,'helados','La terraza que pidió Miguel León Martín','4 de noviembre de 1952','Folio 71 vuelto');
+  P.padreLeon.biografia+=' En noviembre de 1952, Miguel León Martín pidió permiso para sacar mesas a la sombra de un toldo en La Plaza. La solicitud describe una casa con una ventana al naciente.';
+  hito(1952,0,'Una terraza al naciente','El 4 de noviembre el Ayuntamiento dio permiso a Miguel León Martín para transformar una ventana en puerta y sacar mesas a una acera de La Plaza.','padreLeon','aldea','ventanaPlaza52','leon-terraza-1952','Acta municipal');
+  Object.assign(archivo.hitos.at(-1),{historia:'helados',otras:['sesionPlaza52','semanaSanta']});
+
+  // La fuente incluye expedientes de otros escolares. Solo se reproducen
+  // los renglones pertinentes para identificar al padre y a los hermanos.
+  const bachilleres=historiaDe('pianos');
+  for(const [pag,ref,quienes,titulo,pie,nombre] of [
+    [345,'plenoAbril63','padreLeon luciaLeon nestor','El pleno del 5 de abril','La reunión comenzó a las siete de la tarde en las Casas Consistoriales. En las dos hojas siguientes se leen los nombres de escolares y padres.','abril-1963'],
+    [346,'luciaMiguel63','padreLeon luciaLeon nestor','Lucía León Ojeda y el primer curso','En la relación del primer curso de Bachillerato, Miguel León Martín ocupa el quinto lugar entre los padres y Lucía León Ojeda el quinto entre los hijos. Al pie se inicia otra lista.','leon-lucia-1963'],
+    [347,'nestorMiguel63','padreLeon nestor','El nombre de Néstor al volver la hoja','La relación empezada al pie de la imagen 346 prosigue en el folio 171. En el segundo lugar de ambas series se leen Miguel León Martín y Néstor León Ojeda.','leon-nestor-1963']
+  ]){
+    documento(ref,'pianos',quienes,'registro','San Nicolás de Tolentino · 5 abr 1963',titulo,'Archivo Municipal de La Aldea de San Nicolás · Libro de actas 29 · imagen '+pag,pie,recursoCanario(35538,pag));
+    facsimil(nombre,ref,'pianos',quienes,pie);
+  }
+  facsimil('leon-nestor-1963a','luciaMiguel63','pianos','padreLeon nestor','El nombre del segundo padre empieza al final del folio 170 vuelto. La primera sílaba de Miguel queda junto al borde derecho.');
+  P.luciaLeon.apellidos='León Ojeda';
+  P.luciaLeon.alias=[P.luciaLeon.alias,'Lucía León'].filter(Boolean).join(' · ');
+  P.luciaLeon.biografia+=' En la primavera de 1963, el Ayuntamiento anotó juntos los nombres de los padres y los alumnos de primero de Bachillerato. El de Lucía se corresponde con el de Miguel León Martín.';
+  P.nestor.biografia+=' En el libro de actas de abril de 1963 se lee su nombre en el segundo lugar de una lista de hijos. Su padre Miguel figura en la misma posición entre los solicitantes.';
+  for(const [hijo,ref] of [['luciaLeon','luciaMiguel63'],['nestor','nestorMiguel63']])
+    archivo.filiaciones.find(([p,h])=>p==='padreLeon'&&h===hijo)[2]=ref;
+  bachilleres.parrafos.splice(1,0,
+    'Antes de que Néstor fuera maestro, el Ayuntamiento dejó un pequeño retrato de los hermanos en edad escolar. El 5 de abril de 1963 se leyeron los escritos de varias familias. Primero venían los nombres de los padres y luego, en el mismo orden, los de sus hijos.',
+    'Entre los de primero de Bachillerato hay que contar hasta cinco. Al quinto padre, Miguel León Martín, le corresponde la quinta alumna, Lucía León Ojeda. Al final de la hoja vuelve a empezar otra lista. Esta vez el nombre de Miguel queda partido entre dos páginas. Al volver la hoja, el segundo de los hijos es Néstor León Ojeda.');
+  bachilleres.piezas={1:['leon-lucia-1963'],2:['leon-nestor-1963a','leon-nestor-1963']};
+  horchateria.fuentes.push('luciaMiguel63','nestorMiguel63');
+  relato('discosLeon','La Aldea en las dos caras de un disco','Gran Canaria · 1965–2010',
+    'miguel-leon-martin tomas-fernandez-trelles','padreLeon nestor rayko','retratoMiguel valsMiguel familiaMusical',[
+    'En 1965, para pasar del pueblo a la playa había que darle la vuelta al disco. La Agrupación Folklórica Roque Nublo había grabado «Aldea» en una cara y «Playa de La Aldea» en la otra. Las dos llevaban las firmas de Tomás Fernández Trelles y Miguel León Martín.',
+    'En la cara A, «Aldea» iba detrás de «Timpleteo», de Miguel de Ronda. En la B, después de la playa, llegaba «Artenara». También era de Tomás y Miguel. En las dos caras de aquel pequeño disco de Alhambra cabían tres composiciones de los dos amigos. La ficha da el nombre de la solista, Pino Santana, y el del director, Juan Lemes.',
+    'Tres años después, el nombre de Miguelito apareció en la segunda pista de la cara A de otro disco. La cubierta decía «Isla de La Gomera», pero la canción que firmaba Miguel estaba dedicada a otra isla, «Fuerteventura, Isla Dorada». Esta vez la grabó Atis Tirma, el conjunto de los hermanos Hernández.',
+    'En abril de 2010, al escribir sobre el disco que acababan de grabar el cantante Iván Montesdeoca y el pianista Rayko León, Alejandro C. Moreno y Marrero se detuvo en dos de los músicos. Salvo la última pieza, todas las composiciones llevaban la firma de Néstor, la de Rayko o las de ambos. El cronista reconoció en ellos al hijo y al nieto de Miguel León Martín.'
+  ]);
+  const musicaFamiliar=historiaDe('discosLeon');
+  const discosFamilia=prensaAbierta('discosLeon',[
+    ['0005128199',6,'leon-roque-nublo','roqueNublo65','padreLeon','Alhambra · 1965','El disco número 81002','BienMeSabe · 21 de julio de 2013 · pág. 6','Al pie de la página comienza la ficha 7, con el número de catálogo de Alhambra y el depósito legal SS 414 de 1965.'],
+    ['0005128199',7,'leon-disco-tres','aldeaDosCaras','padreLeon','Roque Nublo · 1965','Tres títulos en las dos caras','BienMeSabe · 21 de julio de 2013 · pág. 7','La relación continúa con las caras A y B. En esta ficha el segundo apellido de Tomás se imprimió Trellez. La guía de La Marciega emplea Trelles.'],
+    ['0005236346',56,'leon-atis-tirma','atisTirma68','padreLeon','Columbia · 1968','La cubierta de Isla de La Gomera','BienMeSabe · 18 de julio de 2024 · pág. 56','El conjunto de los hermanos Hernández publicó el disco con la referencia Columbia SCGE 81334. Depósito legal SS 265 de 1968.'],
+    ['0005236346',57,'leon-isla-dorada','islaDorada68','padreLeon','Atis Tirma · 1968','Fuerteventura, Isla Dorada','BienMeSabe · 18 de julio de 2024 · pág. 57','En la segunda pista se lee el nombre completo del compositor Miguel León Martín.'],
+    ['0005120887',22,'miguel-nes-rayko','generacionesLeon10','padreLeon nestor rayko','Gran Canaria · 17 abr 2010','Padre, hijo y nieto','A. C. Moreno y Marrero · BienMeSabe, n.º 309 · pág. 22','Al final de la página, la reseña de Eternamente identifica el parentesco de Néstor José León y Rayko León con Miguel León Martín.']
+  ]);
+  musicaFamiliar.piezas={1:['leon-disco-tres'],2:['leon-atis-tirma','leon-isla-dorada'],3:['miguel-nes-rayko']};
+  recorteEnAlbum(discosFamilia.atisTirma68,'discosLeon','El disco de Atis Tirma','1968','Ficha de la cubierta · pág. 56');
+  bachilleres.fuentes.push('aldeaDosCaras','islaDorada68','generacionesLeon10');
+  vincularHistoria('pianos',['discosLeon','helados','javier']);
+  vincularHistoria('discosLeon',['pianos','helados']);
+  vincularHistoria('helados',['discosLeon','pianos']);
+  hito(1965,0,'El pueblo y la playa en un solo disco','Roque Nublo publicó en Alhambra tres composiciones de Miguel León Martín y Tomás Fernández Trelles. Pino Santana figuraba como solista y Juan Lemes como director.','padreLeon','aldea','aldeaDosCaras','miguel-leon-martin','Disco');
+  Object.assign(archivo.hitos.at(-1),{historia:'discosLeon',otras:['roqueNublo65']});
 }
 
 // Cada época remite a un relato con fuentes. Los hitos personales y los
